@@ -1,0 +1,77 @@
+# AGENTS.md — AI Engineering Rulebook
+
+This repository is 100% AI-coded and AI-maintained. Every agent operating in this workspace MUST follow these rules strictly.
+
+---
+
+## 1. Anti-Duplication Search Rule
+Before creating ANY country tag, modifier, scripted effect/trigger, culture, religion/ideology, good, event, IO, situation, or localization key:
+1. Search [`docs/registry-map.md`](./docs/registry-map.md).
+2. Search existing files under `mod/common/`, `mod/events/`, and `mod/localization/`.
+3. Reuse existing definitions or extend cleanly rather than duplicating identifiers or mechanics.
+
+---
+
+## 2. Pre-Flight Impact Analysis Checklist
+Before making edits in any turn that touches `mod/` or `tools/`, output a concise Pre-Flight checklist covering:
+1. **Mod Domains Impacted**: Which directories (`common/`, `events/`, `map_data/`, `localization/`, `tools/`) will be modified.
+2. **Vanilla Overrides vs. Additive Files**: Confirm whether files are additive (`fo_*`) or require an explicit vanilla override / `replace_path` entry in [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+3. **Cross-Reference Dependencies**: Tags, cultures, religions/ideologies, goods, events, and localization keys touched or newly required.
+4. **File Size Check**: Check `wc -l` on target files (target **<= 250 lines**, hard fail at **300 lines**). Split proactively before crossing 250 lines.
+5. **`STATE.md` Prescription Reconciliation**: Verify alignment with active prescriptions and open decisions in [`STATE.md`](./STATE.md).
+
+---
+
+## 3. Strict Namespacing & Additive-First Rule
+- **Prefixing**: All custom IDs, modifiers, scripted effects, scripted triggers, events, goods, cultures, religions/ideologies, IOs, situations, and localization keys MUST start with `fo_` (e.g., `fo_ncr_ranger_corps`, `fo_vault_events.1`).
+- **Country Tags**: Explicit 3-letter uppercase Fallout tags (`^[A-Z]{3}$`, e.g., `NCR`, `BOS`, `LEG`, `ENC`, `VLT`), registered in [`docs/registry-map.md`](./docs/registry-map.md).
+- **Additive-First**: NEVER copy-paste an entire vanilla EU5 file just to alter a few lines. Use additive `fo_*.txt` files wherever Jomini supports modular loading. Any mandatory vanilla replacement or `replace_path` directive MUST be documented in [`ARCHITECTURE.md`](./ARCHITECTURE.md) with justification.
+
+---
+
+## 4. Zero Paid Token Content Rule & Tiered Local Model Routing (Ollama)
+Do NOT spend cloud/frontier tokens hand-writing bulk declarative Fallout content. Route bulk generation, scouting, and audits through the local Ollama endpoint:
+- **Endpoint**: `http://localhost:11434/v1/chat/completions`
+- **Execution Requirement**: Local network requests to `localhost:11434` MUST run with `BypassSandbox: true`.
+
+| Tier | Model | Script | Responsibilities |
+| :--- | :--- | :--- | :--- |
+| **Tier 1** | `lfm2.5:24b` | `npm run hermes:critic` | Deep reasoning, Fallout lore/balance audits, post-phase critique |
+| **Tier 2** | `gemma4:12b-extended` | `npm run hermes:scout`, `npm run hermes:split` | Script/AST scouting, splitting oversized files, validation rule drafting |
+| **Tier 3** | `hermes3:8b` | `npm run generate:content` | Bulk declarative content: `.yml` localization flavor text, character/dynasty name lists, province/location descriptions, event prose |
+
+---
+
+## 5. Deterministic-First & Anti-Rescue Invariant
+1. **Deterministic-First**: Always prefer deterministic scripts, schema checks, and structural validation (`npm run verify`, `sync-state.ts`, `check-errorlog.ts`) before invoking any LLM.
+2. **Anti-Rescue Invariant**: If any local script (`npm run hermes:*` or `npm run generate:content`) fails, crashes, or times out, **HALT immediately** and report the exact terminal error. NEVER burn cloud tokens hand-writing bulk `.yml` or `.txt` content as a fallback rescue.
+
+---
+
+## 6. Flash-to-Reasoning Escalation Trigger
+If `npm run verify` fails on the **same issue twice consecutively**, halt immediately and output:
+`[ESCALATION REQUIRED]: Agent looping on <issue>.`
+Do not attempt a third blind workaround.
+
+---
+
+## 7. Output Economy
+For any file longer than **50 lines**, output only diffs/changed blocks and concise file links in agent responses rather than dumping entire files into chat.
+
+---
+
+## 8. Mandatory Git Sync & Branch Pruning
+After `npm run verify` passes with **0 errors**:
+1. Commit changes cleanly with a descriptive conventional commit message.
+2. Push to remote (`BypassSandbox: true` when network/auth requires it) once a remote is configured.
+3. Fast-forward merge completed feature branches into `main`, then prune completed branches both locally and remotely.
+4. Never leave a dirty working tree at the end of a turn.
+
+---
+
+## 9. Post-Phase Critique & Prompt Handoff
+At the end of every roadmap phase:
+1. Run `npm run sync:state -- --write` (and `npm run hermes:critic` when local Ollama is active).
+2. Update [`STATE.md`](./STATE.md) with verified status, test evidence, and any new prescriptions.
+3. Output a `### Next Prompt (Copy-Paste Ready)` block tailored to the next phase or step.
+4. At the end of a **Roadmap Tier**, pause for explicit user approval before promoting or starting the next tier.

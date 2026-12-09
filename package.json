@@ -1,0 +1,23 @@
+{
+  "name": "eu5-fallout-mod",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "check:syntax": "node tools/check-syntax.ts",
+    "check:boundaries": "node tools/check-boundaries.ts",
+    "check:refs": "node tools/check-refs.ts",
+    "check:errorlog": "node tools/check-errorlog.ts",
+    "verify": "npm run typecheck && npm run check:syntax && npm run check:boundaries && npm run check:refs",
+    "hermes:scout": "node tools/hermes-scout.ts --mode scout",
+    "hermes:split": "node tools/hermes-scout.ts --mode split",
+    "hermes:critic": "node tools/hermes-scout.ts --mode critic",
+    "generate:content": "node tools/generate-content.ts",
+    "sync:state": "node tools/sync-state.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
