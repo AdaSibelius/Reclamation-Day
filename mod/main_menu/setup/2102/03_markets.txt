@@ -1,6 +1,5 @@
 market_manager = {
 	add_market = kanawha
 	add_market = monongahela
-	add_market = scioto
-	add_market = kentucky
+	add_market = wihlink
 }

@@ -1,0 +1,19 @@
+﻿# Reclamation Day — Fallout Culture Groups
+fo_vault_group = {
+	country_modifier = {
+		global_max_literacy = 5
+	}
+	character_modifier = {
+	}
+	location_modifier = {
+	}
+}
+
+fo_wastelander_group = {
+	country_modifier = {
+	}
+	character_modifier = {
+	}
+	location_modifier = {
+	}
+}

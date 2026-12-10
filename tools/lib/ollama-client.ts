@@ -11,6 +11,7 @@ export interface OllamaRequest {
   prompt: string;
   mock?: boolean;
   timeoutMs?: number;
+  jsonMode?: boolean;
 }
 
 interface ChatCompletionResponse {
@@ -35,6 +36,7 @@ export async function callOllama(req: OllamaRequest): Promise<string> {
       body: JSON.stringify({
         model: req.model,
         temperature: 0.2,
+        ...(req.jsonMode ? { response_format: { type: 'json_object' } } : {}),
         messages: [
           { role: 'system', content: req.system },
           { role: 'user', content: req.prompt },

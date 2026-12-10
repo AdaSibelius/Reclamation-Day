@@ -1,10 +1,10 @@
-﻿# Phase 2 Appalachia & Ohio River Valley countries (temporary vanilla culture/religion until Phase 3)
+﻿# Phase 3 Appalachia & Ohio River Valley countries
 # Vault 76 — WVA
 WVA = {
 	color = rgb { 36 105 186 }
 	color2 = rgb { 242 203 5 }
-	culture_definition = english
-	religion_definition = catholic
+	culture_definition = fo_vault_dweller
+	religion_definition = fo_old_world_civic
 	description_category = administrative
 	difficulty = 2
 }
@@ -13,8 +13,8 @@ WVA = {
 RPD = {
 	color = rgb { 178 44 44 }
 	color2 = rgb { 235 235 235 }
-	culture_definition = english
-	religion_definition = catholic
+	culture_definition = fo_appalachian
+	religion_definition = fo_old_world_civic
 	description_category = administrative
 	difficulty = 2
 }
@@ -23,8 +23,8 @@ RPD = {
 FGR = {
 	color = rgb { 199 138 32 }
 	color2 = rgb { 45 48 51 }
-	culture_definition = english
-	religion_definition = catholic
+	culture_definition = fo_appalachian
+	religion_definition = fo_corporate_futurism
 	description_category = administrative
 	difficulty = 3
 }
@@ -33,8 +33,8 @@ FGR = {
 OHV = {
 	color = rgb { 48 128 112 }
 	color2 = rgb { 214 219 224 }
-	culture_definition = english
-	religion_definition = catholic
+	culture_definition = fo_ohio_riverman
+	religion_definition = fo_survivalist
 	description_category = administrative
 	difficulty = 3
 }
@@ -43,8 +43,8 @@ OHV = {
 APP = {
 	color = rgb { 112 94 72 }
 	color2 = rgb { 184 164 132 }
-	culture_definition = moneton_culture
-	religion_definition = mississippian_ceremonial
+	culture_definition = fo_wastelander
+	religion_definition = fo_tribal_animism
 	description_category = administrative
 	difficulty = 4
 }

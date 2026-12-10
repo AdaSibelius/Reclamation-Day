@@ -1,23 +1,19 @@
 # STATE.md — Live Project State & Prescriptions
 
 ## 1. Current Status
-- **Active Tier**: Tier 1 — Bootable Engine Shell & Map Foundation
-- **Current Phase**: Phase 2 — North America Scope & Appalachia Location Setup
-- **Phase Status**: Phase 2 `setup/2102` BOM bug fixed (`pdx_persistent_reader` dual-BOM contract enforced); awaiting quick live relaunch check of markets/pops and **Tier 1 Approval Gate** before Tier 2 / Phase 3
+- **Active Tier**: Tier 2 — Core Simulation & Faction Systems
+- **Current Phase**: Phase 3 — Ages, Estates, Economy, Companies & Hazards
+- **Phase Status**: Phase 3a implemented (Tier 2 `replace_paths`, 3 Fallout Ages, 9 Advances, 4 Default Estates, Cultures, Ideologies, Wasteland Goods, Ollama loc, and owned Appalachia markets); ready for live EU5 test before Phase 3b (Workshops, Companies & Diseases)
 - **Verification Gate (`npm run verify`)**: PASS (0 errors)
 
 ## 2. Locked Decisions & Open Live-Test Items
 - **Mod Name / Start Date**: *Reclamation Day* / `2102.10.23` (locked in [`docs/DESIGN_INTENT.md`](./docs/DESIGN_INTENT.md)).
 - **Map Scope / Heightmap**: Full Continental North America reusing EU5's **vanilla heightmap**; Phase 1–5 vertical slice focused on **Appalachia & the Ohio River Valley** (`west_virginia_area`, `ohio_area`, `kentucky_area`).
-- **Phase 1 Live-Boot Verified**:
-  - No playset version mismatch on EU5 `1.4.10 (Rio Salado)`.
-  - Campaign start date displays **23 October 2102** and `event fo_boot.1` passes.
-  - All 5 Phase 1 mod warnings cleared from `tests/artifacts/errorlog-audit.md`.
-- **Pending Phase 2 Live Boot Verification & Tier 1 Approval Gate**:
-  1. Relaunch EU5 via CrossOver (symlink already live), confirm the 4 Appalachia markets (`kanawha`, `monongahela`, `scioto`, `kentucky`), 56 populated locations, and estates load cleanly now that BOM is stripped from `setup/2102/*.txt`.
-  2. Re-run `npm run check:errorlog` and confirm `Invalid market found` / `Unexpected token` errors are cleared.
-  3. Pause for explicit **Tier 1 Approval** before activating Tier 2 `replace_paths` (`common/age`, `common/situations`, `common/cultures`, `common/religions`, `common/goods`) in Phase 3.
-  4. Optional launcher icon: add `mod/.metadata/thumbnail.png` (512x512, <1MB) if desired before Workshop/launcher packaging.
+- **Tier 1 Verified**: `setup/2102` markets and pops loaded cleanly in EU5 `1.4.10`; Tier 1 approved by user.
+- **Pending Phase 3 Live Boot Verification**:
+  1. Launch EU5 via CrossOver and verify **Age of Scavengers** (no `Age of Renaissance` or `Little Ice Age`), **Old Worlders / Caravan Barons / Militia / Wastelanders** estate names, Fallout cultures/ideologies, and 3 owned Appalachia markets (`Charleston`, `Vault 76`, `Wheeling`).
+  2. Re-run `npm run check:errorlog` to inspect any vanilla `institution`/`building_types`/`unit_types` cross-references against the new `common/age` `replace_paths` before adding Phase 3b Workshops, Companies (Banks), and Diseases.
+  3. Optional launcher icon: add `mod/.metadata/thumbnail.png` (512x512, <1MB) if desired before Workshop/launcher packaging.
 - **Verified Environment Paths**:
   - **EU5 Install (CrossOver)**: `/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/Program Files (x86)/Steam/steamapps/common/Europa Universalis V/game`
   - **EU5 User / Logs / Mods**: `/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/users/crossover/Documents/Paradox Interactive/Europa Universalis V/`
@@ -33,10 +29,10 @@
 
 ## 4. Deterministic Workspace Snapshot
 <!-- SYNC_SNAPSHOT_START -->
-- **Last Sync**: 2026-12-10T01:09:44.330Z (branch: `main`)
-- **Mod Script Files (`.txt`)**: 32
-- **Localization Files (`.yml`)**: 4
-- **Cached Lore Entries (`docs/lore/*.md`)**: 0
+- **Last Sync**: 2026-12-10T01:24:02.159Z (branch: `main`)
+- **Mod Script Files (`.txt`)**: 39
+- **Localization Files (`.yml`)**: 6
+- **Cached Lore Entries (`docs/lore/*.md`)**: 3
 - **Tooling Scripts (`.ts`)**: 10
 - **Error Log Audit**: Present (`tests/artifacts/errorlog-audit.md`)
 <!-- SYNC_SNAPSHOT_END -->

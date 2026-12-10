@@ -9,6 +9,7 @@ const DOCUMENTED_OVERRIDE_FILES = new Set([
   'mod/main_menu/common/bookmarks/00_bookmarks.txt',
   'mod/main_menu/common/scenarios/00_scenarios.txt',
   'mod/main_menu/localization/english/replace/fo_appalachia_locations_l_english.yml',
+  'mod/main_menu/localization/english/replace/fo_estates_l_english.yml',
 ]);
 
 function hasUtf8Bom(buf: Buffer): boolean {

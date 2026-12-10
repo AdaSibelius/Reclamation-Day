@@ -53,12 +53,13 @@ EU5 configures directory-level vanilla clearing via `mod/.metadata/metadata.json
 
 | Target Path / Directive | Mode | Justification | Phase |
 | :--- | :--- | :--- | :--- |
-| `mod/.metadata/metadata.json` (`replace_paths: []`) | Additive Boot | Phase 1 leaves `replace_paths` empty so EU5 boots cleanly on vanilla world data while testing `2102.10.23` calendar & `fo_boot` diagnostics. | Phase 1 |
+| `mod/.metadata/metadata.json` (`replace_paths: ["common/age", "common/situations", "common/advances", "events"]`) | Tier 2 `replace_paths` | Clears vanilla Ages (`age_2_renaissance`), Situations (`little_ice_age`), Advances, and Eurasian events while preserving vanilla heightmap, `locations.png`, and `location_templates.txt`. | Phase 3 |
 | `loading_screen/common/defines/fo_defines.txt` | Additive Override | Overrides `NGame.START_DATE` (`2102.10.23`) and `NGame.END_DATE` (`2402.10.23`) without copying vanilla `00_defines.txt`. | Phase 1 |
 | `main_menu/common/bookmarks/00_bookmarks.txt` | Explicit Override | Replaces `bookmark_1337` with `fo_bookmark_2102` (`2102.10.23`, `setup_folder = "setup/2102"`). | Phases 1–2 |
 | `main_menu/common/scenarios/00_scenarios.txt` | Explicit Override | Replaces 1337 European scenarios with Phase 2 Appalachia showcase tags (`WVA`, `RPD`, `FGR`, `OHV`). | Phase 2 |
 | `main_menu/localization/english/replace/fo_appalachia_locations_l_english.yml` | Localization Override | Renames 14 Appalachia & Ohio Valley vanilla locations (`kanawha` -> Charleston, `monongahela` -> Vault 76, etc.) while keeping vanilla `locations.png`/heightmap untouched. | Phase 2 |
-| *(Planned: `common/age`, `common/situations`, `events`, `setup/countries`, `common/cultures`, `common/religions`, `common/goods`)* | Planned Tier 2 `replace_paths` / Overrides | Keep `replace_paths: []` through Tier 1; activate in Phases 3–4 alongside Fallout replacements (Ages, Situations, Cultures, Ideologies, Goods). Never copy the 3.7 MB `location_templates.txt` or touch vanilla heightmap. | Phases 3–4 |
+| `main_menu/localization/english/replace/fo_estates_l_english.yml` | Localization Override | Re-skins default EU5 estates to Fallout roles (*Executive*, *Old Worlders*, *Caravan Barons*, *Militia*, *Wastelanders*, *Tribals*). | Phase 3 |
+| *(Planned: `common/cultures`, `common/religions`, `common/goods`, `common/buildings`, `common/diseases`)* | Planned Phase 3b–4 `replace_paths` / Overrides | Evaluated once Fallout workshops, Companies (Banks), and Diseases (Scorched Plague / New Plague) replace remaining vanilla placeholders. | Phases 3b–4 |
 
 ### Verified Vanilla EU5 Schema Notes (EU5 1.4.10 Rio Salado, CrossOver Install)
 - **Dual-Parser UTF-8 BOM Contract**: `lexer.cpp:513` (`common/`, `events/`, `in_game/setup/countries/`, `localization/*.yml`) **REQUIRES** UTF-8 BOM (`0xEF 0xBB 0xBF`), whereas `pdx_persistent_reader.cpp` (`main_menu/setup/<bookmark>/*.txt`) **REJECTS** UTF-8 BOM (`Unexpected token: \uFEFF...`). Enforced automatically by `check:boundaries`.

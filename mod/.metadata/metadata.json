@@ -10,6 +10,11 @@
   ],
   "relationships": [],
   "game_custom_data": {
-    "replace_paths": []
+    "replace_paths": [
+      "common/age",
+      "common/situations",
+      "common/advances",
+      "events"
+    ]
   }
 }

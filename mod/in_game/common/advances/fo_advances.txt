@@ -1,0 +1,88 @@
+﻿# Reclamation Day — Starter Fallout Advances Tree
+
+# Age of Scavengers (2102+)
+fo_adv_salvage_logistics = {
+	age = fo_age_1_scavengers
+	icon = abacus_advance
+	depth = 0
+	research_cost = 1.5
+	can_colonize = yes
+	may_explore = yes
+	starting_technology_level = 1
+}
+
+fo_adv_water_purification = {
+	age = fo_age_1_scavengers
+	icon = abacus_advance
+	depth = 1
+	research_cost = 2.0
+	requires = fo_adv_salvage_logistics
+	global_build_buildings_efficiency = 0.05
+	starting_technology_level = 2
+}
+
+fo_adv_prewar_schematics = {
+	age = fo_age_1_scavengers
+	icon = abacus_advance
+	depth = 1
+	research_cost = 2.0
+	requires = fo_adv_salvage_logistics
+	global_max_literacy = 5
+	global_monthly_literacy = 0.01
+	starting_technology_level = 3
+}
+
+# Age of Reclamation (2202+)
+fo_adv_regional_caravans = {
+	age = fo_age_2_reclamation
+	icon = abacus_advance
+	depth = 0
+	research_cost = 2.5
+	cultures_capacity = 1
+}
+
+fo_adv_industrial_workshops = {
+	age = fo_age_2_reclamation
+	icon = abacus_advance
+	depth = 1
+	research_cost = 3.0
+	requires = fo_adv_regional_caravans
+	global_build_buildings_efficiency = 0.1
+}
+
+fo_adv_power_armor_maintenance = {
+	age = fo_age_2_reclamation
+	icon = abacus_advance
+	depth = 2
+	research_cost = 3.5
+	requires = fo_adv_industrial_workshops
+	global_max_literacy = 5
+}
+
+# Age of Reconstruction (2302+)
+fo_adv_constitutional_reconstruction = {
+	age = fo_age_3_reconstruction
+	icon = abacus_advance
+	depth = 0
+	research_cost = 4.0
+	has_codified_laws = yes
+	cultures_capacity = 1
+}
+
+fo_adv_geck_terraforming = {
+	age = fo_age_3_reconstruction
+	icon = abacus_advance
+	depth = 1
+	research_cost = 4.5
+	requires = fo_adv_constitutional_reconstruction
+	global_build_buildings_efficiency = 0.15
+}
+
+fo_adv_fusion_grid = {
+	age = fo_age_3_reconstruction
+	icon = abacus_advance
+	depth = 2
+	research_cost = 5.0
+	requires = fo_adv_geck_terraforming
+	global_max_literacy = 10
+}

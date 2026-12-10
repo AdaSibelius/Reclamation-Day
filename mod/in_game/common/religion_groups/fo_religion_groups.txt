@@ -1,0 +1,12 @@
+﻿# Reclamation Day — Ideology / Religion Groups
+fo_civic_group = {
+	color = rgb { 54 114 176 }
+	allow_slaves_of_same_group = no
+	convert_slaves_at_start = no
+}
+
+fo_wasteland_cult_group = {
+	color = rgb { 142 96 62 }
+	allow_slaves_of_same_group = yes
+	convert_slaves_at_start = no
+}

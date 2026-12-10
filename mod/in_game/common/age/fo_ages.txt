@@ -1,0 +1,70 @@
+﻿# Reclamation Day — 3 Fallout Ages (2102-2402)
+fo_age_1_scavengers = {
+	year = 1
+	price_stability = 0.1
+	max_price = 3
+	known_goods_demand_threshold = 100
+	burgher_max_trade_range = 600
+	bureaucracy_maintenance_multiplier = 0.6
+
+	mercenary_starting_experience = 25
+	efficiency = 1.0
+	victory_card = 0
+	months_for_exploration_spread = 1800
+
+	max_ai_privilege_per_estate = {
+		nobles_estate = 8
+		clergy_estate = 8
+		burghers_estate = 9
+		peasants_estate = 5
+		tribes_estate = 5
+	}
+
+	min_ai_privilege_per_estate = {
+		nobles_estate = 5
+		clergy_estate = 5
+		burghers_estate = 7
+		peasants_estate = 4
+		tribes_estate = 1
+	}
+}
+
+fo_age_2_reclamation = {
+	year = 2202
+	price_stability = 0.1
+	max_price = 3
+	known_goods_demand_threshold = 80
+	burgher_max_trade_range = 700
+	bureaucracy_maintenance_multiplier = 0.7
+
+	efficiency = 1.1
+	months_for_exploration_spread = 1800
+
+	max_ai_privilege_per_estate = {
+		nobles_estate = 8
+		clergy_estate = 8
+		burghers_estate = 9
+		peasants_estate = 5
+		tribes_estate = 5
+	}
+}
+
+fo_age_3_reconstruction = {
+	year = 2302
+	price_stability = 0.1
+	max_price = 3
+	known_goods_demand_threshold = 60
+	burgher_max_trade_range = 850
+	bureaucracy_maintenance_multiplier = 0.8
+
+	efficiency = 1.2
+	months_for_exploration_spread = 1800
+
+	max_ai_privilege_per_estate = {
+		nobles_estate = 8
+		clergy_estate = 8
+		burghers_estate = 9
+		peasants_estate = 5
+		tribes_estate = 5
+	}
+}

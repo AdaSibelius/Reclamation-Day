@@ -1,12 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { walkFiles } from './lib/fs-utils.ts';
 import { TIER3_BULK, callOllama } from './lib/ollama-client.ts';
 
 type ContentType = 'loc' | 'names' | 'descriptions' | 'events';
 
+interface KeySpec {
+  key: string;
+  hint: string;
+}
+
 interface GenArgs {
   type: ContentType;
   topic: string;
+  keysFile?: string;
+  loreDir?: string;
   out?: string;
   mock: boolean;
 }
@@ -14,6 +22,8 @@ interface GenArgs {
 function parseArgs(argv: string[]): GenArgs {
   let type: ContentType = 'loc';
   let topic = 'wasteland_sample';
+  let keysFile: string | undefined;
+  let loreDir: string | undefined;
   let out: string | undefined;
   let mock = false;
 
@@ -23,17 +33,90 @@ function parseArgs(argv: string[]): GenArgs {
     else if (arg === '--type' && argv[i + 1]) {
       const t = argv[++i];
       if (t === 'loc' || t === 'names' || t === 'descriptions' || t === 'events') type = t;
-    } else if (arg === '--topic' && argv[i + 1]) {
-      topic = argv[++i] ?? topic;
-    } else if (arg === '--out' && argv[i + 1]) {
-      out = argv[++i];
-    }
+    } else if (arg === '--topic' && argv[i + 1]) topic = argv[++i] ?? topic;
+    else if (arg === '--keys-file' && argv[i + 1]) keysFile = argv[++i];
+    else if (arg === '--lore-dir' && argv[i + 1]) loreDir = argv[++i];
+    else if (arg === '--out' && argv[i + 1]) out = argv[++i];
   }
-  return { type, topic, out, mock };
+  return { type, topic, keysFile, loreDir, out, mock };
 }
 
-function sanitizeSlug(raw: string): string {
-  return raw.toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '') || 'sample';
+function loadLoreContext(loreDir?: string): string {
+  if (!loreDir) return '';
+  const files = walkFiles(path.resolve(process.cwd(), loreDir), new Set(['.md']));
+  if (files.length === 0) return '';
+  return files
+    .map((f) => fs.readFileSync(f, 'utf8').trim().slice(0, 800))
+    .join('\n\n---\n\n');
+}
+
+function parseJsonObject(raw: string): Record<string, unknown> {
+  const cleaned = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  if (start === -1 || end <= start) {
+    throw new Error(`Model did not return a JSON object:\n${raw.slice(0, 300)}`);
+  }
+  return JSON.parse(cleaned.slice(start, end + 1)) as Record<string, unknown>;
+}
+
+function formatLocYaml(specs: KeySpec[], values: Record<string, unknown>): string {
+  const lines = ['l_english:'];
+  for (const spec of specs) {
+    if (!spec.key.startsWith('fo_')) {
+      throw new Error(`Invalid key '${spec.key}': all generated keys must start with 'fo_'.`);
+    }
+    const rawVal = values[spec.key];
+    if (typeof rawVal !== 'string' || !rawVal.trim()) {
+      throw new Error(`Missing or empty generated string for key '${spec.key}'.`);
+    }
+    const sanitized = rawVal.replace(/\r?\n+/g, ' ').replace(/"/g, '\\"').trim();
+    lines.push(` ${spec.key}: "${sanitized}"`);
+  }
+  return `\uFEFF${lines.join('\n')}\n`;
+}
+
+async function generateFromKeysFile(args: GenArgs): Promise<string> {
+  if (!args.keysFile) throw new Error('Missing --keys-file path.');
+  const specs = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), args.keysFile), 'utf8')) as KeySpec[];
+  if (!Array.isArray(specs) || specs.length === 0) {
+    throw new Error(`Keys file '${args.keysFile}' must contain a non-empty JSON array.`);
+  }
+  for (const s of specs) {
+    if (!s.key?.startsWith('fo_') || !s.hint) {
+      throw new Error(`Invalid spec entry in '${args.keysFile}': ${JSON.stringify(s)}`);
+    }
+  }
+
+  if (args.mock) {
+    const mockMap: Record<string, string> = {};
+    for (const s of specs) mockMap[s.key] = `${s.hint} (Mock)`;
+    return formatLocYaml(specs, mockMap);
+  }
+
+  const lore = loadLoreContext(args.loreDir);
+  const BATCH_SIZE = 8;
+  const merged: Record<string, unknown> = {};
+
+  for (let i = 0; i < specs.length; i += BATCH_SIZE) {
+    const batch = specs.slice(i, i + BATCH_SIZE);
+    const prompt = [
+      lore ? `Verified Fallout Wiki context:\n${lore}\n` : '',
+      'Return ONLY a valid JSON object mapping EVERY key in this list to a concise, authentic Fallout 2102 English string.',
+      'Rules: keys NOT ending in _desc must be crisp 1-4 word display titles (no "Fallout:" prefix); keys ending in _desc must be 1-2 grounded in-universe sentences.',
+      JSON.stringify(batch, null, 2),
+    ].join('\n');
+
+    const raw = await callOllama({
+      model: TIER3_BULK,
+      system: 'You write grounded retro-futurist Fallout localization for Europa Universalis V. Output strict JSON object only.',
+      prompt,
+      jsonMode: true,
+      timeoutMs: 60_000,
+    });
+    Object.assign(merged, parseJsonObject(raw));
+  }
+  return formatLocYaml(specs, merged);
 }
 
 function buildMockOutput(type: ContentType, slug: string): string {
@@ -48,10 +131,12 @@ function buildMockOutput(type: ContentType, slug: string): string {
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
-  const slug = sanitizeSlug(args.topic);
+  const slug = args.topic.toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '') || 'sample';
 
   let rendered: string;
-  if (args.mock) {
+  if (args.keysFile) {
+    rendered = await generateFromKeysFile(args);
+  } else if (args.mock) {
     rendered = buildMockOutput(args.type, slug);
   } else {
     const raw = await callOllama({
@@ -70,7 +155,6 @@ async function main(): Promise<void> {
     console.log(`[generate:content] Wrote ${args.type} (${args.mock ? 'mock' : TIER3_BULK}) to ${args.out}`);
     return;
   }
-
   console.log(`[generate:content] type=${args.type} model=${args.mock ? 'mock' : TIER3_BULK}\n${rendered}`);
 }
 

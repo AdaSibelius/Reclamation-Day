@@ -1,0 +1,72 @@
+﻿# Reclamation Day — Civic Ideologies & Wasteland Cults
+fo_old_world_civic = {
+	color = rgb { 58 124 192 }
+	group = fo_civic_group
+	definition_modifier = {
+		global_max_literacy = 5
+		global_build_buildings_efficiency = 0.05
+	}
+	opinions = {
+		fo_corporate_futurism = neutral
+		fo_survivalist = positive
+		fo_mothman_cult = negative
+	}
+}
+
+fo_corporate_futurism = {
+	color = rgb { 199 138 32 }
+	group = fo_civic_group
+	definition_modifier = {
+		global_build_buildings_efficiency = 0.1
+	}
+	opinions = {
+		fo_old_world_civic = neutral
+		fo_codex_technocracy = positive
+	}
+}
+
+fo_codex_technocracy = {
+	color = rgb { 96 112 132 }
+	group = fo_civic_group
+	definition_modifier = {
+		global_max_literacy = 10
+	}
+	opinions = {
+		fo_corporate_futurism = positive
+		fo_children_of_atom = enemy
+	}
+}
+
+fo_survivalist = {
+	color = rgb { 82 138 96 }
+	group = fo_civic_group
+	definition_modifier = {
+		global_monthly_literacy = 0.01
+	}
+	opinions = {
+		fo_old_world_civic = positive
+	}
+}
+
+fo_mothman_cult = {
+	color = rgb { 114 68 142 }
+	group = fo_wasteland_cult_group
+	opinions = {
+		fo_old_world_civic = negative
+		fo_children_of_atom = positive
+	}
+}
+
+fo_children_of_atom = {
+	color = rgb { 92 178 72 }
+	group = fo_wasteland_cult_group
+	opinions = {
+		fo_codex_technocracy = enemy
+		fo_mothman_cult = positive
+	}
+}
+
+fo_tribal_animism = {
+	color = rgb { 142 104 68 }
+	group = fo_wasteland_cult_group
+}

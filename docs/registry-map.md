@@ -14,17 +14,35 @@
 ## 2. Cultures & Species (`fo_*`)
 | ID | Group | Description | Source File |
 | :--- | :--- | :--- | :--- |
-| *(Empty — Phase 0)* | — | — | — |
+| `fo_vault_dweller` | `fo_vault_group` | Subterranean Vault-Tec survivors | `mod/in_game/common/cultures/fo_cultures.txt` |
+| `fo_appalachian` | `fo_wastelander_group` | West Virginia mountain towns & valleys | `mod/in_game/common/cultures/fo_cultures.txt` |
+| `fo_ohio_riverman` | `fo_wastelander_group` | Ohio River traders & settlements | `mod/in_game/common/cultures/fo_cultures.txt` |
+| `fo_wastelander` | `fo_wastelander_group` | Scattered post-war surface survivors | `mod/in_game/common/cultures/fo_cultures.txt` |
+| `fo_ghoul` | `fo_wastelander_group` | Radiation-scarred survivors | `mod/in_game/common/cultures/fo_cultures.txt` |
+| `fo_raider` | `fo_wastelander_group` | Predatory wasteland warbands | `mod/in_game/common/cultures/fo_cultures.txt` |
 
 ## 3. Religions / Ideologies (`fo_*`)
 | ID | Group | Description | Source File |
 | :--- | :--- | :--- | :--- |
-| *(Empty — Phase 0)* | — | — | — |
+| `fo_old_world_civic` | `fo_civic_group` | Pre-war constitutional & municipal order | `mod/in_game/common/religions/fo_religions.txt` |
+| `fo_corporate_futurism` | `fo_civic_group` | Industrial syndicate rule (Garrahan/Hornwright) | `mod/in_game/common/religions/fo_religions.txt` |
+| `fo_codex_technocracy` | `fo_civic_group` | Pre-war technology preservation | `mod/in_game/common/religions/fo_religions.txt` |
+| `fo_survivalist` | `fo_civic_group` | Pragmatic self-reliance & frontier defense | `mod/in_game/common/religions/fo_religions.txt` |
+| `fo_mothman_cult` | `fo_wasteland_cult_group` | Appalachian cryptid devotion | `mod/in_game/common/religions/fo_religions.txt` |
+| `fo_children_of_atom` | `fo_wasteland_cult_group` | Nuclear radiation reverence | `mod/in_game/common/religions/fo_religions.txt` |
+| `fo_tribal_animism` | `fo_wasteland_cult_group` | Syncretic post-war tribal traditions | `mod/in_game/common/religions/fo_religions.txt` |
 
 ## 4. Trade Goods (`fo_*`)
 | ID | Category | Role | Source File |
 | :--- | :--- | :--- | :--- |
-| *(Empty — Phase 0)* | — | — | — |
+| `fo_salvage` | `raw_material` | Permanent pre-war salvage staple | `mod/in_game/common/goods/fo_goods.txt` |
+| `fo_purified_water` | `produced` | Potable water & food supply | `mod/in_game/common/goods/fo_goods.txt` |
+| `fo_scrap_metal` | `produced` | Reclaimed structural metal | `mod/in_game/common/goods/fo_goods.txt` |
+| `fo_munitions` | `produced` | Reloaded ammunition & explosives | `mod/in_game/common/goods/fo_goods.txt` |
+| `fo_stimpaks` | `produced` | Medical auto-injectors | `mod/in_game/common/goods/fo_goods.txt` |
+| `fo_chems` | `produced` | Wasteland pharmaceuticals | `mod/in_game/common/goods/fo_goods.txt` |
+| `fo_fusion_cores` | `produced` | High-density energy cells | `mod/in_game/common/goods/fo_goods.txt` |
+| `fo_power_armor` | `produced` | Mechanized combat armor | `mod/in_game/common/goods/fo_goods.txt` |
 
 ## 5. Modifiers & Static Modifiers (`fo_*`)
 | ID | Scope | Purpose | Source File |
@@ -46,9 +64,18 @@
 | :--- | :--- | :--- | :--- |
 | *(Empty — Phase 1)* | — | — | — |
 
-## 9. Reserved Age Keys (`fo_*`)
-| Key | Display Name | Era | Status |
+## 9. Ages & Advances (`fo_*`)
+| Key | Display Name | Era / Age | Source File |
 | :--- | :--- | :--- | :--- |
-| `fo_age_1_scavengers` | Age of Scavengers | ~2102–2202 | Loc reserved (`fo_boot_l_english.yml`) |
-| `fo_age_2_reclamation` | Age of Reclamation | ~2202–2302 | Loc reserved (`fo_boot_l_english.yml`) |
-| `fo_age_3_reconstruction` | Age of Reconstruction | ~2302–2402 | Loc reserved (`fo_boot_l_english.yml`) |
+| `fo_age_1_scavengers` | Age of Scavengers | 2102–2202 | `mod/in_game/common/age/fo_ages.txt` |
+| `fo_age_2_reclamation` | Age of Reclamation | 2202–2302 | `mod/in_game/common/age/fo_ages.txt` |
+| `fo_age_3_reconstruction` | Age of Reconstruction | 2302–2402 | `mod/in_game/common/age/fo_ages.txt` |
+| `fo_adv_salvage_logistics` | Salvage Logistics | `fo_age_1_scavengers` | `mod/in_game/common/advances/fo_advances.txt` |
+| `fo_adv_water_purification` | Water Purification | `fo_age_1_scavengers` | `mod/in_game/common/advances/fo_advances.txt` |
+| `fo_adv_prewar_schematics` | Pre-War Schematics | `fo_age_1_scavengers` | `mod/in_game/common/advances/fo_advances.txt` |
+| `fo_adv_regional_caravans` | Regional Caravans | `fo_age_2_reclamation` | `mod/in_game/common/advances/fo_advances.txt` |
+| `fo_adv_industrial_workshops` | Industrial Workshops | `fo_age_2_reclamation` | `mod/in_game/common/advances/fo_advances.txt` |
+| `fo_adv_power_armor_maintenance` | Power Armor Maintenance | `fo_age_2_reclamation` | `mod/in_game/common/advances/fo_advances.txt` |
+| `fo_adv_constitutional_reconstruction` | Constitutional Reconstruction | `fo_age_3_reconstruction` | `mod/in_game/common/advances/fo_advances.txt` |
+| `fo_adv_geck_terraforming` | G.E.C.K. Terraforming | `fo_age_3_reconstruction` | `mod/in_game/common/advances/fo_advances.txt` |
+| `fo_adv_fusion_grid` | Fusion Grid | `fo_age_3_reconstruction` | `mod/in_game/common/advances/fo_advances.txt` |
