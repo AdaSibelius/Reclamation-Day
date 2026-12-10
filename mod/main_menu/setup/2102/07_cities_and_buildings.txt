@@ -1,2 +1,21 @@
 locations = {
 }
+
+building_manager = {
+	# Pre-War Extraterritorial Companies (Replacing Banks)
+	banking_office = { tag = HRW level = 1 location = kanawha }
+	banking_office = { tag = HRW level = 1 location = chinquetana }
+	banking_office = { tag = RBC level = 1 location = wihlink }
+	banking_office = { tag = RBC level = 1 location = kanawha }
+	banking_office = { tag = VTC level = 1 location = monongahela }
+	banking_office = { tag = VTC level = 1 location = kanawha }
+
+	# Starter Appalachia Scavenging & Purification Infrastructure
+	fo_scavenging_station = { tag = WVA level = 1 location = monongahela }
+	fo_water_purifier = { tag = WVA level = 1 location = monongahela }
+	fo_scavenging_station = { tag = RPD level = 1 location = kanawha }
+	fo_water_purifier = { tag = RPD level = 1 location = kanawha }
+	fo_scavenging_station = { tag = FGR level = 1 location = chinquetana }
+	fo_scavenging_station = { tag = OHV level = 1 location = wihlink }
+	fo_water_purifier = { tag = OHV level = 1 location = wihlink }
+}

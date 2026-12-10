@@ -48,3 +48,33 @@ APP = {
 	description_category = administrative
 	difficulty = 4
 }
+
+# Hornwright Industrial (Extraterritorial Company) — HRW
+HRW = {
+	color = rgb { 214 162 56 }
+	color2 = rgb { 36 42 48 }
+	culture_definition = fo_appalachian
+	religion_definition = fo_corporate_futurism
+	description_category = administrative
+	difficulty = 3
+}
+
+# RobCo Industries (Extraterritorial Company) — RBC
+RBC = {
+	color = rgb { 54 148 168 }
+	color2 = rgb { 24 32 38 }
+	culture_definition = fo_ohio_riverman
+	religion_definition = fo_codex_technocracy
+	description_category = administrative
+	difficulty = 3
+}
+
+# Vault-Tec Remnants (Extraterritorial Company) — VTC
+VTC = {
+	color = rgb { 32 122 204 }
+	color2 = rgb { 248 214 64 }
+	culture_definition = fo_vault_dweller
+	religion_definition = fo_old_world_civic
+	description_category = administrative
+	difficulty = 2
+}

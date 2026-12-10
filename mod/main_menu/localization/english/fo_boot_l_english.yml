@@ -4,3 +4,6 @@
  fo_age_1_scavengers: "Age of Scavengers"
  fo_age_2_reclamation: "Age of Reclamation"
  fo_age_3_reconstruction: "Age of Reconstruction"
+ age_format_fo_age_1_scavengers: "Age of Scavengers"
+ age_format_fo_age_2_reclamation: "Age of Reclamation"
+ age_format_fo_age_3_reconstruction: "Age of Reconstruction"

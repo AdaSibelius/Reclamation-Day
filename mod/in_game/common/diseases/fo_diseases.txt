@@ -1,0 +1,124 @@
+﻿# Reclamation Day — Post-War Diseases & Hazards
+fo_scorched_plague = {
+	monthly_spawn_chance = {
+		value = 0.03
+	}
+	spawn = {
+		random_ownable_location = {
+			limit = { population > 0.5 }
+			spawn_disease = { disease = scope:disease value = 0.4 save_scope_as = outbreak_scope }
+		}
+	}
+	r0 = {
+		value = { 1.1 2.0 }
+	}
+	calc_interval_days = { 6 12 }
+	percentage_to_meet_their_fate_on_calc = { value = 0.2 }
+	monthly_resistance_reduction = 0.001
+	mortality_rate = { value = 0.008 }
+	character_mortality_chance = {
+		value = 0.05
+		multiply = "disease_presence(scope:disease)"
+	}
+	map_color = {
+		lerp = {
+			min_color = rgb { 120 128 74 }
+			max_color = rgb { 48 64 32 }
+			factor = "disease_presence(scope:disease)"
+		}
+	}
+}
+
+fo_new_plague = {
+	monthly_spawn_chance = {
+		value = 0.02
+	}
+	spawn = {
+		random_ownable_location = {
+			limit = { population > 0.5 }
+			spawn_disease = { disease = scope:disease value = 0.4 save_scope_as = outbreak_scope }
+		}
+	}
+	r0 = {
+		value = { 1.2 2.2 }
+	}
+	calc_interval_days = { 5 10 }
+	percentage_to_meet_their_fate_on_calc = { value = 0.25 }
+	monthly_resistance_reduction = 0.002
+	mortality_rate = { value = 0.01 }
+	character_mortality_chance = {
+		value = 0.06
+		multiply = "disease_presence(scope:disease)"
+	}
+	map_color = {
+		lerp = {
+			min_color = rgb { 196 108 108 }
+			max_color = rgb { 142 24 24 }
+			factor = "disease_presence(scope:disease)"
+		}
+	}
+}
+
+fo_radiation_storm = {
+	monthly_spawn_chance = {
+		value = 0.08
+	}
+	spawn = {
+		random_ownable_location = {
+			limit = { population > 0.5 }
+			spawn_disease = { disease = scope:disease value = 0.5 save_scope_as = outbreak_scope }
+		}
+	}
+	r0 = {
+		value = { 1.5 2.5 }
+	}
+	calc_interval_days = { 4 8 }
+	percentage_to_meet_their_fate_on_calc = { value = 0.35 }
+	monthly_resistance_reduction = 0.01
+	mortality_rate = { value = 0.002 }
+	character_mortality_chance = {
+		value = 0.02
+		multiply = "disease_presence(scope:disease)"
+	}
+	specific_pop_type_effect = {
+		culture = fo_ghoul
+		multiplier = 0
+	}
+	map_color = {
+		lerp = {
+			min_color = rgb { 148 214 118 }
+			max_color = rgb { 54 168 42 }
+			factor = "disease_presence(scope:disease)"
+		}
+	}
+}
+
+fo_fev_outbreak = {
+	monthly_spawn_chance = {
+		value = 0.005
+	}
+	spawn = {
+		random_ownable_location = {
+			limit = { population > 0.5 }
+			spawn_disease = { disease = scope:disease value = 0.3 save_scope_as = outbreak_scope }
+		}
+	}
+	r0 = {
+		value = { 0.8 1.4 }
+	}
+	calc_interval_days = { 8 14 }
+	percentage_to_meet_their_fate_on_calc = { value = 0.15 }
+	monthly_resistance_reduction = 0.001
+	mortality_rate = { value = 0.015 }
+	character_mortality_chance = {
+		value = 0.08
+		multiply = "disease_presence(scope:disease)"
+	}
+	map_color = {
+		lerp = {
+			min_color = rgb { 184 204 92 }
+			max_color = rgb { 112 138 24 }
+			factor = "disease_presence(scope:disease)"
+		}
+	}
+}

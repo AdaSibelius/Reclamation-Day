@@ -10,6 +10,9 @@
 | `FGR` | Garrahan Mining Syndicate | Southern Appalachia (Ash Heap) | Phase 2 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 | `OHV` | Wheeling River Authority | Upper Ohio River Valley | Phase 2 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 | `APP` | Appalachian Wastelanders | Appalachia & Ohio (Society of Pops) | Phase 2 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `HRW` | Hornwright Industrial | Charleston / Beckley (Company) | Phase 3b Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `RBC` | RobCo Industries | Wheeling / Charleston (Company) | Phase 3b Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `VTC` | Vault-Tec Remnants | Vault 76 / Charleston (Company) | Phase 3b Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 
 ## 2. Cultures & Species (`fo_*`)
 | ID | Group | Description | Source File |
@@ -79,3 +82,16 @@
 | `fo_adv_constitutional_reconstruction` | Constitutional Reconstruction | `fo_age_3_reconstruction` | `mod/in_game/common/advances/fo_advances.txt` |
 | `fo_adv_geck_terraforming` | G.E.C.K. Terraforming | `fo_age_3_reconstruction` | `mod/in_game/common/advances/fo_advances.txt` |
 | `fo_adv_fusion_grid` | Fusion Grid | `fo_age_3_reconstruction` | `mod/in_game/common/advances/fo_advances.txt` |
+
+## 10. Buildings & Diseases (`fo_*`)
+| ID | Type (`Building` / `Disease`) | Output / Role | Source File |
+| :--- | :--- | :--- | :--- |
+| `fo_scavenging_station` | `Building` | Produces `fo_salvage` | `mod/in_game/common/building_types/fo_buildings.txt` |
+| `fo_water_purifier` | `Building` | Converts `fo_salvage` -> `fo_purified_water` | `mod/in_game/common/building_types/fo_buildings.txt` |
+| `fo_salvage_workshop` | `Building` | Converts `fo_salvage` -> `fo_scrap_metal` / `fo_munitions` | `mod/in_game/common/building_types/fo_buildings.txt` |
+| `fo_chem_lab` | `Building` | Converts `fo_salvage` -> `fo_stimpaks` | `mod/in_game/common/building_types/fo_buildings.txt` |
+| `fo_power_armor_bay` | `Building` | Converts `fo_scrap_metal` + `fo_fusion_cores` -> `fo_power_armor` | `mod/in_game/common/building_types/fo_buildings.txt` |
+| `fo_scorched_plague` | `Disease` | Appalachian fungal contagion | `mod/in_game/common/diseases/fo_diseases.txt` |
+| `fo_new_plague` | `Disease` | Pre-war hemorrhagic contagion | `mod/in_game/common/diseases/fo_diseases.txt` |
+| `fo_radiation_storm` | `Disease` | Ionized fallout squall (Ghouls immune) | `mod/in_game/common/diseases/fo_diseases.txt` |
+| `fo_fev_outbreak` | `Disease` | Rare localized FEV contamination | `mod/in_game/common/diseases/fo_diseases.txt` |

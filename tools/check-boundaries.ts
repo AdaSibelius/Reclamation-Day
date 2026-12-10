@@ -178,8 +178,9 @@ function checkLocalizationFiles(findings: Finding[]): number {
       const keyMatch = /^([A-Za-z0-9_.]+):\d*\s+"/.exec(trimmed);
       const key = keyMatch?.[1];
       const validStaticModKey = key ? /^STATIC_MODIFIER_(NAME|DESC)_fo_[A-Za-z0-9_]+$/.test(key) : false;
+      const validAgeFormatKey = key ? /^age_format_fo_[A-Za-z0-9_]+$/.test(key) : false;
       const isOverrideLoc = DOCUMENTED_OVERRIDE_FILES.has(file);
-      if (key && !isOverrideLoc && !key.startsWith('fo_') && !validStaticModKey && !/^[A-Z]{3}(_ADJ|_desc|_NAME)?$/.test(key)) {
+      if (key && !isOverrideLoc && !key.startsWith('fo_') && !validStaticModKey && !validAgeFormatKey && !/^[A-Z]{3}(_ADJ|_desc|_NAME)?$/.test(key)) {
         findings.push({ level: 'error', file, message: `Line ${idx + 1}: loc key '${key}' must start with 'fo_' or <TAG>` });
       }
     }

@@ -1,0 +1,143 @@
+﻿# Reclamation Day — Scavenging-to-Workshop Economy Buildings
+fo_scavenging_station = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = peasants
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+	category = basic_industry_category
+	employment_size = guild_employment
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+	unique_production_methods = {
+		fo_scavenge_ruins = {
+			icon_type = goods
+			icon = fo_salvage
+			produced = fo_salvage
+			output = 1
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+}
+
+fo_water_purifier = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = laborers
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+	category = basic_industry_category
+	employment_size = guild_employment
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+	unique_production_methods = {
+		fo_purify_water_method = {
+			icon_type = goods
+			icon = fo_purified_water
+			fo_salvage = 0.25
+			produced = fo_purified_water
+			output = 1
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+}
+
+fo_salvage_workshop = {
+	audio_tier = 1
+	is_foreign = no
+	pop_type = burghers
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+	category = basic_industry_category
+	employment_size = guild_employment
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+	unique_production_methods = {
+		fo_smelt_scrap_method = {
+			icon_type = goods
+			icon = fo_scrap_metal
+			fo_salvage = 0.5
+			produced = fo_scrap_metal
+			output = 1
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+		fo_press_munitions_method = {
+			icon_type = goods
+			icon = fo_munitions
+			fo_salvage = 0.5
+			coal = 0.25
+			produced = fo_munitions
+			output = 1
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+}
+
+fo_chem_lab = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+	category = basic_industry_category
+	employment_size = guild_employment
+	town = yes
+	city = yes
+	megalopolis = yes
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+	unique_production_methods = {
+		fo_synthesize_stimpaks_method = {
+			icon_type = goods
+			icon = fo_stimpaks
+			fo_salvage = 0.4
+			produced = fo_stimpaks
+			output = 1
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+}
+
+fo_power_armor_bay = {
+	audio_tier = 2
+	is_foreign = no
+	pop_type = burghers
+	max_levels = guild_max_level
+	startup_ramp_target = guild_startup_ramp_target
+	category = basic_industry_category
+	employment_size = guild_employment
+	town = yes
+	city = yes
+	megalopolis = yes
+	build_time = guild_build_time
+	graphical_tags = { factory_small }
+	unique_production_methods = {
+		fo_refit_power_armor_method = {
+			icon_type = goods
+			icon = fo_power_armor
+			fo_scrap_metal = 0.8
+			fo_fusion_cores = 0.2
+			produced = fo_power_armor
+			output = 0.5
+			debug_max_profit = guild_profit_margin
+			category = guild_input
+		}
+	}
+}

@@ -83,5 +83,50 @@ countries = {
 			}
 			capital = kentucky
 		}
+
+		HRW = {
+			type = building
+			starting_technology_level = 2
+			include = "catholic_republic_not_present"
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			capital = kanawha
+			government = {
+				type = republic
+				heir_selection = bank_selection
+				reforms = { banking_country }
+				ruler = random
+			}
+			country_rank = rank_county
+		}
+
+		RBC = {
+			type = building
+			starting_technology_level = 2
+			include = "catholic_republic_not_present"
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			capital = wihlink
+			government = {
+				type = republic
+				heir_selection = bank_selection
+				reforms = { banking_country }
+				ruler = random
+			}
+			country_rank = rank_county
+		}
+
+		VTC = {
+			type = building
+			starting_technology_level = 3
+			include = "catholic_republic_not_present"
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			capital = monongahela
+			government = {
+				type = republic
+				heir_selection = bank_selection
+				reforms = { banking_country }
+				ruler = random
+			}
+			country_rank = rank_county
+		}
 	}
 }

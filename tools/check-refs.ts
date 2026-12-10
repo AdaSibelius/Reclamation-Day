@@ -17,6 +17,8 @@ interface ModIndex {
   religions: Set<string>;
   religionGroups: Set<string>;
   goods: Set<string>;
+  buildings: Set<string>;
+  diseases: Set<string>;
   ages: Set<string>;
   advances: Set<string>;
   events: Set<string>;
@@ -143,6 +145,18 @@ function validateReferences(index: ModIndex): RefError[] {
     }
   }
 
+  for (const id of index.ages) {
+    if (!index.locKeys.has(`age_format_${id}`)) {
+      errors.push({ file: 'mod/**/localization', line: 1, message: `Age '${id}' missing 'age_format_${id}'` });
+    }
+  }
+
+  for (const id of index.religions) {
+    if (!index.locKeys.has(`${id}_ADJ`)) {
+      errors.push({ file: 'mod/**/localization', line: 1, message: `Religion '${id}' missing '${id}_ADJ'` });
+    }
+  }
+
   for (const id of [
     ...index.modifiers,
     ...index.cultures,
@@ -150,6 +164,8 @@ function validateReferences(index: ModIndex): RefError[] {
     ...index.religions,
     ...index.religionGroups,
     ...index.goods,
+    ...index.buildings,
+    ...index.diseases,
     ...index.ages,
     ...index.advances,
   ]) {
@@ -171,6 +187,8 @@ function main(): void {
     religions: collectTopLevelIds(expandDirs(['religions']), /^fo_[A-Za-z0-9_]+$/),
     religionGroups: collectTopLevelIds(expandDirs(['religion_groups']), /^fo_[A-Za-z0-9_]+$/),
     goods: collectTopLevelIds(expandDirs(['goods']), /^fo_[A-Za-z0-9_]+$/),
+    buildings: collectTopLevelIds(expandDirs(['building_types']), /^fo_[A-Za-z0-9_]+$/),
+    diseases: collectTopLevelIds(expandDirs(['diseases']), /^fo_[A-Za-z0-9_]+$/),
     ages: collectTopLevelIds(expandDirs(['age']), /^fo_[A-Za-z0-9_]+$/),
     advances: collectTopLevelIds(expandDirs(['advances']), /^fo_[A-Za-z0-9_]+$/),
     events: collectEventIds(),
@@ -185,7 +203,7 @@ function main(): void {
   }
 
   console.log(
-    `[check:refs] PASS (tags=${index.tags.size}, modifiers=${index.modifiers.size + index.staticModifiers.size}, cultures=${index.cultures.size}, religions=${index.religions.size}, goods=${index.goods.size}, ages=${index.ages.size}, advances=${index.advances.size}, events=${index.events.size}, locKeys=${index.locKeys.size}).`,
+    `[check:refs] PASS (tags=${index.tags.size}, modifiers=${index.modifiers.size + index.staticModifiers.size}, cultures=${index.cultures.size}, religions=${index.religions.size}, goods=${index.goods.size}, buildings=${index.buildings.size}, diseases=${index.diseases.size}, ages=${index.ages.size}, advances=${index.advances.size}, events=${index.events.size}, locKeys=${index.locKeys.size}).`,
   );
 }
 
