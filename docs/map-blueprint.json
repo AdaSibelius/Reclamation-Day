@@ -1,0 +1,210 @@
+{
+  "bookmark": "fo_bookmark_2102",
+  "currentAge": "fo_age_1_scavengers",
+  "discoveredRegions": ["east_coast_region", "canada_region", "great_plains_region"],
+  "locationNames": {
+    "onimgohow": "Vault 76",
+    "calicua": "Morgantown",
+    "monongahela": "The Crater",
+    "wappacoma": "Berkeley Springs",
+    "conococheague": "Harpers Ferry",
+    "patna_us": "Watoga",
+    "cumberland_mountains_7": "Vault 94",
+    "ashby": "Vault 79",
+    "calicuas": "Fort Defiance",
+    "kanawha": "Charleston",
+    "pocatalico": "Flatwoods",
+    "moneton": "Point Pleasant",
+    "chinquetana": "Beckley",
+    "weotowe": "Lewisburg",
+    "mohetan": "Timberline",
+    "bland": "Pleasant Valley",
+    "tutelo": "Big Bend Tunnel",
+    "ouasioto": "Welch",
+    "chattarawa": "Bramwell",
+    "eskalapia": "Mount Blair",
+    "schinhandowi": "Camp Liberty",
+    "torope": "Shenandoah",
+    "mahock": "Rapidan Camp",
+    "monasukapanough": "Vault 63",
+    "tsalagi": "Foundation",
+    "anigiduwagi": "Spruce Knob",
+    "wihlink": "Rust Kingdom",
+    "captina": "Albany",
+    "conotton": "Athens Works",
+    "muskingum": "Highway Town",
+    "mahoning_oh": "WV Lumber Yard",
+    "allegheny": "The Pitt",
+    "youghiogheny": "Monongahela Mills",
+    "loyalhanna": "The Steelyard",
+    "cohansey": "Atlantic City",
+    "kechemeche": "Pine Barrens",
+    "scioto": "Chillicothe",
+    "kentucky": "Lexington"
+  },
+  "tags": [
+    {
+      "tag": "WVA", "name": "Vault 76", "color": [36, 105, 186], "color2": [242, 203, 5],
+      "culture": "fo_vault_dweller", "religion": "fo_old_world_civic", "difficulty": 2,
+      "type": "settled", "techLevel": 3, "include": "catholic_republic_no_coast", "govType": "republic", "heir": "oligarchic_elective", "rank": "rank_county",
+      "capital": "onimgohow", "locations": ["onimgohow", "calicua"], "popScale": 1.4
+    },
+    {
+      "tag": "FCR", "name": "The Crater", "color": [146, 62, 42], "color2": [218, 188, 122],
+      "culture": "fo_raider", "religion": "fo_tribal_animism", "difficulty": 3,
+      "type": "settled", "techLevel": 2, "include": "american_east_coast_tribe", "govType": "tribe", "rank": "rank_county",
+      "capital": "monongahela", "locations": ["monongahela"], "popScale": 1.2
+    },
+    {
+      "tag": "RPD", "name": "Charleston Responders", "color": [178, 44, 44], "color2": [235, 235, 235],
+      "culture": "fo_appalachian", "religion": "fo_old_world_civic", "difficulty": 2,
+      "type": "settled", "techLevel": 2, "include": "catholic_republic_no_coast", "govType": "republic", "heir": "oligarchic_elective", "rank": "rank_county",
+      "capital": "kanawha", "locations": ["kanawha", "pocatalico", "moneton"], "popScale": 1.5
+    },
+    {
+      "tag": "FRS", "name": "Free States", "color": [56, 112, 72], "color2": [204, 214, 204],
+      "culture": "fo_appalachian", "religion": "fo_survivalist", "difficulty": 3,
+      "type": "settled", "techLevel": 2, "include": "catholic_republic_no_coast", "govType": "republic", "heir": "oligarchic_elective", "rank": "rank_county",
+      "capital": "conococheague", "locations": ["wappacoma", "conococheague", "patna_us"], "popScale": 1.0
+    },
+    {
+      "tag": "APC", "name": "The Appalachian Chapter", "color": [88, 108, 134], "color2": [214, 184, 92],
+      "culture": "fo_appalachian", "religion": "fo_codex_technocracy", "difficulty": 3,
+      "type": "settled", "techLevel": 3, "include": "catholic_republic_no_coast", "govType": "theocracy", "rank": "rank_county",
+      "capital": "calicuas", "locations": ["calicuas"], "popScale": 1.1
+    },
+    {
+      "tag": "FGR", "name": "Garrahan Mining Company", "color": [199, 138, 32], "color2": [45, 48, 51],
+      "culture": "fo_appalachian", "religion": "fo_corporate_futurism", "difficulty": 3,
+      "type": "settled", "techLevel": 2, "include": "catholic_republic_no_coast", "govType": "republic", "heir": "oligarchic_elective", "rank": "rank_county",
+      "capital": "ouasioto", "locations": ["ouasioto", "chattarawa", "eskalapia"], "popScale": 1.1
+    },
+    {
+      "tag": "RDR", "name": "Savage Divide Raiders", "color": [148, 48, 38], "color2": [38, 34, 32],
+      "culture": "fo_raider", "religion": "fo_tribal_animism", "difficulty": 3,
+      "type": "settled", "techLevel": 1, "include": "american_east_coast_tribe", "govType": "tribe", "rank": "rank_county",
+      "capital": "chinquetana", "locations": ["chinquetana", "weotowe", "mohetan", "bland", "tutelo"], "popScale": 0.9
+    },
+    {
+      "tag": "FND", "name": "Foundation", "color": [74, 148, 92], "color2": [232, 224, 198],
+      "culture": "fo_appalachian", "religion": "fo_old_world_civic", "difficulty": 2,
+      "type": "settled", "techLevel": 2, "include": "catholic_republic_no_coast", "govType": "republic", "heir": "oligarchic_elective", "rank": "rank_county",
+      "capital": "tsalagi", "locations": ["tsalagi", "anigiduwagi"], "popScale": 1.1
+    },
+    {
+      "tag": "CPL", "name": "Camp Liberty Communists", "color": [188, 36, 36], "color2": [244, 198, 48],
+      "culture": "fo_appalachian", "religion": "fo_survivalist", "difficulty": 4,
+      "type": "settled", "techLevel": 2, "include": "catholic_republic_no_coast", "govType": "republic", "heir": "oligarchic_elective", "rank": "rank_county",
+      "capital": "schinhandowi", "locations": ["schinhandowi", "torope", "mahock"], "popScale": 1.0
+    },
+    {
+      "tag": "VST", "name": "Vault 63", "color": [114, 152, 184], "color2": [234, 214, 72],
+      "culture": "fo_ghoul", "religion": "fo_codex_technocracy", "difficulty": 4,
+      "type": "settled", "techLevel": 3, "include": "catholic_republic_no_coast", "govType": "republic", "heir": "oligarchic_elective", "rank": "rank_county",
+      "capital": "monasukapanough", "locations": ["monasukapanough"], "popScale": 0.9
+    },
+    {
+      "tag": "RKA", "name": "Rust King's Army", "color": [166, 94, 42], "color2": [58, 52, 48],
+      "culture": "fo_wastelander", "religion": "fo_tribal_animism", "difficulty": 3,
+      "type": "settled", "techLevel": 2, "include": "american_east_coast_tribe", "govType": "monarchy", "rank": "rank_county",
+      "capital": "wihlink", "locations": ["wihlink", "captina", "conotton"], "popScale": 1.1
+    },
+    {
+      "tag": "HWT", "name": "Highway Town", "color": [212, 168, 84], "color2": [58, 48, 36],
+      "culture": "fo_ohio_riverman", "religion": "fo_survivalist", "difficulty": 3,
+      "type": "settled", "techLevel": 2, "include": "catholic_republic_no_coast", "govType": "republic", "heir": "oligarchic_elective", "rank": "rank_county",
+      "capital": "muskingum", "locations": ["muskingum"], "popScale": 1.1
+    },
+    {
+      "tag": "FRD", "name": "Free Radicals", "color": [132, 68, 54], "color2": [196, 178, 152],
+      "culture": "fo_raider", "religion": "fo_tribal_animism", "difficulty": 4,
+      "type": "settled", "techLevel": 1, "include": "american_east_coast_tribe", "govType": "tribe", "rank": "rank_county",
+      "capital": "mahoning_oh", "locations": ["mahoning_oh"], "popScale": 0.8
+    },
+    {
+      "tag": "PIT", "name": "The Pitt", "color": [194, 98, 34], "color2": [54, 58, 64],
+      "culture": "fo_ohio_riverman", "religion": "fo_corporate_futurism", "difficulty": 3,
+      "type": "settled", "techLevel": 2, "include": "catholic_republic_no_coast", "govType": "monarchy", "rank": "rank_county",
+      "capital": "allegheny", "locations": ["allegheny", "youghiogheny", "loyalhanna"], "popScale": 1.3
+    },
+    {
+      "tag": "ACV", "name": "Atlantic City", "color": [54, 146, 174], "color2": [240, 206, 86],
+      "culture": "fo_appalachian", "religion": "fo_corporate_futurism", "difficulty": 3,
+      "type": "settled", "techLevel": 2, "include": "catholic_republic_no_coast", "govType": "republic", "heir": "oligarchic_elective", "rank": "rank_county",
+      "capital": "cohansey", "locations": ["cohansey", "kechemeche"], "popScale": 1.2
+    },
+    {
+      "tag": "VSY", "name": "Vault 79", "color": [184, 152, 44], "color2": [36, 105, 186],
+      "culture": "fo_vault_dweller", "religion": "fo_codex_technocracy", "difficulty": 4,
+      "type": "settled", "techLevel": 3, "include": "catholic_republic_no_coast", "govType": "republic", "heir": "oligarchic_elective", "rank": "rank_county",
+      "capital": "ashby", "locations": ["ashby"], "popScale": 0.9
+    },
+    {
+      "tag": "APP", "name": "Appalachian Wastelanders", "color": [112, 94, 72], "color2": [184, 164, 132],
+      "culture": "fo_wastelander", "religion": "fo_tribal_animism", "difficulty": 4,
+      "type": "pop", "include": "american_east_coast_tribe",
+      "capital": "kentucky",
+      "locations": [
+        "cuyahoga", "ashtabula", "tuscarawas", "olentangy", "chianouske", "scioto",
+        "ethapetha", "hocking", "kokosing", "sandusky", "maumee", "qusquasrundee",
+        "shapoquate", "assereniet", "mameiwasipi", "mineami", "pickawillany",
+        "nepepimmesipi", "yuchi", "kentucky", "eskippakaithiki", "chenoka", "adena",
+        "lewekeomi", "cuttawba", "tywhapita", "charquis", "kuttawa", "aaboukingon",
+        "pennyrile", "cuttaway", "warioto"
+      ],
+      "popScale": 0.7
+    },
+    {
+      "tag": "HRW", "name": "Hornwright Industrial", "color": [214, 162, 56], "color2": [36, 42, 48],
+      "culture": "fo_appalachian", "religion": "fo_corporate_futurism", "difficulty": 3,
+      "type": "building", "techLevel": 2, "include": "catholic_republic_not_present", "capital": "kanawha"
+    },
+    {
+      "tag": "RBC", "name": "RobCo Industries", "color": [54, 148, 168], "color2": [24, 32, 38],
+      "culture": "fo_ohio_riverman", "religion": "fo_codex_technocracy", "difficulty": 3,
+      "type": "building", "techLevel": 2, "include": "catholic_republic_not_present", "capital": "wihlink"
+    },
+    {
+      "tag": "VTC", "name": "Vault-Tec Remnants", "color": [32, 122, 204], "color2": [248, 214, 64],
+      "culture": "fo_vault_dweller", "religion": "fo_old_world_civic", "difficulty": 2,
+      "type": "building", "techLevel": 3, "include": "catholic_republic_not_present", "capital": "onimgohow"
+    },
+    {
+      "tag": "BLR", "name": "Blue Ridge Caravan Company", "color": [68, 126, 178], "color2": [228, 224, 214],
+      "culture": "fo_appalachian", "religion": "fo_survivalist", "difficulty": 3,
+      "type": "building", "techLevel": 2, "include": "catholic_republic_not_present", "capital": "muskingum"
+    },
+    {
+      "tag": "OMY", "name": "Order of Mysteries", "color": [126, 86, 152], "color2": [218, 218, 228],
+      "culture": "fo_appalachian", "religion": "fo_codex_technocracy", "difficulty": 4,
+      "type": "building", "techLevel": 3, "include": "catholic_republic_not_present", "capital": "kanawha"
+    }
+  ],
+  "buildings": [
+    { "type": "banking_office", "tag": "HRW", "level": 1, "location": "kanawha" },
+    { "type": "banking_office", "tag": "HRW", "level": 1, "location": "chinquetana" },
+    { "type": "banking_office", "tag": "RBC", "level": 1, "location": "wihlink" },
+    { "type": "banking_office", "tag": "RBC", "level": 1, "location": "kanawha" },
+    { "type": "banking_office", "tag": "VTC", "level": 1, "location": "onimgohow" },
+    { "type": "banking_office", "tag": "VTC", "level": 1, "location": "kanawha" },
+    { "type": "banking_office", "tag": "BLR", "level": 1, "location": "muskingum" },
+    { "type": "banking_office", "tag": "BLR", "level": 1, "location": "kanawha" },
+    { "type": "banking_office", "tag": "OMY", "level": 1, "location": "kanawha" },
+    { "type": "fo_scavenging_station", "tag": "WVA", "level": 1, "location": "onimgohow" },
+    { "type": "fo_water_purifier", "tag": "WVA", "level": 1, "location": "onimgohow" },
+    { "type": "fo_scavenging_station", "tag": "RPD", "level": 1, "location": "kanawha" },
+    { "type": "fo_water_purifier", "tag": "RPD", "level": 1, "location": "kanawha" },
+    { "type": "fo_scavenging_station", "tag": "FGR", "level": 1, "location": "ouasioto" },
+    { "type": "fo_scavenging_station", "tag": "RKA", "level": 1, "location": "wihlink" },
+    { "type": "fo_water_purifier", "tag": "HWT", "level": 1, "location": "muskingum" },
+    { "type": "fo_scavenging_station", "tag": "PIT", "level": 1, "location": "allegheny" },
+    { "type": "fo_scavenging_station", "tag": "ACV", "level": 1, "location": "cohansey" },
+    { "type": "fo_relay_outpost", "tag": "FRS", "level": 1, "location": "patna_us" }
+  ],
+  "scenarios": [
+    { "country": "WVA", "playstyle": "ADMINISTRATIVE", "proficiency": "NOVICE" },
+    { "country": "RPD", "playstyle": "DIPLOMATIC", "proficiency": "NOVICE" },
+    { "country": "FGR", "playstyle": "ADMINISTRATIVE", "proficiency": "EXPERIENCED" },
+    { "country": "RKA", "playstyle": "MILITARY", "proficiency": "EXPERIENCED" }
+  ]
+}

@@ -1,115 +1,86 @@
 locations = {
-	# Vault 76 (Open Vault)
-	monongahela = {
-		define_pop = { type = burghers size = 0.650 culture = fo_vault_dweller religion = fo_old_world_civic }
-		define_pop = { type = clergy   size = 0.200 culture = fo_vault_dweller religion = fo_old_world_civic }
-		define_pop = { type = peasants size = 0.700 culture = fo_vault_dweller religion = fo_old_world_civic }
-	}
-
-	# Charleston Responders
-	kanawha = {
-		define_pop = { type = burghers size = 0.550 culture = fo_appalachian religion = fo_old_world_civic }
-		define_pop = { type = peasants size = 1.500 culture = fo_appalachian religion = fo_old_world_civic }
-		define_pop = { type = peasants size = 0.150 culture = fo_ghoul religion = fo_survivalist }
-	}
-	pocatalico = {
-		define_pop = { type = burghers size = 0.250 culture = fo_appalachian religion = fo_old_world_civic }
-		define_pop = { type = peasants size = 1.150 culture = fo_appalachian religion = fo_old_world_civic }
-	}
-	moneton = {
-		define_pop = { type = burghers size = 0.200 culture = fo_appalachian religion = fo_old_world_civic }
-		define_pop = { type = peasants size = 0.800 culture = fo_appalachian religion = fo_old_world_civic }
-		define_pop = { type = clergy   size = 0.150 culture = fo_appalachian religion = fo_mothman_cult }
-	}
-
-	# Garrahan Mining Syndicate
-	ouasioto = {
-		define_pop = { type = burghers size = 0.300 culture = fo_appalachian religion = fo_corporate_futurism }
-		define_pop = { type = peasants size = 0.950 culture = fo_appalachian religion = fo_corporate_futurism }
-		define_pop = { type = peasants size = 0.150 culture = fo_ghoul religion = fo_survivalist }
-	}
-	chinquetana = {
-		define_pop = { type = burghers size = 0.450 culture = fo_appalachian religion = fo_corporate_futurism }
-		define_pop = { type = peasants size = 1.350 culture = fo_appalachian religion = fo_corporate_futurism }
-	}
-	weotowe = {
-		define_pop = { type = burghers size = 0.200 culture = fo_appalachian religion = fo_corporate_futurism }
-		define_pop = { type = peasants size = 0.900 culture = fo_appalachian religion = fo_corporate_futurism }
-	}
-
-	# Wheeling River Authority
-	wihlink = {
-		define_pop = { type = burghers size = 0.500 culture = fo_ohio_riverman religion = fo_survivalist }
-		define_pop = { type = peasants size = 1.500 culture = fo_ohio_riverman religion = fo_survivalist }
-	}
-	onimgohow = {
-		define_pop = { type = burghers size = 0.300 culture = fo_ohio_riverman religion = fo_survivalist }
-		define_pop = { type = peasants size = 1.100 culture = fo_ohio_riverman religion = fo_survivalist }
-	}
-	calicua = {
-		define_pop = { type = burghers size = 0.200 culture = fo_ohio_riverman religion = fo_survivalist }
-		define_pop = { type = peasants size = 0.950 culture = fo_ohio_riverman religion = fo_survivalist }
-	}
-	muskingum = {
-		define_pop = { type = burghers size = 0.250 culture = fo_ohio_riverman religion = fo_survivalist }
-		define_pop = { type = peasants size = 1.050 culture = fo_ohio_riverman religion = fo_survivalist }
-	}
-
-	# Closed Vaults, Ruins & Appalachia Factions
-	ashby = { define_pop = { type = burghers size = 0.550 culture = fo_vault_dweller religion = fo_codex_technocracy } }
-	conococheague = { define_pop = { type = peasants size = 0.850 culture = fo_appalachian religion = fo_survivalist } }
-	patna_us = { define_pop = { type = peasants size = 0.700 culture = fo_appalachian religion = fo_survivalist } }
-	calicuas = { define_pop = { type = tribesmen size = 0.750 culture = fo_raider religion = fo_tribal_animism } }
-	mohetan = { define_pop = { type = tribesmen size = 0.900 culture = fo_raider religion = fo_tribal_animism } }
-	tsalagi = { define_pop = { type = tribesmen size = 0.700 culture = fo_wastelander religion = fo_tribal_animism } }
-	anigiduwagi = { define_pop = { type = tribesmen size = 0.650 culture = fo_wastelander religion = fo_tribal_animism } }
-
-	# The Pitt (Upper Monongahela / Westsylvania)
-	allegheny = {
-		define_pop = { type = burghers size = 0.500 culture = fo_ohio_riverman religion = fo_corporate_futurism }
-		define_pop = { type = peasants size = 1.600 culture = fo_ohio_riverman religion = fo_corporate_futurism }
-	}
-	youghiogheny = { define_pop = { type = peasants size = 0.950 culture = fo_ohio_riverman religion = fo_corporate_futurism } }
-	loyalhanna = { define_pop = { type = peasants size = 0.850 culture = fo_ohio_riverman religion = fo_corporate_futurism } }
-
-	# Ohio River Valley & Ohio Area (APP Society of Pops)
-	cuyahoga = { define_pop = { type = tribesmen size = 0.850 culture = fo_wastelander religion = fo_tribal_animism } }
-	ashtabula = { define_pop = { type = tribesmen size = 0.600 culture = fo_wastelander religion = fo_tribal_animism } }
-	mahoning_oh = { define_pop = { type = tribesmen size = 0.650 culture = fo_wastelander religion = fo_tribal_animism } }
-	tuscarawas = { define_pop = { type = tribesmen size = 0.600 culture = fo_wastelander religion = fo_tribal_animism } }
-	captina = { define_pop = { type = tribesmen size = 0.550 culture = fo_wastelander religion = fo_tribal_animism } }
-	conotton = { define_pop = { type = tribesmen size = 0.500 culture = fo_wastelander religion = fo_tribal_animism } }
-	olentangy = { define_pop = { type = tribesmen size = 0.700 culture = fo_wastelander religion = fo_tribal_animism } }
-	chianouske = { define_pop = { type = tribesmen size = 0.600 culture = fo_wastelander religion = fo_tribal_animism } }
-	scioto = { define_pop = { type = tribesmen size = 0.900 culture = fo_wastelander religion = fo_tribal_animism } }
-	ethapetha = { define_pop = { type = tribesmen size = 0.550 culture = fo_wastelander religion = fo_tribal_animism } }
-	hocking = { define_pop = { type = tribesmen size = 0.600 culture = fo_wastelander religion = fo_tribal_animism } }
-	kokosing = { define_pop = { type = tribesmen size = 0.550 culture = fo_wastelander religion = fo_tribal_animism } }
-	sandusky = { define_pop = { type = tribesmen size = 0.750 culture = fo_wastelander religion = fo_tribal_animism } }
-	maumee = { define_pop = { type = tribesmen size = 0.700 culture = fo_wastelander religion = fo_tribal_animism } }
-	qusquasrundee = { define_pop = { type = tribesmen size = 0.500 culture = fo_wastelander religion = fo_tribal_animism } }
-	shapoquate = { define_pop = { type = tribesmen size = 0.550 culture = fo_wastelander religion = fo_tribal_animism } }
-	assereniet = { define_pop = { type = tribesmen size = 0.500 culture = fo_wastelander religion = fo_tribal_animism } }
-	mameiwasipi = { define_pop = { type = tribesmen size = 0.600 culture = fo_wastelander religion = fo_tribal_animism } }
-	mineami = { define_pop = { type = tribesmen size = 0.650 culture = fo_wastelander religion = fo_tribal_animism } }
-	pickawillany = { define_pop = { type = tribesmen size = 0.750 culture = fo_wastelander religion = fo_tribal_animism } }
-
-	# Kentucky Area (APP Society of Pops)
-	eskalapia = { define_pop = { type = tribesmen size = 0.650 culture = fo_wastelander religion = fo_tribal_animism } }
-	chattarawa = { define_pop = { type = tribesmen size = 0.600 culture = fo_wastelander religion = fo_tribal_animism } }
-	nepepimmesipi = { define_pop = { type = tribesmen size = 0.550 culture = fo_wastelander religion = fo_tribal_animism } }
-	yuchi = { define_pop = { type = tribesmen size = 0.550 culture = fo_wastelander religion = fo_tribal_animism } }
-	kentucky = { define_pop = { type = tribesmen size = 0.950 culture = fo_wastelander religion = fo_tribal_animism } }
-	eskippakaithiki = { define_pop = { type = tribesmen size = 0.650 culture = fo_wastelander religion = fo_tribal_animism } }
-	chenoka = { define_pop = { type = tribesmen size = 0.600 culture = fo_wastelander religion = fo_tribal_animism } }
-	adena = { define_pop = { type = tribesmen size = 0.650 culture = fo_wastelander religion = fo_tribal_animism } }
-	lewekeomi = { define_pop = { type = tribesmen size = 0.600 culture = fo_wastelander religion = fo_tribal_animism } }
-	cuttawba = { define_pop = { type = tribesmen size = 0.550 culture = fo_wastelander religion = fo_tribal_animism } }
-	tywhapita = { define_pop = { type = tribesmen size = 0.500 culture = fo_wastelander religion = fo_tribal_animism } }
-	charquis = { define_pop = { type = tribesmen size = 0.600 culture = fo_wastelander religion = fo_tribal_animism } }
-	kuttawa = { define_pop = { type = tribesmen size = 0.550 culture = fo_wastelander religion = fo_tribal_animism } }
-	aaboukingon = { define_pop = { type = tribesmen size = 0.500 culture = fo_wastelander religion = fo_tribal_animism } }
-	pennyrile = { define_pop = { type = tribesmen size = 0.650 culture = fo_wastelander religion = fo_tribal_animism } }
-	cuttaway = { define_pop = { type = tribesmen size = 0.550 culture = fo_wastelander religion = fo_tribal_animism } }
-	warioto = { define_pop = { type = tribesmen size = 0.600 culture = fo_wastelander religion = fo_tribal_animism } }
+	# Vault 76 (WVA)
+	onimgohow = { define_pop = { type = burghers size = 0.490 culture = fo_vault_dweller religion = fo_old_world_civic } define_pop = { type = peasants size = 1.540 culture = fo_vault_dweller religion = fo_old_world_civic } }
+	calicua = { define_pop = { type = burghers size = 0.490 culture = fo_vault_dweller religion = fo_old_world_civic } define_pop = { type = peasants size = 1.540 culture = fo_vault_dweller religion = fo_old_world_civic } }
+	# The Crater (FCR)
+	monongahela = { define_pop = { type = tribesmen size = 0.960 culture = fo_raider religion = fo_tribal_animism } }
+	# Charleston Responders (RPD)
+	kanawha = { define_pop = { type = burghers size = 0.525 culture = fo_appalachian religion = fo_old_world_civic } define_pop = { type = peasants size = 1.650 culture = fo_appalachian religion = fo_old_world_civic } }
+	pocatalico = { define_pop = { type = burghers size = 0.525 culture = fo_appalachian religion = fo_old_world_civic } define_pop = { type = peasants size = 1.650 culture = fo_appalachian religion = fo_old_world_civic } }
+	moneton = { define_pop = { type = burghers size = 0.525 culture = fo_appalachian religion = fo_old_world_civic } define_pop = { type = peasants size = 1.650 culture = fo_appalachian religion = fo_old_world_civic } }
+	# Free States (FRS)
+	wappacoma = { define_pop = { type = burghers size = 0.350 culture = fo_appalachian religion = fo_survivalist } define_pop = { type = peasants size = 1.100 culture = fo_appalachian religion = fo_survivalist } }
+	conococheague = { define_pop = { type = burghers size = 0.350 culture = fo_appalachian religion = fo_survivalist } define_pop = { type = peasants size = 1.100 culture = fo_appalachian religion = fo_survivalist } }
+	patna_us = { define_pop = { type = burghers size = 0.350 culture = fo_appalachian religion = fo_survivalist } define_pop = { type = peasants size = 1.100 culture = fo_appalachian religion = fo_survivalist } }
+	# The Appalachian Chapter (APC)
+	calicuas = { define_pop = { type = burghers size = 0.385 culture = fo_appalachian religion = fo_codex_technocracy } define_pop = { type = peasants size = 1.210 culture = fo_appalachian religion = fo_codex_technocracy } }
+	# Garrahan Mining Company (FGR)
+	ouasioto = { define_pop = { type = burghers size = 0.385 culture = fo_appalachian religion = fo_corporate_futurism } define_pop = { type = peasants size = 1.210 culture = fo_appalachian religion = fo_corporate_futurism } }
+	chattarawa = { define_pop = { type = burghers size = 0.385 culture = fo_appalachian religion = fo_corporate_futurism } define_pop = { type = peasants size = 1.210 culture = fo_appalachian religion = fo_corporate_futurism } }
+	eskalapia = { define_pop = { type = burghers size = 0.385 culture = fo_appalachian religion = fo_corporate_futurism } define_pop = { type = peasants size = 1.210 culture = fo_appalachian religion = fo_corporate_futurism } }
+	# Savage Divide Raiders (RDR)
+	chinquetana = { define_pop = { type = tribesmen size = 0.720 culture = fo_raider religion = fo_tribal_animism } }
+	weotowe = { define_pop = { type = tribesmen size = 0.720 culture = fo_raider religion = fo_tribal_animism } }
+	mohetan = { define_pop = { type = tribesmen size = 0.720 culture = fo_raider religion = fo_tribal_animism } }
+	bland = { define_pop = { type = tribesmen size = 0.720 culture = fo_raider religion = fo_tribal_animism } }
+	tutelo = { define_pop = { type = tribesmen size = 0.720 culture = fo_raider religion = fo_tribal_animism } }
+	# Foundation (FND)
+	tsalagi = { define_pop = { type = burghers size = 0.385 culture = fo_appalachian religion = fo_old_world_civic } define_pop = { type = peasants size = 1.210 culture = fo_appalachian religion = fo_old_world_civic } }
+	anigiduwagi = { define_pop = { type = burghers size = 0.385 culture = fo_appalachian religion = fo_old_world_civic } define_pop = { type = peasants size = 1.210 culture = fo_appalachian religion = fo_old_world_civic } }
+	# Camp Liberty Communists (CPL)
+	schinhandowi = { define_pop = { type = burghers size = 0.350 culture = fo_appalachian religion = fo_survivalist } define_pop = { type = peasants size = 1.100 culture = fo_appalachian religion = fo_survivalist } }
+	torope = { define_pop = { type = burghers size = 0.350 culture = fo_appalachian religion = fo_survivalist } define_pop = { type = peasants size = 1.100 culture = fo_appalachian religion = fo_survivalist } }
+	mahock = { define_pop = { type = burghers size = 0.350 culture = fo_appalachian religion = fo_survivalist } define_pop = { type = peasants size = 1.100 culture = fo_appalachian religion = fo_survivalist } }
+	# Vault 63 (VST)
+	monasukapanough = { define_pop = { type = burghers size = 0.315 culture = fo_ghoul religion = fo_codex_technocracy } define_pop = { type = peasants size = 0.990 culture = fo_ghoul religion = fo_codex_technocracy } }
+	# Rust King's Army (RKA)
+	wihlink = { define_pop = { type = burghers size = 0.385 culture = fo_wastelander religion = fo_tribal_animism } define_pop = { type = peasants size = 1.210 culture = fo_wastelander religion = fo_tribal_animism } }
+	captina = { define_pop = { type = burghers size = 0.385 culture = fo_wastelander religion = fo_tribal_animism } define_pop = { type = peasants size = 1.210 culture = fo_wastelander religion = fo_tribal_animism } }
+	conotton = { define_pop = { type = burghers size = 0.385 culture = fo_wastelander religion = fo_tribal_animism } define_pop = { type = peasants size = 1.210 culture = fo_wastelander religion = fo_tribal_animism } }
+	# Highway Town (HWT)
+	muskingum = { define_pop = { type = burghers size = 0.385 culture = fo_ohio_riverman religion = fo_survivalist } define_pop = { type = peasants size = 1.210 culture = fo_ohio_riverman religion = fo_survivalist } }
+	# Free Radicals (FRD)
+	mahoning_oh = { define_pop = { type = tribesmen size = 0.640 culture = fo_raider religion = fo_tribal_animism } }
+	# The Pitt (PIT)
+	allegheny = { define_pop = { type = burghers size = 0.455 culture = fo_ohio_riverman religion = fo_corporate_futurism } define_pop = { type = peasants size = 1.430 culture = fo_ohio_riverman religion = fo_corporate_futurism } }
+	youghiogheny = { define_pop = { type = burghers size = 0.455 culture = fo_ohio_riverman religion = fo_corporate_futurism } define_pop = { type = peasants size = 1.430 culture = fo_ohio_riverman religion = fo_corporate_futurism } }
+	loyalhanna = { define_pop = { type = burghers size = 0.455 culture = fo_ohio_riverman religion = fo_corporate_futurism } define_pop = { type = peasants size = 1.430 culture = fo_ohio_riverman religion = fo_corporate_futurism } }
+	# Atlantic City (ACV)
+	cohansey = { define_pop = { type = burghers size = 0.420 culture = fo_appalachian religion = fo_corporate_futurism } define_pop = { type = peasants size = 1.320 culture = fo_appalachian religion = fo_corporate_futurism } }
+	kechemeche = { define_pop = { type = burghers size = 0.420 culture = fo_appalachian religion = fo_corporate_futurism } define_pop = { type = peasants size = 1.320 culture = fo_appalachian religion = fo_corporate_futurism } }
+	# Vault 79 (VSY)
+	ashby = { define_pop = { type = burghers size = 0.315 culture = fo_vault_dweller religion = fo_codex_technocracy } define_pop = { type = peasants size = 0.990 culture = fo_vault_dweller religion = fo_codex_technocracy } }
+	# Appalachian Wastelanders (APP)
+	cuyahoga = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	ashtabula = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	tuscarawas = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	olentangy = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	chianouske = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	scioto = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	ethapetha = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	hocking = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	kokosing = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	sandusky = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	maumee = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	qusquasrundee = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	shapoquate = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	assereniet = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	mameiwasipi = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	mineami = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	pickawillany = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	nepepimmesipi = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	yuchi = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	kentucky = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	eskippakaithiki = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	chenoka = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	adena = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	lewekeomi = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	cuttawba = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	tywhapita = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	charquis = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	kuttawa = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	aaboukingon = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	pennyrile = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	cuttaway = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	warioto = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
 }

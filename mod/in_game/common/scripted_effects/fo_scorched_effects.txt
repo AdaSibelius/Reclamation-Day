@@ -1,0 +1,45 @@
+﻿# Reclamation Day — Scorched Crisis DEFCON Tier Modifier Sync
+fo_apply_scorched_defcon_effects = {
+	every_country = {
+		limit = {
+			OR = {
+				has_country_modifier = fo_defcon_4_alert
+				has_country_modifier = fo_defcon_3_lockdown
+				has_country_modifier = fo_defcon_2_priming
+				has_country_modifier = fo_defcon_1_clearance
+			}
+		}
+		if = { limit = { has_country_modifier = fo_defcon_4_alert } remove_country_modifier = fo_defcon_4_alert }
+		if = { limit = { has_country_modifier = fo_defcon_3_lockdown } remove_country_modifier = fo_defcon_3_lockdown }
+		if = { limit = { has_country_modifier = fo_defcon_2_priming } remove_country_modifier = fo_defcon_2_priming }
+		if = { limit = { has_country_modifier = fo_defcon_1_clearance } remove_country_modifier = fo_defcon_1_clearance }
+	}
+	if = {
+		limit = { var:fo_modus_defcon >= 100 }
+		every_country = {
+			limit = { capital ?= { area = area:west_virginia_area } }
+			add_country_modifier = { modifier = fo_defcon_1_clearance years = 1 mode = replace }
+		}
+	}
+	else_if = {
+		limit = { var:fo_modus_defcon >= 75 }
+		every_country = {
+			limit = { capital ?= { area = area:west_virginia_area } }
+			add_country_modifier = { modifier = fo_defcon_2_priming years = 1 mode = replace }
+		}
+	}
+	else_if = {
+		limit = { var:fo_modus_defcon >= 50 }
+		every_country = {
+			limit = { capital ?= { area = area:west_virginia_area } }
+			add_country_modifier = { modifier = fo_defcon_3_lockdown years = 1 mode = replace }
+		}
+	}
+	else_if = {
+		limit = { var:fo_modus_defcon >= 25 }
+		every_country = {
+			limit = { capital ?= { area = area:west_virginia_area } }
+			add_country_modifier = { modifier = fo_defcon_4_alert years = 1 mode = replace }
+		}
+	}
+}

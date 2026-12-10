@@ -1,0 +1,128 @@
+﻿# Reclamation Day — Emergent Wasteland Movements (Cults & Raider Splinters)
+fo_mothman_movement = {
+	religion = fo_mothman_cult
+
+	potential = {
+		always = yes
+	}
+
+	allow = {
+		current_year >= 2104
+		any_ownable_location = {
+			area = area:west_virginia_area
+			population > 0.3
+		}
+	}
+
+	monthly_spawn_chance = {
+		value = 0.03
+	}
+
+	spawn = {
+		ordered_ownable_location = {
+			limit = {
+				area = area:west_virginia_area
+				population > 0.3
+			}
+			max = 1
+			order_by = {
+				value = population
+				if = {
+					limit = { this = location:moneton }
+					add = 1000
+				}
+			}
+			spawn_movement = {
+				movement_definition = scope:movement_definition
+				supporters = {
+					value = population
+					multiply = 0.12
+					min = 0.05
+				}
+			}
+		}
+	}
+
+	environmental_infection = { value = 0.02 }
+	r0 = { value = { 0.01 0.03 } }
+	calc_interval_days = 7
+	development = negative
+	literacy = negative
+	local_control = negative
+	pop_satisfaction = negative
+	location_spread_threshold = { value = 0.05 }
+
+	map_color = {
+		if = {
+			limit = { "religion_percentage(religion:fo_mothman_cult)" > 0.1 }
+			value = define:NMapColors|MAP_COLOR_HIGH
+		}
+		else = {
+			value = define:NMapColors|DEFAULT_COLOR
+		}
+	}
+}
+
+fo_blood_eagles_movement = {
+	culture = fo_raider
+
+	potential = {
+		always = yes
+	}
+
+	allow = {
+		current_year >= 2106
+		any_ownable_location = {
+			area = area:west_virginia_area
+			population > 0.3
+		}
+	}
+
+	monthly_spawn_chance = {
+		value = 0.025
+	}
+
+	spawn = {
+		ordered_ownable_location = {
+			limit = {
+				area = area:west_virginia_area
+				population > 0.3
+			}
+			max = 1
+			order_by = {
+				value = population
+				if = {
+					limit = { this = location:calicua }
+					add = 1000
+				}
+			}
+			spawn_movement = {
+				movement_definition = scope:movement_definition
+				supporters = {
+					value = population
+					multiply = 0.10
+					min = 0.05
+				}
+			}
+		}
+	}
+
+	environmental_infection = { value = 0.02 }
+	r0 = { value = { 0.01 0.03 } }
+	calc_interval_days = 7
+	development = negative
+	literacy = negative
+	local_control = negative
+	pop_satisfaction = negative
+	location_spread_threshold = { value = 0.05 }
+
+	map_color = {
+		if = {
+			limit = { "culture_percentage(culture:fo_raider)" > 0.15 }
+			value = define:NMapColors|MAP_COLOR_LOW
+		}
+		else = {
+			value = define:NMapColors|DEFAULT_COLOR
+		}
+	}
+}

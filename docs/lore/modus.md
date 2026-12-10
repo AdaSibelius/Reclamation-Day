@@ -1,6 +1,6 @@
-# MODUS
+# MODUS armory terminal
 
-- **Source**: https://fallout.wiki/wiki/MODUS
-- **Cached**: 2026-12-10T03:28:18.418Z
+- **Source**: https://fallout.wiki/wiki/MODUS_armory_terminal
+- **Cached**: 2026-12-10T16:07:58.605Z
 
-MODUS or Multi-Operation Directions and Utility System is an Artificial Intelligence at The Whitespring Bunker in Fallout 76.
+The MODUS armory terminal is one out of four trading terminals run by MODUS operating in The Whitespring Bunker.

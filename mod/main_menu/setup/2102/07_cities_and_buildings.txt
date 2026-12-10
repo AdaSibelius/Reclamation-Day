@@ -2,21 +2,23 @@ locations = {
 }
 
 building_manager = {
-	# Pre-War Extraterritorial Companies (Replacing Banks)
 	banking_office = { tag = HRW level = 1 location = kanawha }
 	banking_office = { tag = HRW level = 1 location = chinquetana }
 	banking_office = { tag = RBC level = 1 location = wihlink }
 	banking_office = { tag = RBC level = 1 location = kanawha }
-	banking_office = { tag = VTC level = 1 location = monongahela }
+	banking_office = { tag = VTC level = 1 location = onimgohow }
 	banking_office = { tag = VTC level = 1 location = kanawha }
-
-	# Starter Appalachia Scavenging & Purification Infrastructure
-	fo_scavenging_station = { tag = WVA level = 1 location = monongahela }
-	fo_water_purifier = { tag = WVA level = 1 location = monongahela }
+	banking_office = { tag = BLR level = 1 location = muskingum }
+	banking_office = { tag = BLR level = 1 location = kanawha }
+	banking_office = { tag = OMY level = 1 location = kanawha }
+	fo_scavenging_station = { tag = WVA level = 1 location = onimgohow }
+	fo_water_purifier = { tag = WVA level = 1 location = onimgohow }
 	fo_scavenging_station = { tag = RPD level = 1 location = kanawha }
 	fo_water_purifier = { tag = RPD level = 1 location = kanawha }
-	fo_scavenging_station = { tag = FGR level = 1 location = chinquetana }
-	fo_scavenging_station = { tag = OHV level = 1 location = wihlink }
-	fo_water_purifier = { tag = OHV level = 1 location = wihlink }
+	fo_scavenging_station = { tag = FGR level = 1 location = ouasioto }
+	fo_scavenging_station = { tag = RKA level = 1 location = wihlink }
+	fo_water_purifier = { tag = HWT level = 1 location = muskingum }
+	fo_scavenging_station = { tag = PIT level = 1 location = allegheny }
+	fo_scavenging_station = { tag = ACV level = 1 location = cohansey }
 	fo_relay_outpost = { tag = FRS level = 1 location = patna_us }
 }

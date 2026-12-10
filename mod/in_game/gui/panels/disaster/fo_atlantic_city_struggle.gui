@@ -1,0 +1,13 @@
+﻿disaster_panel = {
+	blockoverride "disaster_secondary_tab" {
+		margin_top = 10
+		spacing = 5
+		disaster_card_expandable = {
+			blockoverride "header_text" { text = "fo_atlantic_city_struggle" }
+			blockoverride "header_icon" { texture = "gfx/interface/icons/disasters/end_requirements_green.dds" }
+			blockoverride "bottom_content" {
+				TooltipRequirementsList = { textcontext = "[DisasterView.GetDisaster.GetType.GetEndConditions]" }
+			}
+		}
+	}
+}

@@ -1,4 +1,4 @@
-﻿# Reclamation Day — Phase 2 Appalachia showcase scenarios
+﻿# Generated from docs/map-blueprint.json
 WVA_scenario = {
 	country = WVA
 	flag = WVA_scenario
@@ -23,10 +23,10 @@ FGR_scenario = {
 	bookmark = fo_bookmark_2102
 }
 
-OHV_scenario = {
-	country = OHV
-	flag = OHV_scenario
-	player_playstyle = DIPLOMATIC
+RKA_scenario = {
+	country = RKA
+	flag = RKA_scenario
+	player_playstyle = MILITARY
 	player_proficiency = EXPERIENCED
 	bookmark = fo_bookmark_2102
 }

@@ -1,0 +1,76 @@
+﻿fo_action_launch_tactical_nuke = {
+	type = situation
+
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		scope:actor ?= {
+			capital ?= { region = region:east_coast_region }
+		}
+	}
+
+	allow = {
+		scope:actor ?= {
+			has_country_modifier = fo_modus_enclave_buff
+		}
+		situation:fo_sit_scorched_crisis ?= {
+			has_variable = fo_modus_defcon
+			var:fo_modus_defcon >= 100
+		}
+	}
+
+	price = price:fo_tactical_nuke_price
+
+	cooldown = {
+		type = fo_action_launch_tactical_nuke
+		years = 5
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:fo_sit_scorched_crisis = this
+			situation_is_active = yes
+		}
+	}
+
+	select_trigger = {
+		looking_for_a = location
+		target_flag = target
+		name = "choose_location"
+		column = { data = name }
+		visible = {
+			region = region:east_coast_region
+			has_owner = yes
+			owner != scope:actor
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:target }
+			scope:target = {
+				add_location_modifier = {
+					modifier = fo_nuclear_blast_zone
+					years = 15
+					mode = replace
+				}
+				spawn_disease = {
+					disease = disease:fo_radiation_storm
+					value = 0.8
+					save_scope_as = outbreak_scope
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		add = { value = 2 }
+	}
+}

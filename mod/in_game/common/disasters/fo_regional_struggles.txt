@@ -1,0 +1,78 @@
+﻿# Reclamation Day — Regional Factional Struggles (The Pitt & Atlantic City Disasters)
+fo_pitt_struggle = {
+	image = "gfx/interface/illustrations/disaster/ambrosian_republic_disaster.dds"
+	monthly_spawn_chance = monthly_spawn_chance_high
+	fire_only_once = yes
+
+	can_start = {
+		tag = PIT
+		current_year >= 2105
+		has_any_active_disaster = no
+	}
+
+	can_end = {
+		stability >= 25
+		at_war = no
+	}
+
+	modifier = {
+		stability_cost_efficiency = -0.25
+		global_manpower_modifier = -0.1
+	}
+
+	on_start = {
+		add_country_modifier = {
+			modifier = fo_defcon_4_alert
+			years = 5
+			mode = add_and_extend
+		}
+	}
+
+	on_end = {
+		if = {
+			limit = { has_country_modifier = fo_defcon_4_alert }
+			remove_country_modifier = fo_defcon_4_alert
+		}
+	}
+
+	on_monthly = { }
+}
+
+fo_atlantic_city_struggle = {
+	image = "gfx/interface/illustrations/disaster/ambrosian_republic_disaster.dds"
+	monthly_spawn_chance = monthly_spawn_chance_high
+	fire_only_once = yes
+
+	can_start = {
+		tag = ACV
+		current_year >= 2105
+		has_any_active_disaster = no
+	}
+
+	can_end = {
+		stability >= 25
+		at_war = no
+	}
+
+	modifier = {
+		stability_cost_efficiency = -0.25
+		diplomatic_reputation = -1
+	}
+
+	on_start = {
+		add_country_modifier = {
+			modifier = fo_defcon_4_alert
+			years = 5
+			mode = add_and_extend
+		}
+	}
+
+	on_end = {
+		if = {
+			limit = { has_country_modifier = fo_defcon_4_alert }
+			remove_country_modifier = fo_defcon_4_alert
+		}
+	}
+
+	on_monthly = { }
+}

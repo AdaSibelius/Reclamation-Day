@@ -1,0 +1,6240 @@
+{
+  "19919": {
+    "id": 19919,
+    "slug": "kenhionatatie",
+    "area": "western_ontario_area",
+    "province": "niagara_province",
+    "impassable": false,
+    "pixels": 147,
+    "cx": 307,
+    "cy": 4,
+    "neighbors": [
+      19921,
+      20164,
+      20165
+    ]
+  },
+  "19920": {
+    "id": 19920,
+    "slug": "tekahionhake",
+    "area": "western_ontario_area",
+    "province": "ganatchio_province",
+    "impassable": false,
+    "pixels": 85,
+    "cx": 251,
+    "cy": 3,
+    "neighbors": [
+      19921,
+      19922,
+      19923
+    ]
+  },
+  "19921": {
+    "id": 19921,
+    "slug": "kanagio",
+    "area": "western_ontario_area",
+    "province": "ganatchio_province",
+    "impassable": false,
+    "pixels": 441,
+    "cx": 273,
+    "cy": 5,
+    "neighbors": [
+      19919,
+      19920,
+      19922,
+      20165
+    ]
+  },
+  "19922": {
+    "id": 19922,
+    "slug": "ganatchio",
+    "area": "western_ontario_area",
+    "province": "ganatchio_province",
+    "impassable": false,
+    "pixels": 1393,
+    "cx": 221,
+    "cy": 27,
+    "neighbors": [
+      19920,
+      19921,
+      19923,
+      20165,
+      20166,
+      20167,
+      21240
+    ]
+  },
+  "19923": {
+    "id": 19923,
+    "slug": "bkwejanong",
+    "area": "western_ontario_area",
+    "province": "ganatchio_province",
+    "impassable": false,
+    "pixels": 245,
+    "cx": 226,
+    "cy": 5,
+    "neighbors": [
+      19920,
+      19922,
+      20167,
+      21242
+    ]
+  },
+  "20164": {
+    "id": 20164,
+    "slug": "eastern_erie_basin",
+    "area": "great_lakes_sea_zones_area",
+    "province": "lake_erie_province",
+    "impassable": false,
+    "pixels": 1787,
+    "cx": 336,
+    "cy": 16,
+    "neighbors": [
+      19919,
+      20165,
+      20840,
+      20841,
+      20896
+    ]
+  },
+  "20165": {
+    "id": 20165,
+    "slug": "central_erie_basin",
+    "area": "great_lakes_sea_zones_area",
+    "province": "lake_erie_province",
+    "impassable": false,
+    "pixels": 3306,
+    "cx": 277,
+    "cy": 35,
+    "neighbors": [
+      19919,
+      19921,
+      19922,
+      20164,
+      20166,
+      20896,
+      21203,
+      21204
+    ]
+  },
+  "20166": {
+    "id": 20166,
+    "slug": "pelee_island",
+    "area": "great_lakes_sea_zones_area",
+    "province": "lake_erie_province",
+    "impassable": false,
+    "pixels": 2709,
+    "cx": 217,
+    "cy": 62,
+    "neighbors": [
+      19922,
+      20165,
+      21203,
+      21216,
+      21217,
+      21240,
+      21241
+    ]
+  },
+  "20167": {
+    "id": 20167,
+    "slug": "lake_st_clair",
+    "area": "great_lakes_sea_zones_area",
+    "province": "lake_erie_province",
+    "impassable": false,
+    "pixels": 374,
+    "cx": 208,
+    "cy": 19,
+    "neighbors": [
+      19922,
+      19923,
+      21240,
+      21242
+    ]
+  },
+  "20182": {
+    "id": 20182,
+    "slug": "south_lake_michigan",
+    "area": "great_lakes_sea_zones_area",
+    "province": "lake_michigan_province",
+    "impassable": false,
+    "pixels": 1866,
+    "cx": 18,
+    "cy": 38,
+    "neighbors": [
+      20183,
+      21233,
+      21257,
+      21258
+    ]
+  },
+  "20183": {
+    "id": 20183,
+    "slug": "wind_point",
+    "area": "great_lakes_sea_zones_area",
+    "province": "lake_michigan_province",
+    "impassable": false,
+    "pixels": 710,
+    "cx": 23,
+    "cy": 7,
+    "neighbors": [
+      20182,
+      21257
+    ]
+  },
+  "20722": {
+    "id": 20722,
+    "slug": "mahaiwe",
+    "area": "massachusetts_area",
+    "province": "agawam_province",
+    "impassable": false,
+    "pixels": 361,
+    "cx": 633,
+    "cy": 34,
+    "neighbors": [
+      20723,
+      20733,
+      20794,
+      20795,
+      20800
+    ]
+  },
+  "20723": {
+    "id": 20723,
+    "slug": "pontoosuck",
+    "area": "massachusetts_area",
+    "province": "agawam_province",
+    "impassable": false,
+    "pixels": 82,
+    "cx": 637,
+    "cy": 10,
+    "neighbors": [
+      20722,
+      20800
+    ]
+  },
+  "20731": {
+    "id": 20731,
+    "slug": "quinnipiac",
+    "area": "southern_new_england_area",
+    "province": "quinnipiac_province",
+    "impassable": false,
+    "pixels": 27,
+    "cx": 638,
+    "cy": 80,
+    "neighbors": [
+      20732,
+      20733
+    ]
+  },
+  "20732": {
+    "id": 20732,
+    "slug": "rippowam",
+    "area": "southern_new_england_area",
+    "province": "quinnipiac_province",
+    "impassable": false,
+    "pixels": 320,
+    "cx": 632,
+    "cy": 92,
+    "neighbors": [
+      20731,
+      20733,
+      20788,
+      20790,
+      21399
+    ]
+  },
+  "20733": {
+    "id": 20733,
+    "slug": "scatacook",
+    "area": "southern_new_england_area",
+    "province": "quinnipiac_province",
+    "impassable": false,
+    "pixels": 506,
+    "cx": 631,
+    "cy": 65,
+    "neighbors": [
+      20722,
+      20731,
+      20732,
+      20790,
+      20794
+    ]
+  },
+  "20788": {
+    "id": 20788,
+    "slug": "manhattan",
+    "area": "hudson_area",
+    "province": "manhattan_province",
+    "impassable": false,
+    "pixels": 262,
+    "cx": 613,
+    "cy": 111,
+    "neighbors": [
+      20732,
+      20789,
+      20790,
+      20846,
+      21399,
+      21400
+    ]
+  },
+  "20789": {
+    "id": 20789,
+    "slug": "tappan",
+    "area": "hudson_area",
+    "province": "manhattan_province",
+    "impassable": false,
+    "pixels": 453,
+    "cx": 596,
+    "cy": 95,
+    "neighbors": [
+      20788,
+      20790,
+      20796,
+      20797,
+      20846,
+      20855
+    ]
+  },
+  "20790": {
+    "id": 20790,
+    "slug": "nochpeem",
+    "area": "hudson_area",
+    "province": "manhattan_province",
+    "impassable": false,
+    "pixels": 576,
+    "cx": 614,
+    "cy": 87,
+    "neighbors": [
+      20732,
+      20733,
+      20788,
+      20789,
+      20794,
+      20797
+    ]
+  },
+  "20792": {
+    "id": 20792,
+    "slug": "unquachog",
+    "area": "hudson_area",
+    "province": "montauk_province",
+    "impassable": false,
+    "pixels": 44,
+    "cx": 637,
+    "cy": 122,
+    "neighbors": [
+      20793,
+      21398,
+      21399
+    ]
+  },
+  "20793": {
+    "id": 20793,
+    "slug": "massapequa",
+    "area": "hudson_area",
+    "province": "montauk_province",
+    "impassable": false,
+    "pixels": 482,
+    "cx": 622,
+    "cy": 127,
+    "neighbors": [
+      20792,
+      21398,
+      21399,
+      21400
+    ]
+  },
+  "20794": {
+    "id": 20794,
+    "slug": "poughkeepsie",
+    "area": "hudson_area",
+    "province": "muhheakantuck_province",
+    "impassable": false,
+    "pixels": 511,
+    "cx": 615,
+    "cy": 58,
+    "neighbors": [
+      20722,
+      20733,
+      20790,
+      20795,
+      20797
+    ]
+  },
+  "20795": {
+    "id": 20795,
+    "slug": "ponkhockie",
+    "area": "hudson_area",
+    "province": "muhheakantuck_province",
+    "impassable": false,
+    "pixels": 791,
+    "cx": 612,
+    "cy": 35,
+    "neighbors": [
+      20722,
+      20794,
+      20797,
+      20798,
+      20800,
+      20801
+    ]
+  },
+  "20796": {
+    "id": 20796,
+    "slug": "minisink",
+    "area": "hudson_area",
+    "province": "muhheakantuck_province",
+    "impassable": false,
+    "pixels": 763,
+    "cx": 576,
+    "cy": 75,
+    "neighbors": [
+      20789,
+      20797,
+      20801,
+      20855,
+      20864,
+      20882
+    ]
+  },
+  "20797": {
+    "id": 20797,
+    "slug": "kitchawanc",
+    "area": "hudson_area",
+    "province": "muhheakantuck_province",
+    "impassable": false,
+    "pixels": 442,
+    "cx": 598,
+    "cy": 67,
+    "neighbors": [
+      20789,
+      20790,
+      20794,
+      20795,
+      20796,
+      20801
+    ]
+  },
+  "20798": {
+    "id": 20798,
+    "slug": "mahicannituck",
+    "area": "hudson_area",
+    "province": "mahicannituck_province",
+    "impassable": false,
+    "pixels": 458,
+    "cx": 605,
+    "cy": 13,
+    "neighbors": [
+      20795,
+      20800,
+      20801,
+      20804
+    ]
+  },
+  "20800": {
+    "id": 20800,
+    "slug": "esquatak",
+    "area": "hudson_area",
+    "province": "mahicannituck_province",
+    "impassable": false,
+    "pixels": 392,
+    "cx": 624,
+    "cy": 10,
+    "neighbors": [
+      20722,
+      20723,
+      20795,
+      20798
+    ]
+  },
+  "20801": {
+    "id": 20801,
+    "slug": "lenape",
+    "area": "hudson_area",
+    "province": "mahicannituck_province",
+    "impassable": false,
+    "pixels": 1533,
+    "cx": 574,
+    "cy": 45,
+    "neighbors": [
+      20795,
+      20796,
+      20797,
+      20798,
+      20804,
+      20806,
+      20824,
+      20882
+    ]
+  },
+  "20802": {
+    "id": 20802,
+    "slug": "canajoharie",
+    "area": "haudenosaunee_area",
+    "province": "kanienkehaka_province",
+    "impassable": false,
+    "pixels": 189,
+    "cx": 570,
+    "cy": 5,
+    "neighbors": [
+      20804,
+      20805,
+      20806
+    ]
+  },
+  "20804": {
+    "id": 20804,
+    "slug": "schenectady",
+    "area": "haudenosaunee_area",
+    "province": "kanienkehaka_province",
+    "impassable": false,
+    "pixels": 461,
+    "cx": 585,
+    "cy": 10,
+    "neighbors": [
+      20798,
+      20801,
+      20802,
+      20806
+    ]
+  },
+  "20805": {
+    "id": 20805,
+    "slug": "teionontatatie",
+    "area": "haudenosaunee_area",
+    "province": "kanienkehaka_province",
+    "impassable": false,
+    "pixels": 201,
+    "cx": 552,
+    "cy": 5,
+    "neighbors": [
+      20802,
+      20806,
+      20821,
+      20824
+    ]
+  },
+  "20806": {
+    "id": 20806,
+    "slug": "oneonta",
+    "area": "haudenosaunee_area",
+    "province": "kanienkehaka_province",
+    "impassable": false,
+    "pixels": 961,
+    "cx": 557,
+    "cy": 26,
+    "neighbors": [
+      20801,
+      20802,
+      20804,
+      20805,
+      20824
+    ]
+  },
+  "20821": {
+    "id": 20821,
+    "slug": "onenioteke",
+    "area": "haudenosaunee_area",
+    "province": "onyotaaka_province",
+    "impassable": false,
+    "pixels": 109,
+    "cx": 533,
+    "cy": 2,
+    "neighbors": [
+      20805,
+      20824,
+      20826
+    ]
+  },
+  "20824": {
+    "id": 20824,
+    "slug": "oneniote",
+    "area": "haudenosaunee_area",
+    "province": "onyotaaka_province",
+    "impassable": false,
+    "pixels": 758,
+    "cx": 532,
+    "cy": 22,
+    "neighbors": [
+      20801,
+      20805,
+      20806,
+      20821,
+      20826,
+      20828,
+      20882
+    ]
+  },
+  "20826": {
+    "id": 20826,
+    "slug": "tsikahiotsisto",
+    "area": "haudenosaunee_area",
+    "province": "onondagega_province",
+    "impassable": false,
+    "pixels": 206,
+    "cx": 510,
+    "cy": 5,
+    "neighbors": [
+      20821,
+      20824,
+      20828,
+      20829,
+      20833
+    ]
+  },
+  "20828": {
+    "id": 20828,
+    "slug": "otsiningo",
+    "area": "haudenosaunee_area",
+    "province": "onondagega_province",
+    "impassable": false,
+    "pixels": 672,
+    "cx": 515,
+    "cy": 28,
+    "neighbors": [
+      20824,
+      20826,
+      20829,
+      20831,
+      20881,
+      20882
+    ]
+  },
+  "20829": {
+    "id": 20829,
+    "slug": "skaniatares",
+    "area": "haudenosaunee_area",
+    "province": "gayogohono_province",
+    "impassable": false,
+    "pixels": 570,
+    "cx": 486,
+    "cy": 12,
+    "neighbors": [
+      20826,
+      20828,
+      20831,
+      20832,
+      20833,
+      20834
+    ]
+  },
+  "20831": {
+    "id": 20831,
+    "slug": "gahato",
+    "area": "haudenosaunee_area",
+    "province": "gayogohono_province",
+    "impassable": false,
+    "pixels": 900,
+    "cx": 487,
+    "cy": 34,
+    "neighbors": [
+      20828,
+      20829,
+      20832,
+      20835,
+      20838,
+      20881,
+      20889
+    ]
+  },
+  "20832": {
+    "id": 20832,
+    "slug": "seneca_lake",
+    "area": "haudenosaunee_area",
+    "province": "gayogohono_province",
+    "impassable": false,
+    "pixels": 46,
+    "cx": 471,
+    "cy": 10,
+    "neighbors": [
+      20829,
+      20831,
+      20835
+    ]
+  },
+  "20833": {
+    "id": 20833,
+    "slug": "skaneateles_lake",
+    "area": "haudenosaunee_area",
+    "province": "gayogohono_province",
+    "impassable": false,
+    "pixels": 12,
+    "cx": 501,
+    "cy": 1,
+    "neighbors": [
+      20826,
+      20829
+    ]
+  },
+  "20834": {
+    "id": 20834,
+    "slug": "caguya_lake",
+    "area": "haudenosaunee_area",
+    "province": "gayogohono_province",
+    "impassable": false,
+    "pixels": 70,
+    "cx": 482,
+    "cy": 8,
+    "neighbors": [
+      20829
+    ]
+  },
+  "20835": {
+    "id": 20835,
+    "slug": "canadaigua",
+    "area": "haudenosaunee_area",
+    "province": "onondowaga_province",
+    "impassable": false,
+    "pixels": 686,
+    "cx": 458,
+    "cy": 14,
+    "neighbors": [
+      20831,
+      20832,
+      20837,
+      20838,
+      20839
+    ]
+  },
+  "20837": {
+    "id": 20837,
+    "slug": "geneseo",
+    "area": "haudenosaunee_area",
+    "province": "onondowaga_province",
+    "impassable": false,
+    "pixels": 655,
+    "cx": 429,
+    "cy": 12,
+    "neighbors": [
+      20835,
+      20838,
+      20843,
+      20844
+    ]
+  },
+  "20838": {
+    "id": 20838,
+    "slug": "tsonentsiio",
+    "area": "haudenosaunee_area",
+    "province": "onondowaga_province",
+    "impassable": false,
+    "pixels": 1052,
+    "cx": 433,
+    "cy": 33,
+    "neighbors": [
+      20831,
+      20835,
+      20837,
+      20843,
+      20889,
+      20899
+    ]
+  },
+  "20839": {
+    "id": 20839,
+    "slug": "canandaigua_lake",
+    "area": "haudenosaunee_area",
+    "province": "onondowaga_province",
+    "impassable": false,
+    "pixels": 13,
+    "cx": 451,
+    "cy": 2,
+    "neighbors": [
+      20835
+    ]
+  },
+  "20840": {
+    "id": 20840,
+    "slug": "tiotoren",
+    "area": "haudenosaunee_area",
+    "province": "wenro_province",
+    "impassable": false,
+    "pixels": 437,
+    "cx": 383,
+    "cy": 9,
+    "neighbors": [
+      20164,
+      20841,
+      20843,
+      20844
+    ]
+  },
+  "20841": {
+    "id": 20841,
+    "slug": "kanentaweron",
+    "area": "haudenosaunee_area",
+    "province": "wenro_province",
+    "impassable": false,
+    "pixels": 892,
+    "cx": 361,
+    "cy": 32,
+    "neighbors": [
+      20164,
+      20840,
+      20843,
+      20896,
+      20899
+    ]
+  },
+  "20843": {
+    "id": 20843,
+    "slug": "cattaraugus",
+    "area": "haudenosaunee_area",
+    "province": "wenro_province",
+    "impassable": false,
+    "pixels": 1141,
+    "cx": 396,
+    "cy": 26,
+    "neighbors": [
+      20837,
+      20838,
+      20840,
+      20841,
+      20844,
+      20899
+    ]
+  },
+  "20844": {
+    "id": 20844,
+    "slug": "ahouenro",
+    "area": "haudenosaunee_area",
+    "province": "wenro_province",
+    "impassable": false,
+    "pixels": 90,
+    "cx": 413,
+    "cy": 2,
+    "neighbors": [
+      20837,
+      20840,
+      20843
+    ]
+  },
+  "20845": {
+    "id": 20845,
+    "slug": "raritan",
+    "area": "new_jersey_area",
+    "province": "raritan_province",
+    "impassable": false,
+    "pixels": 525,
+    "cx": 584,
+    "cy": 131,
+    "neighbors": [
+      20846,
+      20848,
+      20854,
+      20855,
+      21400
+    ]
+  },
+  "20846": {
+    "id": 20846,
+    "slug": "hackensack",
+    "area": "new_jersey_area",
+    "province": "raritan_province",
+    "impassable": false,
+    "pixels": 427,
+    "cx": 593,
+    "cy": 112,
+    "neighbors": [
+      20788,
+      20789,
+      20845,
+      20855,
+      21400
+    ]
+  },
+  "20847": {
+    "id": 20847,
+    "slug": "navisink",
+    "area": "new_jersey_area",
+    "province": "raritan_province",
+    "impassable": false,
+    "pixels": 501,
+    "cx": 593,
+    "cy": 171,
+    "neighbors": [
+      20848,
+      20852,
+      21395,
+      21400
+    ]
+  },
+  "20848": {
+    "id": 20848,
+    "slug": "piscopeek",
+    "area": "new_jersey_area",
+    "province": "raritan_province",
+    "impassable": false,
+    "pixels": 539,
+    "cx": 582,
+    "cy": 155,
+    "neighbors": [
+      20845,
+      20847,
+      20852,
+      20853,
+      20854,
+      21400
+    ]
+  },
+  "20849": {
+    "id": 20849,
+    "slug": "tetamekanch",
+    "area": "new_jersey_area",
+    "province": "kechemeche_province",
+    "impassable": false,
+    "pixels": 502,
+    "cx": 553,
+    "cy": 188,
+    "neighbors": [
+      20851,
+      20852,
+      20853,
+      20856,
+      21393
+    ]
+  },
+  "20850": {
+    "id": 20850,
+    "slug": "kechemeche",
+    "area": "new_jersey_area",
+    "province": "kechemeche_province",
+    "impassable": false,
+    "pixels": 509,
+    "cx": 567,
+    "cy": 216,
+    "neighbors": [
+      20851,
+      20852,
+      21393,
+      21394
+    ]
+  },
+  "20851": {
+    "id": 20851,
+    "slug": "cohansey",
+    "area": "new_jersey_area",
+    "province": "kechemeche_province",
+    "impassable": false,
+    "pixels": 516,
+    "cx": 549,
+    "cy": 206,
+    "neighbors": [
+      20849,
+      20850,
+      20852,
+      21393
+    ]
+  },
+  "20852": {
+    "id": 20852,
+    "slug": "amintonck",
+    "area": "new_jersey_area",
+    "province": "kechemeche_province",
+    "impassable": false,
+    "pixels": 532,
+    "cx": 577,
+    "cy": 192,
+    "neighbors": [
+      20847,
+      20848,
+      20849,
+      20850,
+      20851,
+      20853,
+      21394,
+      21395
+    ]
+  },
+  "20853": {
+    "id": 20853,
+    "slug": "assunpink",
+    "area": "new_jersey_area",
+    "province": "assupink_province",
+    "impassable": false,
+    "pixels": 499,
+    "cx": 568,
+    "cy": 164,
+    "neighbors": [
+      20848,
+      20849,
+      20852,
+      20854,
+      20856,
+      20865
+    ]
+  },
+  "20854": {
+    "id": 20854,
+    "slug": "muscotnetcong",
+    "area": "new_jersey_area",
+    "province": "assupink_province",
+    "impassable": false,
+    "pixels": 480,
+    "cx": 560,
+    "cy": 130,
+    "neighbors": [
+      20845,
+      20848,
+      20853,
+      20855,
+      20865
+    ]
+  },
+  "20855": {
+    "id": 20855,
+    "slug": "hopatcong",
+    "area": "new_jersey_area",
+    "province": "assupink_province",
+    "impassable": false,
+    "pixels": 703,
+    "cx": 571,
+    "cy": 108,
+    "neighbors": [
+      20789,
+      20796,
+      20845,
+      20846,
+      20854,
+      20864,
+      20865
+    ]
+  },
+  "20856": {
+    "id": 20856,
+    "slug": "shackamaxon",
+    "area": "pennsylvania_area",
+    "province": "shackamaxon_province",
+    "impassable": false,
+    "pixels": 448,
+    "cx": 550,
+    "cy": 170,
+    "neighbors": [
+      20849,
+      20853,
+      20857,
+      20858,
+      20865,
+      20883,
+      21393
+    ]
+  },
+  "20857": {
+    "id": 20857,
+    "slug": "wawassan",
+    "area": "pennsylvania_area",
+    "province": "shackamaxon_province",
+    "impassable": false,
+    "pixels": 491,
+    "cx": 527,
+    "cy": 176,
+    "neighbors": [
+      20856,
+      20858,
+      20867,
+      20869,
+      20883,
+      20906
+    ]
+  },
+  "20858": {
+    "id": 20858,
+    "slug": "wyomissing",
+    "area": "pennsylvania_area",
+    "province": "shackamaxon_province",
+    "impassable": false,
+    "pixels": 530,
+    "cx": 535,
+    "cy": 153,
+    "neighbors": [
+      20856,
+      20857,
+      20863,
+      20865,
+      20869
+    ]
+  },
+  "20859": {
+    "id": 20859,
+    "slug": "paxtang",
+    "area": "pennsylvania_area",
+    "province": "paxtang_province",
+    "impassable": false,
+    "pixels": 442,
+    "cx": 487,
+    "cy": 152,
+    "neighbors": [
+      20860,
+      20861,
+      20863,
+      20866,
+      20867,
+      20869,
+      20870
+    ]
+  },
+  "20860": {
+    "id": 20860,
+    "slug": "connatachequa",
+    "area": "pennsylvania_area",
+    "province": "paxtang_province",
+    "impassable": false,
+    "pixels": 742,
+    "cx": 447,
+    "cy": 163,
+    "neighbors": [
+      20859,
+      20861,
+      20862,
+      20870,
+      20873,
+      20874,
+      20877,
+      20913
+    ]
+  },
+  "20861": {
+    "id": 20861,
+    "slug": "conewago",
+    "area": "pennsylvania_area",
+    "province": "paxtang_province",
+    "impassable": false,
+    "pixels": 471,
+    "cx": 464,
+    "cy": 177,
+    "neighbors": [
+      20859,
+      20860,
+      20862,
+      20867,
+      20868,
+      20912
+    ]
+  },
+  "20862": {
+    "id": 20862,
+    "slug": "cumberland_mountains_9",
+    "area": "pennsylvania_area",
+    "province": "paxtang_province",
+    "impassable": true,
+    "pixels": 406,
+    "cx": 447,
+    "cy": 185,
+    "neighbors": [
+      20860,
+      20861,
+      20910,
+      20912,
+      20913
+    ]
+  },
+  "20863": {
+    "id": 20863,
+    "slug": "lehigh",
+    "area": "pennsylvania_area",
+    "province": "lehigh_province",
+    "impassable": false,
+    "pixels": 607,
+    "cx": 518,
+    "cy": 140,
+    "neighbors": [
+      20858,
+      20859,
+      20864,
+      20865,
+      20866,
+      20869
+    ]
+  },
+  "20864": {
+    "id": 20864,
+    "slug": "paunacussing",
+    "area": "pennsylvania_area",
+    "province": "lehigh_province",
+    "impassable": false,
+    "pixels": 649,
+    "cx": 548,
+    "cy": 104,
+    "neighbors": [
+      20796,
+      20855,
+      20863,
+      20865,
+      20866,
+      20871,
+      20876,
+      20882
+    ]
+  },
+  "20865": {
+    "id": 20865,
+    "slug": "tohickon",
+    "area": "pennsylvania_area",
+    "province": "lehigh_province",
+    "impassable": false,
+    "pixels": 623,
+    "cx": 547,
+    "cy": 135,
+    "neighbors": [
+      20853,
+      20854,
+      20855,
+      20856,
+      20858,
+      20863,
+      20864
+    ]
+  },
+  "20866": {
+    "id": 20866,
+    "slug": "schuylkill",
+    "area": "pennsylvania_area",
+    "province": "lehigh_province",
+    "impassable": false,
+    "pixels": 396,
+    "cx": 507,
+    "cy": 132,
+    "neighbors": [
+      20859,
+      20863,
+      20864,
+      20870,
+      20871
+    ]
+  },
+  "20867": {
+    "id": 20867,
+    "slug": "tesinigh",
+    "area": "pennsylvania_area",
+    "province": "tesinigh_province",
+    "impassable": false,
+    "pixels": 498,
+    "cx": 497,
+    "cy": 172,
+    "neighbors": [
+      20857,
+      20859,
+      20861,
+      20868,
+      20869,
+      20906
+    ]
+  },
+  "20868": {
+    "id": 20868,
+    "slug": "attaock",
+    "area": "pennsylvania_area",
+    "province": "tesinigh_province",
+    "impassable": false,
+    "pixels": 429,
+    "cx": 482,
+    "cy": 181,
+    "neighbors": [
+      20861,
+      20867,
+      20905,
+      20906,
+      20912
+    ]
+  },
+  "20869": {
+    "id": 20869,
+    "slug": "cocalico",
+    "area": "pennsylvania_area",
+    "province": "tesinigh_province",
+    "impassable": false,
+    "pixels": 514,
+    "cx": 514,
+    "cy": 164,
+    "neighbors": [
+      20857,
+      20858,
+      20859,
+      20863,
+      20867
+    ]
+  },
+  "20870": {
+    "id": 20870,
+    "slug": "shamokin",
+    "area": "pennsylvania_area",
+    "province": "shamokin_province",
+    "impassable": false,
+    "pixels": 624,
+    "cx": 485,
+    "cy": 133,
+    "neighbors": [
+      20859,
+      20860,
+      20866,
+      20871,
+      20872,
+      20873,
+      20880
+    ]
+  },
+  "20871": {
+    "id": 20871,
+    "slug": "mahoning",
+    "area": "pennsylvania_area",
+    "province": "shamokin_province",
+    "impassable": false,
+    "pixels": 430,
+    "cx": 512,
+    "cy": 113,
+    "neighbors": [
+      20864,
+      20866,
+      20870,
+      20876,
+      20878,
+      20880
+    ]
+  },
+  "20872": {
+    "id": 20872,
+    "slug": "mattawana",
+    "area": "pennsylvania_area",
+    "province": "shamokin_province",
+    "impassable": false,
+    "pixels": 576,
+    "cx": 447,
+    "cy": 129,
+    "neighbors": [
+      20870,
+      20873,
+      20874,
+      20875,
+      20880,
+      20886
+    ]
+  },
+  "20873": {
+    "id": 20873,
+    "slug": "juniata",
+    "area": "pennsylvania_area",
+    "province": "shamokin_province",
+    "impassable": false,
+    "pixels": 860,
+    "cx": 452,
+    "cy": 142,
+    "neighbors": [
+      20860,
+      20870,
+      20872,
+      20874
+    ]
+  },
+  "20874": {
+    "id": 20874,
+    "slug": "onojutta",
+    "area": "pennsylvania_area",
+    "province": "shamokin_province",
+    "impassable": false,
+    "pixels": 1109,
+    "cx": 415,
+    "cy": 150,
+    "neighbors": [
+      20860,
+      20872,
+      20873,
+      20875,
+      20877,
+      20894,
+      20895
+    ]
+  },
+  "20875": {
+    "id": 20875,
+    "slug": "tuckahoe",
+    "area": "pennsylvania_area",
+    "province": "shamokin_province",
+    "impassable": false,
+    "pixels": 805,
+    "cx": 435,
+    "cy": 118,
+    "neighbors": [
+      20872,
+      20874,
+      20886,
+      20887,
+      20888,
+      20890,
+      20895
+    ]
+  },
+  "20876": {
+    "id": 20876,
+    "slug": "wallenpaupack",
+    "area": "pennsylvania_area",
+    "province": "shamokin_province",
+    "impassable": false,
+    "pixels": 438,
+    "cx": 536,
+    "cy": 99,
+    "neighbors": [
+      20864,
+      20871,
+      20878,
+      20882
+    ]
+  },
+  "20877": {
+    "id": 20877,
+    "slug": "massawomeck",
+    "area": "pennsylvania_area",
+    "province": "shamokin_province",
+    "impassable": false,
+    "pixels": 711,
+    "cx": 396,
+    "cy": 175,
+    "neighbors": [
+      20860,
+      20874,
+      20894,
+      20913,
+      20965,
+      20966
+    ]
+  },
+  "20878": {
+    "id": 20878,
+    "slug": "scahentowanen",
+    "area": "pennsylvania_area",
+    "province": "wyoming_province",
+    "impassable": false,
+    "pixels": 548,
+    "cx": 516,
+    "cy": 90,
+    "neighbors": [
+      20871,
+      20876,
+      20879,
+      20880,
+      20881,
+      20882,
+      20887
+    ]
+  },
+  "20879": {
+    "id": 20879,
+    "slug": "lackawanna",
+    "area": "pennsylvania_area",
+    "province": "wyoming_province",
+    "impassable": false,
+    "pixels": 480,
+    "cx": 528,
+    "cy": 74,
+    "neighbors": [
+      20878,
+      20881,
+      20882
+    ]
+  },
+  "20880": {
+    "id": 20880,
+    "slug": "atrakwaye",
+    "area": "pennsylvania_area",
+    "province": "wyoming_province",
+    "impassable": false,
+    "pixels": 610,
+    "cx": 491,
+    "cy": 108,
+    "neighbors": [
+      20870,
+      20871,
+      20872,
+      20878,
+      20886,
+      20887
+    ]
+  },
+  "20881": {
+    "id": 20881,
+    "slug": "wappasening",
+    "area": "pennsylvania_area",
+    "province": "wyoming_province",
+    "impassable": false,
+    "pixels": 910,
+    "cx": 509,
+    "cy": 57,
+    "neighbors": [
+      20828,
+      20831,
+      20878,
+      20879,
+      20882,
+      20887,
+      20889
+    ]
+  },
+  "20882": {
+    "id": 20882,
+    "slug": "lackawaxen",
+    "area": "pennsylvania_area",
+    "province": "wyoming_province",
+    "impassable": false,
+    "pixels": 774,
+    "cx": 544,
+    "cy": 69,
+    "neighbors": [
+      20796,
+      20801,
+      20824,
+      20828,
+      20864,
+      20876,
+      20878,
+      20879,
+      20881
+    ]
+  },
+  "20883": {
+    "id": 20883,
+    "slug": "minguannan",
+    "area": "pennsylvania_area",
+    "province": "delaware_province",
+    "impassable": false,
+    "pixels": 415,
+    "cx": 527,
+    "cy": 204,
+    "neighbors": [
+      20856,
+      20857,
+      20884,
+      20904,
+      20906,
+      21393
+    ]
+  },
+  "20884": {
+    "id": 20884,
+    "slug": "tappahanna",
+    "area": "pennsylvania_area",
+    "province": "delaware_province",
+    "impassable": false,
+    "pixels": 421,
+    "cx": 532,
+    "cy": 234,
+    "neighbors": [
+      20883,
+      20885,
+      20903,
+      20904,
+      21393
+    ]
+  },
+  "20885": {
+    "id": 20885,
+    "slug": "assawoman",
+    "area": "pennsylvania_area",
+    "province": "delaware_province",
+    "impassable": false,
+    "pixels": 673,
+    "cx": 538,
+    "cy": 257,
+    "neighbors": [
+      20884,
+      20902,
+      20903,
+      21392,
+      21393
+    ]
+  },
+  "20886": {
+    "id": 20886,
+    "slug": "loyalsock",
+    "area": "westsylvania_area",
+    "province": "lycoming_province",
+    "impassable": false,
+    "pixels": 423,
+    "cx": 472,
+    "cy": 107,
+    "neighbors": [
+      20872,
+      20875,
+      20880,
+      20887
+    ]
+  },
+  "20887": {
+    "id": 20887,
+    "slug": "lycoming",
+    "area": "westsylvania_area",
+    "province": "lycoming_province",
+    "impassable": false,
+    "pixels": 1299,
+    "cx": 480,
+    "cy": 82,
+    "neighbors": [
+      20875,
+      20878,
+      20880,
+      20881,
+      20886,
+      20889,
+      20890
+    ]
+  },
+  "20888": {
+    "id": 20888,
+    "slug": "tangasootack",
+    "area": "westsylvania_area",
+    "province": "lycoming_province",
+    "impassable": false,
+    "pixels": 612,
+    "cx": 427,
+    "cy": 108,
+    "neighbors": [
+      20875,
+      20890,
+      20895
+    ]
+  },
+  "20889": {
+    "id": 20889,
+    "slug": "andastoerrhonon",
+    "area": "westsylvania_area",
+    "province": "lycoming_province",
+    "impassable": false,
+    "pixels": 1322,
+    "cx": 462,
+    "cy": 54,
+    "neighbors": [
+      20831,
+      20838,
+      20881,
+      20887,
+      20890,
+      20899
+    ]
+  },
+  "20890": {
+    "id": 20890,
+    "slug": "susquehannock",
+    "area": "westsylvania_area",
+    "province": "lycoming_province",
+    "impassable": false,
+    "pixels": 2188,
+    "cx": 427,
+    "cy": 79,
+    "neighbors": [
+      20875,
+      20887,
+      20888,
+      20889,
+      20895,
+      20899,
+      20901
+    ]
+  },
+  "20891": {
+    "id": 20891,
+    "slug": "allegheny",
+    "area": "westsylvania_area",
+    "province": "allegheny_province",
+    "impassable": false,
+    "pixels": 1007,
+    "cx": 330,
+    "cy": 149,
+    "neighbors": [
+      20892,
+      20893,
+      20897,
+      20979,
+      21205
+    ]
+  },
+  "20892": {
+    "id": 20892,
+    "slug": "loyalhanna",
+    "area": "westsylvania_area",
+    "province": "allegheny_province",
+    "impassable": false,
+    "pixels": 1162,
+    "cx": 361,
+    "cy": 145,
+    "neighbors": [
+      20891,
+      20893,
+      20894,
+      20895,
+      20897,
+      20900,
+      20901
+    ]
+  },
+  "20893": {
+    "id": 20893,
+    "slug": "youghiogheny",
+    "area": "westsylvania_area",
+    "province": "allegheny_province",
+    "impassable": false,
+    "pixels": 1217,
+    "cx": 331,
+    "cy": 177,
+    "neighbors": [
+      20891,
+      20892,
+      20894,
+      20966,
+      20979,
+      20980
+    ]
+  },
+  "20894": {
+    "id": 20894,
+    "slug": "quemahoning",
+    "area": "westsylvania_area",
+    "province": "allegheny_province",
+    "impassable": false,
+    "pixels": 940,
+    "cx": 375,
+    "cy": 168,
+    "neighbors": [
+      20874,
+      20877,
+      20892,
+      20893,
+      20895,
+      20966
+    ]
+  },
+  "20895": {
+    "id": 20895,
+    "slug": "conemaugh",
+    "area": "westsylvania_area",
+    "province": "allegheny_province",
+    "impassable": false,
+    "pixels": 1100,
+    "cx": 397,
+    "cy": 122,
+    "neighbors": [
+      20874,
+      20875,
+      20888,
+      20890,
+      20892,
+      20894,
+      20901
+    ]
+  },
+  "20896": {
+    "id": 20896,
+    "slug": "erie",
+    "area": "westsylvania_area",
+    "province": "erie_province",
+    "impassable": false,
+    "pixels": 1167,
+    "cx": 327,
+    "cy": 55,
+    "neighbors": [
+      20164,
+      20165,
+      20841,
+      20898,
+      20899,
+      21204
+    ]
+  },
+  "20897": {
+    "id": 20897,
+    "slug": "saucunk",
+    "area": "westsylvania_area",
+    "province": "erie_province",
+    "impassable": false,
+    "pixels": 1398,
+    "cx": 325,
+    "cy": 119,
+    "neighbors": [
+      20891,
+      20892,
+      20898,
+      20900,
+      21205
+    ]
+  },
+  "20898": {
+    "id": 20898,
+    "slug": "shenango",
+    "area": "westsylvania_area",
+    "province": "erie_province",
+    "impassable": false,
+    "pixels": 1237,
+    "cx": 332,
+    "cy": 81,
+    "neighbors": [
+      20896,
+      20897,
+      20899,
+      20900,
+      21204,
+      21205
+    ]
+  },
+  "20899": {
+    "id": 20899,
+    "slug": "tionesta",
+    "area": "westsylvania_area",
+    "province": "erie_province",
+    "impassable": false,
+    "pixels": 2103,
+    "cx": 386,
+    "cy": 59,
+    "neighbors": [
+      20838,
+      20841,
+      20843,
+      20889,
+      20890,
+      20896,
+      20898,
+      20900,
+      20901
+    ]
+  },
+  "20900": {
+    "id": 20900,
+    "slug": "kittaning",
+    "area": "westsylvania_area",
+    "province": "erie_province",
+    "impassable": false,
+    "pixels": 983,
+    "cx": 352,
+    "cy": 103,
+    "neighbors": [
+      20892,
+      20897,
+      20898,
+      20899,
+      20901
+    ]
+  },
+  "20901": {
+    "id": 20901,
+    "slug": "punxsutawney",
+    "area": "westsylvania_area",
+    "province": "erie_province",
+    "impassable": false,
+    "pixels": 1349,
+    "cx": 379,
+    "cy": 100,
+    "neighbors": [
+      20890,
+      20892,
+      20895,
+      20899,
+      20900
+    ]
+  },
+  "20902": {
+    "id": 20902,
+    "slug": "wicomico",
+    "area": "maryland_area",
+    "province": "nanticoke_province",
+    "impassable": false,
+    "pixels": 764,
+    "cx": 533,
+    "cy": 283,
+    "neighbors": [
+      20885,
+      20903,
+      20923,
+      21390,
+      21391,
+      21392
+    ]
+  },
+  "20903": {
+    "id": 20903,
+    "slug": "chicamacomico",
+    "area": "maryland_area",
+    "province": "nanticoke_province",
+    "impassable": false,
+    "pixels": 729,
+    "cx": 513,
+    "cy": 261,
+    "neighbors": [
+      20884,
+      20885,
+      20902,
+      20904,
+      21391
+    ]
+  },
+  "20904": {
+    "id": 20904,
+    "slug": "matapeake",
+    "area": "maryland_area",
+    "province": "nanticoke_province",
+    "impassable": false,
+    "pixels": 704,
+    "cx": 512,
+    "cy": 227,
+    "neighbors": [
+      20883,
+      20884,
+      20903,
+      20906,
+      21391
+    ]
+  },
+  "20905": {
+    "id": 20905,
+    "slug": "patapsco",
+    "area": "maryland_area",
+    "province": "patapsco_province",
+    "impassable": false,
+    "pixels": 592,
+    "cx": 481,
+    "cy": 205,
+    "neighbors": [
+      20868,
+      20906,
+      20907,
+      20910,
+      20912,
+      21391
+    ]
+  },
+  "20906": {
+    "id": 20906,
+    "slug": "wicontiss",
+    "area": "maryland_area",
+    "province": "patapsco_province",
+    "impassable": false,
+    "pixels": 563,
+    "cx": 503,
+    "cy": 197,
+    "neighbors": [
+      20857,
+      20867,
+      20868,
+      20883,
+      20904,
+      20905,
+      21391
+    ]
+  },
+  "20907": {
+    "id": 20907,
+    "slug": "nentego",
+    "area": "maryland_area",
+    "province": "patapsco_province",
+    "impassable": false,
+    "pixels": 522,
+    "cx": 480,
+    "cy": 230,
+    "neighbors": [
+      20905,
+      20908,
+      20909,
+      20910,
+      20911,
+      21391
+    ]
+  },
+  "20908": {
+    "id": 20908,
+    "slug": "patuxent",
+    "area": "maryland_area",
+    "province": "patapsco_province",
+    "impassable": false,
+    "pixels": 502,
+    "cx": 484,
+    "cy": 271,
+    "neighbors": [
+      20907,
+      20911,
+      21391
+    ]
+  },
+  "20909": {
+    "id": 20909,
+    "slug": "anacostia",
+    "area": "maryland_area",
+    "province": "potomac_province",
+    "impassable": false,
+    "pixels": 357,
+    "cx": 467,
+    "cy": 236,
+    "neighbors": [
+      20907,
+      20910,
+      20911,
+      20932
+    ]
+  },
+  "20910": {
+    "id": 20910,
+    "slug": "monocacy",
+    "area": "maryland_area",
+    "province": "potomac_province",
+    "impassable": false,
+    "pixels": 499,
+    "cx": 452,
+    "cy": 218,
+    "neighbors": [
+      20862,
+      20905,
+      20907,
+      20909,
+      20912,
+      20913,
+      20915,
+      20932
+    ]
+  },
+  "20911": {
+    "id": 20911,
+    "slug": "potapoco",
+    "area": "maryland_area",
+    "province": "potomac_province",
+    "impassable": false,
+    "pixels": 476,
+    "cx": 468,
+    "cy": 261,
+    "neighbors": [
+      20907,
+      20908,
+      20909,
+      20918,
+      20932,
+      21391
+    ]
+  },
+  "20912": {
+    "id": 20912,
+    "slug": "catoctin",
+    "area": "maryland_area",
+    "province": "potomac_province",
+    "impassable": false,
+    "pixels": 477,
+    "cx": 458,
+    "cy": 200,
+    "neighbors": [
+      20861,
+      20862,
+      20868,
+      20905,
+      20910
+    ]
+  },
+  "20913": {
+    "id": 20913,
+    "slug": "antietam",
+    "area": "maryland_area",
+    "province": "wapocomo_province",
+    "impassable": false,
+    "pixels": 865,
+    "cx": 424,
+    "cy": 188,
+    "neighbors": [
+      20860,
+      20862,
+      20877,
+      20910,
+      20915,
+      20916,
+      20965
+    ]
+  },
+  "20914": {
+    "id": 20914,
+    "slug": "cacapon",
+    "area": "maryland_area",
+    "province": "wapocomo_province",
+    "impassable": false,
+    "pixels": 252,
+    "cx": 385,
+    "cy": 230,
+    "neighbors": [
+      20916,
+      20953,
+      20957,
+      20965,
+      20969
+    ]
+  },
+  "20915": {
+    "id": 20915,
+    "slug": "opequon",
+    "area": "maryland_area",
+    "province": "wapocomo_province",
+    "impassable": false,
+    "pixels": 480,
+    "cx": 420,
+    "cy": 207,
+    "neighbors": [
+      20910,
+      20913,
+      20916,
+      20932,
+      20952
+    ]
+  },
+  "20916": {
+    "id": 20916,
+    "slug": "wapocomo",
+    "area": "maryland_area",
+    "province": "wapocomo_province",
+    "impassable": false,
+    "pixels": 457,
+    "cx": 398,
+    "cy": 213,
+    "neighbors": [
+      20913,
+      20914,
+      20915,
+      20952,
+      20957,
+      20965
+    ]
+  },
+  "20917": {
+    "id": 20917,
+    "slug": "werowocomoco",
+    "area": "virginia_area",
+    "province": "tsenacommacah_province",
+    "impassable": false,
+    "pixels": 423,
+    "cx": 487,
+    "cy": 327,
+    "neighbors": [
+      20921,
+      20922,
+      21390
+    ]
+  },
+  "20918": {
+    "id": 20918,
+    "slug": "patawomeck",
+    "area": "virginia_area",
+    "province": "tsenacommacah_province",
+    "impassable": false,
+    "pixels": 566,
+    "cx": 451,
+    "cy": 269,
+    "neighbors": [
+      20911,
+      20919,
+      20920,
+      20921,
+      20932,
+      20933,
+      20934,
+      21391
+    ]
+  },
+  "20919": {
+    "id": 20919,
+    "slug": "wicocomico",
+    "area": "virginia_area",
+    "province": "tsenacommacah_province",
+    "impassable": false,
+    "pixels": 568,
+    "cx": 484,
+    "cy": 301,
+    "neighbors": [
+      20918,
+      20921,
+      21390,
+      21391
+    ]
+  },
+  "20920": {
+    "id": 20920,
+    "slug": "nanzatico",
+    "area": "virginia_area",
+    "province": "tsenacommacah_province",
+    "impassable": false,
+    "pixels": 712,
+    "cx": 444,
+    "cy": 290,
+    "neighbors": [
+      20918,
+      20921,
+      20931,
+      20934,
+      20939
+    ]
+  },
+  "20921": {
+    "id": 20921,
+    "slug": "rappahannock",
+    "area": "virginia_area",
+    "province": "tsenacommacah_province",
+    "impassable": false,
+    "pixels": 586,
+    "cx": 465,
+    "cy": 308,
+    "neighbors": [
+      20917,
+      20918,
+      20919,
+      20920,
+      20922,
+      20931,
+      21390
+    ]
+  },
+  "20922": {
+    "id": 20922,
+    "slug": "kiskiack",
+    "area": "virginia_area",
+    "province": "chesapeake_province",
+    "impassable": false,
+    "pixels": 429,
+    "cx": 482,
+    "cy": 342,
+    "neighbors": [
+      20917,
+      20921,
+      20926,
+      20931,
+      21390
+    ]
+  },
+  "20923": {
+    "id": 20923,
+    "slug": "accomac",
+    "area": "virginia_area",
+    "province": "chesapeake_province",
+    "impassable": false,
+    "pixels": 409,
+    "cx": 524,
+    "cy": 317,
+    "neighbors": [
+      20902,
+      21389,
+      21390,
+      21392
+    ]
+  },
+  "20924": {
+    "id": 20924,
+    "slug": "nansemond",
+    "area": "virginia_area",
+    "province": "chesapeake_province",
+    "impassable": false,
+    "pixels": 646,
+    "cx": 483,
+    "cy": 371,
+    "neighbors": [
+      20925,
+      20926,
+      20929,
+      20988,
+      21390
+    ]
+  },
+  "20925": {
+    "id": 20925,
+    "slug": "chesapeake",
+    "area": "virginia_area",
+    "province": "chesapeake_province",
+    "impassable": false,
+    "pixels": 494,
+    "cx": 502,
+    "cy": 377,
+    "neighbors": [
+      20924,
+      20984,
+      20988,
+      21386,
+      21389,
+      21390
+    ]
+  },
+  "20926": {
+    "id": 20926,
+    "slug": "weyanock",
+    "area": "virginia_area",
+    "province": "chesapeake_province",
+    "impassable": false,
+    "pixels": 490,
+    "cx": 463,
+    "cy": 346,
+    "neighbors": [
+      20922,
+      20924,
+      20927,
+      20928,
+      20929,
+      20931,
+      21390
+    ]
+  },
+  "20927": {
+    "id": 20927,
+    "slug": "powhatan",
+    "area": "virginia_area",
+    "province": "powhatan_province",
+    "impassable": false,
+    "pixels": 529,
+    "cx": 442,
+    "cy": 331,
+    "neighbors": [
+      20926,
+      20928,
+      20931,
+      20936
+    ]
+  },
+  "20928": {
+    "id": 20928,
+    "slug": "appamatuck",
+    "area": "virginia_area",
+    "province": "powhatan_province",
+    "impassable": false,
+    "pixels": 569,
+    "cx": 435,
+    "cy": 351,
+    "neighbors": [
+      20926,
+      20927,
+      20929,
+      20930,
+      20936,
+      20937,
+      20945
+    ]
+  },
+  "20929": {
+    "id": 20929,
+    "slug": "cheroenhaka",
+    "area": "virginia_area",
+    "province": "powhatan_province",
+    "impassable": false,
+    "pixels": 754,
+    "cx": 458,
+    "cy": 369,
+    "neighbors": [
+      20924,
+      20926,
+      20928,
+      20930,
+      20988
+    ]
+  },
+  "20930": {
+    "id": 20930,
+    "slug": "waqua",
+    "area": "virginia_area",
+    "province": "powhatan_province",
+    "impassable": false,
+    "pixels": 693,
+    "cx": 431,
+    "cy": 375,
+    "neighbors": [
+      20928,
+      20929,
+      20945,
+      20988,
+      21004,
+      21005
+    ]
+  },
+  "20931": {
+    "id": 20931,
+    "slug": "pamunkey",
+    "area": "virginia_area",
+    "province": "powhatan_province",
+    "impassable": false,
+    "pixels": 514,
+    "cx": 449,
+    "cy": 316,
+    "neighbors": [
+      20920,
+      20921,
+      20922,
+      20926,
+      20927,
+      20936,
+      20939
+    ]
+  },
+  "20932": {
+    "id": 20932,
+    "slug": "doeg",
+    "area": "virginia_area",
+    "province": "doeg_province",
+    "impassable": false,
+    "pixels": 707,
+    "cx": 445,
+    "cy": 236,
+    "neighbors": [
+      20909,
+      20910,
+      20911,
+      20915,
+      20918,
+      20933,
+      20952
+    ]
+  },
+  "20933": {
+    "id": 20933,
+    "slug": "manassas",
+    "area": "virginia_area",
+    "province": "doeg_province",
+    "impassable": false,
+    "pixels": 663,
+    "cx": 430,
+    "cy": 249,
+    "neighbors": [
+      20918,
+      20932,
+      20934,
+      20952,
+      20956
+    ]
+  },
+  "20934": {
+    "id": 20934,
+    "slug": "tegninateo",
+    "area": "virginia_area",
+    "province": "doeg_province",
+    "impassable": false,
+    "pixels": 796,
+    "cx": 417,
+    "cy": 270,
+    "neighbors": [
+      20918,
+      20920,
+      20933,
+      20939,
+      20940,
+      20956
+    ]
+  },
+  "20935": {
+    "id": 20935,
+    "slug": "rassawek",
+    "area": "virginia_area",
+    "province": "monacan_province",
+    "impassable": false,
+    "pixels": 649,
+    "cx": 401,
+    "cy": 318,
+    "neighbors": [
+      20936,
+      20937,
+      20938,
+      20939,
+      20940
+    ]
+  },
+  "20936": {
+    "id": 20936,
+    "slug": "mowhemencho",
+    "area": "virginia_area",
+    "province": "monacan_province",
+    "impassable": false,
+    "pixels": 604,
+    "cx": 419,
+    "cy": 328,
+    "neighbors": [
+      20927,
+      20928,
+      20931,
+      20935,
+      20937,
+      20939
+    ]
+  },
+  "20937": {
+    "id": 20937,
+    "slug": "appomattox",
+    "area": "virginia_area",
+    "province": "monacan_province",
+    "impassable": false,
+    "pixels": 672,
+    "cx": 394,
+    "cy": 341,
+    "neighbors": [
+      20928,
+      20935,
+      20936,
+      20938,
+      20941,
+      20942,
+      20945
+    ]
+  },
+  "20938": {
+    "id": 20938,
+    "slug": "monahassanugh",
+    "area": "virginia_area",
+    "province": "monacan_province",
+    "impassable": false,
+    "pixels": 516,
+    "cx": 375,
+    "cy": 318,
+    "neighbors": [
+      20935,
+      20937,
+      20940,
+      20941,
+      20958
+    ]
+  },
+  "20939": {
+    "id": 20939,
+    "slug": "massinacak",
+    "area": "virginia_area",
+    "province": "monacan_province",
+    "impassable": false,
+    "pixels": 585,
+    "cx": 422,
+    "cy": 301,
+    "neighbors": [
+      20920,
+      20931,
+      20934,
+      20935,
+      20936,
+      20940
+    ]
+  },
+  "20940": {
+    "id": 20940,
+    "slug": "monasukapanough",
+    "area": "virginia_area",
+    "province": "monacan_province",
+    "impassable": false,
+    "pixels": 595,
+    "cx": 397,
+    "cy": 294,
+    "neighbors": [
+      20934,
+      20935,
+      20938,
+      20939,
+      20954,
+      20956,
+      20958
+    ]
+  },
+  "20941": {
+    "id": 20941,
+    "slug": "saponi",
+    "area": "virginia_area",
+    "province": "saponi_province",
+    "impassable": false,
+    "pixels": 765,
+    "cx": 352,
+    "cy": 343,
+    "neighbors": [
+      20937,
+      20938,
+      20942,
+      20943,
+      20944,
+      20946,
+      20951,
+      20958
+    ]
+  },
+  "20942": {
+    "id": 20942,
+    "slug": "nessoneick",
+    "area": "virginia_area",
+    "province": "saponi_province",
+    "impassable": false,
+    "pixels": 617,
+    "cx": 382,
+    "cy": 353,
+    "neighbors": [
+      20937,
+      20941,
+      20943,
+      20945
+    ]
+  },
+  "20943": {
+    "id": 20943,
+    "slug": "occaneechi",
+    "area": "virginia_area",
+    "province": "saponi_province",
+    "impassable": false,
+    "pixels": 851,
+    "cx": 371,
+    "cy": 369,
+    "neighbors": [
+      20941,
+      20942,
+      20944,
+      20945,
+      21006,
+      21007
+    ]
+  },
+  "20944": {
+    "id": 20944,
+    "slug": "pintahae",
+    "area": "virginia_area",
+    "province": "saponi_province",
+    "impassable": false,
+    "pixels": 1116,
+    "cx": 338,
+    "cy": 371,
+    "neighbors": [
+      20941,
+      20943,
+      20950,
+      20951,
+      21007,
+      21011,
+      21012
+    ]
+  },
+  "20945": {
+    "id": 20945,
+    "slug": "meherrin",
+    "area": "virginia_area",
+    "province": "saponi_province",
+    "impassable": false,
+    "pixels": 688,
+    "cx": 408,
+    "cy": 369,
+    "neighbors": [
+      20928,
+      20930,
+      20937,
+      20942,
+      20943,
+      21005,
+      21006
+    ]
+  },
+  "20946": {
+    "id": 20946,
+    "slug": "mahock",
+    "area": "virginia_area",
+    "province": "tutelo_province",
+    "impassable": false,
+    "pixels": 432,
+    "cx": 325,
+    "cy": 335,
+    "neighbors": [
+      20941,
+      20948,
+      20949,
+      20951,
+      20958
+    ]
+  },
+  "20947": {
+    "id": 20947,
+    "slug": "chiswell",
+    "area": "virginia_area",
+    "province": "tutelo_province",
+    "impassable": false,
+    "pixels": 426,
+    "cx": 280,
+    "cy": 363,
+    "neighbors": [
+      20948,
+      20950,
+      20961,
+      20962,
+      20963,
+      21027
+    ]
+  },
+  "20948": {
+    "id": 20948,
+    "slug": "tutelo",
+    "area": "virginia_area",
+    "province": "tutelo_province",
+    "impassable": false,
+    "pixels": 478,
+    "cx": 303,
+    "cy": 347,
+    "neighbors": [
+      20946,
+      20947,
+      20950,
+      20951,
+      20961,
+      20971
+    ]
+  },
+  "20949": {
+    "id": 20949,
+    "slug": "torope",
+    "area": "virginia_area",
+    "province": "tutelo_province",
+    "impassable": false,
+    "pixels": 662,
+    "cx": 333,
+    "cy": 313,
+    "neighbors": [
+      20946,
+      20951,
+      20954,
+      20958,
+      20967,
+      20976
+    ]
+  },
+  "20950": {
+    "id": 20950,
+    "slug": "mondongachate",
+    "area": "virginia_area",
+    "province": "tutelo_province",
+    "impassable": false,
+    "pixels": 884,
+    "cx": 300,
+    "cy": 370,
+    "neighbors": [
+      20944,
+      20947,
+      20948,
+      20951,
+      21011,
+      21013,
+      21024,
+      21027
+    ]
+  },
+  "20951": {
+    "id": 20951,
+    "slug": "cumberland_mountains_6",
+    "area": "virginia_area",
+    "province": "tutelo_province",
+    "impassable": true,
+    "pixels": 369,
+    "cx": 316,
+    "cy": 336,
+    "neighbors": [
+      20941,
+      20944,
+      20946,
+      20948,
+      20949,
+      20950,
+      20971,
+      20976
+    ]
+  },
+  "20952": {
+    "id": 20952,
+    "slug": "onandagoa",
+    "area": "virginia_area",
+    "province": "shenandoah_province",
+    "impassable": false,
+    "pixels": 772,
+    "cx": 408,
+    "cy": 230,
+    "neighbors": [
+      20915,
+      20916,
+      20932,
+      20933,
+      20953,
+      20955,
+      20956,
+      20957
+    ]
+  },
+  "20953": {
+    "id": 20953,
+    "slug": "massanutten",
+    "area": "virginia_area",
+    "province": "shenandoah_province",
+    "impassable": false,
+    "pixels": 595,
+    "cx": 380,
+    "cy": 267,
+    "neighbors": [
+      20914,
+      20952,
+      20954,
+      20955,
+      20956,
+      20957,
+      20969
+    ]
+  },
+  "20954": {
+    "id": 20954,
+    "slug": "schinhandowi",
+    "area": "virginia_area",
+    "province": "shenandoah_province",
+    "impassable": false,
+    "pixels": 1022,
+    "cx": 360,
+    "cy": 298,
+    "neighbors": [
+      20940,
+      20949,
+      20953,
+      20956,
+      20958,
+      20967,
+      20969
+    ]
+  },
+  "20955": {
+    "id": 20955,
+    "slug": "shenandoah",
+    "area": "virginia_area",
+    "province": "shenandoah_province",
+    "impassable": false,
+    "pixels": 362,
+    "cx": 399,
+    "cy": 255,
+    "neighbors": [
+      20952,
+      20953,
+      20956
+    ]
+  },
+  "20956": {
+    "id": 20956,
+    "slug": "shenandoah_mountains",
+    "area": "virginia_area",
+    "province": "shenandoah_province",
+    "impassable": false,
+    "pixels": 340,
+    "cx": 400,
+    "cy": 267,
+    "neighbors": [
+      20933,
+      20934,
+      20940,
+      20952,
+      20953,
+      20954,
+      20955
+    ]
+  },
+  "20957": {
+    "id": 20957,
+    "slug": "cumberland_mountains_8",
+    "area": "virginia_area",
+    "province": "shenandoah_province",
+    "impassable": true,
+    "pixels": 91,
+    "cx": 388,
+    "cy": 239,
+    "neighbors": [
+      20914,
+      20916,
+      20952,
+      20953
+    ]
+  },
+  "20958": {
+    "id": 20958,
+    "slug": "blue_ridge_mountains_2",
+    "area": "virginia_area",
+    "province": "shenandoah_province",
+    "impassable": true,
+    "pixels": 429,
+    "cx": 363,
+    "cy": 314,
+    "neighbors": [
+      20938,
+      20940,
+      20941,
+      20946,
+      20949,
+      20954
+    ]
+  },
+  "20959": {
+    "id": 20959,
+    "slug": "mosopeleacipi",
+    "area": "virginia_area",
+    "province": "mosopeleacipi_province",
+    "impassable": false,
+    "pixels": 345,
+    "cx": 224,
+    "cy": 369,
+    "neighbors": [
+      20960,
+      20962,
+      20963,
+      20978,
+      21151,
+      21153,
+      21155
+    ]
+  },
+  "20960": {
+    "id": 20960,
+    "slug": "tazewell",
+    "area": "virginia_area",
+    "province": "mosopeleacipi_province",
+    "impassable": false,
+    "pixels": 306,
+    "cx": 248,
+    "cy": 354,
+    "neighbors": [
+      20959,
+      20961,
+      20963,
+      20977,
+      20978
+    ]
+  },
+  "20961": {
+    "id": 20961,
+    "slug": "bland",
+    "area": "virginia_area",
+    "province": "mosopeleacipi_province",
+    "impassable": false,
+    "pixels": 429,
+    "cx": 280,
+    "cy": 346,
+    "neighbors": [
+      20947,
+      20948,
+      20960,
+      20963,
+      20971,
+      20977
+    ]
+  },
+  "20962": {
+    "id": 20962,
+    "slug": "kallamuckee",
+    "area": "virginia_area",
+    "province": "mosopeleacipi_province",
+    "impassable": false,
+    "pixels": 463,
+    "cx": 246,
+    "cy": 373,
+    "neighbors": [
+      20947,
+      20959,
+      20963,
+      21025,
+      21026,
+      21027,
+      21155
+    ]
+  },
+  "20963": {
+    "id": 20963,
+    "slug": "cumberland_mountains_5",
+    "area": "virginia_area",
+    "province": "mosopeleacipi_province",
+    "impassable": true,
+    "pixels": 278,
+    "cx": 254,
+    "cy": 361,
+    "neighbors": [
+      20947,
+      20959,
+      20960,
+      20961,
+      20962
+    ]
+  },
+  "20964": {
+    "id": 20964,
+    "slug": "wappacoma",
+    "area": "west_virginia_area",
+    "province": "wappacoma_province",
+    "impassable": false,
+    "pixels": 578,
+    "cx": 362,
+    "cy": 248,
+    "neighbors": [
+      20965,
+      20966,
+      20967,
+      20968,
+      20969
+    ]
+  },
+  "20965": {
+    "id": 20965,
+    "slug": "ashby",
+    "area": "west_virginia_area",
+    "province": "wappacoma_province",
+    "impassable": false,
+    "pixels": 642,
+    "cx": 383,
+    "cy": 207,
+    "neighbors": [
+      20877,
+      20913,
+      20914,
+      20916,
+      20964,
+      20966,
+      20969
+    ]
+  },
+  "20966": {
+    "id": 20966,
+    "slug": "conococheague",
+    "area": "west_virginia_area",
+    "province": "wappacoma_province",
+    "impassable": false,
+    "pixels": 836,
+    "cx": 364,
+    "cy": 204,
+    "neighbors": [
+      20877,
+      20893,
+      20894,
+      20964,
+      20965,
+      20968,
+      20980
+    ]
+  },
+  "20967": {
+    "id": 20967,
+    "slug": "patna_us",
+    "area": "west_virginia_area",
+    "province": "wappacoma_province",
+    "impassable": false,
+    "pixels": 521,
+    "cx": 346,
+    "cy": 281,
+    "neighbors": [
+      20949,
+      20954,
+      20964,
+      20968,
+      20969,
+      20976
+    ]
+  },
+  "20968": {
+    "id": 20968,
+    "slug": "calicuas",
+    "area": "west_virginia_area",
+    "province": "wappacoma_province",
+    "impassable": false,
+    "pixels": 1476,
+    "cx": 340,
+    "cy": 247,
+    "neighbors": [
+      20964,
+      20966,
+      20967,
+      20975,
+      20976,
+      20980,
+      20982
+    ]
+  },
+  "20969": {
+    "id": 20969,
+    "slug": "cumberland_mountains_7",
+    "area": "west_virginia_area",
+    "province": "wappacoma_province",
+    "impassable": true,
+    "pixels": 374,
+    "cx": 369,
+    "cy": 258,
+    "neighbors": [
+      20914,
+      20953,
+      20954,
+      20964,
+      20965,
+      20967
+    ]
+  },
+  "20970": {
+    "id": 20970,
+    "slug": "moneton",
+    "area": "west_virginia_area",
+    "province": "kanawha_province",
+    "impassable": false,
+    "pixels": 1135,
+    "cx": 259,
+    "cy": 279,
+    "neighbors": [
+      20971,
+      20972,
+      20973,
+      20974,
+      20975,
+      20977
+    ]
+  },
+  "20971": {
+    "id": 20971,
+    "slug": "mohetan",
+    "area": "west_virginia_area",
+    "province": "kanawha_province",
+    "impassable": false,
+    "pixels": 1131,
+    "cx": 284,
+    "cy": 314,
+    "neighbors": [
+      20948,
+      20951,
+      20961,
+      20970,
+      20975,
+      20976,
+      20977
+    ]
+  },
+  "20972": {
+    "id": 20972,
+    "slug": "kanawha",
+    "area": "west_virginia_area",
+    "province": "kanawha_province",
+    "impassable": false,
+    "pixels": 1052,
+    "cx": 244,
+    "cy": 251,
+    "neighbors": [
+      20970,
+      20973,
+      20974,
+      20981,
+      21213
+    ]
+  },
+  "20973": {
+    "id": 20973,
+    "slug": "ouasioto",
+    "area": "west_virginia_area",
+    "province": "kanawha_province",
+    "impassable": false,
+    "pixels": 1043,
+    "cx": 229,
+    "cy": 290,
+    "neighbors": [
+      20970,
+      20972,
+      20977,
+      21186,
+      21187,
+      21213
+    ]
+  },
+  "20974": {
+    "id": 20974,
+    "slug": "pocatalico",
+    "area": "west_virginia_area",
+    "province": "kanawha_province",
+    "impassable": false,
+    "pixels": 992,
+    "cx": 278,
+    "cy": 255,
+    "neighbors": [
+      20970,
+      20972,
+      20975,
+      20981,
+      20982
+    ]
+  },
+  "20975": {
+    "id": 20975,
+    "slug": "chinquetana",
+    "area": "west_virginia_area",
+    "province": "kanawha_province",
+    "impassable": false,
+    "pixels": 1337,
+    "cx": 304,
+    "cy": 277,
+    "neighbors": [
+      20968,
+      20970,
+      20971,
+      20974,
+      20976,
+      20982
+    ]
+  },
+  "20976": {
+    "id": 20976,
+    "slug": "weotowe",
+    "area": "west_virginia_area",
+    "province": "kanawha_province",
+    "impassable": false,
+    "pixels": 980,
+    "cx": 314,
+    "cy": 300,
+    "neighbors": [
+      20949,
+      20951,
+      20967,
+      20968,
+      20971,
+      20975
+    ]
+  },
+  "20977": {
+    "id": 20977,
+    "slug": "tsalagi",
+    "area": "west_virginia_area",
+    "province": "kanawha_province",
+    "impassable": false,
+    "pixels": 1645,
+    "cx": 255,
+    "cy": 322,
+    "neighbors": [
+      20960,
+      20961,
+      20970,
+      20971,
+      20973,
+      20978,
+      21187,
+      21189
+    ]
+  },
+  "20978": {
+    "id": 20978,
+    "slug": "anigiduwagi",
+    "area": "west_virginia_area",
+    "province": "kanawha_province",
+    "impassable": false,
+    "pixels": 459,
+    "cx": 237,
+    "cy": 344,
+    "neighbors": [
+      20959,
+      20960,
+      20977,
+      21151,
+      21189
+    ]
+  },
+  "20979": {
+    "id": 20979,
+    "slug": "wihlink",
+    "area": "west_virginia_area",
+    "province": "monongahela_province",
+    "impassable": false,
+    "pixels": 956,
+    "cx": 302,
+    "cy": 179,
+    "neighbors": [
+      20891,
+      20893,
+      20980,
+      20981,
+      20982,
+      21205,
+      21207,
+      21208
+    ]
+  },
+  "20980": {
+    "id": 20980,
+    "slug": "monongahela",
+    "area": "west_virginia_area",
+    "province": "monongahela_province",
+    "impassable": false,
+    "pixels": 1362,
+    "cx": 331,
+    "cy": 208,
+    "neighbors": [
+      20893,
+      20966,
+      20968,
+      20979,
+      20982
+    ]
+  },
+  "20981": {
+    "id": 20981,
+    "slug": "onimgohow",
+    "area": "west_virginia_area",
+    "province": "monongahela_province",
+    "impassable": false,
+    "pixels": 1195,
+    "cx": 280,
+    "cy": 220,
+    "neighbors": [
+      20972,
+      20974,
+      20979,
+      20982,
+      21207,
+      21213
+    ]
+  },
+  "20982": {
+    "id": 20982,
+    "slug": "calicua",
+    "area": "west_virginia_area",
+    "province": "monongahela_province",
+    "impassable": false,
+    "pixels": 1353,
+    "cx": 306,
+    "cy": 236,
+    "neighbors": [
+      20968,
+      20974,
+      20975,
+      20979,
+      20980,
+      20981
+    ]
+  },
+  "20983": {
+    "id": 20983,
+    "slug": "roanoke",
+    "area": "north_carolina_area",
+    "province": "roanoke_province",
+    "impassable": false,
+    "pixels": 512,
+    "cx": 514,
+    "cy": 433,
+    "neighbors": [
+      20985,
+      20987,
+      20989,
+      21383,
+      21384,
+      21386
+    ]
+  },
+  "20984": {
+    "id": 20984,
+    "slug": "croatan",
+    "area": "north_carolina_area",
+    "province": "roanoke_province",
+    "impassable": false,
+    "pixels": 516,
+    "cx": 506,
+    "cy": 398,
+    "neighbors": [
+      20925,
+      20986,
+      20988,
+      21384,
+      21386,
+      21389
+    ]
+  },
+  "20985": {
+    "id": 20985,
+    "slug": "hatteras",
+    "area": "north_carolina_area",
+    "province": "roanoke_province",
+    "impassable": false,
+    "pixels": 656,
+    "cx": 496,
+    "cy": 448,
+    "neighbors": [
+      20983,
+      20987,
+      20989,
+      20990,
+      20991,
+      21383,
+      21384,
+      21385,
+      21386
+    ]
+  },
+  "20986": {
+    "id": 20986,
+    "slug": "chowanoke",
+    "area": "north_carolina_area",
+    "province": "roanoke_province",
+    "impassable": false,
+    "pixels": 831,
+    "cx": 476,
+    "cy": 412,
+    "neighbors": [
+      20984,
+      20987,
+      20988,
+      21003,
+      21386
+    ]
+  },
+  "20987": {
+    "id": 20987,
+    "slug": "pocosin",
+    "area": "north_carolina_area",
+    "province": "roanoke_province",
+    "impassable": false,
+    "pixels": 537,
+    "cx": 483,
+    "cy": 430,
+    "neighbors": [
+      20983,
+      20985,
+      20986,
+      20990,
+      20991,
+      21003,
+      21386
+    ]
+  },
+  "20988": {
+    "id": 20988,
+    "slug": "wiccacon",
+    "area": "north_carolina_area",
+    "province": "roanoke_province",
+    "impassable": false,
+    "pixels": 914,
+    "cx": 462,
+    "cy": 394,
+    "neighbors": [
+      20924,
+      20925,
+      20929,
+      20930,
+      20984,
+      20986,
+      21003,
+      21004
+    ]
+  },
+  "20989": {
+    "id": 20989,
+    "slug": "mattamuskeet_lake",
+    "area": "north_carolina_area",
+    "province": "roanoke_province",
+    "impassable": false,
+    "pixels": 43,
+    "cx": 504,
+    "cy": 449,
+    "neighbors": [
+      20983,
+      20985
+    ]
+  },
+  "20990": {
+    "id": 20990,
+    "slug": "phelps_lake",
+    "area": "north_carolina_area",
+    "province": "roanoke_province",
+    "impassable": false,
+    "pixels": 15,
+    "cx": 491,
+    "cy": 433,
+    "neighbors": [
+      20985,
+      20987
+    ]
+  },
+  "20991": {
+    "id": 20991,
+    "slug": "pamlico",
+    "area": "north_carolina_area",
+    "province": "pamlico_province",
+    "impassable": false,
+    "pixels": 685,
+    "cx": 472,
+    "cy": 459,
+    "neighbors": [
+      20985,
+      20987,
+      20994,
+      21002,
+      21003,
+      21383
+    ]
+  },
+  "20992": {
+    "id": 20992,
+    "slug": "coree",
+    "area": "north_carolina_area",
+    "province": "pamlico_province",
+    "impassable": false,
+    "pixels": 25,
+    "cx": 500,
+    "cy": 477,
+    "neighbors": [
+      21383,
+      21385
+    ]
+  },
+  "20993": {
+    "id": 20993,
+    "slug": "corani",
+    "area": "north_carolina_area",
+    "province": "pamlico_province",
+    "impassable": false,
+    "pixels": 83,
+    "cx": 444,
+    "cy": 477,
+    "neighbors": [
+      20994,
+      20998,
+      21002
+    ]
+  },
+  "20994": {
+    "id": 20994,
+    "slug": "neuse",
+    "area": "north_carolina_area",
+    "province": "pamlico_province",
+    "impassable": false,
+    "pixels": 489,
+    "cx": 457,
+    "cy": 468,
+    "neighbors": [
+      20991,
+      20993,
+      21002,
+      21383
+    ]
+  },
+  "20996": {
+    "id": 20996,
+    "slug": "dawhee",
+    "area": "north_carolina_area",
+    "province": "chicora_province",
+    "impassable": false,
+    "pixels": 327,
+    "cx": 382,
+    "cy": 472,
+    "neighbors": [
+      20997,
+      20998,
+      20999
+    ]
+  },
+  "20997": {
+    "id": 20997,
+    "slug": "woccon",
+    "area": "north_carolina_area",
+    "province": "chicora_province",
+    "impassable": false,
+    "pixels": 162,
+    "cx": 364,
+    "cy": 475,
+    "neighbors": [
+      20996,
+      20999,
+      21010
+    ]
+  },
+  "20998": {
+    "id": 20998,
+    "slug": "cohari",
+    "area": "north_carolina_area",
+    "province": "chicora_province",
+    "impassable": false,
+    "pixels": 528,
+    "cx": 410,
+    "cy": 473,
+    "neighbors": [
+      20993,
+      20996,
+      20999,
+      21001,
+      21002
+    ]
+  },
+  "20999": {
+    "id": 20999,
+    "slug": "sapponah",
+    "area": "north_carolina_area",
+    "province": "chicora_province",
+    "impassable": false,
+    "pixels": 1053,
+    "cx": 367,
+    "cy": 458,
+    "neighbors": [
+      20996,
+      20997,
+      20998,
+      21001,
+      21008,
+      21009,
+      21010
+    ]
+  },
+  "21001": {
+    "id": 21001,
+    "slug": "gowtano",
+    "area": "north_carolina_area",
+    "province": "gowtano_province",
+    "impassable": false,
+    "pixels": 1119,
+    "cx": 399,
+    "cy": 440,
+    "neighbors": [
+      20998,
+      20999,
+      21002,
+      21003,
+      21004,
+      21005,
+      21006,
+      21008
+    ]
+  },
+  "21002": {
+    "id": 21002,
+    "slug": "nooherooka",
+    "area": "north_carolina_area",
+    "province": "gowtano_province",
+    "impassable": false,
+    "pixels": 1250,
+    "cx": 435,
+    "cy": 454,
+    "neighbors": [
+      20991,
+      20993,
+      20994,
+      20998,
+      21001,
+      21003
+    ]
+  },
+  "21003": {
+    "id": 21003,
+    "slug": "kehaukee",
+    "area": "north_carolina_area",
+    "province": "gowtano_province",
+    "impassable": false,
+    "pixels": 1064,
+    "cx": 440,
+    "cy": 424,
+    "neighbors": [
+      20986,
+      20987,
+      20988,
+      20991,
+      21001,
+      21002,
+      21004
+    ]
+  },
+  "21004": {
+    "id": 21004,
+    "slug": "cherohenaka_nc",
+    "area": "north_carolina_area",
+    "province": "gowtano_province",
+    "impassable": false,
+    "pixels": 1000,
+    "cx": 423,
+    "cy": 409,
+    "neighbors": [
+      20930,
+      20988,
+      21001,
+      21003,
+      21005
+    ]
+  },
+  "21005": {
+    "id": 21005,
+    "slug": "pamticough",
+    "area": "north_carolina_area",
+    "province": "gowtano_province",
+    "impassable": false,
+    "pixels": 756,
+    "cx": 402,
+    "cy": 400,
+    "neighbors": [
+      20930,
+      20945,
+      21001,
+      21004,
+      21006
+    ]
+  },
+  "21006": {
+    "id": 21006,
+    "slug": "adshusheer",
+    "area": "north_carolina_area",
+    "province": "waxhaw_province",
+    "impassable": false,
+    "pixels": 930,
+    "cx": 382,
+    "cy": 400,
+    "neighbors": [
+      20943,
+      20945,
+      21001,
+      21005,
+      21007,
+      21008
+    ]
+  },
+  "21007": {
+    "id": 21007,
+    "slug": "eno",
+    "area": "north_carolina_area",
+    "province": "waxhaw_province",
+    "impassable": false,
+    "pixels": 675,
+    "cx": 364,
+    "cy": 404,
+    "neighbors": [
+      20943,
+      20944,
+      21006,
+      21008,
+      21012
+    ]
+  },
+  "21008": {
+    "id": 21008,
+    "slug": "sissipahaw",
+    "area": "north_carolina_area",
+    "province": "waxhaw_province",
+    "impassable": false,
+    "pixels": 878,
+    "cx": 362,
+    "cy": 433,
+    "neighbors": [
+      20999,
+      21001,
+      21006,
+      21007,
+      21009,
+      21012
+    ]
+  },
+  "21009": {
+    "id": 21009,
+    "slug": "uwharrie",
+    "area": "north_carolina_area",
+    "province": "waxhaw_province",
+    "impassable": false,
+    "pixels": 1010,
+    "cx": 334,
+    "cy": 449,
+    "neighbors": [
+      20999,
+      21008,
+      21010,
+      21012,
+      21014,
+      21016
+    ]
+  },
+  "21010": {
+    "id": 21010,
+    "slug": "waxhaw",
+    "area": "north_carolina_area",
+    "province": "waxhaw_province",
+    "impassable": false,
+    "pixels": 565,
+    "cx": 324,
+    "cy": 474,
+    "neighbors": [
+      20997,
+      20999,
+      21009,
+      21016
+    ]
+  },
+  "21011": {
+    "id": 21011,
+    "slug": "saura",
+    "area": "north_carolina_area",
+    "province": "yadkin_province",
+    "impassable": false,
+    "pixels": 1109,
+    "cx": 314,
+    "cy": 405,
+    "neighbors": [
+      20944,
+      20950,
+      21012,
+      21013,
+      21014,
+      21017
+    ]
+  },
+  "21012": {
+    "id": 21012,
+    "slug": "alamance",
+    "area": "north_carolina_area",
+    "province": "yadkin_province",
+    "impassable": false,
+    "pixels": 882,
+    "cx": 339,
+    "cy": 407,
+    "neighbors": [
+      20944,
+      21007,
+      21008,
+      21009,
+      21011,
+      21014
+    ]
+  },
+  "21013": {
+    "id": 21013,
+    "slug": "yadkin",
+    "area": "north_carolina_area",
+    "province": "yadkin_province",
+    "impassable": false,
+    "pixels": 954,
+    "cx": 292,
+    "cy": 400,
+    "neighbors": [
+      20950,
+      21011,
+      21015,
+      21017,
+      21024
+    ]
+  },
+  "21014": {
+    "id": 21014,
+    "slug": "keyauwee",
+    "area": "north_carolina_area",
+    "province": "yadkin_province",
+    "impassable": false,
+    "pixels": 1006,
+    "cx": 311,
+    "cy": 439,
+    "neighbors": [
+      21009,
+      21011,
+      21012,
+      21016,
+      21017
+    ]
+  },
+  "21015": {
+    "id": 21015,
+    "slug": "joara",
+    "area": "north_carolina_area",
+    "province": "joara_province",
+    "impassable": false,
+    "pixels": 1045,
+    "cx": 255,
+    "cy": 427,
+    "neighbors": [
+      21013,
+      21017,
+      21018,
+      21020,
+      21024,
+      21030
+    ]
+  },
+  "21016": {
+    "id": 21016,
+    "slug": "iswa",
+    "area": "north_carolina_area",
+    "province": "joara_province",
+    "impassable": false,
+    "pixels": 924,
+    "cx": 290,
+    "cy": 462,
+    "neighbors": [
+      21009,
+      21010,
+      21014,
+      21017,
+      21018,
+      21049
+    ]
+  },
+  "21017": {
+    "id": 21017,
+    "slug": "guaquili",
+    "area": "north_carolina_area",
+    "province": "joara_province",
+    "impassable": false,
+    "pixels": 825,
+    "cx": 279,
+    "cy": 434,
+    "neighbors": [
+      21011,
+      21013,
+      21014,
+      21015,
+      21016,
+      21018
+    ]
+  },
+  "21018": {
+    "id": 21018,
+    "slug": "eswawpuddenah",
+    "area": "north_carolina_area",
+    "province": "joara_province",
+    "impassable": false,
+    "pixels": 871,
+    "cx": 251,
+    "cy": 457,
+    "neighbors": [
+      21015,
+      21016,
+      21017,
+      21023,
+      21030,
+      21031,
+      21049,
+      21051
+    ]
+  },
+  "21019": {
+    "id": 21019,
+    "slug": "kituwa",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": false,
+    "pixels": 245,
+    "cx": 196,
+    "cy": 442,
+    "neighbors": [
+      21021,
+      21022,
+      21028,
+      21029,
+      21156,
+      21157
+    ]
+  },
+  "21020": {
+    "id": 21020,
+    "slug": "nikwasi",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": false,
+    "pixels": 407,
+    "cx": 241,
+    "cy": 414,
+    "neighbors": [
+      21015,
+      21022,
+      21024,
+      21025,
+      21026,
+      21027,
+      21030,
+      21155,
+      21160
+    ]
+  },
+  "21021": {
+    "id": 21021,
+    "slug": "guaxule",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": false,
+    "pixels": 465,
+    "cx": 176,
+    "cy": 459,
+    "neighbors": [
+      21019,
+      21028,
+      21029,
+      21032,
+      21080
+    ]
+  },
+  "21022": {
+    "id": 21022,
+    "slug": "tahkeeosteh",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": false,
+    "pixels": 543,
+    "cx": 212,
+    "cy": 434,
+    "neighbors": [
+      21019,
+      21020,
+      21023,
+      21028,
+      21030,
+      21156,
+      21160
+    ]
+  },
+  "21023": {
+    "id": 21023,
+    "slug": "italwa",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": false,
+    "pixels": 444,
+    "cx": 211,
+    "cy": 462,
+    "neighbors": [
+      21018,
+      21022,
+      21028,
+      21030,
+      21031,
+      21054
+    ]
+  },
+  "21024": {
+    "id": 21024,
+    "slug": "wattogee",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": false,
+    "pixels": 578,
+    "cx": 270,
+    "cy": 391,
+    "neighbors": [
+      20950,
+      21013,
+      21015,
+      21020,
+      21027
+    ]
+  },
+  "21025": {
+    "id": 21025,
+    "slug": "watauga",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": false,
+    "pixels": 155,
+    "cx": 246,
+    "cy": 391,
+    "neighbors": [
+      20962,
+      21020,
+      21026,
+      21027
+    ]
+  },
+  "21026": {
+    "id": 21026,
+    "slug": "shady_valley_wasteland",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": false,
+    "pixels": 145,
+    "cx": 240,
+    "cy": 389,
+    "neighbors": [
+      20962,
+      21020,
+      21025,
+      21155
+    ]
+  },
+  "21027": {
+    "id": 21027,
+    "slug": "cumberland_mountains_3",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": true,
+    "pixels": 299,
+    "cx": 255,
+    "cy": 391,
+    "neighbors": [
+      20947,
+      20950,
+      20962,
+      21020,
+      21024,
+      21025
+    ]
+  },
+  "21028": {
+    "id": 21028,
+    "slug": "tanasee_ridge",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": false,
+    "pixels": 402,
+    "cx": 193,
+    "cy": 464,
+    "neighbors": [
+      21019,
+      21021,
+      21022,
+      21023,
+      21031,
+      21053,
+      21080
+    ]
+  },
+  "21029": {
+    "id": 21029,
+    "slug": "kuwohi",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": false,
+    "pixels": 429,
+    "cx": 176,
+    "cy": 444,
+    "neighbors": [
+      21019,
+      21021,
+      21032,
+      21157,
+      21161
+    ]
+  },
+  "21030": {
+    "id": 21030,
+    "slug": "blue_ridge_mountains",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": false,
+    "pixels": 372,
+    "cx": 227,
+    "cy": 440,
+    "neighbors": [
+      21015,
+      21018,
+      21020,
+      21022,
+      21023
+    ]
+  },
+  "21031": {
+    "id": 21031,
+    "slug": "cumberland_mountains_2",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": true,
+    "pixels": 139,
+    "cx": 211,
+    "cy": 472,
+    "neighbors": [
+      21018,
+      21023,
+      21028,
+      21051,
+      21053,
+      21054
+    ]
+  },
+  "21032": {
+    "id": 21032,
+    "slug": "nantahala_forest",
+    "area": "north_carolina_area",
+    "province": "kituwa_province",
+    "impassable": false,
+    "pixels": 679,
+    "cx": 157,
+    "cy": 465,
+    "neighbors": [
+      21021,
+      21029,
+      21076,
+      21080,
+      21161,
+      21163,
+      21168
+    ]
+  },
+  "21049": {
+    "id": 21049,
+    "slug": "catawba",
+    "area": "south_carolina_area",
+    "province": "catawba_province",
+    "impassable": false,
+    "pixels": 196,
+    "cx": 276,
+    "cy": 475,
+    "neighbors": [
+      21016,
+      21018,
+      21051
+    ]
+  },
+  "21051": {
+    "id": 21051,
+    "slug": "pacolate",
+    "area": "south_carolina_area",
+    "province": "catawba_province",
+    "impassable": false,
+    "pixels": 521,
+    "cx": 242,
+    "cy": 472,
+    "neighbors": [
+      21018,
+      21031,
+      21049,
+      21054
+    ]
+  },
+  "21053": {
+    "id": 21053,
+    "slug": "keowee",
+    "area": "south_carolina_area",
+    "province": "keowee_province",
+    "impassable": false,
+    "pixels": 7,
+    "cx": 192,
+    "cy": 479,
+    "neighbors": [
+      21028,
+      21031
+    ]
+  },
+  "21054": {
+    "id": 21054,
+    "slug": "oolenoy",
+    "area": "south_carolina_area",
+    "province": "keowee_province",
+    "impassable": false,
+    "pixels": 139,
+    "cx": 216,
+    "cy": 475,
+    "neighbors": [
+      21023,
+      21031,
+      21051
+    ]
+  },
+  "21070": {
+    "id": 21070,
+    "slug": "coosa",
+    "area": "georgia_us_area",
+    "province": "coosa_province",
+    "impassable": false,
+    "pixels": 43,
+    "cx": 111,
+    "cy": 477,
+    "neighbors": [
+      21164,
+      21168
+    ]
+  },
+  "21075": {
+    "id": 21075,
+    "slug": "utsutigway",
+    "area": "georgia_us_area",
+    "province": "coosa_province",
+    "impassable": false,
+    "pixels": 184,
+    "cx": 86,
+    "cy": 476,
+    "neighbors": [
+      21164,
+      21165,
+      21167,
+      21184,
+      21320,
+      21324
+    ]
+  },
+  "21076": {
+    "id": 21076,
+    "slug": "quanasee",
+    "area": "georgia_us_area",
+    "province": "coosa_province",
+    "impassable": false,
+    "pixels": 221,
+    "cx": 147,
+    "cy": 474,
+    "neighbors": [
+      21032,
+      21168
+    ]
+  },
+  "21080": {
+    "id": 21080,
+    "slug": "estatoe",
+    "area": "georgia_us_area",
+    "province": "tugaloo_province",
+    "impassable": false,
+    "pixels": 6,
+    "cx": 182,
+    "cy": 479,
+    "neighbors": [
+      21021,
+      21028,
+      21032
+    ]
+  },
+  "21149": {
+    "id": 21149,
+    "slug": "pelisipi",
+    "area": "tennessee_area",
+    "province": "pelisipi_province",
+    "impassable": false,
+    "pixels": 575,
+    "cx": 161,
+    "cy": 392,
+    "neighbors": [
+      21150,
+      21152,
+      21154,
+      21158,
+      21159
+    ]
+  },
+  "21150": {
+    "id": 21150,
+    "slug": "shawnee",
+    "area": "tennessee_area",
+    "province": "pelisipi_province",
+    "impassable": false,
+    "pixels": 592,
+    "cx": 155,
+    "cy": 380,
+    "neighbors": [
+      21149,
+      21151,
+      21152,
+      21154,
+      21192
+    ]
+  },
+  "21151": {
+    "id": 21151,
+    "slug": "xualae",
+    "area": "tennessee_area",
+    "province": "pelisipi_province",
+    "impassable": false,
+    "pixels": 1071,
+    "cx": 201,
+    "cy": 355,
+    "neighbors": [
+      20959,
+      20978,
+      21150,
+      21152,
+      21153,
+      21187,
+      21189,
+      21192
+    ]
+  },
+  "21152": {
+    "id": 21152,
+    "slug": "maniatique",
+    "area": "tennessee_area",
+    "province": "pelisipi_province",
+    "impassable": false,
+    "pixels": 447,
+    "cx": 192,
+    "cy": 377,
+    "neighbors": [
+      21149,
+      21150,
+      21151,
+      21153,
+      21155,
+      21159
+    ]
+  },
+  "21153": {
+    "id": 21153,
+    "slug": "cumberland_mountains",
+    "area": "tennessee_area",
+    "province": "pelisipi_province",
+    "impassable": false,
+    "pixels": 161,
+    "cx": 210,
+    "cy": 369,
+    "neighbors": [
+      20959,
+      21151,
+      21152,
+      21155
+    ]
+  },
+  "21154": {
+    "id": 21154,
+    "slug": "cumberland_mountains_4",
+    "area": "tennessee_area",
+    "province": "pelisipi_province",
+    "impassable": true,
+    "pixels": 423,
+    "cx": 132,
+    "cy": 397,
+    "neighbors": [
+      21149,
+      21150,
+      21158,
+      21183,
+      21192
+    ]
+  },
+  "21155": {
+    "id": 21155,
+    "slug": "amoyeli_gunahita",
+    "area": "tennessee_area",
+    "province": "hogohega_province",
+    "impassable": false,
+    "pixels": 727,
+    "cx": 217,
+    "cy": 390,
+    "neighbors": [
+      20959,
+      20962,
+      21020,
+      21026,
+      21152,
+      21153,
+      21156,
+      21159,
+      21160
+    ]
+  },
+  "21156": {
+    "id": 21156,
+    "slug": "canasoga",
+    "area": "tennessee_area",
+    "province": "hogohega_province",
+    "impassable": false,
+    "pixels": 535,
+    "cx": 203,
+    "cy": 412,
+    "neighbors": [
+      21019,
+      21022,
+      21155,
+      21157,
+      21159,
+      21160
+    ]
+  },
+  "21157": {
+    "id": 21157,
+    "slug": "chiaha",
+    "area": "tennessee_area",
+    "province": "hogohega_province",
+    "impassable": false,
+    "pixels": 483,
+    "cx": 181,
+    "cy": 423,
+    "neighbors": [
+      21019,
+      21029,
+      21156,
+      21158,
+      21159,
+      21161
+    ]
+  },
+  "21158": {
+    "id": 21158,
+    "slug": "coste",
+    "area": "tennessee_area",
+    "province": "hogohega_province",
+    "impassable": false,
+    "pixels": 819,
+    "cx": 150,
+    "cy": 419,
+    "neighbors": [
+      21149,
+      21154,
+      21157,
+      21159,
+      21161,
+      21162,
+      21183
+    ]
+  },
+  "21159": {
+    "id": 21159,
+    "slug": "hogohega",
+    "area": "tennessee_area",
+    "province": "hogohega_province",
+    "impassable": false,
+    "pixels": 757,
+    "cx": 180,
+    "cy": 401,
+    "neighbors": [
+      21149,
+      21152,
+      21155,
+      21156,
+      21157,
+      21158
+    ]
+  },
+  "21160": {
+    "id": 21160,
+    "slug": "great_smokies",
+    "area": "tennessee_area",
+    "province": "hogohega_province",
+    "impassable": false,
+    "pixels": 451,
+    "cx": 223,
+    "cy": 414,
+    "neighbors": [
+      21020,
+      21022,
+      21155,
+      21156
+    ]
+  },
+  "21161": {
+    "id": 21161,
+    "slug": "chalahume",
+    "area": "tennessee_area",
+    "province": "tanasi_province",
+    "impassable": false,
+    "pixels": 447,
+    "cx": 157,
+    "cy": 439,
+    "neighbors": [
+      21029,
+      21032,
+      21157,
+      21158,
+      21162,
+      21163
+    ]
+  },
+  "21162": {
+    "id": 21162,
+    "slug": "satapo",
+    "area": "tennessee_area",
+    "province": "tanasi_province",
+    "impassable": false,
+    "pixels": 562,
+    "cx": 130,
+    "cy": 435,
+    "neighbors": [
+      21158,
+      21161,
+      21163,
+      21166,
+      21183
+    ]
+  },
+  "21163": {
+    "id": 21163,
+    "slug": "tellico",
+    "area": "tennessee_area",
+    "province": "tanasi_province",
+    "impassable": false,
+    "pixels": 382,
+    "cx": 128,
+    "cy": 454,
+    "neighbors": [
+      21032,
+      21161,
+      21162,
+      21164,
+      21166,
+      21168
+    ]
+  },
+  "21164": {
+    "id": 21164,
+    "slug": "hiwasee",
+    "area": "tennessee_area",
+    "province": "tanasi_province",
+    "impassable": false,
+    "pixels": 346,
+    "cx": 112,
+    "cy": 468,
+    "neighbors": [
+      21070,
+      21075,
+      21163,
+      21165,
+      21166,
+      21168
+    ]
+  },
+  "21165": {
+    "id": 21165,
+    "slug": "chatanugi",
+    "area": "tennessee_area",
+    "province": "tanasi_province",
+    "impassable": false,
+    "pixels": 249,
+    "cx": 98,
+    "cy": 462,
+    "neighbors": [
+      21075,
+      21164,
+      21166,
+      21167
+    ]
+  },
+  "21166": {
+    "id": 21166,
+    "slug": "chestowee",
+    "area": "tennessee_area",
+    "province": "tanasi_province",
+    "impassable": false,
+    "pixels": 330,
+    "cx": 111,
+    "cy": 444,
+    "neighbors": [
+      21162,
+      21163,
+      21164,
+      21165,
+      21167,
+      21183
+    ]
+  },
+  "21167": {
+    "id": 21167,
+    "slug": "walden_ridge",
+    "area": "tennessee_area",
+    "province": "tanasi_province",
+    "impassable": false,
+    "pixels": 308,
+    "cx": 94,
+    "cy": 454,
+    "neighbors": [
+      21075,
+      21165,
+      21166,
+      21183,
+      21184,
+      21185
+    ]
+  },
+  "21168": {
+    "id": 21168,
+    "slug": "cohutta_mountains",
+    "area": "tennessee_area",
+    "province": "tanasi_province",
+    "impassable": false,
+    "pixels": 273,
+    "cx": 128,
+    "cy": 471,
+    "neighbors": [
+      21032,
+      21070,
+      21076,
+      21163,
+      21164
+    ]
+  },
+  "21169": {
+    "id": 21169,
+    "slug": "daguwanalahi",
+    "area": "tennessee_area",
+    "province": "aniyutsi_province",
+    "impassable": false,
+    "pixels": 1410,
+    "cx": 33,
+    "cy": 396,
+    "neighbors": [
+      21170,
+      21171,
+      21172,
+      21200,
+      21201,
+      21202
+    ]
+  },
+  "21170": {
+    "id": 21170,
+    "slug": "aniyutsi",
+    "area": "tennessee_area",
+    "province": "aniyutsi_province",
+    "impassable": false,
+    "pixels": 1490,
+    "cx": 77,
+    "cy": 394,
+    "neighbors": [
+      21169,
+      21172,
+      21181,
+      21183,
+      21202
+    ]
+  },
+  "21171": {
+    "id": 21171,
+    "slug": "shawanoe",
+    "area": "tennessee_area",
+    "province": "aniyutsi_province",
+    "impassable": false,
+    "pixels": 554,
+    "cx": 8,
+    "cy": 382,
+    "neighbors": [
+      21169,
+      21172,
+      21201
+    ]
+  },
+  "21172": {
+    "id": 21172,
+    "slug": "spithota",
+    "area": "tennessee_area",
+    "province": "aniyutsi_province",
+    "impassable": false,
+    "pixels": 1306,
+    "cx": 32,
+    "cy": 422,
+    "neighbors": [
+      21169,
+      21170,
+      21171,
+      21177,
+      21181
+    ]
+  },
+  "21177": {
+    "id": 21177,
+    "slug": "tombigby",
+    "area": "tennessee_area",
+    "province": "kaskinampo_province",
+    "impassable": false,
+    "pixels": 886,
+    "cx": 17,
+    "cy": 442,
+    "neighbors": [
+      21172,
+      21180,
+      21181,
+      21182
+    ]
+  },
+  "21180": {
+    "id": 21180,
+    "slug": "chuwalee",
+    "area": "tennessee_area",
+    "province": "kaskinampo_province",
+    "impassable": false,
+    "pixels": 767,
+    "cx": 39,
+    "cy": 466,
+    "neighbors": [
+      21177,
+      21181,
+      21182,
+      21185,
+      21324,
+      21347
+    ]
+  },
+  "21181": {
+    "id": 21181,
+    "slug": "tullahoma",
+    "area": "tennessee_area",
+    "province": "kaskinampo_province",
+    "impassable": false,
+    "pixels": 1527,
+    "cx": 62,
+    "cy": 436,
+    "neighbors": [
+      21170,
+      21172,
+      21177,
+      21180,
+      21183,
+      21185
+    ]
+  },
+  "21182": {
+    "id": 21182,
+    "slug": "choate",
+    "area": "tennessee_area",
+    "province": "kaskinampo_province",
+    "impassable": false,
+    "pixels": 347,
+    "cx": 7,
+    "cy": 462,
+    "neighbors": [
+      21177,
+      21180,
+      21347
+    ]
+  },
+  "21183": {
+    "id": 21183,
+    "slug": "tsoyaha",
+    "area": "tennessee_area",
+    "province": "kaskinampo_province",
+    "impassable": false,
+    "pixels": 1351,
+    "cx": 113,
+    "cy": 404,
+    "neighbors": [
+      21154,
+      21158,
+      21162,
+      21166,
+      21167,
+      21170,
+      21181,
+      21185,
+      21192,
+      21202
+    ]
+  },
+  "21184": {
+    "id": 21184,
+    "slug": "sequatchie",
+    "area": "tennessee_area",
+    "province": "kaskinampo_province",
+    "impassable": false,
+    "pixels": 229,
+    "cx": 89,
+    "cy": 451,
+    "neighbors": [
+      21075,
+      21167,
+      21185,
+      21324
+    ]
+  },
+  "21185": {
+    "id": 21185,
+    "slug": "bledsoe",
+    "area": "tennessee_area",
+    "province": "kaskinampo_province",
+    "impassable": false,
+    "pixels": 700,
+    "cx": 86,
+    "cy": 439,
+    "neighbors": [
+      21167,
+      21180,
+      21181,
+      21183,
+      21184,
+      21324
+    ]
+  },
+  "21186": {
+    "id": 21186,
+    "slug": "eskalapia",
+    "area": "kentucky_area",
+    "province": "chattarawa_province",
+    "impassable": false,
+    "pixels": 1425,
+    "cx": 185,
+    "cy": 270,
+    "neighbors": [
+      20973,
+      21187,
+      21188,
+      21195,
+      21212,
+      21213,
+      21220
+    ]
+  },
+  "21187": {
+    "id": 21187,
+    "slug": "chattarawa",
+    "area": "kentucky_area",
+    "province": "chattarawa_province",
+    "impassable": false,
+    "pixels": 1200,
+    "cx": 200,
+    "cy": 311,
+    "neighbors": [
+      20973,
+      20977,
+      21151,
+      21186,
+      21188,
+      21189,
+      21191,
+      21192
+    ]
+  },
+  "21188": {
+    "id": 21188,
+    "slug": "nepepimmesipi",
+    "area": "kentucky_area",
+    "province": "chattarawa_province",
+    "impassable": false,
+    "pixels": 1264,
+    "cx": 167,
+    "cy": 288,
+    "neighbors": [
+      21186,
+      21187,
+      21190,
+      21191,
+      21195
+    ]
+  },
+  "21189": {
+    "id": 21189,
+    "slug": "yuchi",
+    "area": "kentucky_area",
+    "province": "chattarawa_province",
+    "impassable": false,
+    "pixels": 780,
+    "cx": 218,
+    "cy": 326,
+    "neighbors": [
+      20977,
+      20978,
+      21151,
+      21187
+    ]
+  },
+  "21190": {
+    "id": 21190,
+    "slug": "kentucky",
+    "area": "kentucky_area",
+    "province": "kentucky_province",
+    "impassable": false,
+    "pixels": 1966,
+    "cx": 125,
+    "cy": 290,
+    "neighbors": [
+      21188,
+      21191,
+      21193,
+      21194,
+      21195
+    ]
+  },
+  "21191": {
+    "id": 21191,
+    "slug": "eskippakaithiki",
+    "area": "kentucky_area",
+    "province": "kentucky_province",
+    "impassable": false,
+    "pixels": 1898,
+    "cx": 154,
+    "cy": 320,
+    "neighbors": [
+      21187,
+      21188,
+      21190,
+      21192,
+      21193
+    ]
+  },
+  "21192": {
+    "id": 21192,
+    "slug": "chenoka",
+    "area": "kentucky_area",
+    "province": "kentucky_province",
+    "impassable": false,
+    "pixels": 1250,
+    "cx": 163,
+    "cy": 355,
+    "neighbors": [
+      21150,
+      21151,
+      21154,
+      21183,
+      21187,
+      21191,
+      21193,
+      21202
+    ]
+  },
+  "21193": {
+    "id": 21193,
+    "slug": "adena",
+    "area": "kentucky_area",
+    "province": "kentucky_province",
+    "impassable": false,
+    "pixels": 1319,
+    "cx": 125,
+    "cy": 338,
+    "neighbors": [
+      21190,
+      21191,
+      21192,
+      21194,
+      21200,
+      21202
+    ]
+  },
+  "21194": {
+    "id": 21194,
+    "slug": "lewekeomi",
+    "area": "kentucky_area",
+    "province": "lewekomi_province",
+    "impassable": false,
+    "pixels": 1896,
+    "cx": 84,
+    "cy": 299,
+    "neighbors": [
+      21190,
+      21193,
+      21195,
+      21196,
+      21200,
+      21224,
+      21229
+    ]
+  },
+  "21195": {
+    "id": 21195,
+    "slug": "cuttawba",
+    "area": "kentucky_area",
+    "province": "lewekomi_province",
+    "impassable": false,
+    "pixels": 1863,
+    "cx": 117,
+    "cy": 255,
+    "neighbors": [
+      21186,
+      21188,
+      21190,
+      21194,
+      21220,
+      21224
+    ]
+  },
+  "21196": {
+    "id": 21196,
+    "slug": "tywhapita",
+    "area": "kentucky_area",
+    "province": "lewekomi_province",
+    "impassable": false,
+    "pixels": 1833,
+    "cx": 47,
+    "cy": 315,
+    "neighbors": [
+      21194,
+      21199,
+      21200,
+      21229
+    ]
+  },
+  "21199": {
+    "id": 21199,
+    "slug": "aaboukingon",
+    "area": "kentucky_area",
+    "province": "charquis_province",
+    "impassable": false,
+    "pixels": 1392,
+    "cx": 15,
+    "cy": 332,
+    "neighbors": [
+      21196,
+      21200,
+      21201,
+      21229
+    ]
+  },
+  "21200": {
+    "id": 21200,
+    "slug": "pennyrile",
+    "area": "kentucky_area",
+    "province": "cuttaway_province",
+    "impassable": false,
+    "pixels": 2045,
+    "cx": 68,
+    "cy": 351,
+    "neighbors": [
+      21169,
+      21193,
+      21194,
+      21196,
+      21199,
+      21201,
+      21202
+    ]
+  },
+  "21201": {
+    "id": 21201,
+    "slug": "cuttaway",
+    "area": "kentucky_area",
+    "province": "cuttaway_province",
+    "impassable": false,
+    "pixels": 1044,
+    "cx": 26,
+    "cy": 363,
+    "neighbors": [
+      21169,
+      21171,
+      21199,
+      21200
+    ]
+  },
+  "21202": {
+    "id": 21202,
+    "slug": "warioto",
+    "area": "kentucky_area",
+    "province": "cuttaway_province",
+    "impassable": false,
+    "pixels": 1717,
+    "cx": 106,
+    "cy": 364,
+    "neighbors": [
+      21169,
+      21170,
+      21183,
+      21192,
+      21193,
+      21200
+    ]
+  },
+  "21203": {
+    "id": 21203,
+    "slug": "cuyahoga",
+    "area": "ohio_area",
+    "province": "cuyahoga_province",
+    "impassable": false,
+    "pixels": 1256,
+    "cx": 242,
+    "cy": 94,
+    "neighbors": [
+      20165,
+      20166,
+      21204,
+      21205,
+      21206,
+      21215,
+      21216
+    ]
+  },
+  "21204": {
+    "id": 21204,
+    "slug": "ashtabula",
+    "area": "ohio_area",
+    "province": "cuyahoga_province",
+    "impassable": false,
+    "pixels": 1120,
+    "cx": 287,
+    "cy": 70,
+    "neighbors": [
+      20165,
+      20896,
+      20898,
+      21203,
+      21205
+    ]
+  },
+  "21205": {
+    "id": 21205,
+    "slug": "mahoning_oh",
+    "area": "ohio_area",
+    "province": "cuyahoga_province",
+    "impassable": false,
+    "pixels": 1644,
+    "cx": 291,
+    "cy": 105,
+    "neighbors": [
+      20891,
+      20897,
+      20898,
+      20979,
+      21203,
+      21204,
+      21206,
+      21208
+    ]
+  },
+  "21206": {
+    "id": 21206,
+    "slug": "tuscarawas",
+    "area": "ohio_area",
+    "province": "cuyahoga_province",
+    "impassable": false,
+    "pixels": 1749,
+    "cx": 251,
+    "cy": 123,
+    "neighbors": [
+      21203,
+      21205,
+      21208,
+      21209,
+      21215
+    ]
+  },
+  "21207": {
+    "id": 21207,
+    "slug": "muskingum",
+    "area": "ohio_area",
+    "province": "muskingum_province",
+    "impassable": false,
+    "pixels": 1521,
+    "cx": 264,
+    "cy": 195,
+    "neighbors": [
+      20979,
+      20981,
+      21208,
+      21209,
+      21213,
+      21214
+    ]
+  },
+  "21208": {
+    "id": 21208,
+    "slug": "captina",
+    "area": "ohio_area",
+    "province": "muskingum_province",
+    "impassable": false,
+    "pixels": 1388,
+    "cx": 286,
+    "cy": 153,
+    "neighbors": [
+      20979,
+      21205,
+      21206,
+      21207,
+      21209
+    ]
+  },
+  "21209": {
+    "id": 21209,
+    "slug": "conotton",
+    "area": "ohio_area",
+    "province": "muskingum_province",
+    "impassable": false,
+    "pixels": 1713,
+    "cx": 252,
+    "cy": 161,
+    "neighbors": [
+      21206,
+      21207,
+      21208,
+      21214,
+      21215
+    ]
+  },
+  "21210": {
+    "id": 21210,
+    "slug": "olentangy",
+    "area": "ohio_area",
+    "province": "scioto_province",
+    "impassable": false,
+    "pixels": 1641,
+    "cx": 189,
+    "cy": 154,
+    "neighbors": [
+      21211,
+      21214,
+      21215,
+      21219,
+      21223
+    ]
+  },
+  "21211": {
+    "id": 21211,
+    "slug": "chianouske",
+    "area": "ohio_area",
+    "province": "scioto_province",
+    "impassable": false,
+    "pixels": 1630,
+    "cx": 184,
+    "cy": 199,
+    "neighbors": [
+      21210,
+      21212,
+      21213,
+      21214,
+      21222,
+      21223
+    ]
+  },
+  "21212": {
+    "id": 21212,
+    "slug": "scioto",
+    "area": "ohio_area",
+    "province": "scioto_province",
+    "impassable": false,
+    "pixels": 1514,
+    "cx": 190,
+    "cy": 240,
+    "neighbors": [
+      21186,
+      21211,
+      21213,
+      21220,
+      21222
+    ]
+  },
+  "21213": {
+    "id": 21213,
+    "slug": "ethapetha",
+    "area": "ohio_area",
+    "province": "scioto_province",
+    "impassable": false,
+    "pixels": 1465,
+    "cx": 224,
+    "cy": 238,
+    "neighbors": [
+      20972,
+      20973,
+      20981,
+      21186,
+      21207,
+      21211,
+      21212,
+      21214
+    ]
+  },
+  "21214": {
+    "id": 21214,
+    "slug": "hocking",
+    "area": "ohio_area",
+    "province": "scioto_province",
+    "impassable": false,
+    "pixels": 1472,
+    "cx": 223,
+    "cy": 198,
+    "neighbors": [
+      21207,
+      21209,
+      21210,
+      21211,
+      21213,
+      21215
+    ]
+  },
+  "21215": {
+    "id": 21215,
+    "slug": "kokosing",
+    "area": "ohio_area",
+    "province": "scioto_province",
+    "impassable": false,
+    "pixels": 1494,
+    "cx": 217,
+    "cy": 146,
+    "neighbors": [
+      21203,
+      21206,
+      21209,
+      21210,
+      21214,
+      21216,
+      21219
+    ]
+  },
+  "21216": {
+    "id": 21216,
+    "slug": "sandusky",
+    "area": "ohio_area",
+    "province": "sandusky_province",
+    "impassable": false,
+    "pixels": 1297,
+    "cx": 198,
+    "cy": 98,
+    "neighbors": [
+      20166,
+      21203,
+      21215,
+      21217,
+      21219
+    ]
+  },
+  "21217": {
+    "id": 21217,
+    "slug": "maumee",
+    "area": "ohio_area",
+    "province": "sandusky_province",
+    "impassable": false,
+    "pixels": 1828,
+    "cx": 160,
+    "cy": 84,
+    "neighbors": [
+      20166,
+      21216,
+      21218,
+      21219,
+      21241
+    ]
+  },
+  "21218": {
+    "id": 21218,
+    "slug": "qusquasrundee",
+    "area": "ohio_area",
+    "province": "sandusky_province",
+    "impassable": false,
+    "pixels": 1274,
+    "cx": 125,
+    "cy": 100,
+    "neighbors": [
+      21217,
+      21219,
+      21221,
+      21236,
+      21241,
+      21259
+    ]
+  },
+  "21219": {
+    "id": 21219,
+    "slug": "shapoquate",
+    "area": "ohio_area",
+    "province": "sandusky_province",
+    "impassable": false,
+    "pixels": 1857,
+    "cx": 165,
+    "cy": 122,
+    "neighbors": [
+      21210,
+      21215,
+      21216,
+      21217,
+      21218,
+      21221,
+      21223
+    ]
+  },
+  "21220": {
+    "id": 21220,
+    "slug": "assereniet",
+    "area": "ohio_area",
+    "province": "mineami_province",
+    "impassable": false,
+    "pixels": 1602,
+    "cx": 135,
+    "cy": 223,
+    "neighbors": [
+      21186,
+      21195,
+      21212,
+      21222,
+      21223,
+      21224,
+      21226
+    ]
+  },
+  "21221": {
+    "id": 21221,
+    "slug": "mameiwasipi",
+    "area": "ohio_area",
+    "province": "mineami_province",
+    "impassable": false,
+    "pixels": 1506,
+    "cx": 110,
+    "cy": 133,
+    "neighbors": [
+      21218,
+      21219,
+      21223,
+      21232,
+      21236,
+      21239
+    ]
+  },
+  "21222": {
+    "id": 21222,
+    "slug": "mineami",
+    "area": "ohio_area",
+    "province": "mineami_province",
+    "impassable": false,
+    "pixels": 1508,
+    "cx": 156,
+    "cy": 203,
+    "neighbors": [
+      21211,
+      21212,
+      21220,
+      21223
+    ]
+  },
+  "21223": {
+    "id": 21223,
+    "slug": "pickawillany",
+    "area": "ohio_area",
+    "province": "mineami_province",
+    "impassable": false,
+    "pixels": 2279,
+    "cx": 139,
+    "cy": 167,
+    "neighbors": [
+      21210,
+      21211,
+      21219,
+      21220,
+      21221,
+      21222,
+      21226,
+      21232
+    ]
+  },
+  "21224": {
+    "id": 21224,
+    "slug": "oheyandewa",
+    "area": "indiana_area",
+    "province": "wapinippi_province",
+    "impassable": false,
+    "pixels": 1841,
+    "cx": 87,
+    "cy": 241,
+    "neighbors": [
+      21194,
+      21195,
+      21220,
+      21225,
+      21226,
+      21229
+    ]
+  },
+  "21225": {
+    "id": 21225,
+    "slug": "aankwaahsakwa",
+    "area": "indiana_area",
+    "province": "wapinippi_province",
+    "impassable": false,
+    "pixels": 1890,
+    "cx": 59,
+    "cy": 224,
+    "neighbors": [
+      21224,
+      21226,
+      21227,
+      21229,
+      21230
+    ]
+  },
+  "21226": {
+    "id": 21226,
+    "slug": "wapinippi",
+    "area": "indiana_area",
+    "province": "wapinippi_province",
+    "impassable": false,
+    "pixels": 1770,
+    "cx": 89,
+    "cy": 189,
+    "neighbors": [
+      21220,
+      21223,
+      21224,
+      21225,
+      21230,
+      21232
+    ]
+  },
+  "21227": {
+    "id": 21227,
+    "slug": "agouasaque",
+    "area": "indiana_area",
+    "province": "piankeshaw_province",
+    "impassable": false,
+    "pixels": 975,
+    "cx": 11,
+    "cy": 243,
+    "neighbors": [
+      21225,
+      21228,
+      21229,
+      21230,
+      21231
+    ]
+  },
+  "21228": {
+    "id": 21228,
+    "slug": "patoka",
+    "area": "indiana_area",
+    "province": "piankeshaw_province",
+    "impassable": false,
+    "pixels": 534,
+    "cx": 9,
+    "cy": 278,
+    "neighbors": [
+      21227,
+      21229
+    ]
+  },
+  "21229": {
+    "id": 21229,
+    "slug": "gichthanne",
+    "area": "indiana_area",
+    "province": "piankeshaw_province",
+    "impassable": false,
+    "pixels": 2256,
+    "cx": 37,
+    "cy": 277,
+    "neighbors": [
+      21194,
+      21196,
+      21199,
+      21224,
+      21225,
+      21227,
+      21228
+    ]
+  },
+  "21230": {
+    "id": 21230,
+    "slug": "wapahani",
+    "area": "indiana_area",
+    "province": "wea_province",
+    "impassable": false,
+    "pixels": 2070,
+    "cx": 35,
+    "cy": 204,
+    "neighbors": [
+      21225,
+      21226,
+      21227,
+      21231,
+      21232
+    ]
+  },
+  "21231": {
+    "id": 21231,
+    "slug": "quiaghtena",
+    "area": "indiana_area",
+    "province": "wea_province",
+    "impassable": false,
+    "pixels": 1388,
+    "cx": 17,
+    "cy": 182,
+    "neighbors": [
+      21227,
+      21230,
+      21232,
+      21235
+    ]
+  },
+  "21232": {
+    "id": 21232,
+    "slug": "mississinewa",
+    "area": "indiana_area",
+    "province": "wea_province",
+    "impassable": false,
+    "pixels": 2130,
+    "cx": 77,
+    "cy": 155,
+    "neighbors": [
+      21221,
+      21223,
+      21226,
+      21230,
+      21231,
+      21235,
+      21239
+    ]
+  },
+  "21233": {
+    "id": 21233,
+    "slug": "kankakee",
+    "area": "indiana_area",
+    "province": "kankakee_province",
+    "impassable": false,
+    "pixels": 1178,
+    "cx": 21,
+    "cy": 76,
+    "neighbors": [
+      20182,
+      21234,
+      21237,
+      21238,
+      21258
+    ]
+  },
+  "21234": {
+    "id": 21234,
+    "slug": "pakamik",
+    "area": "indiana_area",
+    "province": "kankakee_province",
+    "impassable": false,
+    "pixels": 755,
+    "cx": 8,
+    "cy": 115,
+    "neighbors": [
+      21233,
+      21235,
+      21237
+    ]
+  },
+  "21235": {
+    "id": 21235,
+    "slug": "wabash",
+    "area": "indiana_area",
+    "province": "kankakee_province",
+    "impassable": false,
+    "pixels": 1726,
+    "cx": 25,
+    "cy": 144,
+    "neighbors": [
+      21231,
+      21232,
+      21234,
+      21237,
+      21239
+    ]
+  },
+  "21236": {
+    "id": 21236,
+    "slug": "kociihsasiipi",
+    "area": "indiana_area",
+    "province": "atchakangouen_province",
+    "impassable": false,
+    "pixels": 863,
+    "cx": 107,
+    "cy": 89,
+    "neighbors": [
+      21218,
+      21221,
+      21238,
+      21239,
+      21259
+    ]
+  },
+  "21237": {
+    "id": 21237,
+    "slug": "tippecanoe",
+    "area": "indiana_area",
+    "province": "atchakangouen_province",
+    "impassable": false,
+    "pixels": 1623,
+    "cx": 44,
+    "cy": 98,
+    "neighbors": [
+      21233,
+      21234,
+      21235,
+      21238,
+      21239
+    ]
+  },
+  "21238": {
+    "id": 21238,
+    "slug": "micewehudehik",
+    "area": "indiana_area",
+    "province": "atchakangouen_province",
+    "impassable": false,
+    "pixels": 1316,
+    "cx": 78,
+    "cy": 75,
+    "neighbors": [
+      21233,
+      21236,
+      21237,
+      21239,
+      21258,
+      21259
+    ]
+  },
+  "21239": {
+    "id": 21239,
+    "slug": "kineepikwameekwa",
+    "area": "indiana_area",
+    "province": "atchakangouen_province",
+    "impassable": false,
+    "pixels": 1559,
+    "cx": 66,
+    "cy": 117,
+    "neighbors": [
+      21221,
+      21232,
+      21235,
+      21236,
+      21237,
+      21238
+    ]
+  },
+  "21240": {
+    "id": 21240,
+    "slug": "waawiiyaataanong",
+    "area": "michigan_area",
+    "province": "waawiiyaataanong_province",
+    "impassable": false,
+    "pixels": 961,
+    "cx": 184,
+    "cy": 23,
+    "neighbors": [
+      19922,
+      20166,
+      20167,
+      21241,
+      21242,
+      21243
+    ]
+  },
+  "21241": {
+    "id": 21241,
+    "slug": "giwitatigweiasibi",
+    "area": "michigan_area",
+    "province": "waawiiyaataanong_province",
+    "impassable": false,
+    "pixels": 1628,
+    "cx": 153,
+    "cy": 45,
+    "neighbors": [
+      20166,
+      21217,
+      21218,
+      21240,
+      21243,
+      21255,
+      21259
+    ]
+  },
+  "21242": {
+    "id": 21242,
+    "slug": "osaakiiwaki",
+    "area": "michigan_area",
+    "province": "waawiiyaataanong_province",
+    "impassable": false,
+    "pixels": 90,
+    "cx": 212,
+    "cy": 4,
+    "neighbors": [
+      19923,
+      20167,
+      21240
+    ]
+  },
+  "21243": {
+    "id": 21243,
+    "slug": "shiawasee",
+    "area": "michigan_area",
+    "province": "waawiiyaataanong_province",
+    "impassable": false,
+    "pixels": 854,
+    "cx": 163,
+    "cy": 9,
+    "neighbors": [
+      21240,
+      21241,
+      21255
+    ]
+  },
+  "21255": {
+    "id": 21255,
+    "slug": "wabenasibi",
+    "area": "michigan_area",
+    "province": "kalamazoo_province",
+    "impassable": false,
+    "pixels": 1331,
+    "cx": 123,
+    "cy": 16,
+    "neighbors": [
+      21241,
+      21243,
+      21256,
+      21257,
+      21259
+    ]
+  },
+  "21256": {
+    "id": 21256,
+    "slug": "owashtanong",
+    "area": "michigan_area",
+    "province": "kalamazoo_province",
+    "impassable": false,
+    "pixels": 92,
+    "cx": 81,
+    "cy": 1,
+    "neighbors": [
+      21255,
+      21257
+    ]
+  },
+  "21257": {
+    "id": 21257,
+    "slug": "kalamazoo",
+    "area": "michigan_area",
+    "province": "kalamazoo_province",
+    "impassable": false,
+    "pixels": 1602,
+    "cx": 74,
+    "cy": 18,
+    "neighbors": [
+      20182,
+      20183,
+      21255,
+      21256,
+      21258,
+      21259
+    ]
+  },
+  "21258": {
+    "id": 21258,
+    "slug": "sakiwasipi",
+    "area": "michigan_area",
+    "province": "kalamazoo_province",
+    "impassable": false,
+    "pixels": 1606,
+    "cx": 57,
+    "cy": 46,
+    "neighbors": [
+      20182,
+      21233,
+      21238,
+      21257,
+      21259
+    ]
+  },
+  "21259": {
+    "id": 21259,
+    "slug": "wapikisko",
+    "area": "michigan_area",
+    "province": "kalamazoo_province",
+    "impassable": false,
+    "pixels": 1668,
+    "cx": 108,
+    "cy": 47,
+    "neighbors": [
+      21218,
+      21236,
+      21238,
+      21241,
+      21255,
+      21257,
+      21258
+    ]
+  },
+  "21320": {
+    "id": 21320,
+    "slug": "callamaco",
+    "area": "alabama_area",
+    "province": "abihka_province",
+    "impassable": false,
+    "pixels": 1,
+    "cx": 73,
+    "cy": 479,
+    "neighbors": [
+      21075
+    ]
+  },
+  "21324": {
+    "id": 21324,
+    "slug": "hytop",
+    "area": "alabama_area",
+    "province": "abihka_province",
+    "impassable": false,
+    "pixels": 345,
+    "cx": 65,
+    "cy": 471,
+    "neighbors": [
+      21075,
+      21180,
+      21184,
+      21185
+    ]
+  },
+  "21347": {
+    "id": 21347,
+    "slug": "cootcla",
+    "area": "alabama_area",
+    "province": "cootcla_province",
+    "impassable": false,
+    "pixels": 234,
+    "cx": 22,
+    "cy": 476,
+    "neighbors": [
+      21180,
+      21182
+    ]
+  },
+  "21383": {
+    "id": 21383,
+    "slug": "pamlico_sound",
+    "area": "east_coast_sea_zones_area",
+    "province": "roanoke_coast_province",
+    "impassable": false,
+    "pixels": 1279,
+    "cx": 509,
+    "cy": 460,
+    "neighbors": [
+      20983,
+      20985,
+      20991,
+      20992,
+      20994,
+      21385,
+      21386
+    ]
+  },
+  "21384": {
+    "id": 21384,
+    "slug": "cape_hatteras",
+    "area": "east_coast_sea_zones_area",
+    "province": "roanoke_coast_province",
+    "impassable": false,
+    "pixels": 3538,
+    "cx": 556,
+    "cy": 440,
+    "neighbors": [
+      20983,
+      20984,
+      20985,
+      21385,
+      21386,
+      21387,
+      21388,
+      21389
+    ]
+  },
+  "21385": {
+    "id": 21385,
+    "slug": "raleigh_bay",
+    "area": "east_coast_sea_zones_area",
+    "province": "roanoke_coast_province",
+    "impassable": false,
+    "pixels": 297,
+    "cx": 526,
+    "cy": 474,
+    "neighbors": [
+      20985,
+      20992,
+      21383,
+      21384
+    ]
+  },
+  "21386": {
+    "id": 21386,
+    "slug": "albemarle_sound",
+    "area": "east_coast_sea_zones_area",
+    "province": "roanoke_coast_province",
+    "impassable": false,
+    "pixels": 753,
+    "cx": 512,
+    "cy": 416,
+    "neighbors": [
+      20925,
+      20983,
+      20984,
+      20985,
+      20986,
+      20987,
+      21383,
+      21384
+    ]
+  },
+  "21387": {
+    "id": 21387,
+    "slug": "western_atlantic_high_sea84",
+    "area": "east_coast_sea_zones_area",
+    "province": "roanoke_coast_province",
+    "impassable": false,
+    "pixels": 11,
+    "cx": 584,
+    "cy": 478,
+    "neighbors": [
+      21384,
+      21388
+    ]
+  },
+  "21388": {
+    "id": 21388,
+    "slug": "western_atlantic_high_sea85",
+    "area": "east_coast_sea_zones_area",
+    "province": "roanoke_coast_province",
+    "impassable": false,
+    "pixels": 5414,
+    "cx": 608,
+    "cy": 433,
+    "neighbors": [
+      21384,
+      21387,
+      21389,
+      21396
+    ]
+  },
+  "21389": {
+    "id": 21389,
+    "slug": "chesapeake_channel",
+    "area": "east_coast_sea_zones_area",
+    "province": "mid_atlantic_coast_province",
+    "impassable": false,
+    "pixels": 2797,
+    "cx": 541,
+    "cy": 376,
+    "neighbors": [
+      20923,
+      20925,
+      20984,
+      21384,
+      21388,
+      21390,
+      21392,
+      21396
+    ]
+  },
+  "21390": {
+    "id": 21390,
+    "slug": "lower_chesapeake_bay",
+    "area": "east_coast_sea_zones_area",
+    "province": "mid_atlantic_coast_province",
+    "impassable": false,
+    "pixels": 1467,
+    "cx": 504,
+    "cy": 325,
+    "neighbors": [
+      20902,
+      20917,
+      20919,
+      20921,
+      20922,
+      20923,
+      20924,
+      20925,
+      20926,
+      21389,
+      21391
+    ]
+  },
+  "21391": {
+    "id": 21391,
+    "slug": "upper_chesapeake_bay",
+    "area": "east_coast_sea_zones_area",
+    "province": "mid_atlantic_coast_province",
+    "impassable": false,
+    "pixels": 1631,
+    "cx": 495,
+    "cy": 259,
+    "neighbors": [
+      20902,
+      20903,
+      20904,
+      20905,
+      20906,
+      20907,
+      20908,
+      20911,
+      20918,
+      20919,
+      21390
+    ]
+  },
+  "21392": {
+    "id": 21392,
+    "slug": "chincoteague_bay",
+    "area": "east_coast_sea_zones_area",
+    "province": "mid_atlantic_coast_province",
+    "impassable": false,
+    "pixels": 5187,
+    "cx": 563,
+    "cy": 308,
+    "neighbors": [
+      20885,
+      20902,
+      20923,
+      21389,
+      21393,
+      21394,
+      21396,
+      21397
+    ]
+  },
+  "21393": {
+    "id": 21393,
+    "slug": "delaware_bay",
+    "area": "east_coast_sea_zones_area",
+    "province": "mid_atlantic_coast_province",
+    "impassable": false,
+    "pixels": 853,
+    "cx": 549,
+    "cy": 232,
+    "neighbors": [
+      20849,
+      20850,
+      20851,
+      20856,
+      20883,
+      20884,
+      20885,
+      21392,
+      21394
+    ]
+  },
+  "21394": {
+    "id": 21394,
+    "slug": "cape_may",
+    "area": "east_coast_sea_zones_area",
+    "province": "mid_atlantic_coast_province",
+    "impassable": false,
+    "pixels": 2861,
+    "cx": 594,
+    "cy": 237,
+    "neighbors": [
+      20850,
+      20852,
+      21392,
+      21393,
+      21395,
+      21397
+    ]
+  },
+  "21395": {
+    "id": 21395,
+    "slug": "barnegat_bay",
+    "area": "east_coast_sea_zones_area",
+    "province": "mid_atlantic_coast_province",
+    "impassable": false,
+    "pixels": 2457,
+    "cx": 618,
+    "cy": 191,
+    "neighbors": [
+      20847,
+      20852,
+      21394,
+      21397,
+      21398,
+      21400
+    ]
+  },
+  "21396": {
+    "id": 21396,
+    "slug": "western_atlantic_high_sea86",
+    "area": "east_coast_sea_zones_area",
+    "province": "mid_atlantic_coast_province",
+    "impassable": false,
+    "pixels": 6081,
+    "cx": 609,
+    "cy": 344,
+    "neighbors": [
+      21388,
+      21389,
+      21392,
+      21397
+    ]
+  },
+  "21397": {
+    "id": 21397,
+    "slug": "western_atlantic_high_sea87",
+    "area": "east_coast_sea_zones_area",
+    "province": "mid_atlantic_coast_province",
+    "impassable": false,
+    "pixels": 1506,
+    "cx": 626,
+    "cy": 263,
+    "neighbors": [
+      21392,
+      21394,
+      21395,
+      21396
+    ]
+  },
+  "21398": {
+    "id": 21398,
+    "slug": "long_island_coast_us",
+    "area": "east_coast_sea_zones_area",
+    "province": "long_island_coast_province",
+    "impassable": false,
+    "pixels": 289,
+    "cx": 635,
+    "cy": 145,
+    "neighbors": [
+      20792,
+      20793,
+      21395,
+      21400
+    ]
+  },
+  "21399": {
+    "id": 21399,
+    "slug": "long_island_sound",
+    "area": "east_coast_sea_zones_area",
+    "province": "long_island_coast_province",
+    "impassable": false,
+    "pixels": 204,
+    "cx": 632,
+    "cy": 110,
+    "neighbors": [
+      20732,
+      20788,
+      20792,
+      20793,
+      21400
+    ]
+  },
+  "21400": {
+    "id": 21400,
+    "slug": "raritan_bay",
+    "area": "east_coast_sea_zones_area",
+    "province": "long_island_coast_province",
+    "impassable": false,
+    "pixels": 1024,
+    "cx": 616,
+    "cy": 146,
+    "neighbors": [
+      20788,
+      20793,
+      20845,
+      20846,
+      20847,
+      20848,
+      21395,
+      21398,
+      21399
+    ]
+  }
+}

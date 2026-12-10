@@ -3,204 +3,196 @@ current_age = fo_age_1_scavengers
 countries = {
 	countries = {
 		WVA = {
-			own_control_core = {
-				monongahela
-			}
-			capital = monongahela
+			own_control_core = { onimgohow calicua }
+			capital = onimgohow
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 3
 			include = "catholic_republic_no_coast"
-			government = {
-				type = republic
-				heir_selection = oligarchic_elective
-				ruler = random
-			}
+			government = { type = republic heir_selection = oligarchic_elective ruler = random }
 			country_rank = rank_county
 		}
-
+		FCR = {
+			own_control_core = { monongahela }
+			capital = monongahela
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 2
+			include = "american_east_coast_tribe"
+			government = { ruler = random }
+			country_rank = rank_county
+		}
 		RPD = {
-			own_control_core = {
-				kanawha pocatalico moneton
-			}
+			own_control_core = { kanawha pocatalico moneton }
 			capital = kanawha
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
 			include = "catholic_republic_no_coast"
-			government = {
-				type = republic
-				heir_selection = oligarchic_elective
-				ruler = random
-			}
+			government = { type = republic heir_selection = oligarchic_elective ruler = random }
 			country_rank = rank_county
 		}
-
-		FGR = {
-			own_control_core = {
-				ouasioto chinquetana weotowe
-			}
-			capital = chinquetana
-			discovered_regions = { east_coast_region canada_region great_plains_region }
-			starting_technology_level = 2
-			include = "catholic_republic_no_coast"
-			government = {
-				type = republic
-				heir_selection = oligarchic_elective
-				ruler = random
-			}
-			country_rank = rank_county
-		}
-
-		OHV = {
-			own_control_core = {
-				wihlink onimgohow calicua muskingum
-			}
-			capital = wihlink
-			discovered_regions = { east_coast_region canada_region great_plains_region }
-			starting_technology_level = 2
-			include = "catholic_republic_no_coast"
-			government = {
-				type = republic
-				heir_selection = oligarchic_elective
-				ruler = random
-			}
-			country_rank = rank_county
-		}
-
 		FRS = {
-			own_control_core = {
-				conococheague patna_us
-			}
+			own_control_core = { wappacoma conococheague patna_us }
 			capital = conococheague
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
 			include = "catholic_republic_no_coast"
-			government = {
-				type = republic
-				heir_selection = oligarchic_elective
-				ruler = random
-			}
+			government = { type = republic heir_selection = oligarchic_elective ruler = random }
 			country_rank = rank_county
 		}
-
-		RDR = {
-			own_control_core = {
-				calicuas
-			}
+		APC = {
+			own_control_core = { calicuas }
 			capital = calicuas
 			discovered_regions = { east_coast_region canada_region great_plains_region }
-			include = "american_east_coast_tribe"
-			government = {
-				ruler = random
-			}
+			starting_technology_level = 3
+			include = "catholic_republic_no_coast"
+			government = { type = theocracy ruler = random }
 			country_rank = rank_county
 		}
-
-		FCR = {
-			own_control_core = {
-				mohetan
-			}
-			capital = mohetan
+		FGR = {
+			own_control_core = { ouasioto chattarawa eskalapia }
+			capital = ouasioto
 			discovered_regions = { east_coast_region canada_region great_plains_region }
-			include = "american_east_coast_tribe"
-			government = {
-				ruler = random
-			}
+			starting_technology_level = 2
+			include = "catholic_republic_no_coast"
+			government = { type = republic heir_selection = oligarchic_elective ruler = random }
 			country_rank = rank_county
 		}
-
+		RDR = {
+			own_control_core = { chinquetana weotowe mohetan bland tutelo }
+			capital = chinquetana
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 1
+			include = "american_east_coast_tribe"
+			government = { ruler = random }
+			country_rank = rank_county
+		}
+		FND = {
+			own_control_core = { tsalagi anigiduwagi }
+			capital = tsalagi
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 2
+			include = "catholic_republic_no_coast"
+			government = { type = republic heir_selection = oligarchic_elective ruler = random }
+			country_rank = rank_county
+		}
+		CPL = {
+			own_control_core = { schinhandowi torope mahock }
+			capital = schinhandowi
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 2
+			include = "catholic_republic_no_coast"
+			government = { type = republic heir_selection = oligarchic_elective ruler = random }
+			country_rank = rank_county
+		}
+		VST = {
+			own_control_core = { monasukapanough }
+			capital = monasukapanough
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 3
+			include = "catholic_republic_no_coast"
+			government = { type = republic heir_selection = oligarchic_elective ruler = random }
+			country_rank = rank_county
+		}
+		RKA = {
+			own_control_core = { wihlink captina conotton }
+			capital = wihlink
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 2
+			include = "american_east_coast_tribe"
+			government = { type = monarchy ruler = random }
+			country_rank = rank_county
+		}
+		HWT = {
+			own_control_core = { muskingum }
+			capital = muskingum
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 2
+			include = "catholic_republic_no_coast"
+			government = { type = republic heir_selection = oligarchic_elective ruler = random }
+			country_rank = rank_county
+		}
+		FRD = {
+			own_control_core = { mahoning_oh }
+			capital = mahoning_oh
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 1
+			include = "american_east_coast_tribe"
+			government = { ruler = random }
+			country_rank = rank_county
+		}
 		PIT = {
-			own_control_core = {
-				allegheny youghiogheny loyalhanna
-			}
+			own_control_core = { allegheny youghiogheny loyalhanna }
 			capital = allegheny
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
 			include = "catholic_republic_no_coast"
-			government = {
-				type = republic
-				heir_selection = oligarchic_elective
-				ruler = random
-			}
+			government = { type = monarchy ruler = random }
 			country_rank = rank_county
 		}
-
+		ACV = {
+			own_control_core = { cohansey kechemeche }
+			capital = cohansey
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 2
+			include = "catholic_republic_no_coast"
+			government = { type = republic heir_selection = oligarchic_elective ruler = random }
+			country_rank = rank_county
+		}
 		VSY = {
-			own_control_core = {
-				ashby
-			}
+			own_control_core = { ashby }
 			capital = ashby
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 3
 			include = "catholic_republic_no_coast"
-			government = {
-				type = republic
-				heir_selection = oligarchic_elective
-				ruler = random
-			}
+			government = { type = republic heir_selection = oligarchic_elective ruler = random }
 			country_rank = rank_county
 		}
-
 		APP = {
 			type = pop
-			add_pops_from_locations = {
-				tsalagi anigiduwagi
-				cuyahoga ashtabula mahoning_oh tuscarawas captina conotton olentangy chianouske
-				scioto ethapetha hocking kokosing sandusky maumee qusquasrundee shapoquate
-				assereniet mameiwasipi mineami pickawillany
-				eskalapia chattarawa nepepimmesipi yuchi kentucky eskippakaithiki chenoka adena
-				lewekeomi cuttawba tywhapita charquis kuttawa aaboukingon pennyrile cuttaway warioto
-			}
+			add_pops_from_locations = { cuyahoga ashtabula tuscarawas olentangy chianouske scioto ethapetha hocking kokosing sandusky maumee qusquasrundee shapoquate assereniet mameiwasipi mineami pickawillany nepepimmesipi yuchi kentucky eskippakaithiki chenoka adena lewekeomi cuttawba tywhapita charquis kuttawa aaboukingon pennyrile cuttaway warioto }
+			capital = kentucky
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			include = "american_east_coast_tribe"
-			government = {
-				ruler = random
-			}
-			capital = kentucky
+			government = { ruler = random }
 		}
-
 		HRW = {
 			type = building
+			capital = kanawha
+			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
 			include = "catholic_republic_not_present"
-			discovered_regions = { east_coast_region canada_region great_plains_region }
-			capital = kanawha
-			government = {
-				type = republic
-				heir_selection = bank_selection
-				reforms = { banking_country }
-				ruler = random
-			}
-			country_rank = rank_county
+			government = { reforms = { banking_country } ruler = random }
 		}
-
 		RBC = {
 			type = building
+			capital = wihlink
+			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
 			include = "catholic_republic_not_present"
-			discovered_regions = { east_coast_region canada_region great_plains_region }
-			capital = wihlink
-			government = {
-				type = republic
-				heir_selection = bank_selection
-				reforms = { banking_country }
-				ruler = random
-			}
-			country_rank = rank_county
+			government = { reforms = { banking_country } ruler = random }
 		}
-
 		VTC = {
 			type = building
+			capital = onimgohow
+			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 3
 			include = "catholic_republic_not_present"
+			government = { reforms = { banking_country } ruler = random }
+		}
+		BLR = {
+			type = building
+			capital = muskingum
 			discovered_regions = { east_coast_region canada_region great_plains_region }
-			capital = monongahela
-			government = {
-				type = republic
-				heir_selection = bank_selection
-				reforms = { banking_country }
-				ruler = random
-			}
-			country_rank = rank_county
+			starting_technology_level = 2
+			include = "catholic_republic_not_present"
+			government = { reforms = { banking_country } ruler = random }
+		}
+		OMY = {
+			type = building
+			capital = kanawha
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 3
+			include = "catholic_republic_not_present"
+			government = { reforms = { banking_country } ruler = random }
 		}
 	}
 }

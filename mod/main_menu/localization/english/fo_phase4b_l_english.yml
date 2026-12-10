@@ -1,11 +1,7 @@
 ﻿l_english:
- FCR: "The Crater"
- FCR_ADJ: "Crater"
- FCR_desc: "Meg's Raiders built a fortified settlement inside the crashed Valiant-1 space station, controlling The Crater and its resources."
  WVA_scenario_desc: "Vault 76 unsealed on October 23, 2102, sending Appalachia's brightest to rebuild society and contain pre-war threats."
  RPD_scenario_desc: "Born from surviving first responders, the Responders hold the Kanawha Valley through aid depots and volunteer militia."
  FGR_scenario_desc: "Garrahan Mining Company endures, pitting its Excavator Power Armor and loyal miners against Hornwright automation and raiders."
- OHV_scenario_desc: "Controlling Wheeling's barge landings, river salvagers broker scrap and purified water between Appalachian towns."
  fo_relay_outpost: "Relay Outpost"
  fo_relay_outpost_desc: "Fortified radio repeaters extend governance to distant exclaves, with garrisons maintaining order and security."
  STATIC_MODIFIER_NAME_fo_vault_94_geck_ruins: "Vault 94 G.E.C.K. Ruins"

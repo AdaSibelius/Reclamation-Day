@@ -85,3 +85,8 @@ Every location listed inside `own_control_core` (or settled/reclaimed starting t
 
 ## 11. Creative Direction Approval Gate
 Before implementing new faction concepts, lore renames, government type theming, map border restructures, or custom Situation mechanics into `mod/`, always present concise proposals to the user and wait for approval.
+
+---
+
+## 12. Mandatory Map Blueprint Workflow
+All faction territory, tag color, pop, building, and tile-name changes MUST flow through [`docs/map-blueprint.json`](./docs/map-blueprint.json) -> `npm run build:map` -> `npm run map:preview` (`BypassSandbox: true`), verifying pixel contiguity via `tests/artifacts/region-adjacencies.json` and previewing borders in `docs/map-preview.html` rather than hand-editing `setup/2102/` files separately.

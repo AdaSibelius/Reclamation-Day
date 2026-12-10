@@ -1,7 +1,7 @@
 ﻿# Reclamation Day — Closed Vault Discovery & Ruins On-Action Hook
 on_game_start = {
 	effect = {
-		location:wappacoma = {
+		location:cumberland_mountains_7 = {
 			add_location_modifier = {
 				modifier = fo_vault_94_geck_ruins
 				years = -1
@@ -13,17 +13,6 @@ on_game_start = {
 
 on_location_changed_owner = {
 	effect = {
-		if = {
-			limit = {
-				this = location:wappacoma
-				exists = scope:winner
-				NOT = { has_global_variable = fo_vault_94_discovered }
-			}
-			set_global_variable = fo_vault_94_discovered
-			scope:winner = {
-				trigger_event_non_silently = fo_vault.1
-			}
-		}
 		if = {
 			limit = {
 				this = location:ashby

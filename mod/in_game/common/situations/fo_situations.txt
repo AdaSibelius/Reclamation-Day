@@ -8,14 +8,14 @@ fo_sit_scorched_crisis = {
 		name = "fo_sit_scorched_crisis_end"
 		trigger = {
 			OR = {
-				current_age = fo_age_2_reclamation
-				AND = {
+				custom_tooltip = {
+					text = fo_scorched_outcome_age_tt
+					current_age = fo_age_2_reclamation
+				}
+				custom_tooltip = {
+					text = fo_scorched_outcome_inoculation_tt
 					has_variable = fo_inoculation_progress
 					var:fo_inoculation_progress >= 100
-				}
-				AND = {
-					has_variable = fo_modus_defcon
-					var:fo_modus_defcon >= 100
 				}
 			}
 		}
@@ -74,6 +74,7 @@ fo_sit_scorched_crisis = {
 			}
 			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
 			clamp_variable = { name = fo_modus_defcon min = 0 max = 100 }
+			fo_apply_scorched_defcon_effects = yes
 			if = {
 				limit = {
 					var:fo_modus_defcon >= 50
@@ -110,6 +111,10 @@ fo_sit_scorched_crisis = {
 	}
 	map_color = {
 		if = {
+			limit = { has_location_modifier = fo_nuclear_blast_zone }
+			value = define:NMapColors|POPULATION_STARVING_COLOR_STRIPE
+		}
+		else_if = {
 			limit = {
 				has_owner = yes
 				owner ?= { at_war = yes }

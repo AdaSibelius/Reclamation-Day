@@ -24,6 +24,8 @@ interface ModIndex {
   ages: Set<string>;
   advances: Set<string>;
   genericActions: Set<string>;
+  movements: Set<string>;
+  disasters: Set<string>;
   events: Set<string>;
   locKeys: Set<string>;
 }
@@ -160,34 +162,24 @@ function validateReferences(index: ModIndex): RefError[] {
     }
   }
 
-  for (const id of [
-    ...index.modifiers,
-    ...index.cultures,
-    ...index.cultureGroups,
-    ...index.religions,
-    ...index.religionGroups,
-    ...index.goods,
-    ...index.buildings,
-    ...index.diseases,
-    ...index.situations,
-    ...index.ios,
-    ...index.ages,
-    ...index.advances,
-    ...index.genericActions,
-  ]) {
+  const idSets = [
+    ...index.modifiers, ...index.cultures, ...index.cultureGroups,
+    ...index.religions, ...index.religionGroups, ...index.goods,
+    ...index.buildings, ...index.diseases, ...index.situations,
+    ...index.ios, ...index.ages, ...index.advances,
+    ...index.genericActions, ...index.movements, ...index.disasters,
+  ];
+  for (const id of idSets) {
     if (!index.locKeys.has(id)) {
       errors.push({ file: 'mod/**/localization', line: 1, message: `Defined ID '${id}' has no localization key` });
     }
   }
-
   for (const id of index.genericActions) {
     if (!index.locKeys.has(`${id}_desc`)) {
       errors.push({ file: 'mod/**/localization', line: 1, message: `Generic action '${id}' missing '${id}_desc'` });
     }
   }
-
   checkOccupiedLocationNames(index, errors);
-
   return errors;
 }
 
@@ -212,22 +204,25 @@ function checkOccupiedLocationNames(index: ModIndex, errors: RefError[]): void {
 }
 
 function main(): void {
+  const fo = (sub: string): Set<string> => collectTopLevelIds(expandDirs([sub]), /^fo_[A-Za-z0-9_]+$/);
   const index: ModIndex = {
     tags: collectTopLevelIds([...expandDirs(['countries', 'country_definitions']), 'mod/in_game/setup/countries'], /^[A-Z]{3}$/),
-    modifiers: collectTopLevelIds(expandDirs(['modifiers']), /^fo_[A-Za-z0-9_]+$/),
-    staticModifiers: collectTopLevelIds(expandDirs(['static_modifiers']), /^fo_[A-Za-z0-9_]+$/),
-    cultures: collectTopLevelIds(expandDirs(['cultures']), /^fo_[A-Za-z0-9_]+$/),
-    cultureGroups: collectTopLevelIds(expandDirs(['culture_groups']), /^fo_[A-Za-z0-9_]+$/),
-    religions: collectTopLevelIds(expandDirs(['religions']), /^fo_[A-Za-z0-9_]+$/),
-    religionGroups: collectTopLevelIds(expandDirs(['religion_groups']), /^fo_[A-Za-z0-9_]+$/),
-    goods: collectTopLevelIds(expandDirs(['goods']), /^fo_[A-Za-z0-9_]+$/),
-    buildings: collectTopLevelIds(expandDirs(['building_types']), /^fo_[A-Za-z0-9_]+$/),
-    diseases: collectTopLevelIds(expandDirs(['diseases']), /^fo_[A-Za-z0-9_]+$/),
-    situations: collectTopLevelIds(expandDirs(['situations']), /^fo_[A-Za-z0-9_]+$/),
-    ios: collectTopLevelIds(expandDirs(['international_organizations']), /^fo_[A-Za-z0-9_]+$/),
-    ages: collectTopLevelIds(expandDirs(['age']), /^fo_[A-Za-z0-9_]+$/),
-    advances: collectTopLevelIds(expandDirs(['advances']), /^fo_[A-Za-z0-9_]+$/),
-    genericActions: collectTopLevelIds(expandDirs(['generic_actions']), /^fo_[A-Za-z0-9_]+$/),
+    modifiers: fo('modifiers'),
+    staticModifiers: fo('static_modifiers'),
+    cultures: fo('cultures'),
+    cultureGroups: fo('culture_groups'),
+    religions: fo('religions'),
+    religionGroups: fo('religion_groups'),
+    goods: fo('goods'),
+    buildings: fo('building_types'),
+    diseases: fo('diseases'),
+    situations: fo('situations'),
+    ios: fo('international_organizations'),
+    ages: fo('age'),
+    advances: fo('advances'),
+    genericActions: fo('generic_actions'),
+    movements: fo('movements'),
+    disasters: fo('disasters'),
     events: collectEventIds(),
     locKeys: collectLocKeys(),
   };
@@ -240,7 +235,7 @@ function main(): void {
   }
 
   console.log(
-    `[check:refs] PASS (tags=${index.tags.size}, modifiers=${index.modifiers.size + index.staticModifiers.size}, cultures=${index.cultures.size}, religions=${index.religions.size}, goods=${index.goods.size}, buildings=${index.buildings.size}, diseases=${index.diseases.size}, situations=${index.situations.size}, ios=${index.ios.size}, ages=${index.ages.size}, advances=${index.advances.size}, actions=${index.genericActions.size}, events=${index.events.size}, locKeys=${index.locKeys.size}).`,
+    `[check:refs] PASS (tags=${index.tags.size}, modifiers=${index.modifiers.size + index.staticModifiers.size}, cultures=${index.cultures.size}, religions=${index.religions.size}, goods=${index.goods.size}, buildings=${index.buildings.size}, diseases=${index.diseases.size}, situations=${index.situations.size}, ios=${index.ios.size}, movements=${index.movements.size}, disasters=${index.disasters.size}, actions=${index.genericActions.size}, events=${index.events.size}, locKeys=${index.locKeys.size}).`,
   );
 }
 

@@ -1,4 +1,4 @@
-﻿# Phase 3 Appalachia & Ohio River Valley countries
+﻿# Generated from docs/map-blueprint.json — do not hand-edit
 # Vault 76 — WVA
 WVA = {
 	color = rgb { 36 105 186 }
@@ -9,71 +9,21 @@ WVA = {
 	difficulty = 2
 }
 
+# The Crater — FCR
+FCR = {
+	color = rgb { 146 62 42 }
+	color2 = rgb { 218 188 122 }
+	culture_definition = fo_raider
+	religion_definition = fo_tribal_animism
+	description_category = administrative
+	difficulty = 3
+}
+
 # Charleston Responders — RPD
 RPD = {
 	color = rgb { 178 44 44 }
 	color2 = rgb { 235 235 235 }
 	culture_definition = fo_appalachian
-	religion_definition = fo_old_world_civic
-	description_category = administrative
-	difficulty = 2
-}
-
-# Garrahan Mining Company — FGR
-FGR = {
-	color = rgb { 199 138 32 }
-	color2 = rgb { 45 48 51 }
-	culture_definition = fo_appalachian
-	religion_definition = fo_corporate_futurism
-	description_category = administrative
-	difficulty = 3
-}
-
-# Wheeling River Authority — OHV
-OHV = {
-	color = rgb { 48 128 112 }
-	color2 = rgb { 214 219 224 }
-	culture_definition = fo_ohio_riverman
-	religion_definition = fo_survivalist
-	description_category = administrative
-	difficulty = 3
-}
-
-# Appalachian Wastelanders (Society of Pops) — APP
-APP = {
-	color = rgb { 112 94 72 }
-	color2 = rgb { 184 164 132 }
-	culture_definition = fo_wastelander
-	religion_definition = fo_tribal_animism
-	description_category = administrative
-	difficulty = 4
-}
-
-# Hornwright Industrial (Extraterritorial Company) — HRW
-HRW = {
-	color = rgb { 214 162 56 }
-	color2 = rgb { 36 42 48 }
-	culture_definition = fo_appalachian
-	religion_definition = fo_corporate_futurism
-	description_category = administrative
-	difficulty = 3
-}
-
-# RobCo Industries (Extraterritorial Company) — RBC
-RBC = {
-	color = rgb { 54 148 168 }
-	color2 = rgb { 24 32 38 }
-	culture_definition = fo_ohio_riverman
-	religion_definition = fo_codex_technocracy
-	description_category = administrative
-	difficulty = 3
-}
-
-# Vault-Tec Remnants (Extraterritorial Company) — VTC
-VTC = {
-	color = rgb { 32 122 204 }
-	color2 = rgb { 248 214 64 }
-	culture_definition = fo_vault_dweller
 	religion_definition = fo_old_world_civic
 	description_category = administrative
 	difficulty = 2
@@ -89,6 +39,26 @@ FRS = {
 	difficulty = 3
 }
 
+# The Appalachian Chapter — APC
+APC = {
+	color = rgb { 88 108 134 }
+	color2 = rgb { 214 184 92 }
+	culture_definition = fo_appalachian
+	religion_definition = fo_codex_technocracy
+	description_category = administrative
+	difficulty = 3
+}
+
+# Garrahan Mining Company — FGR
+FGR = {
+	color = rgb { 199 138 32 }
+	color2 = rgb { 45 48 51 }
+	culture_definition = fo_appalachian
+	religion_definition = fo_corporate_futurism
+	description_category = administrative
+	difficulty = 3
+}
+
 # Savage Divide Raiders — RDR
 RDR = {
 	color = rgb { 148 48 38 }
@@ -97,6 +67,66 @@ RDR = {
 	religion_definition = fo_tribal_animism
 	description_category = administrative
 	difficulty = 3
+}
+
+# Foundation — FND
+FND = {
+	color = rgb { 74 148 92 }
+	color2 = rgb { 232 224 198 }
+	culture_definition = fo_appalachian
+	religion_definition = fo_old_world_civic
+	description_category = administrative
+	difficulty = 2
+}
+
+# Camp Liberty Communists — CPL
+CPL = {
+	color = rgb { 188 36 36 }
+	color2 = rgb { 244 198 48 }
+	culture_definition = fo_appalachian
+	religion_definition = fo_survivalist
+	description_category = administrative
+	difficulty = 4
+}
+
+# Vault 63 — VST
+VST = {
+	color = rgb { 114 152 184 }
+	color2 = rgb { 234 214 72 }
+	culture_definition = fo_ghoul
+	religion_definition = fo_codex_technocracy
+	description_category = administrative
+	difficulty = 4
+}
+
+# Rust King's Army — RKA
+RKA = {
+	color = rgb { 166 94 42 }
+	color2 = rgb { 58 52 48 }
+	culture_definition = fo_wastelander
+	religion_definition = fo_tribal_animism
+	description_category = administrative
+	difficulty = 3
+}
+
+# Highway Town — HWT
+HWT = {
+	color = rgb { 212 168 84 }
+	color2 = rgb { 58 48 36 }
+	culture_definition = fo_ohio_riverman
+	religion_definition = fo_survivalist
+	description_category = administrative
+	difficulty = 3
+}
+
+# Free Radicals — FRD
+FRD = {
+	color = rgb { 132 68 54 }
+	color2 = rgb { 196 178 152 }
+	culture_definition = fo_raider
+	religion_definition = fo_tribal_animism
+	description_category = administrative
+	difficulty = 4
 }
 
 # The Pitt — PIT
@@ -109,21 +139,81 @@ PIT = {
 	difficulty = 3
 }
 
-# The Crater — FCR
-FCR = {
-	color = rgb { 124 62 42 }
-	color2 = rgb { 218 188 122 }
-	culture_definition = fo_raider
-	religion_definition = fo_tribal_animism
+# Atlantic City — ACV
+ACV = {
+	color = rgb { 54 146 174 }
+	color2 = rgb { 240 206 86 }
+	culture_definition = fo_appalachian
+	religion_definition = fo_corporate_futurism
 	description_category = administrative
 	difficulty = 3
 }
 
-# Vault 79 (Closed Vault Micro-State) — VSY
+# Vault 79 — VSY
 VSY = {
 	color = rgb { 184 152 44 }
 	color2 = rgb { 36 105 186 }
 	culture_definition = fo_vault_dweller
+	religion_definition = fo_codex_technocracy
+	description_category = administrative
+	difficulty = 4
+}
+
+# Appalachian Wastelanders — APP
+APP = {
+	color = rgb { 112 94 72 }
+	color2 = rgb { 184 164 132 }
+	culture_definition = fo_wastelander
+	religion_definition = fo_tribal_animism
+	description_category = administrative
+	difficulty = 4
+}
+
+# Hornwright Industrial — HRW
+HRW = {
+	color = rgb { 214 162 56 }
+	color2 = rgb { 36 42 48 }
+	culture_definition = fo_appalachian
+	religion_definition = fo_corporate_futurism
+	description_category = administrative
+	difficulty = 3
+}
+
+# RobCo Industries — RBC
+RBC = {
+	color = rgb { 54 148 168 }
+	color2 = rgb { 24 32 38 }
+	culture_definition = fo_ohio_riverman
+	religion_definition = fo_codex_technocracy
+	description_category = administrative
+	difficulty = 3
+}
+
+# Vault-Tec Remnants — VTC
+VTC = {
+	color = rgb { 32 122 204 }
+	color2 = rgb { 248 214 64 }
+	culture_definition = fo_vault_dweller
+	religion_definition = fo_old_world_civic
+	description_category = administrative
+	difficulty = 2
+}
+
+# Blue Ridge Caravan Company — BLR
+BLR = {
+	color = rgb { 68 126 178 }
+	color2 = rgb { 228 224 214 }
+	culture_definition = fo_appalachian
+	religion_definition = fo_survivalist
+	description_category = administrative
+	difficulty = 3
+}
+
+# Order of Mysteries — OMY
+OMY = {
+	color = rgb { 126 86 152 }
+	color2 = rgb { 218 218 228 }
+	culture_definition = fo_appalachian
 	religion_definition = fo_codex_technocracy
 	description_category = administrative
 	difficulty = 4

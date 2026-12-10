@@ -26,3 +26,7 @@ fo_fortify_fissure_price = {
 fo_modus_deal_price = {
 	gold = 15
 }
+
+fo_tactical_nuke_price = {
+	gold = 50
+}

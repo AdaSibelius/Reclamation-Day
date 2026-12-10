@@ -1,21 +1,85 @@
 ﻿situation_panel = {
-	blockoverride "situation_header_left" {
-		icon = {
-			size = { 32 32 }
-			texture = "gfx/interface/icons/situations/black_death.dds"
+	blockoverride "situation_panel_image" {
+		background = {
+			texture = "gfx/interface/fo_ui/fo_crt_monitor_bg.dds"
+			spriteType = stretched
 		}
+		hbox = {
+			margin = { 16 14 }
+			spacing = 12
+			widget = {
+				size = { 164 164 }
+				icon = {
+					size = { 164 164 }
+					texture = "gfx/interface/fo_ui/fo_modus_face_calm.dds"
+					visible = "[LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50')]"
+				}
+				icon = {
+					size = { 164 164 }
+					texture = "gfx/interface/fo_ui/fo_modus_face_curious.dds"
+					visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'))]"
+				}
+				icon = {
+					size = { 164 164 }
+					texture = "gfx/interface/fo_ui/fo_modus_face_glitch.dds"
+					visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100'))]"
+				}
+				icon = {
+					size = { 164 164 }
+					texture = "gfx/interface/fo_ui/fo_modus_face_alert.dds"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100')]"
+				}
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				margin_top = 34
+				spacing = 4
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					fontsize = 13
+					default_format = "#yellow_titles"
+					text = "fo_modus_terminal_header"
+				}
+				text_multi = {
+					autoresize = yes
+					layoutpolicy_horizontal = expanding
+					max_width = 300
+					text = "fo_modus_quote_defcon_low"
+					visible = "[LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50')]"
+				}
+				text_multi = {
+					autoresize = yes
+					layoutpolicy_horizontal = expanding
+					max_width = 300
+					text = "fo_modus_quote_defcon_mid"
+					visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'))]"
+				}
+				text_multi = {
+					autoresize = yes
+					layoutpolicy_horizontal = expanding
+					max_width = 300
+					text = "fo_modus_quote_defcon_high"
+					visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100'))]"
+				}
+				text_multi = {
+					autoresize = yes
+					layoutpolicy_horizontal = expanding
+					max_width = 300
+					text = "fo_modus_quote_defcon_max"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100')]"
+				}
+				expand = {}
+			}
+		}
+	}
+
+	blockoverride "situation_header_left" {
+		icon = { size = { 32 32 } texture = "gfx/interface/icons/situations/black_death.dds" }
 		vbox = {
 			layoutpolicy_horizontal = expanding
-			text_single = {
-				layoutpolicy_horizontal = expanding
-				text = "fo_scorched_inoculation_label"
-				default_format = "#subtle_name"
-			}
-			text_single = {
-				layoutpolicy_horizontal = expanding
-				fontsize = 14
-				raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_inoculation_progress').GetValue)]%"
-			}
+			text_single = { layoutpolicy_horizontal = expanding text = "fo_scorched_inoculation_label" default_format = "#subtle_name" }
+			text_single = { layoutpolicy_horizontal = expanding fontsize = 14 raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_inoculation_progress').GetValue)]%" }
 		}
 		expand = {}
 	}
@@ -24,107 +88,42 @@
 		expand = {}
 		vbox = {
 			layoutpolicy_horizontal = expanding
-			text_single = {
-				layoutpolicy_horizontal = expanding
-				align = right|nobaseline
-				text = "fo_scorched_wars_label"
-				default_format = "#subtle_name"
-			}
-			text_single = {
-				layoutpolicy_horizontal = expanding
-				align = right|nobaseline
-				fontsize = 14
-				raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_appalachian_wars').GetValue)]"
-			}
+			text_single = { layoutpolicy_horizontal = expanding align = right|nobaseline text = "fo_scorched_wars_label" default_format = "#subtle_name" }
+			text_single = { layoutpolicy_horizontal = expanding align = right|nobaseline fontsize = 14 raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_appalachian_wars').GetValue)]" }
 		}
-		icon = {
-			size = { 32 32 }
-			texture = "gfx/interface/icons/situations/tension.dds"
-		}
+		icon = { size = { 32 32 } texture = "gfx/interface/icons/situations/tension.dds" }
 	}
 
 	blockoverride "situation_top_subheader_content" {
 		hbox = {
 			layoutpolicy_horizontal = expanding
-			background = {
-				texture = "gfx/interface/progressbars/tension_header_bg.dds"
-			}
+			background = { texture = "gfx/interface/progressbars/tension_header_bg.dds" }
 			hbox = {
 				size = { 68 28 }
 				margin = { 6 5 }
-				icon = {
-					size = { 22 22 }
-					texture = "gfx/interface/icons/situations/tension.dds"
-				}
-				text_single = {
-					autoresize = yes
-					fontsize = 13
-					raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue)]%"
-					default_format = "#yellow_titles"
-				}
-				tooltipwidget = {
-					ContextualTooltipType = {
-						blockoverride "title_icon_texture" {
-							texture = "gfx/interface/icons/situations/tension.dds"
-						}
-						blockoverride "title_text" {
-							text = "fo_scorched_defcon_label"
-						}
-						blockoverride "tooltip_content" {
-							TooltipTextBlock = {
-								blockoverride "text" {
-									text = "fo_scorched_status_briefing"
-								}
-							}
-						}
-					}
-				}
+				icon = { size = { 22 22 } texture = "gfx/interface/icons/situations/tension.dds" }
+				text_single = { autoresize = yes fontsize = 13 raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue)]%" default_format = "#yellow_titles" }
 			}
 			hbox = {
 				using = bg_cabinet_card_frame
 				margin = { 4 4 }
 				using = situation_disaster_progressbar_with_thresholds
-				blockoverride "progressbar_with_thresholds_size" {
-					size = { 430 10 }
-				}
-				blockoverride "progress_bar_min_max" {
-					min = 0
-					max = 25
-				}
+				blockoverride "progressbar_with_thresholds_size" { size = { 430 10 } }
+				blockoverride "progress_bar_min_max" { min = 0 max = 25 }
 				blockoverride "progress_bar_progresstexture_low" { progresstexture = "gfx/interface/progressbars/progress_bar_yellow.dds" }
-				blockoverride "progress_bar_value_low" {
-					value = "[Min_float(FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue), '(float)25')]"
-				}
-				blockoverride "progress_bar_size_mid" {
-					position = { 25% 0 }
-					size = { 30% 100% }
-				}
+				blockoverride "progress_bar_value_low" { value = "[Min_float(FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue), '(float)25')]" }
+				blockoverride "progress_bar_size_mid" { position = { 25% 0 } size = { 30% 100% } }
 				blockoverride "progress_bar_progresstexture_mid" { progresstexture = "gfx/interface/progressbars/progress_bar_yellange.dds" }
-				blockoverride "progress_bar_value_mid" {
-					value = "[Max_float(Subtract_float(Min_float(FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue), '(float)50'), '(float)25'), '(float)0')]"
-				}
-				blockoverride "progress_bar_size_high" {
-					position = { 50% 0 }
-					size = { 30% 100% }
-				}
+				blockoverride "progress_bar_value_mid" { value = "[Max_float(Subtract_float(Min_float(FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue), '(float)50'), '(float)25'), '(float)0')]" }
+				blockoverride "progress_bar_size_high" { position = { 50% 0 } size = { 30% 100% } }
 				blockoverride "progress_bar_progresstexture_high" { progresstexture = "gfx/interface/progressbars/progress_bar_orange.dds" }
-				blockoverride "progress_bar_value_high" {
-					value = "[Max_float(Subtract_float(Min_float(FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue), '(float)75'), '(float)50'), '(float)0')]"
-				}
+				blockoverride "progress_bar_value_high" { value = "[Max_float(Subtract_float(Min_float(FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue), '(float)75'), '(float)50'), '(float)0')]" }
 				blockoverride "progress_threshold_bar_extra" {
 					widget = {
-						parentanchor = left|top
-						position = { 75% 0 }
-						size = { 25% 100% }
+						parentanchor = left|top position = { 75% 0 } size = { 25% 100% }
 						progressbar = {
-							size = { 100% 100% }
-							noprogresstexture = "gfx/interface/icons/unit_view/moral_bar_transparent.dds"
-							progresstexture = "gfx/interface/progressbars/progress_bar_red_alt.dds"
-							texture_density = 2
-							spriteType = Corneredstretched
-							spriteborder = { 12 0 }
-							min = 0
-							max = 25
+							size = { 100% 100% } noprogresstexture = "gfx/interface/icons/unit_view/moral_bar_transparent.dds" progresstexture = "gfx/interface/progressbars/progress_bar_red_alt.dds"
+							texture_density = 2 spriteType = Corneredstretched spriteborder = { 12 0 } min = 0 max = 25
 							value = "[Max_float(Subtract_float(FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue), '(float)75'), '(float)0')]"
 						}
 					}
@@ -138,35 +137,36 @@
 		button_secondary_tab_alt = {
 			using = layoutpolicy_expanding
 			blockoverride "tab_text" { text = "fo_modus_tab_title" }
-			action_tooltip = {
-				title = "OPEN_TAB"
-				on_action = "[SituationView.Vars.Set( 'situation_tab', 'fo_modus_terminal' )]"
-			}
+			action_tooltip = { title = "OPEN_TAB" on_action = "[SituationView.Vars.Set( 'situation_tab', 'fo_modus_terminal' )]" }
 			down = "[SituationView.Vars.HasValue( 'situation_tab', 'fo_modus_terminal' )]"
 		}
 	}
 
 	blockoverride "situation_panel_main_content" {
-		situation_card_expandable = {
-			blockoverride "header_icon" {
-				icon = {
-					size = { 30 30 }
-					texture = "gfx/interface/icons/situations/black_death.dds"
-				}
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			margin = { 12 10 }
+			spacing = 8
+			background = { texture = "gfx/interface/fo_ui/fo_crt_card_bg.dds" spriteType = stretched }
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+				text_single = { text = "fo_scorched_inoculation_label" default_format = "#yellow_titles" }
+				expand = {}
+				text_single = { raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_inoculation_progress').GetValue)] / 100%" }
 			}
-			blockoverride "header_text" {
-				margin_left = 10
-				text = "fo_scorched_defcon_label"
+			progressbar = {
+				layoutpolicy_horizontal = expanding
+				size = { -1 14 }
+				noprogresstexture = "gfx/interface/progressbars/progress_bar_grey_alt.dds"
+				progresstexture = "gfx/interface/fo_ui/fo_crt_bar_green.dds"
+				spriteType = Corneredstretched
+				spriteborder = { 8 0 }
+				min = 0
+				max = 100
+				value = "[FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_inoculation_progress').GetValue)]"
 			}
-			blockoverride "bottom_content" {
-				text_multi = {
-					autoresize = yes
-					layoutpolicy_horizontal = expanding
-					max_width = 460
-					margin = { 15 6 }
-					text = "fo_scorched_status_briefing"
-				}
-			}
+			text_multi = { autoresize = yes layoutpolicy_horizontal = expanding max_width = 460 text = "fo_scorched_status_briefing" }
 		}
 	}
 
@@ -175,49 +175,23 @@
 			layoutpolicy_horizontal = expanding
 			layoutpolicy_vertical = expanding
 			visible = "[SituationView.Vars.HasValue( 'situation_tab', 'fo_modus_terminal' )]"
-			using = bg_secondary_inner_alt
-			margin = { 12 12 }
-			spacing = 8
-
-			text_single = {
-				layoutpolicy_horizontal = expanding
-				fontsize = 15
-				default_format = "#yellow_titles"
-				text = "fo_modus_terminal_header"
-			}
-
+			margin = { 14 14 }
+			spacing = 10
+			background = { texture = "gfx/interface/fo_ui/fo_crt_card_bg.dds" spriteType = stretched }
+			text_single = { layoutpolicy_horizontal = expanding fontsize = 15 default_format = "#yellow_titles" text = "fo_modus_terminal_header" }
 			hbox = {
-				layoutpolicy_horizontal = expanding
-				spacing = 12
-				text_single = {
-					text = "fo_scorched_defcon_label"
-				}
-				text_single = {
-					raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue)] / 100"
-					default_format = "#yellow_titles"
-				}
+				layoutpolicy_horizontal = expanding spacing = 12
+				text_single = { text = "fo_scorched_defcon_label" }
+				text_single = { raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue)] / 100" default_format = "#yellow_titles" }
 				expand = {}
 			}
-
 			hbox = {
-				layoutpolicy_horizontal = expanding
-				spacing = 12
-				text_single = {
-					text = "fo_scorched_wars_label"
-				}
-				text_single = {
-					raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_appalachian_wars').GetValue)]"
-				}
+				layoutpolicy_horizontal = expanding spacing = 12
+				text_single = { text = "fo_scorched_wars_label" }
+				text_single = { raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_appalachian_wars').GetValue)]" }
 				expand = {}
 			}
-
-			text_multi = {
-				autoresize = yes
-				layoutpolicy_horizontal = expanding
-				maximumsize = { 480 -1 }
-				text = "fo_modus_terminal_briefing"
-			}
-
+			text_multi = { autoresize = yes layoutpolicy_horizontal = expanding max_width = 460 text = "fo_modus_terminal_briefing" }
 			expand = {}
 		}
 	}
