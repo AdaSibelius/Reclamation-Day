@@ -57,7 +57,7 @@ countries = {
 			country_rank = rank_county
 		}
 		RDR = {
-			own_control_core = { chinquetana weotowe mohetan bland tutelo }
+			own_control_core = { chinquetana weotowe }
 			capital = chinquetana
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 1
@@ -66,8 +66,8 @@ countries = {
 			country_rank = rank_county
 		}
 		FND = {
-			own_control_core = { tsalagi anigiduwagi }
-			capital = tsalagi
+			own_control_core = { mohetan tsalagi anigiduwagi }
+			capital = mohetan
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
 			include = "catholic_republic_no_coast"
@@ -148,7 +148,7 @@ countries = {
 		}
 		APP = {
 			type = pop
-			add_pops_from_locations = { cuyahoga ashtabula tuscarawas olentangy chianouske scioto ethapetha hocking kokosing sandusky maumee qusquasrundee shapoquate assereniet mameiwasipi mineami pickawillany nepepimmesipi yuchi kentucky eskippakaithiki chenoka adena lewekeomi cuttawba tywhapita charquis kuttawa aaboukingon pennyrile cuttaway warioto }
+			add_pops_from_locations = { cuyahoga ashtabula tuscarawas olentangy chianouske scioto ethapetha hocking kokosing sandusky maumee qusquasrundee shapoquate assereniet mameiwasipi mineami pickawillany nepepimmesipi yuchi kentucky eskippakaithiki chenoka adena lewekeomi cuttawba tywhapita charquis kuttawa aaboukingon pennyrile cuttaway warioto bland tutelo }
 			capital = kentucky
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			include = "american_east_coast_tribe"

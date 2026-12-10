@@ -53,5 +53,5 @@
 - **Ages (`fo_ages.txt`)**: `fo_age_1_scavengers` (`2102`), `fo_age_2_reclamation` (`2202`), `fo_age_3_reconstruction` (`2302`)
 - **Advances (`fo_advances.txt`)**: `fo_adv_salvage_logistics`, `fo_adv_water_purification`, `fo_adv_prewar_schematics`, `fo_adv_regional_caravans`, `fo_adv_industrial_workshops`, `fo_adv_power_armor_maintenance`, `fo_adv_constitutional_reconstruction`, `fo_adv_geck_terraforming`, `fo_adv_fusion_grid`
 - **Prices (`fo_prices.txt`) & Demands (`fo_construction_costs.txt`)**: `fo_*_price`, `fo_wasteland_construction`, `fo_workshop_construction`, `fo_high_tech_construction`
-- **GUI & DDS (`mod/in_game/`)**: `fo_sit_scorched_crisis.gui` (4-face MODUS CRT + DEFCON/Inoculation gauges), `z_fo_country_dossier.gui`, disaster/situation panels, `gfx/interface/fo_ui/fo_modus_face_*.dds` & `fo_crt_*.dds`
-- **Map Workflow Tools**: `docs/map-blueprint.json`, `tools/build-map.ts`, `tools/render-region-map.ts`, `tools/build-ui-sprites.ts`, `tools/lib/image-codec.ts`
+- **GUI & DDS (`mod/in_game/`)**: `fo_sit_scorched_crisis.gui` (4-face MODUS CRT + top Inoculation bar + 5-state F76 DEFCON wall sign), `z_fo_country_dossier.gui` ("Faction Information"), disaster/situation panels, `gfx/interface/fo_ui/fo_modus_face_*.dds`, `fo_defcon_board_1..5.dds` & `fo_crt_*.dds`
+- **Map Workflow Tools**: `docs/map-blueprint.json`, `tools/build-map.ts`, `tools/render-region-map.ts`, `tools/lib/map-editor-html.ts`, `tools/build-ui-sprites.ts`, `tools/build-defcon-sprites.ts`, `tools/lib/image-codec.ts`

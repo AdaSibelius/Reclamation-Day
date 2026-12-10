@@ -14,6 +14,9 @@ fo_sit_scorched_crisis = {
 				}
 				custom_tooltip = {
 					text = fo_scorched_outcome_inoculation_tt
+					situation:fo_sit_scorched_crisis = {
+						years_since_situation_start >= 3
+					}
 					has_variable = fo_inoculation_progress
 					var:fo_inoculation_progress >= 100
 				}
@@ -69,8 +72,10 @@ fo_sit_scorched_crisis = {
 					change_variable = { name = fo_modus_defcon add = 3 }
 				}
 			}
-			else = {
-				change_variable = { name = fo_inoculation_progress add = 1 }
+			if = {
+				limit = { disease_is_active = disease:fo_scorched_plague }
+				change_variable = { name = fo_inoculation_progress subtract = 1 }
+				change_variable = { name = fo_modus_defcon add = 1 }
 			}
 			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
 			clamp_variable = { name = fo_modus_defcon min = 0 max = 100 }

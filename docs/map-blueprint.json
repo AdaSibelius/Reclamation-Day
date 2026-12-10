@@ -17,9 +17,7 @@
     "moneton": "Point Pleasant",
     "chinquetana": "Beckley",
     "weotowe": "Lewisburg",
-    "mohetan": "Timberline",
-    "bland": "Pleasant Valley",
-    "tutelo": "Big Bend Tunnel",
+    "mohetan": "Foundation",
     "ouasioto": "Welch",
     "chattarawa": "Bramwell",
     "eskalapia": "Mount Blair",
@@ -27,8 +25,8 @@
     "torope": "Shenandoah",
     "mahock": "Rapidan Camp",
     "monasukapanough": "Vault 63",
-    "tsalagi": "Foundation",
-    "anigiduwagi": "Spruce Knob",
+    "tsalagi": "Spruce Knob",
+    "anigiduwagi": "Huntersville",
     "wihlink": "Rust Kingdom",
     "captina": "Albany",
     "conotton": "Athens Works",
@@ -83,13 +81,13 @@
       "tag": "RDR", "name": "Savage Divide Raiders", "color": [148, 48, 38], "color2": [38, 34, 32],
       "culture": "fo_raider", "religion": "fo_tribal_animism", "difficulty": 3,
       "type": "settled", "techLevel": 1, "include": "american_east_coast_tribe", "govType": "tribe", "rank": "rank_county",
-      "capital": "chinquetana", "locations": ["chinquetana", "weotowe", "mohetan", "bland", "tutelo"], "popScale": 0.9
+      "capital": "chinquetana", "locations": ["chinquetana", "weotowe"], "popScale": 0.9
     },
     {
       "tag": "FND", "name": "Foundation", "color": [74, 148, 92], "color2": [232, 224, 198],
       "culture": "fo_appalachian", "religion": "fo_old_world_civic", "difficulty": 2,
       "type": "settled", "techLevel": 2, "include": "catholic_republic_no_coast", "govType": "republic", "heir": "oligarchic_elective", "rank": "rank_county",
-      "capital": "tsalagi", "locations": ["tsalagi", "anigiduwagi"], "popScale": 1.1
+      "capital": "mohetan", "locations": ["mohetan", "tsalagi", "anigiduwagi"], "popScale": 1.1
     },
     {
       "tag": "CPL", "name": "Camp Liberty Communists", "color": [188, 36, 36], "color2": [244, 198, 48],
@@ -150,7 +148,7 @@
         "shapoquate", "assereniet", "mameiwasipi", "mineami", "pickawillany",
         "nepepimmesipi", "yuchi", "kentucky", "eskippakaithiki", "chenoka", "adena",
         "lewekeomi", "cuttawba", "tywhapita", "charquis", "kuttawa", "aaboukingon",
-        "pennyrile", "cuttaway", "warioto"
+        "pennyrile", "cuttaway", "warioto", "bland", "tutelo"
       ],
       "popScale": 0.7
     },

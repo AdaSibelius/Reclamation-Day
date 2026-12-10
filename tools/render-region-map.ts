@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { decodePng } from './lib/image-codec.ts';
+import { renderInteractiveMapHtml, type EditorTile } from './lib/map-editor-html.ts';
 
 const DEFAULT_GAME_DIR =
   '/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/Program Files (x86)/Steam/steamapps/common/Europa Universalis V/game';
@@ -12,34 +13,7 @@ interface LocMeta {
   slug: string;
   province: string;
   area: string;
-  rgbHex: string;
-  rgbInt: number;
   impassable: boolean;
-}
-
-interface TileStats {
-  id: number;
-  slug: string;
-  area: string;
-  province: string;
-  impassable: boolean;
-  pixels: number;
-  cx: number;
-  cy: number;
-  neighbors: number[];
-}
-
-interface BlueprintTag {
-  tag: string;
-  name: string;
-  color: [number, number, number];
-  locations?: string[];
-  capital?: string;
-}
-
-interface Blueprint {
-  tags?: BlueprintTag[];
-  locationNames?: Record<string, string>;
 }
 
 function loadNamedColors(mapDataDir: string): Map<string, number> {
@@ -71,15 +45,11 @@ function loadDefinitions(mapDataDir: string, namedColors: Map<string, number>): 
     } else {
       const rgb = namedColors.get(tok);
       if (rgb !== undefined) {
-        const province = stack.at(-1) ?? '';
-        const area = stack.at(-2) ?? '';
         byRgb.set(rgb, {
           id: idx + ID_OFFSET,
           slug: tok,
-          province,
-          area,
-          rgbHex: rgb.toString(16).padStart(6, '0'),
-          rgbInt: rgb,
+          province: stack.at(-1) ?? '',
+          area: stack.at(-2) ?? '',
           impassable: /_mountains_|impassable/.test(tok),
         });
         idx++;
@@ -90,11 +60,17 @@ function loadDefinitions(mapDataDir: string, namedColors: Map<string, number>): 
   return byRgb;
 }
 
-function scanRegion(mapDataDir: string, byRgb: Map<number, LocMeta>): { w: number; h: number; idGrid: Int32Array; stats: Map<number, TileStats> } {
+function scanRegion(mapDataDir: string, byRgb: Map<number, LocMeta>): {
+  w: number;
+  h: number;
+  indexGrid: Uint16Array;
+  tiles: EditorTile[];
+} {
   const png = decodePng(path.join(mapDataDir, 'locations.png'), CROP);
   const w = png.width;
   const h = png.height;
   const idGrid = new Int32Array(w * h);
+  const indexGrid = new Uint16Array(w * h);
   const acc = new Map<number, { meta: LocMeta; count: number; sx: number; sy: number; adj: Set<number> }>();
 
   for (let y = 0; y < h; y++) {
@@ -121,24 +97,20 @@ function scanRegion(mapDataDir: string, byRgb: Map<number, LocMeta>): { w: numbe
       if (!id) continue;
       if (x + 1 < w) {
         const r = idGrid[y * w + x + 1] ?? 0;
-        if (r && r !== id) {
-          acc.get(id)?.adj.add(r);
-          acc.get(r)?.adj.add(id);
-        }
+        if (r && r !== id) { acc.get(id)?.adj.add(r); acc.get(r)?.adj.add(id); }
       }
       if (y + 1 < h) {
         const d = idGrid[(y + 1) * w + x] ?? 0;
-        if (d && d !== id) {
-          acc.get(id)?.adj.add(d);
-          acc.get(d)?.adj.add(id);
-        }
+        if (d && d !== id) { acc.get(id)?.adj.add(d); acc.get(d)?.adj.add(id); }
       }
     }
   }
 
-  const stats = new Map<number, TileStats>();
-  for (const [id, e] of acc) {
-    stats.set(id, {
+  const tiles: EditorTile[] = [];
+  const idToIndex = new Map<number, number>();
+  for (const [id, e] of [...acc.entries()].sort((a, b) => a[0] - b[0])) {
+    idToIndex.set(id, tiles.length + 1);
+    tiles.push({
       id,
       slug: e.meta.slug,
       area: e.meta.area,
@@ -150,59 +122,11 @@ function scanRegion(mapDataDir: string, byRgb: Map<number, LocMeta>): { w: numbe
       neighbors: [...e.adj].sort((a, b) => a - b),
     });
   }
-  return { w, h, idGrid, stats };
-}
-
-function loadBlueprint(): Blueprint {
-  const bpPath = path.resolve(process.cwd(), 'docs/map-blueprint.json');
-  if (!fs.existsSync(bpPath)) return {};
-  return JSON.parse(fs.readFileSync(bpPath, 'utf8')) as Blueprint;
-}
-
-function buildHtml(w: number, h: number, idGrid: Int32Array, stats: Map<number, TileStats>, bp: Blueprint): string {
-  const ownerBySlug = new Map<string, { tag: string; name: string; color: string }>();
-  for (const t of bp.tags ?? []) {
-    const col = `rgb(${t.color[0]},${t.color[1]},${t.color[2]})`;
-    for (const loc of t.locations ?? []) ownerBySlug.set(loc, { tag: t.tag, name: t.name, color: col });
+  for (let i = 0; i < idGrid.length; i++) {
+    const id = idGrid[i] ?? 0;
+    if (id) indexGrid[i] = idToIndex.get(id) ?? 0;
   }
-  const tilesJson = JSON.stringify(
-    [...stats.values()].map((t) => ({
-      ...t,
-      label: bp.locationNames?.[t.slug] ?? t.slug,
-      owner: ownerBySlug.get(t.slug) ?? null,
-    })),
-  );
-  const rgba = Buffer.alloc(w * h * 4);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const id = idGrid[y * w + x] ?? 0;
-      const border = (x + 1 < w && idGrid[y * w + x + 1] !== id) || (y + 1 < h && idGrid[(y + 1) * w + x] !== id);
-      const t = stats.get(id);
-      const o = t ? ownerBySlug.get(t.slug) : undefined;
-      const p = (y * w + x) * 4;
-      if (!id) { rgba[p] = 28; rgba[p + 1] = 34; rgba[p + 2] = 44; rgba[p + 3] = 255; }
-      else if (border) { rgba[p] = 20; rgba[p + 1] = 24; rgba[p + 2] = 22; rgba[p + 3] = 255; }
-      else if (t?.impassable) { rgba[p] = 84; rgba[p + 1] = 74; rgba[p + 2] = 66; rgba[p + 3] = 255; }
-      else if (o) {
-        const m = /\d+/g;
-        const rgb = o.color.match(m)?.map(Number) ?? [120, 120, 120];
-        rgba[p] = rgb[0] ?? 120; rgba[p + 1] = rgb[1] ?? 120; rgba[p + 2] = rgb[2] ?? 120; rgba[p + 3] = 255;
-      } else { rgba[p] = 152; rgba[p + 1] = 158; rgba[p + 2] = 148; rgba[p + 3] = 255; }
-    }
-  }
-  const b64 = rgba.toString('base64');
-  return `<!doctype html><html><head><meta charset="utf-8"><title>Reclamation Day — Map ID Preview</title>
-<style>body{margin:0;background:#101512;color:#b8f5b8;font:12px monospace}#hud{position:fixed;top:8px;left:8px;background:#0c140ee6;border:1px solid #48c948;padding:8px 12px;max-width:440px;z-index:2}canvas{image-rendering:pixelated;display:block}</style></head>
-<body><div id="hud">Hover any tile for ID / Slug / Neighbors</div><canvas id="c" width="${w * 3}" height="${h * 3}"></canvas>
-<script>
-const W=${w},H=${h},tiles=${tilesJson},byId=new Map(tiles.map(t=>[t.id,t]));
-const c=document.getElementById('c'),ctx=c.getContext('2d'),off=document.createElement('canvas');off.width=W;off.height=H;
-const raw=Uint8ClampedArray.from(atob('${b64}'),ch=>ch.charCodeAt(0));
-off.getContext('2d').putImageData(new ImageData(raw,W,H),0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(off,0,0,W*3,H*3);
-ctx.font='bold 10px monospace';ctx.textAlign='center';
-for(const t of tiles){if(t.pixels<90)continue;ctx.fillStyle='#000';ctx.fillText(t.id,t.cx*3+1,t.cy*3+1);ctx.fillStyle=t.owner?'#fff':'#e7ffe7';ctx.fillText(t.id,t.cx*3,t.cy*3);ctx.font='9px monospace';ctx.fillStyle='#ffe89c';ctx.fillText(t.label,t.cx*3,t.cy*3+11);ctx.font='bold 10px monospace';}
-c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),px=Math.floor((e.clientX-r.left)/3),py=Math.floor((e.clientY-r.top)/3);let best=null,bd=1e9;for(const t of tiles){const d=(t.cx-px)**2+(t.cy-py)**2;if(d<bd){bd=d;best=t;}}if(best)document.getElementById('hud').innerHTML='<b>ID '+best.id+'</b> ('+best.slug+') — '+best.label+'<br>Area: '+best.area+' | Prov: '+best.province+'<br>Owner: '+(best.owner?best.owner.tag+' ('+best.owner.name+')':'Unowned')+'<br>Neighbors: '+best.neighbors.map(n=>n+' '+(byId.get(n)?.slug||'')).join(', ');});
-</script></body></html>`;
+  return { w, h, indexGrid, tiles };
 }
 
 function main(): void {
@@ -210,15 +134,22 @@ function main(): void {
   const mapDataDir = path.join(gameDir, 'in_game/map_data');
   const namedColors = loadNamedColors(mapDataDir);
   const byRgb = loadDefinitions(mapDataDir, namedColors);
-  const { w, h, idGrid, stats } = scanRegion(mapDataDir, byRgb);
-  const bp = loadBlueprint();
+  const { w, h, indexGrid, tiles } = scanRegion(mapDataDir, byRgb);
 
-  const adjOut: Record<string, TileStats> = {};
-  for (const t of stats.values()) adjOut[String(t.id)] = t;
+  const bpPath = path.resolve(process.cwd(), 'docs/map-blueprint.json');
+  const blueprintJson = fs.existsSync(bpPath)
+    ? fs.readFileSync(bpPath, 'utf8')
+    : JSON.stringify({ tags: [], locationNames: {} });
+
+  const adjOut: Record<string, EditorTile> = {};
+  for (const t of tiles) adjOut[String(t.id)] = t;
   fs.mkdirSync(path.resolve(process.cwd(), 'tests/artifacts'), { recursive: true });
   fs.writeFileSync(path.resolve(process.cwd(), 'tests/artifacts/region-adjacencies.json'), JSON.stringify(adjOut, null, 2));
-  fs.writeFileSync(path.resolve(process.cwd(), 'docs/map-preview.html'), buildHtml(w, h, idGrid, stats, bp));
-  console.log(`[map:preview] Rendered ${stats.size} tiles (${w}x${h} crop) -> docs/map-preview.html & tests/artifacts/region-adjacencies.json`);
+
+  const gridB64 = Buffer.from(indexGrid.buffer).toString('base64');
+  const html = renderInteractiveMapHtml(w, h, tiles, gridB64, blueprintJson);
+  fs.writeFileSync(path.resolve(process.cwd(), 'docs/map-preview.html'), html);
+  console.log(`[map:preview] Rendered interactive ${tiles.length}-tile studio (${w}x${h}) -> docs/map-preview.html`);
 }
 
 main();

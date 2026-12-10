@@ -1,5 +1,5 @@
 ﻿l_english:
- fo_dossier_header: "WASTELAND FACTION DOSSIER"
+ fo_dossier_header: "Faction Information"
  RKA_scenario_desc: "Across the Point Pleasant bridge in arid Burning Springs, the hyper-intelligent Super Mutant known as the Rust King commands raiders and arena gladiators from the Rust Kingdom. Strike east across the Ohio River before the Scorched Crisis binds Appalachia together."
  WVA_desc: "Designated a control Vault to re-emerge twenty-five years after the Great War, Vault 76 opens onto Reclamation Day armed with G.E.C.K.-era schematics and pre-war civic training. Its dwellers step into northern Appalachia determined to rebuild America—or claim what remains of it."
  FCR_desc: "Built inside the shattered hull of the crashed Valiant-1 space station in northern Appalachia, The Crater serves as the fortified stronghold of the Diehards and allied raider bands. Tough-minded salvagers and cynics, they hold the northern heights against settlers and beasts alike."
@@ -49,3 +49,9 @@
  fo_pitt_struggle_desc: "Slag-choked foundries erupt into civil strife as Pittsburgh Union insurgents challenge the brutal Fanatic overseers."
  fo_atlantic_city_struggle: "Boardwalk Balance Breakdown"
  fo_atlantic_city_struggle_desc: "The fragile compact between Atlantic City's Municipal Government, Lombardi Family, and Showmen fractures into street extortion."
+ fo_top_inoculation_label: "Inoculation"
+ fo_defcon_status_5: "DEFCON 5 — Nominal Readiness (No Regional Penalties)"
+ fo_defcon_status_4: "DEFCON 4 — Bunker Telemetry Stirring (-2% Stability, -5% Disease Resistance)"
+ fo_defcon_status_3: "DEFCON 3 — Automated Escalation (-5% Stability, -10% Disease Resistance, -0.1% Growth)"
+ fo_defcon_status_2: "DEFCON 2 — Silo Priming (-10% Stability, -15% Disease Resistance, -0.2% Growth)"
+ fo_defcon_status_1: "DEFCON 1 — Nuclear Launch Clearance Active (-15% Stability, Tactical Strike Unlocked)"

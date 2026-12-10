@@ -21,10 +21,8 @@ locations = {
 	# Savage Divide Raiders (RDR)
 	chinquetana = { define_pop = { type = tribesmen size = 0.720 culture = fo_raider religion = fo_tribal_animism } }
 	weotowe = { define_pop = { type = tribesmen size = 0.720 culture = fo_raider religion = fo_tribal_animism } }
-	mohetan = { define_pop = { type = tribesmen size = 0.720 culture = fo_raider religion = fo_tribal_animism } }
-	bland = { define_pop = { type = tribesmen size = 0.720 culture = fo_raider religion = fo_tribal_animism } }
-	tutelo = { define_pop = { type = tribesmen size = 0.720 culture = fo_raider religion = fo_tribal_animism } }
 	# Foundation (FND)
+	mohetan = { define_pop = { type = burghers size = 0.385 culture = fo_appalachian religion = fo_old_world_civic } define_pop = { type = peasants size = 1.210 culture = fo_appalachian religion = fo_old_world_civic } }
 	tsalagi = { define_pop = { type = burghers size = 0.385 culture = fo_appalachian religion = fo_old_world_civic } define_pop = { type = peasants size = 1.210 culture = fo_appalachian religion = fo_old_world_civic } }
 	anigiduwagi = { define_pop = { type = burghers size = 0.385 culture = fo_appalachian religion = fo_old_world_civic } define_pop = { type = peasants size = 1.210 culture = fo_appalachian religion = fo_old_world_civic } }
 	# Camp Liberty Communists (CPL)
@@ -83,4 +81,6 @@ locations = {
 	pennyrile = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
 	cuttaway = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
 	warioto = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	bland = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
+	tutelo = { define_pop = { type = tribesmen size = 0.595 culture = fo_wastelander religion = fo_tribal_animism } }
 }

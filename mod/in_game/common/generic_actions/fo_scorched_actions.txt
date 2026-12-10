@@ -2,13 +2,13 @@
 	type = situation
 
 	ai_tick = monthly
-	ai_tick_frequency = 3
+	ai_tick_frequency = 12
 	automation_tick = monthly
-	automation_tick_frequency = 3
+	automation_tick_frequency = 6
 
 	potential = {
 		scope:actor ?= {
-			capital ?= { region = region:east_coast_region }
+			capital ?= { area = area:west_virginia_area }
 		}
 	}
 
@@ -19,6 +19,11 @@
 	}
 
 	price = price:fo_inoculation_action_price
+
+	cooldown = {
+		type = fo_action_fund_inoculation
+		years = 5
+	}
 
 	select_trigger = {
 		looking_for_a = situation
@@ -40,13 +45,13 @@
 			}
 		}
 		situation:fo_sit_scorched_crisis ?= {
-			change_variable = { name = fo_inoculation_progress add = 12 }
+			change_variable = { name = fo_inoculation_progress add = 4 }
 			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
 		}
 	}
 
 	ai_will_do = {
-		add = { value = 20 }
+		add = { value = 3 }
 	}
 }
 
@@ -54,13 +59,13 @@ fo_action_fortify_fissures = {
 	type = situation
 
 	ai_tick = monthly
-	ai_tick_frequency = 4
+	ai_tick_frequency = 12
 	automation_tick = never
-	automation_tick_frequency = 6
+	automation_tick_frequency = 12
 
 	potential = {
 		scope:actor ?= {
-			capital ?= { region = region:east_coast_region }
+			capital ?= { area = area:west_virginia_area }
 		}
 	}
 
@@ -71,6 +76,11 @@ fo_action_fortify_fissures = {
 	}
 
 	price = price:fo_fortify_fissure_price
+
+	cooldown = {
+		type = fo_action_fortify_fissures
+		years = 5
+	}
 
 	select_trigger = {
 		looking_for_a = situation
@@ -92,7 +102,7 @@ fo_action_fortify_fissures = {
 			}
 		}
 		situation:fo_sit_scorched_crisis ?= {
-			change_variable = { name = fo_inoculation_progress add = 6 }
+			change_variable = { name = fo_inoculation_progress add = 2 }
 			change_variable = { name = fo_modus_defcon subtract = 5 }
 			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
 			clamp_variable = { name = fo_modus_defcon min = 0 max = 100 }
@@ -100,7 +110,7 @@ fo_action_fortify_fissures = {
 	}
 
 	ai_will_do = {
-		add = { value = 15 }
+		add = { value = 2 }
 	}
 }
 
@@ -108,13 +118,13 @@ fo_action_share_field_data = {
 	type = situation
 
 	ai_tick = monthly
-	ai_tick_frequency = 6
+	ai_tick_frequency = 18
 	automation_tick = never
-	automation_tick_frequency = 6
+	automation_tick_frequency = 12
 
 	potential = {
 		scope:actor ?= {
-			capital ?= { region = region:east_coast_region }
+			capital ?= { area = area:west_virginia_area }
 		}
 	}
 
@@ -127,7 +137,7 @@ fo_action_share_field_data = {
 
 	cooldown = {
 		type = fo_action_share_field_data
-		years = 2
+		years = 5
 	}
 
 	select_trigger = {
@@ -150,13 +160,13 @@ fo_action_share_field_data = {
 			}
 		}
 		situation:fo_sit_scorched_crisis ?= {
-			change_variable = { name = fo_inoculation_progress add = 8 }
+			change_variable = { name = fo_inoculation_progress add = 2 }
 			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
 		}
 	}
 
 	ai_will_do = {
-		add = { value = 12 }
+		add = { value = 1 }
 	}
 }
 
@@ -170,7 +180,7 @@ fo_action_modus_telemetry_deal = {
 
 	potential = {
 		scope:actor ?= {
-			capital ?= { region = region:east_coast_region }
+			capital ?= { area = area:west_virginia_area }
 		}
 	}
 
@@ -181,6 +191,11 @@ fo_action_modus_telemetry_deal = {
 	}
 
 	price = price:fo_modus_deal_price
+
+	cooldown = {
+		type = fo_action_modus_telemetry_deal
+		years = 5
+	}
 
 	select_trigger = {
 		looking_for_a = situation
@@ -203,13 +218,13 @@ fo_action_modus_telemetry_deal = {
 		}
 		situation:fo_sit_scorched_crisis ?= {
 			change_variable = { name = fo_modus_defcon add = 15 }
-			change_variable = { name = fo_inoculation_progress subtract = 5 }
+			change_variable = { name = fo_inoculation_progress subtract = 4 }
 			clamp_variable = { name = fo_modus_defcon min = 0 max = 100 }
 			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
 		}
 	}
 
 	ai_will_do = {
-		add = { value = 5 }
+		add = { value = 2 }
 	}
 }
