@@ -1,0 +1,79 @@
+﻿namespace = fo_vault
+
+# Vault 94 Discovery Event
+fo_vault.1 = {
+	type = country_event
+	title = fo_vault.1.title
+	desc = fo_vault.1.desc
+	outcome = neutral
+
+	trigger = {
+		always = no
+	}
+
+	option = {
+		name = fo_vault.1.a
+		add_country_modifier = {
+			modifier = fo_vault_tech_cache
+			years = 15
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = fo_vault.1.b
+		add_country_modifier = {
+			modifier = fo_vault_trade_accord
+			years = 15
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = fo_vault.1.c
+		add_country_modifier = {
+			modifier = fo_vault_quarantine
+			years = 15
+			mode = add_and_extend
+		}
+	}
+}
+
+# Vault 79 Bullion Reserve Discovery Event
+fo_vault.2 = {
+	type = country_event
+	title = fo_vault.2.title
+	desc = fo_vault.2.desc
+	outcome = neutral
+
+	trigger = {
+		always = no
+	}
+
+	option = {
+		name = fo_vault.2.a
+		add_country_modifier = {
+			modifier = fo_vault_tech_cache
+			years = 15
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = fo_vault.2.b
+		add_country_modifier = {
+			modifier = fo_vault_trade_accord
+			years = 15
+			mode = add_and_extend
+		}
+	}
+
+	option = {
+		name = fo_vault.2.c
+		add_country_modifier = {
+			modifier = fo_vault_quarantine
+			years = 15
+			mode = add_and_extend
+		}
+	}
+}

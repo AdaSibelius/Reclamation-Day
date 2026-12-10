@@ -1,0 +1,61 @@
+﻿# Reclamation Day — Hybrid Canon & Dynamic Sandbox Situations
+fo_sit_scorched_crisis = {
+	monthly_spawn_chance = monthly_spawn_chance_unique
+	can_start = {
+		current_year >= 2103
+	}
+	outcome = {
+		name = "fo_sit_scorched_crisis_end"
+		trigger = {
+			current_age = fo_age_2_reclamation
+		}
+	}
+	visible = {
+		capital ?= {
+			region = region:east_coast_region
+		}
+	}
+	map_color = {
+		value = define:NMapColors|DEFAULT_COLOR
+	}
+}
+
+fo_sit_enclave_awakening = {
+	monthly_spawn_chance = monthly_spawn_chance_unique
+	can_start = {
+		current_year >= 2125
+	}
+	outcome = {
+		name = "fo_sit_enclave_awakening_end"
+		trigger = {
+			current_age = fo_age_3_reconstruction
+		}
+	}
+	visible = {
+		capital ?= {
+			region = region:east_coast_region
+		}
+	}
+	map_color = {
+		value = define:NMapColors|DEFAULT_COLOR
+	}
+}
+
+fo_sit_regional_unification = {
+	monthly_spawn_chance = monthly_spawn_chance_unique
+	can_start = {
+		current_age = fo_age_2_reclamation
+	}
+	outcome = {
+		name = "fo_sit_regional_unification_end"
+		trigger = {
+			current_age = fo_age_3_reconstruction
+		}
+	}
+	visible = {
+		always = yes
+	}
+	map_color = {
+		value = define:NMapColors|DEFAULT_COLOR
+	}
+}

@@ -78,3 +78,53 @@ VTC = {
 	description_category = administrative
 	difficulty = 2
 }
+
+# Free States — FRS
+FRS = {
+	color = rgb { 56 112 72 }
+	color2 = rgb { 204 214 204 }
+	culture_definition = fo_appalachian
+	religion_definition = fo_survivalist
+	description_category = administrative
+	difficulty = 3
+}
+
+# Savage Divide Raiders — RDR
+RDR = {
+	color = rgb { 148 48 38 }
+	color2 = rgb { 38 34 32 }
+	culture_definition = fo_raider
+	religion_definition = fo_tribal_animism
+	description_category = administrative
+	difficulty = 3
+}
+
+# The Pitt — PIT
+PIT = {
+	color = rgb { 194 98 34 }
+	color2 = rgb { 54 58 64 }
+	culture_definition = fo_ohio_riverman
+	religion_definition = fo_corporate_futurism
+	description_category = administrative
+	difficulty = 3
+}
+
+# Vault 94 (Closed Vault Micro-State) — VNF
+VNF = {
+	color = rgb { 44 134 114 }
+	color2 = rgb { 242 203 5 }
+	culture_definition = fo_vault_dweller
+	religion_definition = fo_old_world_civic
+	description_category = administrative
+	difficulty = 4
+}
+
+# Vault 79 (Closed Vault Micro-State) — VSY
+VSY = {
+	color = rgb { 184 152 44 }
+	color2 = rgb { 36 105 186 }
+	culture_definition = fo_vault_dweller
+	religion_definition = fo_codex_technocracy
+	description_category = administrative
+	difficulty = 4
+}

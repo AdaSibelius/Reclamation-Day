@@ -1,0 +1,22 @@
+﻿# Reclamation Day — Vault Discovery Outcome Modifiers
+fo_vault_tech_cache = {
+	game_data = {
+		category = country
+	}
+	global_max_literacy = 5
+	global_build_buildings_efficiency = 0.05
+}
+
+fo_vault_trade_accord = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 1
+}
+
+fo_vault_quarantine = {
+	game_data = {
+		category = country
+	}
+	global_monthly_literacy = 0.01
+}

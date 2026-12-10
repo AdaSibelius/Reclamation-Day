@@ -7,7 +7,12 @@ type ContentType = 'loc' | 'names' | 'descriptions' | 'events';
 
 interface KeySpec {
   key: string;
-  hint: string;
+  hint?: string;
+  exact?: string;
+}
+
+function isValidModLocKey(key: string): boolean {
+  return key.startsWith('fo_') || /^STATIC_MODIFIER_(NAME|DESC)_fo_[A-Za-z0-9_]+$/.test(key);
 }
 
 interface GenArgs {
@@ -63,8 +68,8 @@ function parseJsonObject(raw: string): Record<string, unknown> {
 function formatLocYaml(specs: KeySpec[], values: Record<string, unknown>): string {
   const lines = ['l_english:'];
   for (const spec of specs) {
-    if (!spec.key.startsWith('fo_')) {
-      throw new Error(`Invalid key '${spec.key}': all generated keys must start with 'fo_'.`);
+    if (!isValidModLocKey(spec.key)) {
+      throw new Error(`Invalid key '${spec.key}': must start with 'fo_' or 'STATIC_MODIFIER_(NAME|DESC)_fo_'.`);
     }
     const rawVal = values[spec.key];
     if (typeof rawVal !== 'string' || !rawVal.trim()) {
@@ -82,24 +87,26 @@ async function generateFromKeysFile(args: GenArgs): Promise<string> {
   if (!Array.isArray(specs) || specs.length === 0) {
     throw new Error(`Keys file '${args.keysFile}' must contain a non-empty JSON array.`);
   }
+  const merged: Record<string, unknown> = {};
+  const promptSpecs: KeySpec[] = [];
   for (const s of specs) {
-    if (!s.key?.startsWith('fo_') || !s.hint) {
+    if (!s.key || !isValidModLocKey(s.key) || (!s.hint && !s.exact)) {
       throw new Error(`Invalid spec entry in '${args.keysFile}': ${JSON.stringify(s)}`);
     }
+    if (s.exact) merged[s.key] = s.exact;
+    else promptSpecs.push(s);
   }
 
   if (args.mock) {
-    const mockMap: Record<string, string> = {};
-    for (const s of specs) mockMap[s.key] = `${s.hint} (Mock)`;
-    return formatLocYaml(specs, mockMap);
+    for (const s of promptSpecs) merged[s.key] = `${s.hint ?? s.key} (Mock)`;
+    return formatLocYaml(specs, merged);
   }
 
   const lore = loadLoreContext(args.loreDir);
   const BATCH_SIZE = 8;
-  const merged: Record<string, unknown> = {};
 
-  for (let i = 0; i < specs.length; i += BATCH_SIZE) {
-    const batch = specs.slice(i, i + BATCH_SIZE);
+  for (let i = 0; i < promptSpecs.length; i += BATCH_SIZE) {
+    const batch = promptSpecs.slice(i, i + BATCH_SIZE);
     const prompt = [
       lore ? `Verified Fallout Wiki context:\n${lore}\n` : '',
       'Return ONLY a valid JSON object mapping EVERY key in this list to a concise, authentic Fallout 2102 English string.',

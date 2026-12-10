@@ -55,15 +55,23 @@ locations = {
 		define_pop = { type = peasants size = 1.050 culture = fo_ohio_riverman religion = fo_survivalist }
 	}
 
-	# Outer West Virginia (APP Society of Pops)
-	wappacoma = { define_pop = { type = tribesmen size = 0.750 culture = fo_wastelander religion = fo_tribal_animism } }
-	ashby = { define_pop = { type = tribesmen size = 0.550 culture = fo_wastelander religion = fo_tribal_animism } }
-	conococheague = { define_pop = { type = tribesmen size = 0.600 culture = fo_wastelander religion = fo_tribal_animism } }
-	patna_us = { define_pop = { type = tribesmen size = 0.500 culture = fo_wastelander religion = fo_tribal_animism } }
-	calicuas = { define_pop = { type = tribesmen size = 0.500 culture = fo_wastelander religion = fo_tribal_animism } }
-	mohetan = { define_pop = { type = tribesmen size = 0.650 culture = fo_wastelander religion = fo_tribal_animism } }
+	# Closed Vaults & Appalachia Factions
+	wappacoma = { define_pop = { type = burghers size = 0.750 culture = fo_vault_dweller religion = fo_old_world_civic } }
+	ashby = { define_pop = { type = burghers size = 0.550 culture = fo_vault_dweller religion = fo_codex_technocracy } }
+	conococheague = { define_pop = { type = peasants size = 0.850 culture = fo_appalachian religion = fo_survivalist } }
+	patna_us = { define_pop = { type = peasants size = 0.700 culture = fo_appalachian religion = fo_survivalist } }
+	calicuas = { define_pop = { type = tribesmen size = 0.750 culture = fo_raider religion = fo_tribal_animism } }
+	mohetan = { define_pop = { type = tribesmen size = 0.900 culture = fo_raider religion = fo_tribal_animism } }
 	tsalagi = { define_pop = { type = tribesmen size = 0.700 culture = fo_wastelander religion = fo_tribal_animism } }
 	anigiduwagi = { define_pop = { type = tribesmen size = 0.650 culture = fo_wastelander religion = fo_tribal_animism } }
+
+	# The Pitt (Upper Monongahela / Westsylvania)
+	allegheny = {
+		define_pop = { type = burghers size = 0.500 culture = fo_ohio_riverman religion = fo_corporate_futurism }
+		define_pop = { type = peasants size = 1.600 culture = fo_ohio_riverman religion = fo_corporate_futurism }
+	}
+	youghiogheny = { define_pop = { type = peasants size = 0.950 culture = fo_ohio_riverman religion = fo_corporate_futurism } }
+	loyalhanna = { define_pop = { type = peasants size = 0.850 culture = fo_ohio_riverman religion = fo_corporate_futurism } }
 
 	# Ohio River Valley & Ohio Area (APP Society of Pops)
 	cuyahoga = { define_pop = { type = tribesmen size = 0.850 culture = fo_wastelander religion = fo_tribal_animism } }

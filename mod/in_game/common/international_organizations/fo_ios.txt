@@ -1,0 +1,42 @@
+﻿# Reclamation Day — International Organizations
+fo_io_appalachian_coalition = {
+	has_target = no
+	expel_members_who_are_targets_of_other_members = yes
+	expel_members_who_are_attackers_at_war_with_other_members = yes
+	annulled_by_peace_treaty = yes
+	annullment_favours_required = 15
+
+	create_visible_trigger = {
+		is_subject = no
+	}
+	invite_visible_trigger = {
+		always = yes
+	}
+	modifier = {
+		diplomatic_reputation = 1
+	}
+	show_on_diplomatic_map = yes
+	can_join_trigger = {
+		is_subject = no
+	}
+}
+
+fo_io_brotherhood_chapters = {
+	has_target = no
+	expel_members_who_are_targets_of_other_members = yes
+	expel_members_who_are_attackers_at_war_with_other_members = yes
+
+	create_visible_trigger = {
+		is_subject = no
+	}
+	invite_visible_trigger = {
+		always = yes
+	}
+	modifier = {
+		global_max_literacy = 5
+	}
+	show_on_diplomatic_map = yes
+	can_join_trigger = {
+		is_subject = no
+	}
+}

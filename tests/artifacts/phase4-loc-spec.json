@@ -1,0 +1,32 @@
+[
+  { "key": "STATIC_MODIFIER_NAME_fo_vault_tech_cache", "exact": "Vault-Tec Archive" },
+  { "key": "STATIC_MODIFIER_DESC_fo_vault_tech_cache", "hint": "1-sentence description: Intact Vault-Tec databanks and construction schematics accelerate settlement rebuilding." },
+  { "key": "STATIC_MODIFIER_NAME_fo_vault_trade_accord", "exact": "Vault Integration Accord" },
+  { "key": "STATIC_MODIFIER_DESC_fo_vault_trade_accord", "hint": "1-sentence description: Peaceful diplomatic integration with Vault dwellers boosts regional standing." },
+  { "key": "STATIC_MODIFIER_NAME_fo_vault_quarantine", "exact": "Sealed Containment Protocol" },
+  { "key": "STATIC_MODIFIER_DESC_fo_vault_quarantine", "hint": "1-sentence description: Careful biometric screening preserves vault records while preventing contamination." },
+
+  { "key": "fo_vault.1.title", "exact": "Vault 94: The Mire's Seed Vault" },
+  { "key": "fo_vault.1.desc", "hint": "2-sentence event description: Explorers unseal Vault 94 in Harpers Ferry, discovering overgrown agricultural chambers and a damaged G.E.C.K. reactor." },
+  { "key": "fo_vault.1.a", "hint": "Short 4-6 word event choice: Recover the intact engineering databanks." },
+  { "key": "fo_vault.1.b", "hint": "Short 4-6 word event choice: Welcome surviving Vault dwellers peacefully." },
+  { "key": "fo_vault.1.c", "hint": "Short 4-6 word event choice: Quarantine the overgrown reactor chambers." },
+
+  { "key": "fo_vault.2.title", "exact": "Vault 79: The Gold Bullion Reserve" },
+  { "key": "fo_vault.2.desc", "hint": "2-sentence event description: Expeditions breach the armored blast doors of Vault 79, uncovering pre-war federal gold reserves and automated security systems." },
+  { "key": "fo_vault.2.a", "hint": "Short 4-6 word event choice: Seize the automated vault schematics." },
+  { "key": "fo_vault.2.b", "hint": "Short 4-6 word event choice: Negotiate access with the Secret Service." },
+  { "key": "fo_vault.2.c", "hint": "Short 4-6 word event choice: Seal the lower reactor galleries." },
+
+  { "key": "fo_sit_scorched_crisis", "exact": "The Scorched Crisis" },
+  { "key": "fo_sit_scorched_crisis_desc", "hint": "1-sentence Situation description: The Scorched Plague spreads across Appalachia from fissure sites, threatening every valley settlement." },
+  { "key": "fo_sit_enclave_awakening", "exact": "The Enclave Awakening" },
+  { "key": "fo_sit_enclave_awakening_desc", "hint": "1-sentence Situation description: Pre-war federal remnants stir inside automated bunkers, asserting authority over the East Coast wasteland." },
+  { "key": "fo_sit_regional_unification", "exact": "Appalachian Unification" },
+  { "key": "fo_sit_regional_unification_desc", "hint": "1-sentence Situation description: Growing frontier polities compete to forge a lasting post-war commonwealth across the Ohio and Appalachia." },
+
+  { "key": "fo_io_appalachian_coalition", "exact": "Appalachian Reclamation Coalition" },
+  { "key": "fo_io_appalachian_coalition_desc", "hint": "1-sentence IO description: A mutual defense and trade compact uniting frontier settlements against raiders and plagues." },
+  { "key": "fo_io_brotherhood_chapters", "exact": "Brotherhood Codex Network" },
+  { "key": "fo_io_brotherhood_chapters_desc", "hint": "1-sentence IO description: A technical federation dedicated to recovering and safeguarding pre-war military technology." }
+]

@@ -25,11 +25,11 @@ Development is organized into **Tiers**. At the completion of every Phase, updat
 ---
 
 ## Tier 2: Core Simulation & Faction Systems
-### Phase 3 — Ages, Estates, Economy, Companies & Hazards *(Current)*
+### Phase 3 — Ages, Estates, Economy, Companies & Hazards *(Complete)*
 - **Deliverables**: 3 Ages (`fo_age_1_scavengers`, `fo_age_2_reclamation`, `fo_age_3_reconstruction`), 4 default Estates (*Old Worlders*, *Caravan Barons*, *Militia*, *Wastelanders*), civic/cult Ideologies, permanent **Salvage** + scavenging-to-manufacturing goods chain, **Companies** (Garrahan, Hornwright, RobCo, Vault-Tec) adapting banking mechanics, and **Diseases & Hazards** (**Scorched Plague**, **New Plague**, radiation storms, FEV).
 - **Exit Criteria**: Economic ticks, diseases, and Company mechanics simulate cleanly over multi-year observer runs; `npm run verify` passes with 0 errors.
 
-### Phase 4 — Appalachia Factions, Vaults & Hybrid Situations
+### Phase 4 — Appalachia Factions, Vaults & Hybrid Situations *(Current)*
 - **Deliverables**: Pre-war remnants, corporate fiefdoms, Open Vaults (Vault 76), hidden 1-location Closed Vaults with discovery events, generic Societies of Pops, and hybrid Canon (**Enclave**, **Master's Army**) + Sandbox (**NCR** emergence) Situations.
 - **Exit Criteria**: Discovery events, IOs, and Situations trigger and resolve cleanly in observer soak tests; `npm run verify` passes with 0 errors.
 

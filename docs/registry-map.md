@@ -13,6 +13,11 @@
 | `HRW` | Hornwright Industrial | Charleston / Beckley (Company) | Phase 3b Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 | `RBC` | RobCo Industries | Wheeling / Charleston (Company) | Phase 3b Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 | `VTC` | Vault-Tec Remnants | Vault 76 / Charleston (Company) | Phase 3b Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `FRS` | Free States | Eastern Appalachia (Mire) | Phase 4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `RDR` | Savage Divide Raiders | Central Appalachia (Savage Divide) | Phase 4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `PIT` | The Pitt | Upper Monongahela (Pittsburgh) | Phase 4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `VNF` | Vault 94 | Harpers Ferry (Closed Vault) | Phase 4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `VSY` | Vault 79 | Northern Appalachia (Closed Vault) | Phase 4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 
 ## 2. Cultures & Species (`fo_*`)
 | ID | Group | Description | Source File |
@@ -51,16 +56,24 @@
 | ID | Scope | Purpose | Source File |
 | :--- | :--- | :--- | :--- |
 | `fo_reclamation_day_boot` | Country / Global | Phase 1 boot verification modifier | `mod/main_menu/common/static_modifiers/fo_boot_modifiers.txt` |
+| `fo_vault_tech_cache` | Country | Vault discovery tech/building reward | `mod/main_menu/common/static_modifiers/fo_vault_modifiers.txt` |
+| `fo_vault_trade_accord` | Country | Vault diplomatic integration reward | `mod/main_menu/common/static_modifiers/fo_vault_modifiers.txt` |
+| `fo_vault_quarantine` | Country | Vault containment literacy reward | `mod/main_menu/common/static_modifiers/fo_vault_modifiers.txt` |
 
 ## 6. Event Namespaces & Ranges (`fo_*`)
 | Namespace | Domain | ID Range | Source File |
 | :--- | :--- | :--- | :--- |
 | `fo_boot` | Diagnostic / Boot | `fo_boot.1` | `mod/in_game/events/fo_boot_events.txt` |
+| `fo_vault` | Closed Vault Discovery | `fo_vault.1`–`fo_vault.2` | `mod/in_game/events/fo_vault_events.txt` |
 
 ## 7. International Organizations & Situations (`fo_*`)
 | ID | Type (`IO` / `Situation`) | Participants / Scope | Source File |
 | :--- | :--- | :--- | :--- |
-| *(Empty — Phase 1)* | — | — | — |
+| `fo_io_appalachian_coalition` | `IO` | Frontier defensive/trade league | `mod/in_game/common/international_organizations/fo_ios.txt` |
+| `fo_io_brotherhood_chapters` | `IO` | Codex technology federation | `mod/in_game/common/international_organizations/fo_ios.txt` |
+| `fo_sit_scorched_crisis` | `Situation` | Appalachia/East Coast (2103+) | `mod/in_game/common/situations/fo_situations.txt` |
+| `fo_sit_enclave_awakening` | `Situation` | East Coast pre-war threat (2125+) | `mod/in_game/common/situations/fo_situations.txt` |
+| `fo_sit_regional_unification` | `Situation` | Dynamic sandbox unification (Age 2+) | `mod/in_game/common/situations/fo_situations.txt` |
 
 ## 8. Scripted Effects & Triggers (`fo_*`)
 | ID | Type (`effect` / `trigger`) | Summary | Source File |
