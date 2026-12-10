@@ -1,0 +1,32 @@
+﻿# Reclamation Day — Phase 2 Appalachia showcase scenarios
+WVA_scenario = {
+	country = WVA
+	flag = WVA_scenario
+	player_playstyle = ADMINISTRATIVE
+	player_proficiency = NOVICE
+	bookmark = fo_bookmark_2102
+}
+
+RPD_scenario = {
+	country = RPD
+	flag = RPD_scenario
+	player_playstyle = DIPLOMATIC
+	player_proficiency = NOVICE
+	bookmark = fo_bookmark_2102
+}
+
+FGR_scenario = {
+	country = FGR
+	flag = FGR_scenario
+	player_playstyle = ADMINISTRATIVE
+	player_proficiency = EXPERIENCED
+	bookmark = fo_bookmark_2102
+}
+
+OHV_scenario = {
+	country = OHV
+	flag = OHV_scenario
+	player_playstyle = DIPLOMATIC
+	player_proficiency = EXPERIENCED
+	bookmark = fo_bookmark_2102
+}

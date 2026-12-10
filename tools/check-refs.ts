@@ -124,6 +124,15 @@ function validateReferences(index: ModIndex): RefError[] {
     }
   }
 
+  for (const tag of index.tags) {
+    if (!index.locKeys.has(tag)) {
+      errors.push({ file: 'mod/**/localization', line: 1, message: `Country tag '${tag}' missing localization key '${tag}'` });
+    }
+    if (!index.locKeys.has(`${tag}_ADJ`)) {
+      errors.push({ file: 'mod/**/localization', line: 1, message: `Country tag '${tag}' missing adjective key '${tag}_ADJ'` });
+    }
+  }
+
   for (const id of index.staticModifiers) {
     if (!index.locKeys.has(`STATIC_MODIFIER_NAME_${id}`)) {
       errors.push({ file: 'mod/**/localization', line: 1, message: `Static modifier '${id}' missing 'STATIC_MODIFIER_NAME_${id}'` });
@@ -141,7 +150,7 @@ function validateReferences(index: ModIndex): RefError[] {
 
 function main(): void {
   const index: ModIndex = {
-    tags: collectTopLevelIds(expandDirs(['countries', 'country_definitions']), /^[A-Z]{3}$/),
+    tags: collectTopLevelIds([...expandDirs(['countries', 'country_definitions']), 'mod/in_game/setup/countries'], /^[A-Z]{3}$/),
     modifiers: collectTopLevelIds(expandDirs(['modifiers']), /^fo_[A-Za-z0-9_]+$/),
     staticModifiers: collectTopLevelIds(expandDirs(['static_modifiers']), /^fo_[A-Za-z0-9_]+$/),
     cultures: collectTopLevelIds(expandDirs(['cultures']), /^fo_[A-Za-z0-9_]+$/),

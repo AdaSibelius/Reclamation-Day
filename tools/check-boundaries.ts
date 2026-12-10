@@ -5,7 +5,11 @@ import { countLines, relPath, walkFiles } from './lib/fs-utils.ts';
 const TARGET_LINES = 250;
 const MAX_LINES = 300;
 const STRUCTURAL_KEYS = new Set(['namespace', 'replace_path', 'supported_version', 'name', 'version', 'tags']);
-const DOCUMENTED_OVERRIDE_FILES = new Set(['mod/main_menu/common/bookmarks/00_bookmarks.txt']);
+const DOCUMENTED_OVERRIDE_FILES = new Set([
+  'mod/main_menu/common/bookmarks/00_bookmarks.txt',
+  'mod/main_menu/common/scenarios/00_scenarios.txt',
+  'mod/main_menu/localization/english/replace/fo_appalachia_locations_l_english.yml',
+]);
 
 function hasUtf8Bom(buf: Buffer): boolean {
   return buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf;
@@ -62,6 +66,11 @@ function checkLineLimits(findings: Finding[]): number {
       findings.push({ level: 'warning', file, message: `${lines} lines exceeds target (${TARGET_LINES})` });
     }
   }
+  for (const filePath of modTxtFiles) {
+    if (!hasUtf8Bom(fs.readFileSync(filePath))) {
+      findings.push({ level: 'error', file: relPath(filePath), message: 'Missing required UTF-8 BOM (0xEF 0xBB 0xBF) for EU5 lexer' });
+    }
+  }
   return targets.length;
 }
 
@@ -71,6 +80,7 @@ function checkScriptNamespaces(findings: Finding[]): number {
     'mod/main_menu/common',
     'mod/in_game/common',
     'mod/in_game/events',
+    'mod/in_game/setup/countries',
     'mod/common',
     'mod/events',
   ];
@@ -79,9 +89,6 @@ function checkScriptNamespaces(findings: Finding[]): number {
   for (const filePath of files) {
     const file = relPath(filePath);
     const buf = fs.readFileSync(filePath);
-    if (!hasUtf8Bom(buf)) {
-      findings.push({ level: 'error', file, message: 'Missing required UTF-8 BOM (0xEF 0xBB 0xBF) for EU5 lexer' });
-    }
     const lines = buf.toString('utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
     const isCountryDir = file.includes('/countries/') || file.includes('/country_definitions/');
     const isDefinesDir = file.includes('/common/defines/');
@@ -164,7 +171,8 @@ function checkLocalizationFiles(findings: Finding[]): number {
       const keyMatch = /^([A-Za-z0-9_.]+):\d*\s+"/.exec(trimmed);
       const key = keyMatch?.[1];
       const validStaticModKey = key ? /^STATIC_MODIFIER_(NAME|DESC)_fo_[A-Za-z0-9_]+$/.test(key) : false;
-      if (key && !key.startsWith('fo_') && !validStaticModKey && !/^[A-Z]{3}(_ADJ|_desc|_NAME)?$/.test(key)) {
+      const isOverrideLoc = DOCUMENTED_OVERRIDE_FILES.has(file);
+      if (key && !isOverrideLoc && !key.startsWith('fo_') && !validStaticModKey && !/^[A-Z]{3}(_ADJ|_desc|_NAME)?$/.test(key)) {
         findings.push({ level: 'error', file, message: `Line ${idx + 1}: loc key '${key}' must start with 'fo_' or <TAG>` });
       }
     }

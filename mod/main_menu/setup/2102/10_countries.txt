@@ -1,0 +1,87 @@
+﻿current_age = age_1_traditions
+
+countries = {
+	countries = {
+		WVA = {
+			own_control_core = {
+				monongahela
+			}
+			capital = monongahela
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 3
+			include = "catholic_republic_no_coast"
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+			country_rank = rank_county
+		}
+
+		RPD = {
+			own_control_core = {
+				kanawha pocatalico moneton
+			}
+			capital = kanawha
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 2
+			include = "catholic_republic_no_coast"
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+			country_rank = rank_county
+		}
+
+		FGR = {
+			own_control_core = {
+				ouasioto chinquetana weotowe
+			}
+			capital = chinquetana
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 2
+			include = "catholic_republic_no_coast"
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+			country_rank = rank_county
+		}
+
+		OHV = {
+			own_control_core = {
+				wihlink onimgohow calicua muskingum
+			}
+			capital = wihlink
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			starting_technology_level = 2
+			include = "catholic_republic_no_coast"
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+			country_rank = rank_county
+		}
+
+		APP = {
+			type = pop
+			add_pops_from_locations = {
+				wappacoma ashby conococheague patna_us calicuas mohetan tsalagi anigiduwagi
+				cuyahoga ashtabula mahoning_oh tuscarawas captina conotton olentangy chianouske
+				scioto ethapetha hocking kokosing sandusky maumee qusquasrundee shapoquate
+				assereniet mameiwasipi mineami pickawillany
+				eskalapia chattarawa nepepimmesipi yuchi kentucky eskippakaithiki chenoka adena
+				lewekeomi cuttawba tywhapita charquis kuttawa aaboukingon pennyrile cuttaway warioto
+			}
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			include = "american_east_coast_tribe"
+			government = {
+				ruler = random
+			}
+			capital = kentucky
+		}
+	}
+}

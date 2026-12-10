@@ -22,14 +22,16 @@ EU5 Fallout/
 │   │   └── common/defines/     # Early-boot defines (fo_defines.txt: 2102.10.23)
 │   ├── main_menu/
 │   │   ├── common/
-│   │   │   ├── bookmarks/      # 00_bookmarks.txt (stamps 2102.10.23 start date)
+│   │   │   ├── bookmarks/      # 00_bookmarks.txt (fo_bookmark_2102 -> setup/2102)
+│   │   │   ├── scenarios/      # 00_scenarios.txt (WVA, RPD, FGR, OHV)
 │   │   │   └── static_modifiers/
-│   │   ├── localization/english/ # UTF-8 BOM *_l_english.yml localization files
-│   │   └── setup/2102/         # Phase 2+ campaign start setup (Appalachia + North America)
+│   │   ├── localization/english/ # UTF-8 BOM *_l_english.yml (+ replace/ overrides)
+│   │   └── setup/2102/         # Isolated 2102 campaign setup (Appalachia + Ohio)
 │   └── in_game/
 │       ├── common/             # Additive fo_*.txt definitions (tags, goods, pops, etc.)
 │       ├── events/             # Namespaced fo_* narrative & dynamic events
-│       └── map_data/           # Location/topology overlays (reuses vanilla heightmap)
+│       ├── map_data/           # Location/topology overlays (reuses vanilla heightmap)
+│       └── setup/countries/    # Country tag definitions (fo_appalachia.txt)
 ├── tools/                      # Deterministic TS verification, lore & Ollama tooling
 │   ├── lib/                    # Shared filesystem & Ollama HTTP client helpers
 │   ├── check-syntax.ts         # Stage 2: Clausewitz brace/quote/encoding scanner
@@ -53,8 +55,10 @@ EU5 configures directory-level vanilla clearing via `mod/.metadata/metadata.json
 | :--- | :--- | :--- | :--- |
 | `mod/.metadata/metadata.json` (`replace_paths: []`) | Additive Boot | Phase 1 leaves `replace_paths` empty so EU5 boots cleanly on vanilla world data while testing `2102.10.23` calendar & `fo_boot` diagnostics. | Phase 1 |
 | `loading_screen/common/defines/fo_defines.txt` | Additive Override | Overrides `NGame.START_DATE` (`2102.10.23`) and `NGame.END_DATE` (`2402.10.23`) without copying vanilla `00_defines.txt`. | Phase 1 |
-| `main_menu/common/bookmarks/00_bookmarks.txt` | Explicit Override | EU5 1.4.10 stamps the campaign date via `CGameState::SetBookmark` from `bookmark_1337`; Phase 1 keeps `setup_folder = "setup/1337"` to test `2102.10.23` safely without breaking `00_scenarios.txt`. | Phase 1 |
-| *(Planned: `events`, `setup/2102`, `common/scenarios`, `common/countries`, `common/cultures`, `common/religions`, `common/ages`)* | Planned `replace_paths` / Overrides | Activated incrementally in Phases 2–4 once North America scope & Appalachia replacements are ready; vanilla heightmap remains untouched. | Phases 2–4 |
+| `main_menu/common/bookmarks/00_bookmarks.txt` | Explicit Override | Replaces `bookmark_1337` with `fo_bookmark_2102` (`2102.10.23`, `setup_folder = "setup/2102"`). | Phases 1–2 |
+| `main_menu/common/scenarios/00_scenarios.txt` | Explicit Override | Replaces 1337 European scenarios with Phase 2 Appalachia showcase tags (`WVA`, `RPD`, `FGR`, `OHV`). | Phase 2 |
+| `main_menu/localization/english/replace/fo_appalachia_locations_l_english.yml` | Localization Override | Renames 14 Appalachia & Ohio Valley vanilla locations (`kanawha` -> Charleston, `monongahela` -> Vault 76, etc.) while keeping vanilla `locations.png`/heightmap untouched. | Phase 2 |
+| *(Planned: `events`, `common/countries`, `common/cultures`, `common/religions`, `common/ages`)* | Planned `replace_paths` / Overrides | Activated incrementally in Phases 3–4 once Fallout cultures, ideologies, goods, and Ages replace temporary Phase 2 vanilla placeholders; vanilla heightmap remains untouched. | Phases 3–4 |
 
 ### Verified Vanilla EU5 Schema Notes (EU5 1.4.10 Rio Salado, CrossOver Install)
 - **UTF-8 BOM Everywhere**: `lexer.cpp:513` expects UTF-8 BOM (`0xEF 0xBB 0xBF`) on `.txt` script files as well as `.yml` localization files.

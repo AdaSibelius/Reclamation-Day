@@ -5,7 +5,11 @@
 ## 1. Country Tags (`^[A-Z]{3}$`)
 | Tag | Faction Name | Region | Status | Source File |
 | :--- | :--- | :--- | :--- | :--- |
-| *(Empty — Phase 0)* | — | — | — | — |
+| `WVA` | Vault 76 | Appalachia (Monongahela) | Phase 2 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `RPD` | Charleston Responders | Appalachia (Kanawha Valley) | Phase 2 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `FGR` | Garrahan Mining Syndicate | Southern Appalachia (Ash Heap) | Phase 2 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `OHV` | Wheeling River Authority | Upper Ohio River Valley | Phase 2 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `APP` | Appalachian Wastelanders | Appalachia & Ohio (Society of Pops) | Phase 2 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 
 ## 2. Cultures & Species (`fo_*`)
 | ID | Group | Description | Source File |

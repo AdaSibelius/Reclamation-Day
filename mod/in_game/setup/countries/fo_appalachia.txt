@@ -1,0 +1,50 @@
+﻿# Phase 2 Appalachia & Ohio River Valley countries (temporary vanilla culture/religion until Phase 3)
+# Vault 76 — WVA
+WVA = {
+	color = rgb { 36 105 186 }
+	color2 = rgb { 242 203 5 }
+	culture_definition = english
+	religion_definition = catholic
+	description_category = administrative
+	difficulty = 2
+}
+
+# Charleston Responders — RPD
+RPD = {
+	color = rgb { 178 44 44 }
+	color2 = rgb { 235 235 235 }
+	culture_definition = english
+	religion_definition = catholic
+	description_category = administrative
+	difficulty = 2
+}
+
+# Garrahan Mining Syndicate — FGR
+FGR = {
+	color = rgb { 199 138 32 }
+	color2 = rgb { 45 48 51 }
+	culture_definition = english
+	religion_definition = catholic
+	description_category = administrative
+	difficulty = 3
+}
+
+# Wheeling River Authority — OHV
+OHV = {
+	color = rgb { 48 128 112 }
+	color2 = rgb { 214 219 224 }
+	culture_definition = english
+	religion_definition = catholic
+	description_category = administrative
+	difficulty = 3
+}
+
+# Appalachian Wastelanders (Society of Pops) — APP
+APP = {
+	color = rgb { 112 94 72 }
+	color2 = rgb { 184 164 132 }
+	culture_definition = moneton_culture
+	religion_definition = mississippian_ceremonial
+	description_category = administrative
+	difficulty = 4
+}
