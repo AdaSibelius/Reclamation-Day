@@ -115,7 +115,8 @@ function validateReferences(index: ModIndex): RefError[] {
         errors.push({ file, line: i + 1, message: `Dangling event reference '${evtRef[1]}'` });
       }
 
-      const modRef = /\b(?:add_modifier|has_modifier|remove_modifier)\s*=\s*(?:name\s*=\s*)?(fo_[A-Za-z0-9_]+)/.exec(clean);
+      const modRef = /\b(?:add_modifier|add_country_modifier|has_modifier|remove_modifier)\s*=\s*(?:(?:name|modifier)\s*=\s*)?(fo_[A-Za-z0-9_]+)/.exec(clean)
+        ?? /^\s*modifier\s*=\s*(fo_[A-Za-z0-9_]+)/.exec(clean);
       if (modRef?.[1] && !index.modifiers.has(modRef[1])) {
         errors.push({ file, line: i + 1, message: `Dangling modifier reference '${modRef[1]}'` });
       }

@@ -10,10 +10,13 @@
 - **Mod Name / Start Date**: *Reclamation Day* / `2102.10.23` (locked in [`docs/DESIGN_INTENT.md`](./docs/DESIGN_INTENT.md)).
 - **Map Scope / Heightmap**: Full Continental North America reusing EU5's **vanilla heightmap**; Phase 1–5 vertical slice focused on **Appalachia & the Ohio River Valley**.
 - **Pending Live Boot Verification**:
-  1. Launch EU5 with `mod/` linked/copied and `-debug_mode` to verify `NGame.START_DATE = "2102.10.23"` calendar behavior and `event fo_boot.1`.
-  2. Capture baseline `error.log` via `npm run check:errorlog -- --file <path>` into `tests/artifacts/errorlog-audit.md`.
+  1. Launch EU5 via CrossOver (`reclamation_day` symlinked in Documents `mod/` folder) with `-debug_mode` to verify `NGame.START_DATE = "2102.10.23"` calendar behavior and `event fo_boot.1`.
+  2. Capture baseline `error.log` via `npm run check:errorlog` into `tests/artifacts/errorlog-audit.md`.
   3. Optional launcher icon: add `mod/.metadata/thumbnail.png` (512x512, <1MB) if desired before Workshop/launcher packaging.
-  4. Attach a Git `origin` remote when ready to push.
+- **Verified Environment Paths**:
+  - **EU5 Install (CrossOver)**: `/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/Program Files (x86)/Steam/steamapps/common/Europa Universalis V/game`
+  - **EU5 User / Logs / Mods**: `/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/users/crossover/Documents/Paradox Interactive/Europa Universalis V/`
+  - **GitHub Remote (`origin`)**: `https://github.com/AdaSibelius/Reclamation-Day`
 
 ## 3. Active Engineering Prescriptions
 - **Vanilla Heightmap Invariant**: NEVER author or override a custom heightmap; reuse EU5's vanilla heightmap.
@@ -24,7 +27,7 @@
 
 ## 4. Deterministic Workspace Snapshot
 <!-- SYNC_SNAPSHOT_START -->
-- **Last Sync**: 2026-12-10T00:26:59.688Z (branch: `main`)
+- **Last Sync**: 2026-12-10T00:29:14.838Z (branch: `main`)
 - **Mod Script Files (`.txt`)**: 3
 - **Localization Files (`.yml`)**: 2
 - **Cached Lore Entries (`docs/lore/*.md`)**: 0

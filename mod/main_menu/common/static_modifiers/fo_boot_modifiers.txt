@@ -1,3 +1,6 @@
 # Phase 1 boot smoke-test static modifier
 fo_reclamation_day_boot = {
+	game_data = {
+		category = country
+	}
 }

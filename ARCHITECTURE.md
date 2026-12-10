@@ -22,11 +22,10 @@ EU5 Fallout/
 │   │   └── common/defines/     # Early-boot defines (fo_defines.txt: 2102.10.23)
 │   ├── main_menu/
 │   │   ├── common/static_modifiers/
-│   │   └── localization/english/
+│   │   └── localization/english/ # UTF-8 BOM *_l_english.yml localization files
 │   └── in_game/
 │       ├── common/             # Additive fo_*.txt definitions (tags, goods, pops, etc.)
 │       ├── events/             # Namespaced fo_* narrative & dynamic events
-│       ├── localization/english/ # UTF-8 BOM *_l_english.yml localization files
 │       ├── map_data/           # Location/topology overlays (reuses vanilla heightmap)
 │       └── setup/start/        # Campaign start setup (Appalachia + Societies of Pops)
 ├── tools/                      # Deterministic TS verification, lore & Ollama tooling
@@ -53,6 +52,12 @@ EU5 configures directory-level vanilla clearing via `mod/.metadata/metadata.json
 | `mod/.metadata/metadata.json` (`replace_paths: []`) | Additive Boot | Phase 1 leaves `replace_paths` empty so EU5 boots cleanly on vanilla world data while testing `2102.10.23` calendar & `fo_boot` diagnostics. | Phase 1 |
 | `loading_screen/common/defines/fo_defines.txt` | Additive Override | Overrides `NGame.START_DATE` (`2102.10.23`) and `NGame.END_DATE` (`2402.10.23`) without copying vanilla `00_defines.txt`. | Phase 1 |
 | *(Planned: `events`, `setup/start`, `common/countries`, `common/cultures`, `common/religions`, `common/ages`)* | Planned `replace_paths` | Activated incrementally in Phases 2–4 once North America scope & Appalachia replacements are ready; vanilla heightmap remains untouched. | Phases 2–4 |
+
+### Verified Vanilla EU5 Schema Notes (CrossOver Install)
+- **English Localization**: Vanilla English `.yml` files live under `main_menu/localization/english/` using UTF-8 with BOM and `key: "text"` format (`in_game/localization/` only holds `jomini/`).
+- **Defines**: `loading_screen/common/defines/00_defines.txt` declares `NGame = { START_DATE = "1337.4.1" END_DATE = "1836.12.31" ... }`.
+- **Static Modifiers**: `main_menu/common/static_modifiers/country.txt` requires `game_data = { category = country }` inside each modifier definition.
+- **Ages & Events**: `in_game/common/age/` uses `year = <n>` progression blocks; `in_game/events/` uses `add_country_modifier = { modifier = <id> years = <n> mode = add_and_extend }` and `outcome = neutral`.
 
 ---
 

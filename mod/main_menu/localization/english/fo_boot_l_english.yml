@@ -1,6 +1,6 @@
 ﻿l_english:
- fo_reclamation_day_boot:0 "Reclamation Day"
- fo_reclamation_day_boot_desc:0 "Reclamation Day total conversion boot verification modifier."
- fo_age_1_scavengers:0 "Age of Scavengers"
- fo_age_2_reclamation:0 "Age of Reclamation"
- fo_age_3_reconstruction:0 "Age of Reconstruction"
+ fo_reclamation_day_boot: "Reclamation Day"
+ fo_reclamation_day_boot_desc: "Reclamation Day total conversion boot verification modifier."
+ fo_age_1_scavengers: "Age of Scavengers"
+ fo_age_2_reclamation: "Age of Reclamation"
+ fo_age_3_reconstruction: "Age of Reconstruction"
