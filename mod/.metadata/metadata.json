@@ -1,0 +1,15 @@
+{
+  "name": "Reclamation Day",
+  "id": "fo_reclamation_day",
+  "version": "0.1.0",
+  "supported_game_version": "1.0.*",
+  "short_description": "Fallout total conversion for Europa Universalis V starting on Reclamation Day (October 23, 2102).",
+  "tags": [
+    "Total Conversion",
+    "Alternative History"
+  ],
+  "relationships": [],
+  "game_custom_data": {
+    "replace_paths": []
+  }
+}

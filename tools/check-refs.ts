@@ -18,6 +18,12 @@ interface ModIndex {
   locKeys: Set<string>;
 }
 
+const COMMON_BASES = ['mod/in_game/common', 'mod/main_menu/common', 'mod/common'];
+
+function expandDirs(subpaths: string[]): string[] {
+  return COMMON_BASES.flatMap((base) => subpaths.map((sub) => `${base}/${sub}`));
+}
+
 function collectTopLevelIds(dirs: string[], pattern: RegExp): Set<string> {
   const ids = new Set<string>();
   for (const dir of dirs) {
@@ -43,12 +49,25 @@ function collectTopLevelIds(dirs: string[], pattern: RegExp): Set<string> {
 
 function collectEventIds(): Set<string> {
   const ids = new Set<string>();
-  for (const filePath of walkFiles(path.resolve(process.cwd(), 'mod/events'), new Set(['.txt']))) {
-    const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
-    for (const rawLine of lines) {
-      const clean = rawLine.replace(/#.*$/, '').trim();
-      const m = /^id\s*=\s*(fo_[A-Za-z0-9_.]+)/.exec(clean);
-      if (m?.[1]) ids.add(m[1]);
+  for (const dir of ['mod/in_game/events', 'mod/events']) {
+    for (const filePath of walkFiles(path.resolve(process.cwd(), dir), new Set(['.txt']))) {
+      const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+      let depth = 0;
+      for (const rawLine of lines) {
+        const clean = rawLine.replace(/#.*$/, '').trim();
+        if (!clean) continue;
+        if (depth === 0) {
+          const blockMatch = /^(fo_[A-Za-z0-9_]+\.\d+)\s*=/.exec(clean);
+          if (blockMatch?.[1]) ids.add(blockMatch[1]);
+        } else {
+          const idMatch = /^id\s*=\s*(fo_[A-Za-z0-9_.]+)/.exec(clean);
+          if (idMatch?.[1]) ids.add(idMatch[1]);
+        }
+        for (const ch of clean) {
+          if (ch === '{') depth++;
+          else if (ch === '}') depth = Math.max(0, depth - 1);
+        }
+      }
     }
   }
   return ids;
@@ -56,7 +75,10 @@ function collectEventIds(): Set<string> {
 
 function collectLocKeys(): Set<string> {
   const keys = new Set<string>();
-  for (const filePath of walkFiles(path.resolve(process.cwd(), 'mod/localization'), new Set(['.yml']))) {
+  const ymlFiles = walkFiles(path.resolve(process.cwd(), 'mod'), new Set(['.yml'])).filter((f) =>
+    relPath(f).includes('/localization/'),
+  );
+  for (const filePath of ymlFiles) {
     const text = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '');
     for (const rawLine of text.split(/\r?\n/)) {
       const trimmed = rawLine.trim();
@@ -74,7 +96,7 @@ function validateReferences(index: ModIndex): RefError[] {
 
   for (const filePath of allTxt) {
     const file = relPath(filePath);
-    const isEvent = file.startsWith('mod/events/');
+    const isEvent = file.includes('/events/');
     const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
 
     for (let i = 0; i < lines.length; i++) {
@@ -102,7 +124,7 @@ function validateReferences(index: ModIndex): RefError[] {
 
   for (const id of [...index.modifiers, ...index.cultures, ...index.religions, ...index.goods]) {
     if (!index.locKeys.has(id)) {
-      errors.push({ file: 'mod/localization', line: 1, message: `Defined ID '${id}' has no localization key` });
+      errors.push({ file: 'mod/**/localization', line: 1, message: `Defined ID '${id}' has no localization key` });
     }
   }
 
@@ -111,11 +133,11 @@ function validateReferences(index: ModIndex): RefError[] {
 
 function main(): void {
   const index: ModIndex = {
-    tags: collectTopLevelIds(['mod/common/countries', 'mod/common/country_definitions'], /^[A-Z]{3}$/),
-    modifiers: collectTopLevelIds(['mod/common/modifiers', 'mod/common/static_modifiers'], /^fo_[A-Za-z0-9_]+$/),
-    cultures: collectTopLevelIds(['mod/common/cultures'], /^fo_[A-Za-z0-9_]+$/),
-    religions: collectTopLevelIds(['mod/common/religions'], /^fo_[A-Za-z0-9_]+$/),
-    goods: collectTopLevelIds(['mod/common/goods'], /^fo_[A-Za-z0-9_]+$/),
+    tags: collectTopLevelIds(expandDirs(['countries', 'country_definitions']), /^[A-Z]{3}$/),
+    modifiers: collectTopLevelIds(expandDirs(['modifiers', 'static_modifiers']), /^fo_[A-Za-z0-9_]+$/),
+    cultures: collectTopLevelIds(expandDirs(['cultures']), /^fo_[A-Za-z0-9_]+$/),
+    religions: collectTopLevelIds(expandDirs(['religions']), /^fo_[A-Za-z0-9_]+$/),
+    goods: collectTopLevelIds(expandDirs(['goods']), /^fo_[A-Za-z0-9_]+$/),
     events: collectEventIds(),
     locKeys: collectLocKeys(),
   };
@@ -123,9 +145,7 @@ function main(): void {
   const errors = validateReferences(index);
   if (errors.length > 0) {
     console.error(`[check:refs] FAILED with ${errors.length} integrity error(s):`);
-    for (const err of errors) {
-      console.error(`  ${err.file}:${err.line} - ${err.message}`);
-    }
+    for (const err of errors) console.error(`  ${err.file}:${err.line} - ${err.message}`);
     process.exit(1);
   }
 

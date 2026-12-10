@@ -14,7 +14,8 @@ function gitBranch(): string {
 
 function buildSnapshot(): string {
   const modTxt = walkFiles(path.resolve(process.cwd(), 'mod'), new Set(['.txt'])).length;
-  const modYml = walkFiles(path.resolve(process.cwd(), 'mod/localization'), new Set(['.yml'])).length;
+  const modYml = walkFiles(path.resolve(process.cwd(), 'mod'), new Set(['.yml'])).length;
+  const loreDocs = walkFiles(path.resolve(process.cwd(), 'docs/lore'), new Set(['.md'])).length;
   const toolTs = walkFiles(path.resolve(process.cwd(), 'tools'), new Set(['.ts'])).length;
   const auditExists = fs.existsSync(path.resolve(process.cwd(), 'tests/artifacts/errorlog-audit.md'));
   const timestamp = new Date().toISOString();
@@ -23,6 +24,7 @@ function buildSnapshot(): string {
     `- **Last Sync**: ${timestamp} (branch: \`${gitBranch()}\`)`,
     `- **Mod Script Files (\`.txt\`)**: ${modTxt}`,
     `- **Localization Files (\`.yml\`)**: ${modYml}`,
+    `- **Cached Lore Entries (\`docs/lore/*.md\`)**: ${loreDocs}`,
     `- **Tooling Scripts (\`.ts\`)**: ${toolTs}`,
     `- **Error Log Audit**: ${auditExists ? 'Present (`tests/artifacts/errorlog-audit.md`)' : 'Not yet generated (`tests/artifacts/errorlog-audit.md`)'}`,
   ].join('\n');

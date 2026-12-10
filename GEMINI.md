@@ -19,6 +19,7 @@ Every turn that modifies files MUST pass these checks before reporting completio
 ## 3. Standard Tooling Commands
 - `npm run verify` — Full deterministic 4-stage verification gate (`tsc`, syntax, boundaries/BOM/namespaces, cross-references).
 - `npm run check:errorlog -- --file <path>` — Deduplicate and summarize EU5 `error.log` into `tests/artifacts/errorlog-audit.md`.
+- `npm run fetch:lore -- --title "<Page>"` — Fetch clean Fallout Wiki text into `docs/lore/` from `https://fallout.wiki/api.php`.
 - `npm run hermes:scout` / `npm run hermes:split` — Tier 2 local Ollama (`gemma4:12b-extended`) AST/script scouting and file splitting (`BypassSandbox: true`).
 - `npm run hermes:critic` — Tier 1 local Ollama (`lfm2.5:24b`) lore, balance, and post-phase audit (`BypassSandbox: true`).
 - `npm run generate:content` — Tier 3 local Ollama (`hermes3:8b`) bulk declarative `.yml` / name-list / flavor text generator (`BypassSandbox: true`).

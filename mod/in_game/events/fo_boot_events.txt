@@ -1,0 +1,17 @@
+namespace = fo_boot
+
+# Phase 1 console-triggerable diagnostic event (`event fo_boot.1`)
+fo_boot.1 = {
+	type = country_event
+	title = fo_boot.1.t
+	desc = fo_boot.1.desc
+
+	trigger = {
+		always = no
+	}
+
+	option = {
+		name = fo_boot.1.a
+		add_modifier = fo_reclamation_day_boot
+	}
+}

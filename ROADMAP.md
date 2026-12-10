@@ -1,43 +1,43 @@
-# ROADMAP.md — EU5 Fallout Total Conversion Roadmap
+# ROADMAP.md — *Reclamation Day* Development Roadmap
 
 Development is organized into **Tiers**. At the completion of every Phase, update `STATE.md` and run `npm run verify`. At the completion of every **Tier**, pause for explicit user approval before advancing.
 
 ---
 
 ## Tier 0: Foundation & Governance
-### Phase 0 — Governance, Architecture & Automated Verification Pipeline *(Current)*
+### Phase 0 — Governance, Architecture & Automated Verification Pipeline *(Complete)*
 - **Deliverables**: `GEMINI.md`, `AGENTS.md`, `ARCHITECTURE.md`, `docs/DESIGN_INTENT.md`, `docs/registry-map.md`, `ROADMAP.md`, `STATE.md`, strict TS verification tools (`check:syntax`, `check:boundaries`, `check:refs`, `check:errorlog`), and Ollama tool stubs (`hermes-scout.ts`, `generate-content.ts`, `sync-state.ts`).
-- **Exit Criteria**: `npm run verify` passes with 0 errors; clean Git commit on `main`; Start Date & Map Scope confirmed by user.
+- **Exit Criteria**: `npm run verify` passes with 0 errors; clean Git commit on `main`; Design Intent locked.
 
 ---
 
 ## Tier 1: Bootable Engine Shell & Map Foundation
-### Phase 1 — Minimal Bootable Mod Skeleton
-- **Deliverables**: EU5 `.mod` descriptor (`descriptor.mod` / metadata), minimal `replace_path` isolation documented in `ARCHITECTURE.md`, engine date/epoch verification (`2281` vs. offset), 1–2 smoke-test locations/tags, and baseline `error.log` capture via `npm run check:errorlog`.
-- **Exit Criteria**: EU5 launches cleanly to main menu & loads test setup without crash; `npm run verify` passes with 0 errors.
+### Phase 1 — Minimal Bootable Mod Skeleton *(Current)*
+- **Deliverables**: `docs/DESIGN_INTENT.md` locked (*Reclamation Day*, `2102.10.23`, vanilla heightmap, Appalachia & Ohio River Valley vertical slice), `tools/fetch-lore.ts` (`docs/lore/` cache), EU5 tripartite mod skeleton (`mod/.metadata/metadata.json`, `loading_screen/common/defines/fo_defines.txt`, `main_menu/` & `in_game/` boot smoke test), and baseline `error.log` capture via `npm run check:errorlog`.
+- **Exit Criteria**: EU5 launches cleanly to main menu, tests `2102.10.23` calendar behavior without crash, and `npm run verify` passes with 0 errors.
 
-### Phase 2 — World, Map & Location Topology
-- **Deliverables**: Total-conversion map projection, heightmap/terrain/rivers/coastlines matching confirmed Map Scope, location & province definitions, wasteland/irradiated impassable zones, and caravan/highway adjacency setup.
-- **Exit Criteria**: Map renders cleanly in-game with navigable locations; `npm run verify` and `error.log` audit clean.
+### Phase 2 — North America Scope & Appalachia Location Setup
+- **Deliverables**: Reuse EU5's **vanilla heightmap** (no custom heightmap); isolate Continental North America scope; populate **Appalachia & the Ohio River Valley** locations, Vault tiles, and wasteland terrain/habitability while leaving outer North America as uncolonized wasteland and generic Societies of Pops.
+- **Exit Criteria**: North America & Appalachia render cleanly on vanilla heightmap; `npm run verify` and `error.log` audit clean.
 
-> **Tier 1 Approval Gate**: Pause for user review of playable map topology and `error.log` health before Tier 2.
+> **Tier 1 Approval Gate**: Pause for user review of North America scoping, Appalachia location density, and `error.log` health before Tier 2.
 
 ---
 
 ## Tier 2: Core Simulation & Faction Systems
-### Phase 3 — Pops, Cultures, Ideologies & Wasteland Economy
-- **Deliverables**: Fallout species/cultures (`fo_*`), ideologies/religions (`fo_*`), estates, wasteland trade goods (Caps, Purified Water, Pre-War Salvage, Power Armor, Fusion Cores, Chems, Stimpaks), initial market centers, and starting pop distributions.
-- **Exit Criteria**: Economic ticks and pop demographics simulate cleanly over multi-year observer runs; `npm run verify` passes with 0 errors.
+### Phase 3 — Ages, Estates, Economy, Companies & Hazards
+- **Deliverables**: 3 Ages (`fo_age_1_scavengers`, `fo_age_2_reclamation`, `fo_age_3_reconstruction`), 4 default Estates (*Old Worlders*, *Caravan Barons*, *Militia*, *Wastelanders*), civic/cult Ideologies, permanent **Salvage** + scavenging-to-manufacturing goods chain, **Companies** (Garrahan, Hornwright, RobCo, Vault-Tec) adapting banking mechanics, and **Diseases & Hazards** (**Scorched Plague**, **New Plague**, radiation storms, FEV).
+- **Exit Criteria**: Economic ticks, diseases, and Company mechanics simulate cleanly over multi-year observer runs; `npm run verify` passes with 0 errors.
 
-### Phase 4 — Factions, International Organizations & Situations
-- **Deliverables**: Major & regional Fallout tags, starting borders/diplomacy, Brotherhood of Steel & Enclave/NCR IOs, Hoover Dam / Water / Mutant Situations, and core `fo_*` scripted triggers/effects.
-- **Exit Criteria**: Diplomatic IOs and Situations trigger and resolve cleanly in observer soak tests; `npm run verify` passes with 0 errors.
+### Phase 4 — Appalachia Factions, Vaults & Hybrid Situations
+- **Deliverables**: Pre-war remnants, corporate fiefdoms, Open Vaults (Vault 76), hidden 1-location Closed Vaults with discovery events, generic Societies of Pops, and hybrid Canon (**Enclave**, **Master's Army**) + Sandbox (**NCR** emergence) Situations.
+- **Exit Criteria**: Discovery events, IOs, and Situations trigger and resolve cleanly in observer soak tests; `npm run verify` passes with 0 errors.
 
-> **Tier 2 Approval Gate**: Pause for user review of economy balance, IO mechanics, and faction setup before Tier 3.
+> **Tier 2 Approval Gate**: Pause for user review of economy balance, Company/Vault mechanics, and Situations before Tier 3.
 
 ---
 
 ## Tier 3: Playable Vertical Slice
-### Phase 5 — First Playable Regional Vertical Slice
-- **Deliverables**: Bulk localization, faction flavor, character/dynasty name lists, and event prose generated via Tier 3 local Ollama (`npm run generate:content`); balance & lore critique via Tier 1 (`npm run hermes:critic`); multi-decade observer soak test + full `error.log` audit.
-- **Exit Criteria**: Playable regional start with full `fo_*` localization, 0 verification errors, clean `errorlog-audit.md`, and complete `STATE.md` sign-off.
+### Phase 5 — Appalachia & Ohio River Valley Playable Vertical Slice
+- **Deliverables**: Wiki-grounded bulk localization, faction flavor, name lists, and event prose via `fetch:lore` + Tier 3 Ollama (`npm run generate:content`); lore & balance critique via Tier 1 (`npm run hermes:critic`); multi-decade observer soak test + full `error.log` audit.
+- **Exit Criteria**: Playable 2102 Appalachia start with full `fo_*` localization, 0 verification errors, clean `errorlog-audit.md`, and complete `STATE.md` sign-off.

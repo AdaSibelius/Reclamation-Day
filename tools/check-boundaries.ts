@@ -12,10 +12,39 @@ interface Finding {
   message: string;
 }
 
+function checkModMetadata(findings: Finding[]): number {
+  const metaPath = path.resolve(process.cwd(), 'mod/.metadata/metadata.json');
+  if (!fs.existsSync(metaPath)) return 0;
+
+  const file = relPath(metaPath);
+  try {
+    const parsed = JSON.parse(fs.readFileSync(metaPath, 'utf8')) as Record<string, unknown>;
+    for (const key of ['name', 'id', 'version', 'supported_game_version']) {
+      if (typeof parsed[key] !== 'string' || !parsed[key].trim()) {
+        findings.push({ level: 'error', file, message: `Missing or empty required metadata string '${key}'` });
+      }
+    }
+    const custom = parsed.game_custom_data;
+    if (custom !== undefined) {
+      if (typeof custom !== 'object' || custom === null) {
+        findings.push({ level: 'error', file, message: `'game_custom_data' must be a JSON object` });
+      } else {
+        const rp = (custom as Record<string, unknown>).replace_paths;
+        if (rp !== undefined && (!Array.isArray(rp) || rp.some((x) => typeof x !== 'string'))) {
+          findings.push({ level: 'error', file, message: `'game_custom_data.replace_paths' must be an array of strings` });
+        }
+      }
+    }
+  } catch (err) {
+    findings.push({ level: 'error', file, message: `Invalid JSON: ${err instanceof Error ? err.message : String(err)}` });
+  }
+  return 1;
+}
+
 function checkLineLimits(findings: Finding[]): number {
   const toolFiles = walkFiles(path.resolve(process.cwd(), 'tools'), new Set(['.ts']));
   const modTxtFiles = walkFiles(path.resolve(process.cwd(), 'mod'), new Set(['.txt'])).filter(
-    (f) => !relPath(f).startsWith('mod/map_data/'),
+    (f) => !relPath(f).includes('/map_data/'),
   );
   const targets = [...toolFiles, ...modTxtFiles];
 
@@ -32,15 +61,22 @@ function checkLineLimits(findings: Finding[]): number {
 }
 
 function checkScriptNamespaces(findings: Finding[]): number {
-  const commonFiles = walkFiles(path.resolve(process.cwd(), 'mod/common'), new Set(['.txt']));
-  const eventFiles = walkFiles(path.resolve(process.cwd(), 'mod/events'), new Set(['.txt']));
-  const files = [...commonFiles, ...eventFiles];
+  const roots = [
+    'mod/loading_screen/common',
+    'mod/main_menu/common',
+    'mod/in_game/common',
+    'mod/in_game/events',
+    'mod/common',
+    'mod/events',
+  ];
+  const files = roots.flatMap((dir) => walkFiles(path.resolve(process.cwd(), dir), new Set(['.txt'])));
 
   for (const filePath of files) {
     const file = relPath(filePath);
     const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
     const isCountryDir = file.includes('/countries/') || file.includes('/country_definitions/');
-    const isEventDir = file.startsWith('mod/events/');
+    const isDefinesDir = file.includes('/common/defines/');
+    const isEventDir = file.includes('/events/');
     let depth = 0;
 
     for (let idx = 0; idx < lines.length; idx++) {
@@ -52,12 +88,12 @@ function checkScriptNamespaces(findings: Finding[]): number {
         if (nsMatch?.[1] && !nsMatch[1].startsWith('fo_')) {
           findings.push({ level: 'error', file, message: `Line ${idx + 1}: namespace '${nsMatch[1]}' must start with 'fo_'` });
         }
-
-        const topAssign = /^([A-Za-z0-9_]+)\s*=/.exec(clean);
+        const topAssign = /^([A-Za-z0-9_.]+)\s*=/.exec(clean);
         const key = topAssign?.[1];
         if (key && !STRUCTURAL_KEYS.has(key)) {
           const validTag = isCountryDir && /^[A-Z]{3}$/.test(key);
-          if (!key.startsWith('fo_') && !validTag) {
+          const validDefine = isDefinesDir && /^N[A-Z][A-Za-z0-9_]*$/.test(key);
+          if (!key.startsWith('fo_') && !validTag && !validDefine) {
             findings.push({ level: 'error', file, message: `Line ${idx + 1}: top-level ID '${key}' violates fo_ / 3-letter tag rule` });
           }
         }
@@ -78,7 +114,9 @@ function checkScriptNamespaces(findings: Finding[]): number {
 }
 
 function checkLocalizationFiles(findings: Finding[]): number {
-  const ymlFiles = walkFiles(path.resolve(process.cwd(), 'mod/localization'), new Set(['.yml']));
+  const ymlFiles = walkFiles(path.resolve(process.cwd(), 'mod'), new Set(['.yml'])).filter((f) =>
+    relPath(f).includes('/localization/'),
+  );
   const decoder = new TextDecoder('utf-8', { fatal: true });
 
   for (const filePath of ymlFiles) {
@@ -128,26 +166,23 @@ function checkLocalizationFiles(findings: Finding[]): number {
 
 function main(): void {
   const findings: Finding[] = [];
+  const metaChecked = checkModMetadata(findings);
   const lineCounted = checkLineLimits(findings);
   const scriptCounted = checkScriptNamespaces(findings);
   const locCounted = checkLocalizationFiles(findings);
 
   const warnings = findings.filter((f) => f.level === 'warning');
   const errors = findings.filter((f) => f.level === 'error');
+  for (const w of warnings) console.warn(`[check:boundaries] WARN  ${w.file}: ${w.message}`);
 
-  for (const w of warnings) {
-    console.warn(`[check:boundaries] WARN  ${w.file}: ${w.message}`);
-  }
   if (errors.length > 0) {
     console.error(`[check:boundaries] FAILED with ${errors.length} error(s):`);
-    for (const e of errors) {
-      console.error(`  ${e.file}: ${e.message}`);
-    }
+    for (const e of errors) console.error(`  ${e.file}: ${e.message}`);
     process.exit(1);
   }
 
   console.log(
-    `[check:boundaries] PASS (${lineCounted} size-checked, ${scriptCounted} script(s), ${locCounted} .yml file(s), ${warnings.length} warning(s)).`,
+    `[check:boundaries] PASS (metadata=${metaChecked}, size=${lineCounted}, script=${scriptCounted}, yml=${locCounted}, warnings=${warnings.length}).`,
   );
 }
 

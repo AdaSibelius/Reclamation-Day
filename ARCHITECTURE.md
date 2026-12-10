@@ -1,89 +1,86 @@
-# ARCHITECTURE.md — EU5 Fallout Mod Architecture
+# ARCHITECTURE.md — EU5 Fallout Mod Architecture (*Reclamation Day*)
 
-## 1. Repository Layout
+## 1. Repository Layout (EU5 Tripartite Structure)
 
 ```text
 EU5 Fallout/
-├── GEMINI.md               # Session bootstrap & mandatory verification/git gate
-├── AGENTS.md               # AI engineering rules, namespacing & local LLM routing
-├── ARCHITECTURE.md         # Directory structure, overrides & Fallout-to-EU5 mapping
-├── ROADMAP.md              # Tiered development roadmap (Phase 0 → Phase 5)
-├── STATE.md                # Live phase state, prescriptions & deterministic metrics
-├── package.json            # Node/TypeScript tooling scripts & verify gate
-├── tsconfig.json           # Strict TypeScript config (ES2023 / NodeNext)
+├── GEMINI.md                   # Session bootstrap & mandatory verification/git gate
+├── AGENTS.md                   # AI engineering rules, namespacing & local LLM routing
+├── ARCHITECTURE.md             # Directory structure, overrides & Fallout-to-EU5 mapping
+├── ROADMAP.md                  # Tiered development roadmap (Phase 0 → Phase 5)
+├── STATE.md                    # Live phase state, prescriptions & deterministic metrics
+├── package.json                # Node/TypeScript tooling scripts & verify gate
+├── tsconfig.json               # Strict TypeScript config (ES2023 / NodeNext)
 ├── docs/
-│   ├── DESIGN_INTENT.md    # Creative pillars, start date & map scope decisions
-│   └── registry-map.md     # Canonical index of all fo_* IDs & 3-letter tags
-├── mod/                    # Europa Universalis V mod root
-│   ├── common/             # Additive fo_*.txt definitions (tags, goods, pops, etc.)
-│   ├── events/             # Namespaced fo_* narrative & dynamic events
-│   ├── localization/
-│   │   └── english/        # UTF-8 BOM *_l_english.yml localization files
-│   └── map_data/           # Map topology, heightmaps, provinces/locations
-├── tools/                  # Deterministic TS verification & Ollama integration
-│   ├── lib/                # Shared filesystem & Ollama HTTP client helpers
-│   ├── check-syntax.ts     # Stage 2: Clausewitz brace/quote/encoding scanner
-│   ├── check-boundaries.ts # Stage 3: <=300 line ceiling, fo_ prefix & BOM checks
-│   ├── check-refs.ts       # Stage 4: Cross-reference & localization key integrity
-│   ├── check-errorlog.ts   # EU5 error.log deduplicator -> tests/artifacts/
-│   ├── hermes-scout.ts     # Tier 1/2 Ollama AST scouting, splitting & critique
-│   ├── generate-content.ts # Tier 3 Ollama bulk loc/prose/name generator
-│   └── sync-state.ts       # Deterministic STATE.md metrics & snapshot updater
+│   ├── DESIGN_INTENT.md        # Locked creative pillars, 2102 start date & map scope
+│   ├── registry-map.md         # Canonical index of all fo_* IDs & 3-letter tags
+│   └── lore/                   # Local cached Fallout Wiki extracts (fetch-lore.ts)
+├── mod/                        # Europa Universalis V mod root ("Reclamation Day")
+│   ├── .metadata/
+│   │   └── metadata.json       # Launcher metadata & game_custom_data.replace_paths
+│   ├── loading_screen/
+│   │   └── common/defines/     # Early-boot defines (fo_defines.txt: 2102.10.23)
+│   ├── main_menu/
+│   │   ├── common/static_modifiers/
+│   │   └── localization/english/
+│   └── in_game/
+│       ├── common/             # Additive fo_*.txt definitions (tags, goods, pops, etc.)
+│       ├── events/             # Namespaced fo_* narrative & dynamic events
+│       ├── localization/english/ # UTF-8 BOM *_l_english.yml localization files
+│       ├── map_data/           # Location/topology overlays (reuses vanilla heightmap)
+│       └── setup/start/        # Campaign start setup (Appalachia + Societies of Pops)
+├── tools/                      # Deterministic TS verification, lore & Ollama tooling
+│   ├── lib/                    # Shared filesystem & Ollama HTTP client helpers
+│   ├── check-syntax.ts         # Stage 2: Clausewitz brace/quote/encoding scanner
+│   ├── check-boundaries.ts     # Stage 3: <=300 lines, metadata, fo_ prefix & BOM checks
+│   ├── check-refs.ts           # Stage 4: Cross-reference & localization key integrity
+│   ├── check-errorlog.ts       # EU5 error.log deduplicator -> tests/artifacts/
+│   ├── fetch-lore.ts           # MediaWiki API fetcher -> docs/lore/ local cache
+│   ├── hermes-scout.ts         # Tier 1/2 Ollama AST scouting, splitting & critique
+│   ├── generate-content.ts     # Tier 3 Ollama bulk loc/prose/name generator
+│   └── sync-state.ts           # Deterministic STATE.md metrics & snapshot updater
 └── tests/
-    └── artifacts/          # Verification outputs & errorlog-audit.md
+    └── artifacts/              # Verification outputs & errorlog-audit.md
 ```
 
 ---
 
-## 2. Vanilla Overrides & `replace_path` Registry
-Total conversions require careful isolation from vanilla Eurasia/early-modern history without breaking core Jomini engine shaders or UI contracts. Every `replace_path` or explicit vanilla file override MUST be registered here before creation.
+## 2. Vanilla Overrides & `replace_paths` Registry
+EU5 configures directory-level vanilla clearing via `mod/.metadata/metadata.json` under `game_custom_data.replace_paths` (targeting paths relative to `in_game/`). **CRITICAL**: Never override or replace EU5's vanilla heightmap. Every `replace_paths` entry or vanilla override MUST be registered here before creation.
 
 | Target Path / Directive | Mode | Justification | Phase |
 | :--- | :--- | :--- | :--- |
-| *(None yet — Phase 0)* | — | Phase 1 will establish `.mod` descriptor and minimal `replace_path` isolation. | Phase 1 |
+| `mod/.metadata/metadata.json` (`replace_paths: []`) | Additive Boot | Phase 1 leaves `replace_paths` empty so EU5 boots cleanly on vanilla world data while testing `2102.10.23` calendar & `fo_boot` diagnostics. | Phase 1 |
+| `loading_screen/common/defines/fo_defines.txt` | Additive Override | Overrides `NGame.START_DATE` (`2102.10.23`) and `NGame.END_DATE` (`2402.10.23`) without copying vanilla `00_defines.txt`. | Phase 1 |
+| *(Planned: `events`, `setup/start`, `common/countries`, `common/cultures`, `common/religions`, `common/ages`)* | Planned `replace_paths` | Activated incrementally in Phases 2–4 once North America scope & Appalachia replacements are ready; vanilla heightmap remains untouched. | Phases 2–4 |
 
 ---
 
 ## 3. Fallout Lore → EU5 Core Systems Mapping
 
-### A. Locations & Map (`mod/map_data/`, `mod/common/locations/`)
-- **Granular Wasteland Geography**: EU5's location-level map granularity maps directly to individual Fallout settlements, Vaults, military bunkers, ruins, highway junctions, and irradiated dead zones (aggregated into Wasteland Provinces and Macro-Regions).
-- **Terrain & Habitability**: Terrain types map to Mojave Desert, Glowing Sea / Irradiated Wastes, Pre-War Urban Ruins, Irrigated River Valleys (Colorado, Sacramento, Potomac), and Mountain Vault Complexes.
-- **Start Date & Map Scope**: Governed by [`docs/DESIGN_INTENT.md`](./docs/DESIGN_INTENT.md) once locked by user decision.
+### A. Locations & Map (`mod/in_game/map_data/`, `mod/in_game/setup/start/`)
+- **Vanilla Heightmap Reuse**: Full Continental North America (eventual global scope) reuses EU5's vanilla heightmap directly—zero custom heightmap authoring.
+- **Vertical Slice (Phases 1–5)**: Appalachia & the Ohio River Valley receive bespoke settlement locations, bunkers, Vaults, and river corridors; the rest of North America starts as generic Societies of Pops and uncolonized wasteland.
+- **Closed & Open Vaults**: Closed Vaults exist as hidden 1-location micro-states triggering branching discovery events on colonization/entry; Open Vaults (e.g., Vault 76) play as standard 1-location nations.
 
-### B. Pops & Cultures (`mod/common/cultures/`, `mod/common/religions/`, `mod/common/estates/`)
-- **Species / Sub-Cultures (`fo_*`)**:
-  - **Wastelanders / Settlers** (regional cultural groups: Californian, Mojave, Capital, Commonwealth, Texan, etc.)
-  - **Vault Dwellers** (high literacy/tech affinity, lower wasteland attrition resistance initially)
-  - **Ghouls** (radiation immunity modifiers, distinct demographic growth & tolerance dynamics)
-  - **Super Mutants** (martial caste/pop modifiers, low natural growth, FEV recruitment events)
-  - **Tribals & Raiders** (high levy/raiding propensity, low institutional integration)
-- **Ideologies / Religions (`fo_*`)**: Mapped to EU5's religion/belief layer to model wasteland worldviews—*Old World Constitutionalism* (NCR), *Codex Preservationism* (Brotherhood), *Mars/Caesar Cult* (Legion), *Enclave Purism*, *Children of Atom*, *Follower Humanitarianism*, and *Tribal Animism*.
-- **Social Estates**: Mapped to *Brahmin Barons / Merchant Guilds*, *Scribes & Technocrats*, *Vault Overseers / Bureaucrats*, *Wasteland Militia / Rangers*, and *Scavengers & Tribals*.
+### B. Pops, Estates, Ages & Ideologies (`mod/in_game/common/`)
+- **2102 Polities**: Surviving pre-war city/county/state remnants, corporate fiefdoms, Open/Closed Vaults, and **Societies of Pops** (generic raiders, tribals, scattered survivors).
+- **Default Estates**: *Old Worlders*, *Caravan Barons*, *Militia*, and *Wastelanders* (with tag-specific flavor names layered later).
+- **Religions / Ideologies (`fo_*`)**: *Old World Civic*, *Corporate Futurism*, *Codex/Technocracy*, *Survivalist*, *Mothman Cult*, *Children of Atom*, *Tribal Animism*.
+- **3 Ages (`2102–2402`, vanilla intervals)**: `fo_age_1_scavengers` (*Age of Scavengers*), `fo_age_2_reclamation` (*Age of Reclamation*), `fo_age_3_reconstruction` (*Age of Reconstruction*).
 
-### C. Goods & Markets (`mod/common/goods/`, `mod/common/markets/`)
-EU5's dynamic supply-demand markets and location-level goods map cleanly onto wasteland scarcity:
-- **Currency & Trade Staples**: *Bottle Caps* (trade medium/liquidity modifier), *Purified Water* (pop growth & survival baseline), *Brahmin & Crops* (food supply).
-- **Pre-War Scarcity & High-Tech**: *Pre-War Salvage*, *Scrap Metal*, *Fusion Cores* (energy/industrial bottleneck), *Power Armor* (elite military equipment), *Energy Weapons*, *Munitions*.
-- **Medical & Contraband**: *Stimpaks* (army recovery/pop health), *Chems* (Jet/Psycho—productivity vs. unrest trade-offs).
+### C. Goods, Companies & Hazards (`mod/in_game/common/`)
+- **Economic Arc**: Pre-war **Salvage** remains permanently available as a staple resource while nations progress from primitive scavenging to workshops and post-war manufacturing industries alongside *Purified Water*, *Bottle Caps*, *Scrap Metal*, *Fusion Cores*, *Power Armor*, *Chems*, and *Stimpaks*.
+- **Companies (Replacing Banks)**: EU5 banking/extraterritorial entity mechanics adapted for surviving pre-war corporations (Garrahan Mining, Hornwright Industrial, RobCo, Vault-Tec remnants).
+- **Diseases & Hazards**: EU5's dynamic disease engine drives the **Scorched Plague**, **New Plague**, radiation storms, and FEV outbreaks.
 
-### D. International Organizations & Situations (`mod/common/international_organizations/`, `mod/common/situations/`)
-- **International Organizations (IOs)**:
-  - **Brotherhood of Steel (`fo_io_brotherhood`)**: Multi-chapter federation coordinating tech recovery decrees, Codex orthodoxy, and expeditionary aid across West/Midwest/East chapters.
-  - **Vault-Tec Subsurface Network / Enclave Remnants (`fo_io_enclave`)**: Secretive coordination among scattered bunkers and Vertibird outposts.
-  - **New California Republic Sphere (`fo_io_ncr_sphere`)**: Hegemonic diplomatic/trade league integrating frontier towns and protectorates.
-- **Situations**:
-  - **Battle for Hoover Dam / Colorado Frontier (`fo_sit_hoover_dam`)**: Multi-stage escalating conflict between NCR, Caesar's Legion, and New Vegas.
-  - **Water & Radiation Crises (`fo_sit_water_crisis`)**: Regional drought/contamination triggers driving caravan wars or Project Purity-style megaprojects.
-  - **Super Mutant Incursions (`fo_sit_mutant_horde`)**: Periodic/triggered regional containment crisis forcing temporary wasteland coalitions.
+### D. International Organizations & Hybrid Situations
+- **Canonical Triggers/Situations**: Singular/pre-war canon threats (**The Enclave**, **The Master's Army**).
+- **Dynamic Sandbox Situations**: Post-war polities (**NCR**) and regional leagues (**Brotherhood Chapters**, **Responders/Appalachian Coalitions**) emerge dynamically for any qualifying tag.
 
 ---
 
-## 4. Verification & Local LLM Architecture
-1. **Deterministic 4-Stage Gate (`npm run verify`)**:
-   - Stage 1: Strict TypeScript check (`tsc --noEmit`).
-   - Stage 2: Clausewitz `.txt` syntax scanner (`check-syntax.ts` — braces, quotes, illegal characters).
-   - Stage 3: Boundary & contract enforcement (`check-boundaries.ts` — <=300 lines hard limit, `fo_` prefixes, UTF-8 BOM + `l_english:` headers).
-   - Stage 4: Cross-reference integrity (`check-refs.ts` — tags, modifiers, events, and loc keys).
-2. **Tiered Local Ollama Pipeline**:
-   - All bulk `.yml` flavor text, name lists, scouting, and post-phase audits run locally against `http://localhost:11434/v1/chat/completions` (`BypassSandbox: true`), preserving cloud reasoning tokens for architecture and debugging.
+## 4. Verification, Lore Cache & Local LLM Architecture
+1. **Deterministic 4-Stage Gate (`npm run verify`)**: TypeScript `tsc --noEmit`, Clausewitz syntax (`check-syntax.ts`), boundary/metadata/BOM checks (`check-boundaries.ts`), and cross-reference integrity (`check-refs.ts`).
+2. **Local Wiki Lore Cache (`npm run fetch:lore`)**: Pulls clean plain-text extracts from `https://fallout.wiki/api.php` into `docs/lore/` for verified local context.
+3. **Tiered Local Ollama Pipeline**: `http://localhost:11434/v1/chat/completions` (`BypassSandbox: true`) powers `hermes:critic` (Tier 1), `hermes:scout`/`hermes:split` (Tier 2), and `generate:content` (Tier 3).

@@ -9,6 +9,7 @@
     "check:boundaries": "node tools/check-boundaries.ts",
     "check:refs": "node tools/check-refs.ts",
     "check:errorlog": "node tools/check-errorlog.ts",
+    "fetch:lore": "node tools/fetch-lore.ts",
     "verify": "npm run typecheck && npm run check:syntax && npm run check:boundaries && npm run check:refs",
     "hermes:scout": "node tools/hermes-scout.ts --mode scout",
     "hermes:split": "node tools/hermes-scout.ts --mode split",

@@ -25,19 +25,26 @@
 ## 5. Modifiers & Static Modifiers (`fo_*`)
 | ID | Scope | Purpose | Source File |
 | :--- | :--- | :--- | :--- |
-| *(Empty — Phase 0)* | — | — | — |
+| `fo_reclamation_day_boot` | Country / Global | Phase 1 boot verification modifier | `mod/main_menu/common/static_modifiers/fo_boot_modifiers.txt` |
 
 ## 6. Event Namespaces & Ranges (`fo_*`)
 | Namespace | Domain | ID Range | Source File |
 | :--- | :--- | :--- | :--- |
-| *(Empty — Phase 0)* | — | — | — |
+| `fo_boot` | Diagnostic / Boot | `fo_boot.1` | `mod/in_game/events/fo_boot_events.txt` |
 
 ## 7. International Organizations & Situations (`fo_*`)
 | ID | Type (`IO` / `Situation`) | Participants / Scope | Source File |
 | :--- | :--- | :--- | :--- |
-| *(Empty — Phase 0)* | — | — | — |
+| *(Empty — Phase 1)* | — | — | — |
 
 ## 8. Scripted Effects & Triggers (`fo_*`)
 | ID | Type (`effect` / `trigger`) | Summary | Source File |
 | :--- | :--- | :--- | :--- |
-| *(Empty — Phase 0)* | — | — | — |
+| *(Empty — Phase 1)* | — | — | — |
+
+## 9. Reserved Age Keys (`fo_*`)
+| Key | Display Name | Era | Status |
+| :--- | :--- | :--- | :--- |
+| `fo_age_1_scavengers` | Age of Scavengers | ~2102–2202 | Loc reserved (`fo_boot_l_english.yml`) |
+| `fo_age_2_reclamation` | Age of Reclamation | ~2202–2302 | Loc reserved (`fo_boot_l_english.yml`) |
+| `fo_age_3_reconstruction` | Age of Reconstruction | ~2302–2402 | Loc reserved (`fo_boot_l_english.yml`) |
