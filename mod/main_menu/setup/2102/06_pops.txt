@@ -1,4 +1,4 @@
-﻿locations = {
+locations = {
 	# Vault 76 (Open Vault)
 	monongahela = {
 		define_pop = { type = burghers size = 0.650 culture = english religion = catholic }

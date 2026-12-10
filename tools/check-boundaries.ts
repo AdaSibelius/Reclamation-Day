@@ -67,8 +67,14 @@ function checkLineLimits(findings: Finding[]): number {
     }
   }
   for (const filePath of modTxtFiles) {
-    if (!hasUtf8Bom(fs.readFileSync(filePath))) {
-      findings.push({ level: 'error', file: relPath(filePath), message: 'Missing required UTF-8 BOM (0xEF 0xBB 0xBF) for EU5 lexer' });
+    const file = relPath(filePath);
+    const bomPresent = hasUtf8Bom(fs.readFileSync(filePath));
+    if (file.startsWith('mod/main_menu/setup/')) {
+      if (bomPresent) {
+        findings.push({ level: 'error', file, message: 'Unexpected UTF-8 BOM — EU5 pdx_persistent_reader rejects BOM in main_menu/setup/' });
+      }
+    } else if (!bomPresent) {
+      findings.push({ level: 'error', file, message: 'Missing required UTF-8 BOM (0xEF 0xBB 0xBF) for EU5 lexer' });
     }
   }
   return targets.length;

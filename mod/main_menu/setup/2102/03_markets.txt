@@ -1,4 +1,4 @@
-﻿market_manager = {
+market_manager = {
 	add_market = kanawha
 	add_market = monongahela
 	add_market = scioto
