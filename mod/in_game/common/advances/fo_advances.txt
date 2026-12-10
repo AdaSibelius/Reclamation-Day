@@ -8,6 +8,7 @@ fo_adv_salvage_logistics = {
 	research_cost = 1.5
 	can_colonize = yes
 	may_explore = yes
+	allow_estate_parliament = yes
 	starting_technology_level = 1
 }
 

@@ -1,0 +1,215 @@
+﻿fo_action_fund_inoculation = {
+	type = situation
+
+	ai_tick = monthly
+	ai_tick_frequency = 3
+	automation_tick = monthly
+	automation_tick_frequency = 3
+
+	potential = {
+		scope:actor ?= {
+			capital ?= { region = region:east_coast_region }
+		}
+	}
+
+	allow = {
+		scope:actor ?= {
+			NOT = { has_country_modifier = fo_inoculation_campaign }
+		}
+	}
+
+	price = price:fo_inoculation_action_price
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:fo_sit_scorched_crisis = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor ?= {
+			add_country_modifier = {
+				modifier = fo_inoculation_campaign
+				years = 3
+				mode = add_and_extend
+			}
+		}
+		situation:fo_sit_scorched_crisis ?= {
+			change_variable = { name = fo_inoculation_progress add = 12 }
+			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
+		}
+	}
+
+	ai_will_do = {
+		add = { value = 20 }
+	}
+}
+
+fo_action_fortify_fissures = {
+	type = situation
+
+	ai_tick = monthly
+	ai_tick_frequency = 4
+	automation_tick = never
+	automation_tick_frequency = 6
+
+	potential = {
+		scope:actor ?= {
+			capital ?= { region = region:east_coast_region }
+		}
+	}
+
+	allow = {
+		scope:actor ?= {
+			NOT = { has_country_modifier = fo_fissure_perimeter }
+		}
+	}
+
+	price = price:fo_fortify_fissure_price
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:fo_sit_scorched_crisis = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor ?= {
+			add_country_modifier = {
+				modifier = fo_fissure_perimeter
+				years = 3
+				mode = add_and_extend
+			}
+		}
+		situation:fo_sit_scorched_crisis ?= {
+			change_variable = { name = fo_inoculation_progress add = 6 }
+			change_variable = { name = fo_modus_defcon subtract = 5 }
+			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
+			clamp_variable = { name = fo_modus_defcon min = 0 max = 100 }
+		}
+	}
+
+	ai_will_do = {
+		add = { value = 15 }
+	}
+}
+
+fo_action_share_field_data = {
+	type = situation
+
+	ai_tick = monthly
+	ai_tick_frequency = 6
+	automation_tick = never
+	automation_tick_frequency = 6
+
+	potential = {
+		scope:actor ?= {
+			capital ?= { region = region:east_coast_region }
+		}
+	}
+
+	allow = {
+		scope:actor ?= {
+			at_war = no
+			NOT = { has_country_modifier = fo_inoculation_campaign }
+		}
+	}
+
+	cooldown = {
+		type = fo_action_share_field_data
+		years = 2
+	}
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:fo_sit_scorched_crisis = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor ?= {
+			add_country_modifier = {
+				modifier = fo_inoculation_campaign
+				years = 2
+				mode = add_and_extend
+			}
+		}
+		situation:fo_sit_scorched_crisis ?= {
+			change_variable = { name = fo_inoculation_progress add = 8 }
+			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
+		}
+	}
+
+	ai_will_do = {
+		add = { value = 12 }
+	}
+}
+
+fo_action_modus_telemetry_deal = {
+	type = situation
+
+	ai_tick = monthly
+	ai_tick_frequency = 12
+	automation_tick = never
+	automation_tick_frequency = 12
+
+	potential = {
+		scope:actor ?= {
+			capital ?= { region = region:east_coast_region }
+		}
+	}
+
+	allow = {
+		scope:actor ?= {
+			NOT = { has_country_modifier = fo_modus_enclave_buff }
+		}
+	}
+
+	price = price:fo_modus_deal_price
+
+	select_trigger = {
+		looking_for_a = situation
+		target_flag = recipient
+		name = "choose_situation"
+		column = { data = name }
+		visible = {
+			situation:fo_sit_scorched_crisis = this
+			situation_is_active = yes
+		}
+	}
+
+	effect = {
+		scope:actor ?= {
+			add_country_modifier = {
+				modifier = fo_modus_enclave_buff
+				years = 5
+				mode = add_and_extend
+			}
+		}
+		situation:fo_sit_scorched_crisis ?= {
+			change_variable = { name = fo_modus_defcon add = 15 }
+			change_variable = { name = fo_inoculation_progress subtract = 5 }
+			clamp_variable = { name = fo_modus_defcon min = 0 max = 100 }
+			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
+		}
+	}
+
+	ai_will_do = {
+		add = { value = 5 }
+	}
+}

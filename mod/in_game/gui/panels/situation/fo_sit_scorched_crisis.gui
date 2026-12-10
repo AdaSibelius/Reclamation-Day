@@ -1,0 +1,224 @@
+﻿situation_panel = {
+	blockoverride "situation_header_left" {
+		icon = {
+			size = { 32 32 }
+			texture = "gfx/interface/icons/situations/black_death.dds"
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				text = "fo_scorched_inoculation_label"
+				default_format = "#subtle_name"
+			}
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				fontsize = 14
+				raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_inoculation_progress').GetValue)]%"
+			}
+		}
+		expand = {}
+	}
+
+	blockoverride "situation_header_right" {
+		expand = {}
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				align = right|nobaseline
+				text = "fo_scorched_wars_label"
+				default_format = "#subtle_name"
+			}
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				align = right|nobaseline
+				fontsize = 14
+				raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_appalachian_wars').GetValue)]"
+			}
+		}
+		icon = {
+			size = { 32 32 }
+			texture = "gfx/interface/icons/situations/tension.dds"
+		}
+	}
+
+	blockoverride "situation_top_subheader_content" {
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			background = {
+				texture = "gfx/interface/progressbars/tension_header_bg.dds"
+			}
+			hbox = {
+				size = { 68 28 }
+				margin = { 6 5 }
+				icon = {
+					size = { 22 22 }
+					texture = "gfx/interface/icons/situations/tension.dds"
+				}
+				text_single = {
+					autoresize = yes
+					fontsize = 13
+					raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue)]%"
+					default_format = "#yellow_titles"
+				}
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_icon_texture" {
+							texture = "gfx/interface/icons/situations/tension.dds"
+						}
+						blockoverride "title_text" {
+							text = "fo_scorched_defcon_label"
+						}
+						blockoverride "tooltip_content" {
+							TooltipTextBlock = {
+								blockoverride "text" {
+									text = "fo_scorched_status_briefing"
+								}
+							}
+						}
+					}
+				}
+			}
+			hbox = {
+				using = bg_cabinet_card_frame
+				margin = { 4 4 }
+				using = situation_disaster_progressbar_with_thresholds
+				blockoverride "progressbar_with_thresholds_size" {
+					size = { 430 10 }
+				}
+				blockoverride "progress_bar_min_max" {
+					min = 0
+					max = 25
+				}
+				blockoverride "progress_bar_progresstexture_low" { progresstexture = "gfx/interface/progressbars/progress_bar_yellow.dds" }
+				blockoverride "progress_bar_value_low" {
+					value = "[Min_float(FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue), '(float)25')]"
+				}
+				blockoverride "progress_bar_size_mid" {
+					position = { 25% 0 }
+					size = { 30% 100% }
+				}
+				blockoverride "progress_bar_progresstexture_mid" { progresstexture = "gfx/interface/progressbars/progress_bar_yellange.dds" }
+				blockoverride "progress_bar_value_mid" {
+					value = "[Max_float(Subtract_float(Min_float(FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue), '(float)50'), '(float)25'), '(float)0')]"
+				}
+				blockoverride "progress_bar_size_high" {
+					position = { 50% 0 }
+					size = { 30% 100% }
+				}
+				blockoverride "progress_bar_progresstexture_high" { progresstexture = "gfx/interface/progressbars/progress_bar_orange.dds" }
+				blockoverride "progress_bar_value_high" {
+					value = "[Max_float(Subtract_float(Min_float(FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue), '(float)75'), '(float)50'), '(float)0')]"
+				}
+				blockoverride "progress_threshold_bar_extra" {
+					widget = {
+						parentanchor = left|top
+						position = { 75% 0 }
+						size = { 25% 100% }
+						progressbar = {
+							size = { 100% 100% }
+							noprogresstexture = "gfx/interface/icons/unit_view/moral_bar_transparent.dds"
+							progresstexture = "gfx/interface/progressbars/progress_bar_red_alt.dds"
+							texture_density = 2
+							spriteType = Corneredstretched
+							spriteborder = { 12 0 }
+							min = 0
+							max = 25
+							value = "[Max_float(Subtract_float(FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue), '(float)75'), '(float)0')]"
+						}
+					}
+				}
+			}
+			expand = {}
+		}
+	}
+
+	blockoverride "situation_extra_tabs_content" {
+		button_secondary_tab_alt = {
+			using = layoutpolicy_expanding
+			blockoverride "tab_text" { text = "fo_modus_tab_title" }
+			action_tooltip = {
+				title = "OPEN_TAB"
+				on_action = "[SituationView.Vars.Set( 'situation_tab', 'fo_modus_terminal' )]"
+			}
+			down = "[SituationView.Vars.HasValue( 'situation_tab', 'fo_modus_terminal' )]"
+		}
+	}
+
+	blockoverride "situation_panel_main_content" {
+		situation_card_expandable = {
+			blockoverride "header_icon" {
+				icon = {
+					size = { 30 30 }
+					texture = "gfx/interface/icons/situations/black_death.dds"
+				}
+			}
+			blockoverride "header_text" {
+				margin_left = 10
+				text = "fo_scorched_defcon_label"
+			}
+			blockoverride "bottom_content" {
+				text_multi = {
+					autoresize = yes
+					layoutpolicy_horizontal = expanding
+					max_width = 460
+					margin = { 15 6 }
+					text = "fo_scorched_status_briefing"
+				}
+			}
+		}
+	}
+
+	blockoverride "situation_extra_tab_panels" {
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			visible = "[SituationView.Vars.HasValue( 'situation_tab', 'fo_modus_terminal' )]"
+			using = bg_secondary_inner_alt
+			margin = { 12 12 }
+			spacing = 8
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				fontsize = 15
+				default_format = "#yellow_titles"
+				text = "fo_modus_terminal_header"
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 12
+				text_single = {
+					text = "fo_scorched_defcon_label"
+				}
+				text_single = {
+					raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue)] / 100"
+					default_format = "#yellow_titles"
+				}
+				expand = {}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 12
+				text_single = {
+					text = "fo_scorched_wars_label"
+				}
+				text_single = {
+					raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_appalachian_wars').GetValue)]"
+				}
+				expand = {}
+			}
+
+			text_multi = {
+				autoresize = yes
+				layoutpolicy_horizontal = expanding
+				maximumsize = { 480 -1 }
+				text = "fo_modus_terminal_briefing"
+			}
+
+			expand = {}
+		}
+	}
+}

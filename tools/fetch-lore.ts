@@ -17,9 +17,15 @@ interface WikiPage {
   missing?: string;
 }
 
+interface SearchHit {
+  title?: string;
+  snippet?: string;
+}
+
 interface MediaWikiResponse {
   query?: {
     pages?: Record<string, WikiPage>;
+    search?: SearchHit[];
   };
 }
 
@@ -48,7 +54,12 @@ function slugify(title: string): string {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'lore_entry';
 }
 
-async function fetchWikiExtract(title: string, intro: boolean): Promise<{ resolvedTitle: string; extract: string }> {
+function isDisambiguation(text: string): boolean {
+  const head = text.slice(0, 300).toLowerCase();
+  return head.includes('may refer to:') || head.includes('can refer to:') || text.trim().length < 80;
+}
+
+async function queryExtractByTitle(title: string, intro: boolean): Promise<{ resolvedTitle: string; extract: string } | null> {
   const params = new URLSearchParams({
     action: 'query',
     format: 'json',
@@ -64,26 +75,49 @@ async function fetchWikiExtract(title: string, intro: boolean): Promise<{ resolv
     headers: { 'User-Agent': 'EU5-Fallout-ReclamationDay/0.1 (local lore cache)' },
     signal: AbortSignal.timeout(30_000),
   });
-
   if (!res.ok) {
     throw new Error(`Wiki API HTTP ${res.status} for '${title}' (${url}).`);
   }
 
   const data = (await res.json()) as MediaWikiResponse;
-  const pages = data.query?.pages;
-  if (!pages) {
-    throw new Error(`Wiki API returned no pages payload for '${title}'.`);
+  const page = Object.values(data.query?.pages ?? {})[0];
+  if (!page || page.missing !== undefined || !page.extract?.trim()) return null;
+  return { resolvedTitle: page.title?.trim() || title, extract: page.extract.trim() };
+}
+
+async function searchWikiTitles(query: string): Promise<string[]> {
+  const params = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    list: 'search',
+    srsearch: query,
+    srlimit: '5',
+  });
+  const url = `${API_BASE}?${params.toString()}`;
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'EU5-Fallout-ReclamationDay/0.1 (local lore cache)' },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) return [];
+  const data = (await res.json()) as MediaWikiResponse;
+  return (data.query?.search ?? [])
+    .map((hit) => hit.title?.trim() ?? '')
+    .filter((t) => Boolean(t) && !t.toLowerCase().includes('disambiguation'));
+}
+
+async function fetchWikiExtract(title: string, intro: boolean): Promise<{ resolvedTitle: string; extract: string }> {
+  const exact = await queryExtractByTitle(title, intro);
+  if (exact && !isDisambiguation(exact.extract)) return exact;
+
+  const candidates = await searchWikiTitles(title);
+  for (const candidate of candidates) {
+    if (exact && candidate === exact.resolvedTitle) continue;
+    const hit = await queryExtractByTitle(candidate, intro);
+    if (hit && !isDisambiguation(hit.extract)) return hit;
   }
 
-  const page = Object.values(pages)[0];
-  if (!page || page.missing !== undefined || !page.extract?.trim()) {
-    throw new Error(`Wiki page not found or empty extract for '${title}'.`);
-  }
-
-  return {
-    resolvedTitle: page.title?.trim() || title,
-    extract: page.extract.trim(),
-  };
+  if (exact) return exact;
+  throw new Error(`Wiki page not found or empty extract for '${title}' (even after search fallback).`);
 }
 
 function renderMarkdown(resolvedTitle: string, extract: string, sourceUrl: string): string {
@@ -101,8 +135,6 @@ function renderMarkdown(resolvedTitle: string, extract: string, sourceUrl: strin
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const slug = slugify(args.title);
-  const sourceUrl = `https://fallout.wiki/wiki/${encodeURIComponent(args.title.replace(/ /g, '_'))}`;
-
   const { resolvedTitle, extract } = args.mock
     ? {
         resolvedTitle: args.title,
@@ -110,6 +142,7 @@ async function main(): Promise<void> {
       }
     : await fetchWikiExtract(args.title, args.intro);
 
+  const sourceUrl = `https://fallout.wiki/wiki/${encodeURIComponent(resolvedTitle.replace(/ /g, '_'))}`;
   const md = renderMarkdown(resolvedTitle, extract, sourceUrl);
 
   if (args.mock && !args.out) {

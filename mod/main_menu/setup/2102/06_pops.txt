@@ -55,8 +55,7 @@ locations = {
 		define_pop = { type = peasants size = 1.050 culture = fo_ohio_riverman religion = fo_survivalist }
 	}
 
-	# Closed Vaults & Appalachia Factions
-	wappacoma = { define_pop = { type = burghers size = 0.750 culture = fo_vault_dweller religion = fo_old_world_civic } }
+	# Closed Vaults, Ruins & Appalachia Factions
 	ashby = { define_pop = { type = burghers size = 0.550 culture = fo_vault_dweller religion = fo_codex_technocracy } }
 	conococheague = { define_pop = { type = peasants size = 0.850 culture = fo_appalachian religion = fo_survivalist } }
 	patna_us = { define_pop = { type = peasants size = 0.700 culture = fo_appalachian religion = fo_survivalist } }

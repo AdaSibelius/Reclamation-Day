@@ -1,4 +1,16 @@
-﻿# Reclamation Day — Closed Vault Discovery On-Action Hook
+﻿# Reclamation Day — Closed Vault Discovery & Ruins On-Action Hook
+on_game_start = {
+	effect = {
+		location:wappacoma = {
+			add_location_modifier = {
+				modifier = fo_vault_94_geck_ruins
+				years = -1
+				mode = replace
+			}
+		}
+	}
+}
+
 on_location_changed_owner = {
 	effect = {
 		if = {

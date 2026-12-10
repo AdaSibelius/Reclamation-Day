@@ -58,7 +58,9 @@ EU5 configures directory-level vanilla clearing via `mod/.metadata/metadata.json
 | `main_menu/common/bookmarks/00_bookmarks.txt` | Explicit Override | Replaces `bookmark_1337` with `fo_bookmark_2102` (`2102.10.23`, `setup_folder = "setup/2102"`). | Phases 1–2 |
 | `main_menu/common/scenarios/00_scenarios.txt` | Explicit Override | Replaces 1337 European scenarios with Phase 2 Appalachia showcase tags (`WVA`, `RPD`, `FGR`, `OHV`). | Phase 2 |
 | `main_menu/localization/english/replace/fo_appalachia_locations_l_english.yml` | Localization Override | Renames Appalachia, Upper Ohio, and Pittsburgh (`allegheny` -> The Pitt) locations while keeping vanilla `locations.png`/heightmap untouched. | Phases 2–4 |
-| `main_menu/localization/english/replace/fo_estates_l_english.yml` | Localization Override | Re-skins default EU5 estates, pop types, and bank ranks (*Company*, *Corporation*, *Director*, *CEO*) to Fallout roles. | Phase 3 |
+| `main_menu/localization/english/replace/fo_estates_l_english.yml` | Localization Override | Re-skins default EU5 estates, pop types, and bank ranks (*Board*, *Corporation*, *Director*, *CEO*) to Fallout roles. | Phase 3–4 |
+| `in_game/common/customizable_localization/country_name_construction.txt` | Explicit Override | Drops `"Republic of "` for settled Fallout tags (`country_name_construction_name`) while keeping `"Board of "` for `country_type = building` Companies. | Phase 4 |
+| `main_menu/localization/english/replace/fo_government_and_reclamation_l_english.yml` | Localization Override | Re-skins EU5 government types (*Provisional Government*, *Raider Gang*, *Autocracy*, *Wasteland Cult*, *Nomad Warband*) and colonization terminology (*Reclamation* / *Reclamation Charter*). | Phase 4 |
 | *(Planned: `common/cultures`, `common/religions`, `common/goods`, `common/building_types`, `common/institution`)* | Planned Phase 4 `replace_paths` / Overrides | Evaluated once outer North America Societies of Pops and custom Fallout institutions/situations replace remaining vanilla placeholders. | Phase 4 |
 
 ### Verified Vanilla EU5 Schema Notes (EU5 1.4.10 Rio Salado, CrossOver Install)

@@ -12,7 +12,11 @@ interface KeySpec {
 }
 
 function isValidModLocKey(key: string): boolean {
-  return key.startsWith('fo_') || /^STATIC_MODIFIER_(NAME|DESC)_fo_[A-Za-z0-9_]+$/.test(key);
+  return (
+    key.startsWith('fo_') ||
+    /^STATIC_MODIFIER_(NAME|DESC)_fo_[A-Za-z0-9_]+$/.test(key) ||
+    /^[A-Z]{3}(_ADJ|_desc|_NAME|_scenario|_scenario_desc)?$/.test(key)
+  );
 }
 
 interface GenArgs {
@@ -110,7 +114,7 @@ async function generateFromKeysFile(args: GenArgs): Promise<string> {
     const prompt = [
       lore ? `Verified Fallout Wiki context:\n${lore}\n` : '',
       'Return ONLY a valid JSON object mapping EVERY key in this list to a concise, authentic Fallout 2102 English string.',
-      'Rules: keys NOT ending in _desc must be crisp 1-4 word display titles (no "Fallout:" prefix); keys ending in _desc must be 1-2 grounded in-universe sentences.',
+      'Rules: keys NOT ending in _desc or _briefing must be crisp 1-4 word display titles (no "Fallout:" prefix); keys ending in _desc or _briefing must be 1-2 grounded in-universe sentences.',
       JSON.stringify(batch, null, 2),
     ].join('\n');
 

@@ -1,0 +1,10 @@
+﻿l_english:
+ monarchy: "Autocracy"
+ republic: "Provisional Government"
+ theocracy: "Wasteland Cult"
+ tribe: "Raider Gang"
+ steppe_horde: "Nomad Warband"
+ game_concept_colonization: "Reclamation"
+ game_concept_colonial_charter: "Reclamation Charter"
+ COLONIAL_CHARTER: "$ADJ$ Reclamation of [PROVINCE_DEFINITION.GetNameWithNoTooltip]"
+ COLONIAL_CHARTER_FIRST_FLIP_TITLE: "First Reclamation at $LOCATION$"

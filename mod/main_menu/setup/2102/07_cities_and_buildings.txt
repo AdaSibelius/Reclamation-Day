@@ -18,4 +18,5 @@ building_manager = {
 	fo_scavenging_station = { tag = FGR level = 1 location = chinquetana }
 	fo_scavenging_station = { tag = OHV level = 1 location = wihlink }
 	fo_water_purifier = { tag = OHV level = 1 location = wihlink }
+	fo_relay_outpost = { tag = FRS level = 1 location = patna_us }
 }

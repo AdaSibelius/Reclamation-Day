@@ -10,12 +10,17 @@ fo_scorched_plague = {
 		}
 	}
 	r0 = {
-		value = { 1.1 2.0 }
+		value = { 2.8 4.8 }
+		multiply = {
+			value = "disease_presence(scope:disease)"
+			multiply = 1.5
+			add = 1
+		}
 	}
-	calc_interval_days = { 6 12 }
-	percentage_to_meet_their_fate_on_calc = { value = 0.2 }
+	calc_interval_days = { 10 18 }
+	percentage_to_meet_their_fate_on_calc = { value = 0.08 }
 	monthly_resistance_reduction = 0.001
-	mortality_rate = { value = 0.008 }
+	mortality_rate = { value = 0.04 }
 	character_mortality_chance = {
 		value = 0.05
 		multiply = "disease_presence(scope:disease)"
@@ -40,12 +45,17 @@ fo_new_plague = {
 		}
 	}
 	r0 = {
-		value = { 1.2 2.2 }
+		value = { 2.4 4.0 }
+		multiply = {
+			value = "disease_presence(scope:disease)"
+			multiply = 1.2
+			add = 1
+		}
 	}
-	calc_interval_days = { 5 10 }
-	percentage_to_meet_their_fate_on_calc = { value = 0.25 }
+	calc_interval_days = { 10 16 }
+	percentage_to_meet_their_fate_on_calc = { value = 0.09 }
 	monthly_resistance_reduction = 0.002
-	mortality_rate = { value = 0.01 }
+	mortality_rate = { value = 0.03 }
 	character_mortality_chance = {
 		value = 0.06
 		multiply = "disease_presence(scope:disease)"
@@ -70,12 +80,12 @@ fo_radiation_storm = {
 		}
 	}
 	r0 = {
-		value = { 1.5 2.5 }
+		value = { 2.4 3.6 }
 	}
-	calc_interval_days = { 4 8 }
-	percentage_to_meet_their_fate_on_calc = { value = 0.35 }
+	calc_interval_days = { 8 14 }
+	percentage_to_meet_their_fate_on_calc = { value = 0.14 }
 	monthly_resistance_reduction = 0.01
-	mortality_rate = { value = 0.002 }
+	mortality_rate = { value = 0.012 }
 	character_mortality_chance = {
 		value = 0.02
 		multiply = "disease_presence(scope:disease)"
@@ -104,12 +114,12 @@ fo_fev_outbreak = {
 		}
 	}
 	r0 = {
-		value = { 0.8 1.4 }
+		value = { 1.8 3.0 }
 	}
-	calc_interval_days = { 8 14 }
-	percentage_to_meet_their_fate_on_calc = { value = 0.15 }
+	calc_interval_days = { 12 20 }
+	percentage_to_meet_their_fate_on_calc = { value = 0.08 }
 	monthly_resistance_reduction = 0.001
-	mortality_rate = { value = 0.015 }
+	mortality_rate = { value = 0.05 }
 	character_mortality_chance = {
 		value = 0.08
 		multiply = "disease_presence(scope:disease)"

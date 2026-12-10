@@ -84,7 +84,20 @@ countries = {
 
 		RDR = {
 			own_control_core = {
-				mohetan calicuas
+				calicuas
+			}
+			capital = calicuas
+			discovered_regions = { east_coast_region canada_region great_plains_region }
+			include = "american_east_coast_tribe"
+			government = {
+				ruler = random
+			}
+			country_rank = rank_county
+		}
+
+		FCR = {
+			own_control_core = {
+				mohetan
 			}
 			capital = mohetan
 			discovered_regions = { east_coast_region canada_region great_plains_region }
@@ -102,22 +115,6 @@ countries = {
 			capital = allegheny
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
-			include = "catholic_republic_no_coast"
-			government = {
-				type = republic
-				heir_selection = oligarchic_elective
-				ruler = random
-			}
-			country_rank = rank_county
-		}
-
-		VNF = {
-			own_control_core = {
-				wappacoma
-			}
-			capital = wappacoma
-			discovered_regions = { east_coast_region canada_region great_plains_region }
-			starting_technology_level = 3
 			include = "catholic_republic_no_coast"
 			government = {
 				type = republic

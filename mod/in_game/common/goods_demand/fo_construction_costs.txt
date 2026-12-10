@@ -1,0 +1,19 @@
+﻿fo_wasteland_construction = {
+	fo_salvage = 0.4
+	lumber = 0.2
+	category = building_construction
+}
+
+fo_workshop_construction = {
+	fo_salvage = 0.6
+	coal = 0.3
+	lumber = 0.3
+	category = building_construction
+}
+
+fo_high_tech_construction = {
+	fo_scrap_metal = 0.6
+	fo_salvage = 0.5
+	coal = 0.3
+	category = building_construction
+}

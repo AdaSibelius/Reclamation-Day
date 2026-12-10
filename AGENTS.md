@@ -75,3 +75,13 @@ At the end of every roadmap phase:
 2. Update [`STATE.md`](./STATE.md) with verified status, test evidence, and any new prescriptions.
 3. Output a `### Next Prompt (Copy-Paste Ready)` block tailored to the next phase or step.
 4. At the end of a **Roadmap Tier**, pause for explicit user approval before promoting or starting the next tier.
+
+---
+
+## 10. Mandatory Occupied-Tile Lore Naming
+Every location listed inside `own_control_core` (or settled/reclaimed starting territory) across `mod/main_menu/setup/` MUST have a canonical Fallout localization entry in `mod/main_menu/localization/english/replace/`. This invariant is enforced deterministically by `npm run check:refs`.
+
+---
+
+## 11. Creative Direction Approval Gate
+Before implementing new faction concepts, lore renames, government type theming, map border restructures, or custom Situation mechanics into `mod/`, always present concise proposals to the user and wait for approval.

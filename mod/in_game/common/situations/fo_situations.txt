@@ -7,7 +7,17 @@ fo_sit_scorched_crisis = {
 	outcome = {
 		name = "fo_sit_scorched_crisis_end"
 		trigger = {
-			current_age = fo_age_2_reclamation
+			OR = {
+				current_age = fo_age_2_reclamation
+				AND = {
+					has_variable = fo_inoculation_progress
+					var:fo_inoculation_progress >= 100
+				}
+				AND = {
+					has_variable = fo_modus_defcon
+					var:fo_modus_defcon >= 100
+				}
+			}
 		}
 	}
 	visible = {
@@ -15,8 +25,114 @@ fo_sit_scorched_crisis = {
 			region = region:east_coast_region
 		}
 	}
+	on_start = {
+		situation:fo_sit_scorched_crisis = {
+			set_variable = { name = fo_inoculation_progress value = 0 }
+			set_variable = { name = fo_modus_defcon value = 10 }
+			set_variable = { name = fo_appalachian_wars value = 0 }
+		}
+		location:weotowe = {
+			spawn_disease = {
+				disease = disease:fo_scorched_plague
+				value = 0.5
+				save_scope_as = outbreak_scope
+			}
+		}
+		if = {
+			limit = { exists = scope:outbreak_scope }
+			situation:fo_sit_scorched_crisis = {
+				set_variable = { name = fo_scorched_outbreak value = scope:outbreak_scope }
+			}
+		}
+	}
+	on_monthly = {
+		situation:fo_sit_scorched_crisis = {
+			set_variable = { name = fo_appalachian_wars value = 0 }
+		}
+		every_country = {
+			limit = {
+				capital ?= { area = area:west_virginia_area }
+				at_war = yes
+			}
+			situation:fo_sit_scorched_crisis = {
+				change_variable = { name = fo_appalachian_wars add = 1 }
+			}
+		}
+		situation:fo_sit_scorched_crisis = {
+			if = {
+				limit = { var:fo_appalachian_wars > 0 }
+				change_variable = { name = fo_inoculation_progress subtract = 2 }
+				change_variable = { name = fo_modus_defcon add = 3 }
+				if = {
+					limit = { var:fo_appalachian_wars >= 2 }
+					change_variable = { name = fo_inoculation_progress subtract = 2 }
+					change_variable = { name = fo_modus_defcon add = 3 }
+				}
+			}
+			else = {
+				change_variable = { name = fo_inoculation_progress add = 1 }
+			}
+			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
+			clamp_variable = { name = fo_modus_defcon min = 0 max = 100 }
+			if = {
+				limit = {
+					var:fo_modus_defcon >= 50
+					NOT = { disease_is_active = disease:fo_scorched_plague }
+				}
+				area:west_virginia_area = {
+					random_location_in_area = {
+						limit = { population > 0.5 }
+						spawn_disease = {
+							disease = disease:fo_scorched_plague
+							value = 0.4
+							save_scope_as = outbreak_scope
+						}
+					}
+				}
+			}
+		}
+	}
+	on_ended = {
+		if = {
+			limit = {
+				has_variable = fo_inoculation_progress
+				var:fo_inoculation_progress >= 100
+			}
+			every_country = {
+				limit = { capital ?= { area = area:west_virginia_area } }
+				add_country_modifier = {
+					modifier = fo_appalachia_inoculated
+					years = 20
+					mode = add_and_extend
+				}
+			}
+		}
+	}
 	map_color = {
-		value = define:NMapColors|DEFAULT_COLOR
+		if = {
+			limit = {
+				has_owner = yes
+				owner ?= { at_war = yes }
+			}
+			value = define:NMapColors|MAP_COLOR_LOW
+		}
+		else_if = {
+			limit = {
+				has_owner = yes
+				owner ?= { has_country_modifier = fo_modus_enclave_buff }
+			}
+			value = define:NMapColors|MAP_COLOR_MID
+		}
+		else_if = {
+			limit = {
+				has_owner = yes
+				owner ?= { capital ?= { area = area:west_virginia_area } }
+			}
+			value = define:NMapColors|MAP_COLOR_HIGH
+		}
+		else = {
+			value = define:NMapColors|DEFAULT_COLOR
+		}
 	}
 }
 

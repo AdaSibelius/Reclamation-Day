@@ -1,0 +1,15 @@
+﻿country_name_construction = {
+	type = country
+	text = {
+		localization_key = country_name_construction_prefix_rank_of_name
+		trigger = {
+			country_type = building
+		}
+	}
+	text = {
+		localization_key = country_name_construction_name
+		fallback = yes
+	}
+}
+
+country_name_construction_map = { parent = country_name_construction suffix = "_map" }

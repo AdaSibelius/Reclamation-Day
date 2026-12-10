@@ -10,6 +10,8 @@ const DOCUMENTED_OVERRIDE_FILES = new Set([
   'mod/main_menu/common/scenarios/00_scenarios.txt',
   'mod/main_menu/localization/english/replace/fo_appalachia_locations_l_english.yml',
   'mod/main_menu/localization/english/replace/fo_estates_l_english.yml',
+  'mod/in_game/common/customizable_localization/country_name_construction.txt',
+  'mod/main_menu/localization/english/replace/fo_government_and_reclamation_l_english.yml',
 ]);
 
 function hasUtf8Bom(buf: Buffer): boolean {
@@ -53,7 +55,7 @@ function checkModMetadata(findings: Finding[]): number {
 
 function checkLineLimits(findings: Finding[]): number {
   const toolFiles = walkFiles(path.resolve(process.cwd(), 'tools'), new Set(['.ts']));
-  const modTxtFiles = walkFiles(path.resolve(process.cwd(), 'mod'), new Set(['.txt'])).filter(
+  const modTxtFiles = walkFiles(path.resolve(process.cwd(), 'mod'), new Set(['.txt', '.gui'])).filter(
     (f) => !relPath(f).includes('/map_data/'),
   );
   const targets = [...toolFiles, ...modTxtFiles];
@@ -182,7 +184,7 @@ function checkLocalizationFiles(findings: Finding[]): number {
       const validStaticModKey = key ? /^STATIC_MODIFIER_(NAME|DESC)_fo_[A-Za-z0-9_]+$/.test(key) : false;
       const validAgeFormatKey = key ? /^age_format_fo_[A-Za-z0-9_]+$/.test(key) : false;
       const isOverrideLoc = DOCUMENTED_OVERRIDE_FILES.has(file);
-      if (key && !isOverrideLoc && !key.startsWith('fo_') && !validStaticModKey && !validAgeFormatKey && !/^[A-Z]{3}(_ADJ|_desc|_NAME)?$/.test(key)) {
+      if (key && !isOverrideLoc && !key.startsWith('fo_') && !validStaticModKey && !validAgeFormatKey && !/^[A-Z]{3}(_ADJ|_desc|_NAME|_scenario|_scenario_desc)?$/.test(key)) {
         findings.push({ level: 'error', file, message: `Line ${idx + 1}: loc key '${key}' must start with 'fo_' or <TAG>` });
       }
     }

@@ -7,16 +7,16 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `WVA` | Vault 76 | Appalachia (Monongahela) | Phase 2 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 | `RPD` | Charleston Responders | Appalachia (Kanawha Valley) | Phase 2 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
-| `FGR` | Garrahan Mining Syndicate | Southern Appalachia (Ash Heap) | Phase 2 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `FGR` | Garrahan Mining Company | Southern Appalachia (Ash Heap) | Phase 2–4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 | `OHV` | Wheeling River Authority | Upper Ohio River Valley | Phase 2 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 | `APP` | Appalachian Wastelanders | Appalachia & Ohio (Society of Pops) | Phase 2 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 | `HRW` | Hornwright Industrial | Charleston / Beckley (Company) | Phase 3b Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 | `RBC` | RobCo Industries | Wheeling / Charleston (Company) | Phase 3b Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 | `VTC` | Vault-Tec Remnants | Vault 76 / Charleston (Company) | Phase 3b Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
-| `FRS` | Free States | Eastern Appalachia (Mire) | Phase 4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
-| `RDR` | Savage Divide Raiders | Central Appalachia (Savage Divide) | Phase 4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `FRS` | Free States | Harpers Ferry / Watoga (Mire & Bog) | Phase 4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `RDR` | Savage Divide Raiders | Timberline (Savage Divide) | Phase 4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
+| `FCR` | The Crater | Northern Savage Divide (The Crater) | Phase 4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 | `PIT` | The Pitt | Upper Monongahela (Pittsburgh) | Phase 4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
-| `VNF` | Vault 94 | Harpers Ferry (Closed Vault) | Phase 4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 | `VSY` | Vault 79 | Northern Appalachia (Closed Vault) | Phase 4 Active | `mod/in_game/setup/countries/fo_appalachia.txt` |
 
 ## 2. Cultures & Species (`fo_*`)
@@ -59,6 +59,11 @@
 | `fo_vault_tech_cache` | Country | Vault discovery tech/building reward | `mod/main_menu/common/static_modifiers/fo_vault_modifiers.txt` |
 | `fo_vault_trade_accord` | Country | Vault diplomatic integration reward | `mod/main_menu/common/static_modifiers/fo_vault_modifiers.txt` |
 | `fo_vault_quarantine` | Country | Vault containment literacy reward | `mod/main_menu/common/static_modifiers/fo_vault_modifiers.txt` |
+| `fo_vault_94_geck_ruins` | Location | Vault 94 uninhabited G.E.C.K. blight (`wappacoma`) | `mod/main_menu/common/static_modifiers/fo_vault_modifiers.txt` |
+| `fo_inoculation_campaign` | Country | Scorched Plague vaccine disease resistance | `mod/main_menu/common/static_modifiers/fo_vault_modifiers.txt` |
+| `fo_fissure_perimeter` | Country | Fissure containment manpower & stability | `mod/main_menu/common/static_modifiers/fo_vault_modifiers.txt` |
+| `fo_modus_enclave_buff` | Country | MODUS telemetry discipline & research buff | `mod/main_menu/common/static_modifiers/fo_vault_modifiers.txt` |
+| `fo_appalachia_inoculated` | Country | Post-Crisis Appalachian recovery bonus | `mod/main_menu/common/static_modifiers/fo_vault_modifiers.txt` |
 
 ## 6. Event Namespaces & Ranges (`fo_*`)
 | Namespace | Domain | ID Range | Source File |
@@ -104,7 +109,16 @@
 | `fo_salvage_workshop` | `Building` | Converts `fo_salvage` -> `fo_scrap_metal` / `fo_munitions` | `mod/in_game/common/building_types/fo_buildings.txt` |
 | `fo_chem_lab` | `Building` | Converts `fo_salvage` -> `fo_stimpaks` | `mod/in_game/common/building_types/fo_buildings.txt` |
 | `fo_power_armor_bay` | `Building` | Converts `fo_scrap_metal` + `fo_fusion_cores` -> `fo_power_armor` | `mod/in_game/common/building_types/fo_buildings.txt` |
+| `fo_relay_outpost` | `Building` | Exclave control hub (`local_proximity_source`, `local_max_control`) | `mod/in_game/common/building_types/fo_buildings.txt` |
 | `fo_scorched_plague` | `Disease` | Appalachian fungal contagion | `mod/in_game/common/diseases/fo_diseases.txt` |
 | `fo_new_plague` | `Disease` | Pre-war hemorrhagic contagion | `mod/in_game/common/diseases/fo_diseases.txt` |
 | `fo_radiation_storm` | `Disease` | Ionized fallout squall (Ghouls immune) | `mod/in_game/common/diseases/fo_diseases.txt` |
 | `fo_fev_outbreak` | `Disease` | Rare localized FEV contamination | `mod/in_game/common/diseases/fo_diseases.txt` |
+
+## 11. Prices, Construction Demands, Generic Actions & Situation GUIs (`fo_*`)
+| ID / File | Type | Purpose | Source File |
+| :--- | :--- | :--- | :--- |
+| `fo_scavenge_building_price` .. `fo_modus_deal_price` | `Price` | Building gold costs & Scorched Crisis action costs | `mod/in_game/common/prices/fo_prices.txt` |
+| `fo_wasteland_construction` .. `fo_high_tech_construction` | `Goods Demand` | Wasteland building construction inputs (`fo_salvage`, `lumber`, `coal`) | `mod/in_game/common/goods_demand/fo_construction_costs.txt` |
+| `fo_action_fund_inoculation` .. `fo_action_modus_telemetry_deal` | `Generic Action` | 4 Scorched Crisis actions (Inoculation, Fissures, Data, MODUS deal) | `mod/in_game/common/generic_actions/fo_scorched_actions.txt` |
+| `fo_sit_scorched_crisis.gui` (+ stubs) | `Situation GUI` | 2-tab Scorched Crisis + MODUS DEFCON panel | `mod/in_game/gui/panels/situation/` |

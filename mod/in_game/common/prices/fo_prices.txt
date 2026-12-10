@@ -1,0 +1,28 @@
+﻿fo_scavenge_building_price = {
+	gold = 40
+}
+
+fo_workshop_building_price = {
+	gold = 90
+}
+
+fo_advanced_building_price = {
+	gold = 160
+}
+
+fo_relay_outpost_price = {
+	gold = 75
+}
+
+fo_inoculation_action_price = {
+	gold = 35
+}
+
+fo_fortify_fissure_price = {
+	gold = 20
+	manpower = 0.25
+}
+
+fo_modus_deal_price = {
+	gold = 15
+}

@@ -19,7 +19,7 @@ RPD = {
 	difficulty = 2
 }
 
-# Garrahan Mining Syndicate — FGR
+# Garrahan Mining Company — FGR
 FGR = {
 	color = rgb { 199 138 32 }
 	color2 = rgb { 45 48 51 }
@@ -109,14 +109,14 @@ PIT = {
 	difficulty = 3
 }
 
-# Vault 94 (Closed Vault Micro-State) — VNF
-VNF = {
-	color = rgb { 44 134 114 }
-	color2 = rgb { 242 203 5 }
-	culture_definition = fo_vault_dweller
-	religion_definition = fo_old_world_civic
+# The Crater — FCR
+FCR = {
+	color = rgb { 124 62 42 }
+	color2 = rgb { 218 188 122 }
+	culture_definition = fo_raider
+	religion_definition = fo_tribal_animism
 	description_category = administrative
-	difficulty = 4
+	difficulty = 3
 }
 
 # Vault 79 (Closed Vault Micro-State) — VSY

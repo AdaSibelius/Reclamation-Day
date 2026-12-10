@@ -23,6 +23,7 @@ interface ModIndex {
   ios: Set<string>;
   ages: Set<string>;
   advances: Set<string>;
+  genericActions: Set<string>;
   events: Set<string>;
   locKeys: Set<string>;
 }
@@ -172,13 +173,42 @@ function validateReferences(index: ModIndex): RefError[] {
     ...index.ios,
     ...index.ages,
     ...index.advances,
+    ...index.genericActions,
   ]) {
     if (!index.locKeys.has(id)) {
       errors.push({ file: 'mod/**/localization', line: 1, message: `Defined ID '${id}' has no localization key` });
     }
   }
 
+  for (const id of index.genericActions) {
+    if (!index.locKeys.has(`${id}_desc`)) {
+      errors.push({ file: 'mod/**/localization', line: 1, message: `Generic action '${id}' missing '${id}_desc'` });
+    }
+  }
+
+  checkOccupiedLocationNames(index, errors);
+
   return errors;
+}
+
+function checkOccupiedLocationNames(index: ModIndex, errors: RefError[]): void {
+  const setupFile = path.resolve(process.cwd(), 'mod/main_menu/setup/2102/10_countries.txt');
+  if (!fs.existsSync(setupFile)) return;
+  const lines = fs.readFileSync(setupFile, 'utf8').split(/\r?\n/);
+  let inCore = false;
+  for (let i = 0; i < lines.length; i++) {
+    const clean = (lines[i] ?? '').replace(/#.*$/, '').trim();
+    if (!clean) continue;
+    if (/^own_control_core\s*=\s*\{/.test(clean)) inCore = true;
+    if (!inCore) continue;
+    const segment = clean.replace(/^own_control_core\s*=\s*\{/, '').replace(/\}.*$/, '').trim();
+    for (const tok of segment.split(/\s+/).filter(Boolean)) {
+      if (!index.locKeys.has(tok)) {
+        errors.push({ file: 'mod/main_menu/setup/2102/10_countries.txt', line: i + 1, message: `Occupied location '${tok}' missing Fallout localization key` });
+      }
+    }
+    if (clean.includes('}')) inCore = false;
+  }
 }
 
 function main(): void {
@@ -197,6 +227,7 @@ function main(): void {
     ios: collectTopLevelIds(expandDirs(['international_organizations']), /^fo_[A-Za-z0-9_]+$/),
     ages: collectTopLevelIds(expandDirs(['age']), /^fo_[A-Za-z0-9_]+$/),
     advances: collectTopLevelIds(expandDirs(['advances']), /^fo_[A-Za-z0-9_]+$/),
+    genericActions: collectTopLevelIds(expandDirs(['generic_actions']), /^fo_[A-Za-z0-9_]+$/),
     events: collectEventIds(),
     locKeys: collectLocKeys(),
   };
@@ -209,7 +240,7 @@ function main(): void {
   }
 
   console.log(
-    `[check:refs] PASS (tags=${index.tags.size}, modifiers=${index.modifiers.size + index.staticModifiers.size}, cultures=${index.cultures.size}, religions=${index.religions.size}, goods=${index.goods.size}, buildings=${index.buildings.size}, diseases=${index.diseases.size}, situations=${index.situations.size}, ios=${index.ios.size}, ages=${index.ages.size}, advances=${index.advances.size}, events=${index.events.size}, locKeys=${index.locKeys.size}).`,
+    `[check:refs] PASS (tags=${index.tags.size}, modifiers=${index.modifiers.size + index.staticModifiers.size}, cultures=${index.cultures.size}, religions=${index.religions.size}, goods=${index.goods.size}, buildings=${index.buildings.size}, diseases=${index.diseases.size}, situations=${index.situations.size}, ios=${index.ios.size}, ages=${index.ages.size}, advances=${index.advances.size}, actions=${index.genericActions.size}, events=${index.events.size}, locKeys=${index.locKeys.size}).`,
   );
 }
 
