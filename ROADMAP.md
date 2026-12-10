@@ -17,7 +17,7 @@ Development is organized into **Tiers**. At the completion of every Phase, updat
 - **Exit Criteria**: EU5 launches cleanly to main menu, tests `2102.10.23` calendar behavior without crash, and `npm run verify` passes with 0 errors.
 
 ### Phase 2 — North America Scope & Appalachia Location Setup
-- **Deliverables**: Reuse EU5's **vanilla heightmap** (no custom heightmap); isolate Continental North America scope; populate **Appalachia & the Ohio River Valley** locations, Vault tiles, and wasteland terrain/habitability while leaving outer North America as uncolonized wasteland and generic Societies of Pops.
+- **Deliverables**: Reuse EU5's **vanilla heightmap** and `locations.png` (no custom heightmap); switch `00_bookmarks.txt` to `setup_folder = "setup/2102"` under `mod/main_menu/setup/2102/` and update `00_scenarios.txt`; isolate Continental North America scope; customize **Appalachia & the Ohio River Valley** (`west_virginia_area`, `ohio_area`, `kentucky_area` in `location_templates.txt`), Vault tiles, and wasteland terrain/habitability while leaving outer North America as uncolonized wasteland and generic Societies of Pops.
 - **Exit Criteria**: North America & Appalachia render cleanly on vanilla heightmap; `npm run verify` and `error.log` audit clean.
 
 > **Tier 1 Approval Gate**: Pause for user review of North America scoping, Appalachia location density, and `error.log` health before Tier 2.

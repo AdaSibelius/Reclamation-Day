@@ -1,4 +1,4 @@
-namespace = fo_boot
+﻿namespace = fo_boot
 
 # Phase 1 console-triggerable diagnostic event (`event fo_boot.1`)
 fo_boot.1 = {
@@ -6,6 +6,7 @@ fo_boot.1 = {
 	title = fo_boot.1.title
 	desc = fo_boot.1.desc
 	outcome = neutral
+	orphan = yes
 
 	trigger = {
 		always = no

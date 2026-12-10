@@ -1,4 +1,4 @@
-# Phase 1 additive defines override — tests EU5 native 2102.10.23 calendar handling
+﻿# Phase 1 additive defines override — tests EU5 native 2102.10.23 calendar handling
 NGame = {
 	START_DATE = "2102.10.23"
 	END_DATE = "2402.10.23"

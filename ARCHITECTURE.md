@@ -21,13 +21,15 @@ EU5 Fallout/
 │   ├── loading_screen/
 │   │   └── common/defines/     # Early-boot defines (fo_defines.txt: 2102.10.23)
 │   ├── main_menu/
-│   │   ├── common/static_modifiers/
-│   │   └── localization/english/ # UTF-8 BOM *_l_english.yml localization files
+│   │   ├── common/
+│   │   │   ├── bookmarks/      # 00_bookmarks.txt (stamps 2102.10.23 start date)
+│   │   │   └── static_modifiers/
+│   │   ├── localization/english/ # UTF-8 BOM *_l_english.yml localization files
+│   │   └── setup/2102/         # Phase 2+ campaign start setup (Appalachia + North America)
 │   └── in_game/
 │       ├── common/             # Additive fo_*.txt definitions (tags, goods, pops, etc.)
 │       ├── events/             # Namespaced fo_* narrative & dynamic events
-│       ├── map_data/           # Location/topology overlays (reuses vanilla heightmap)
-│       └── setup/start/        # Campaign start setup (Appalachia + Societies of Pops)
+│       └── map_data/           # Location/topology overlays (reuses vanilla heightmap)
 ├── tools/                      # Deterministic TS verification, lore & Ollama tooling
 │   ├── lib/                    # Shared filesystem & Ollama HTTP client helpers
 │   ├── check-syntax.ts         # Stage 2: Clausewitz brace/quote/encoding scanner
@@ -51,19 +53,23 @@ EU5 configures directory-level vanilla clearing via `mod/.metadata/metadata.json
 | :--- | :--- | :--- | :--- |
 | `mod/.metadata/metadata.json` (`replace_paths: []`) | Additive Boot | Phase 1 leaves `replace_paths` empty so EU5 boots cleanly on vanilla world data while testing `2102.10.23` calendar & `fo_boot` diagnostics. | Phase 1 |
 | `loading_screen/common/defines/fo_defines.txt` | Additive Override | Overrides `NGame.START_DATE` (`2102.10.23`) and `NGame.END_DATE` (`2402.10.23`) without copying vanilla `00_defines.txt`. | Phase 1 |
-| *(Planned: `events`, `setup/start`, `common/countries`, `common/cultures`, `common/religions`, `common/ages`)* | Planned `replace_paths` | Activated incrementally in Phases 2–4 once North America scope & Appalachia replacements are ready; vanilla heightmap remains untouched. | Phases 2–4 |
+| `main_menu/common/bookmarks/00_bookmarks.txt` | Explicit Override | EU5 1.4.10 stamps the campaign date via `CGameState::SetBookmark` from `bookmark_1337`; Phase 1 keeps `setup_folder = "setup/1337"` to test `2102.10.23` safely without breaking `00_scenarios.txt`. | Phase 1 |
+| *(Planned: `events`, `setup/2102`, `common/scenarios`, `common/countries`, `common/cultures`, `common/religions`, `common/ages`)* | Planned `replace_paths` / Overrides | Activated incrementally in Phases 2–4 once North America scope & Appalachia replacements are ready; vanilla heightmap remains untouched. | Phases 2–4 |
 
-### Verified Vanilla EU5 Schema Notes (CrossOver Install)
+### Verified Vanilla EU5 Schema Notes (EU5 1.4.10 Rio Salado, CrossOver Install)
+- **UTF-8 BOM Everywhere**: `lexer.cpp:513` expects UTF-8 BOM (`0xEF 0xBB 0xBF`) on `.txt` script files as well as `.yml` localization files.
 - **English Localization**: Vanilla English `.yml` files live under `main_menu/localization/english/` using UTF-8 with BOM and `key: "text"` format (`in_game/localization/` only holds `jomini/`).
+- **Bookmarks & Setup Location**: Campaign start dates are driven by `main_menu/common/bookmarks/00_bookmarks.txt` (`bookmark_1337`) and `00_scenarios.txt`, pointing to `main_menu/setup/<folder>/` (not `in_game/setup/start/`).
 - **Defines**: `loading_screen/common/defines/00_defines.txt` declares `NGame = { START_DATE = "1337.4.1" END_DATE = "1836.12.31" ... }`.
-- **Static Modifiers**: `main_menu/common/static_modifiers/country.txt` requires `game_data = { category = country }` inside each modifier definition.
-- **Ages & Events**: `in_game/common/age/` uses `year = <n>` progression blocks; `in_game/events/` uses `add_country_modifier = { modifier = <id> years = <n> mode = add_and_extend }` and `outcome = neutral`.
+- **Static Modifiers & Loc**: `main_menu/common/static_modifiers/country.txt` requires `game_data = { category = country }`; `localization_util.cpp` looks up `STATIC_MODIFIER_NAME_<id>` and `STATIC_MODIFIER_DESC_<id>`.
+- **Ages & Events**: `in_game/common/age/` uses `year = <n>` progression blocks; `in_game/events/` uses `add_country_modifier = { modifier = <id> years = <n> mode = add_and_extend }`, `outcome = neutral`, and `orphan = yes` for console/debug events.
+- **Phase 2 Map Architecture (`in_game/map_data/`)**: `definitions.txt` already contains `america > north_america` with `west_virginia_area` (`wappacoma_province`, `kanawha_province`, `monongahela_province` — 19 locations), `ohio_area` (21 locations), and `kentucky_area` (17 locations); `location_templates.txt` controls per-location topography, vegetation, climate, culture, religion, and `raw_material` while reusing vanilla heightmap and `locations.png` untouched.
 
 ---
 
 ## 3. Fallout Lore → EU5 Core Systems Mapping
 
-### A. Locations & Map (`mod/in_game/map_data/`, `mod/in_game/setup/start/`)
+### A. Locations & Map (`mod/in_game/map_data/`, `mod/main_menu/setup/2102/`)
 - **Vanilla Heightmap Reuse**: Full Continental North America (eventual global scope) reuses EU5's vanilla heightmap directly—zero custom heightmap authoring.
 - **Vertical Slice (Phases 1–5)**: Appalachia & the Ohio River Valley receive bespoke settlement locations, bunkers, Vaults, and river corridors; the rest of North America starts as generic Societies of Pops and uncolonized wasteland.
 - **Closed & Open Vaults**: Closed Vaults exist as hidden 1-location micro-states triggering branching discovery events on colonization/entry; Open Vaults (e.g., Vault 76) play as standard 1-location nations.

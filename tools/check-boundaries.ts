@@ -5,6 +5,11 @@ import { countLines, relPath, walkFiles } from './lib/fs-utils.ts';
 const TARGET_LINES = 250;
 const MAX_LINES = 300;
 const STRUCTURAL_KEYS = new Set(['namespace', 'replace_path', 'supported_version', 'name', 'version', 'tags']);
+const DOCUMENTED_OVERRIDE_FILES = new Set(['mod/main_menu/common/bookmarks/00_bookmarks.txt']);
+
+function hasUtf8Bom(buf: Buffer): boolean {
+  return buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf;
+}
 
 interface Finding {
   level: 'error' | 'warning';
@@ -73,9 +78,14 @@ function checkScriptNamespaces(findings: Finding[]): number {
 
   for (const filePath of files) {
     const file = relPath(filePath);
-    const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+    const buf = fs.readFileSync(filePath);
+    if (!hasUtf8Bom(buf)) {
+      findings.push({ level: 'error', file, message: 'Missing required UTF-8 BOM (0xEF 0xBB 0xBF) for EU5 lexer' });
+    }
+    const lines = buf.toString('utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
     const isCountryDir = file.includes('/countries/') || file.includes('/country_definitions/');
     const isDefinesDir = file.includes('/common/defines/');
+    const isOverride = DOCUMENTED_OVERRIDE_FILES.has(file);
     const isEventDir = file.includes('/events/');
     let depth = 0;
 
@@ -90,7 +100,7 @@ function checkScriptNamespaces(findings: Finding[]): number {
         }
         const topAssign = /^([A-Za-z0-9_.]+)\s*=/.exec(clean);
         const key = topAssign?.[1];
-        if (key && !STRUCTURAL_KEYS.has(key)) {
+        if (key && !STRUCTURAL_KEYS.has(key) && !isOverride) {
           const validTag = isCountryDir && /^[A-Z]{3}$/.test(key);
           const validDefine = isDefinesDir && /^N[A-Z][A-Za-z0-9_]*$/.test(key);
           if (!key.startsWith('fo_') && !validTag && !validDefine) {
@@ -153,7 +163,8 @@ function checkLocalizationFiles(findings: Finding[]): number {
 
       const keyMatch = /^([A-Za-z0-9_.]+):\d*\s+"/.exec(trimmed);
       const key = keyMatch?.[1];
-      if (key && !key.startsWith('fo_') && !/^[A-Z]{3}(_ADJ|_desc|_NAME)?$/.test(key)) {
+      const validStaticModKey = key ? /^STATIC_MODIFIER_(NAME|DESC)_fo_[A-Za-z0-9_]+$/.test(key) : false;
+      if (key && !key.startsWith('fo_') && !validStaticModKey && !/^[A-Z]{3}(_ADJ|_desc|_NAME)?$/.test(key)) {
         findings.push({ level: 'error', file, message: `Line ${idx + 1}: loc key '${key}' must start with 'fo_' or <TAG>` });
       }
     }

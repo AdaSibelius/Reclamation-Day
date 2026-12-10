@@ -1,6 +1,6 @@
 ﻿l_english:
- fo_reclamation_day_boot: "Reclamation Day"
- fo_reclamation_day_boot_desc: "Reclamation Day total conversion boot verification modifier."
+ STATIC_MODIFIER_NAME_fo_reclamation_day_boot: "Reclamation Day"
+ STATIC_MODIFIER_DESC_fo_reclamation_day_boot: "Reclamation Day total conversion boot verification modifier."
  fo_age_1_scavengers: "Age of Scavengers"
  fo_age_2_reclamation: "Age of Reclamation"
  fo_age_3_reconstruction: "Age of Reconstruction"

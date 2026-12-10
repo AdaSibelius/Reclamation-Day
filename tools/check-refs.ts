@@ -11,6 +11,7 @@ interface RefError {
 interface ModIndex {
   tags: Set<string>;
   modifiers: Set<string>;
+  staticModifiers: Set<string>;
   cultures: Set<string>;
   religions: Set<string>;
   goods: Set<string>;
@@ -117,9 +118,15 @@ function validateReferences(index: ModIndex): RefError[] {
 
       const modRef = /\b(?:add_modifier|add_country_modifier|has_modifier|remove_modifier)\s*=\s*(?:(?:name|modifier)\s*=\s*)?(fo_[A-Za-z0-9_]+)/.exec(clean)
         ?? /^\s*modifier\s*=\s*(fo_[A-Za-z0-9_]+)/.exec(clean);
-      if (modRef?.[1] && !index.modifiers.has(modRef[1])) {
+      if (modRef?.[1] && !index.modifiers.has(modRef[1]) && !index.staticModifiers.has(modRef[1])) {
         errors.push({ file, line: i + 1, message: `Dangling modifier reference '${modRef[1]}'` });
       }
+    }
+  }
+
+  for (const id of index.staticModifiers) {
+    if (!index.locKeys.has(`STATIC_MODIFIER_NAME_${id}`)) {
+      errors.push({ file: 'mod/**/localization', line: 1, message: `Static modifier '${id}' missing 'STATIC_MODIFIER_NAME_${id}'` });
     }
   }
 
@@ -135,7 +142,8 @@ function validateReferences(index: ModIndex): RefError[] {
 function main(): void {
   const index: ModIndex = {
     tags: collectTopLevelIds(expandDirs(['countries', 'country_definitions']), /^[A-Z]{3}$/),
-    modifiers: collectTopLevelIds(expandDirs(['modifiers', 'static_modifiers']), /^fo_[A-Za-z0-9_]+$/),
+    modifiers: collectTopLevelIds(expandDirs(['modifiers']), /^fo_[A-Za-z0-9_]+$/),
+    staticModifiers: collectTopLevelIds(expandDirs(['static_modifiers']), /^fo_[A-Za-z0-9_]+$/),
     cultures: collectTopLevelIds(expandDirs(['cultures']), /^fo_[A-Za-z0-9_]+$/),
     religions: collectTopLevelIds(expandDirs(['religions']), /^fo_[A-Za-z0-9_]+$/),
     goods: collectTopLevelIds(expandDirs(['goods']), /^fo_[A-Za-z0-9_]+$/),
@@ -151,7 +159,7 @@ function main(): void {
   }
 
   console.log(
-    `[check:refs] PASS (tags=${index.tags.size}, modifiers=${index.modifiers.size}, cultures=${index.cultures.size}, religions=${index.religions.size}, goods=${index.goods.size}, events=${index.events.size}, locKeys=${index.locKeys.size}).`,
+    `[check:refs] PASS (tags=${index.tags.size}, modifiers=${index.modifiers.size + index.staticModifiers.size}, cultures=${index.cultures.size}, religions=${index.religions.size}, goods=${index.goods.size}, events=${index.events.size}, locKeys=${index.locKeys.size}).`,
   );
 }
 
