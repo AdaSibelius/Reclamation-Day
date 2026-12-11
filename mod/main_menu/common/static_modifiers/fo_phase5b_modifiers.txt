@@ -1,0 +1,48 @@
+﻿# Reclamation Day — Phase 5b Narrative & Regional Event Modifiers
+fo_ultracite_salvage_surge = {
+	game_data = {
+		category = country
+	}
+	research_speed_modifier = 0.08
+	global_build_buildings_efficiency = 0.05
+}
+
+fo_skyline_storm_grid = {
+	game_data = {
+		category = country
+	}
+	global_build_buildings_efficiency = 0.08
+	discipline = 0.03
+}
+
+fo_rust_arena_fervor = {
+	game_data = {
+		category = country
+	}
+	discipline = 0.05
+	global_manpower_modifier = 0.10
+}
+
+fo_highway_bounty_accord = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 1
+	stability_investment = 0.03
+}
+
+fo_pitt_foundry_output = {
+	game_data = {
+		category = country
+	}
+	global_build_buildings_efficiency = 0.10
+	stability_investment = -0.03
+}
+
+fo_boardwalk_spectacle = {
+	game_data = {
+		category = country
+	}
+	stability_investment = 0.05
+	diplomatic_reputation = 1
+}

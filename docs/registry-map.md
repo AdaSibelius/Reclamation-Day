@@ -28,8 +28,9 @@
 | `BLR` | Blue Ridge Caravan Company | Company (`type = building`) | `mod/in_game/setup/countries/fo_appalachia.txt` |
 | `OMY` | Order of Mysteries | Extraterritorial Order (`type = building`) | `mod/in_game/setup/countries/fo_appalachia.txt` |
 
-## 2. Cultures, Religions, Goods, Buildings & Diseases (`fo_*`)
+## 2. Cultures, Languages, Religions, Goods, Buildings & Diseases (`fo_*`)
 - **Cultures (`fo_cultures.txt`)**: `fo_vault_dweller` (`fo_vault_group`), `fo_appalachian`, `fo_ohio_riverman`, `fo_wastelander`, `fo_ghoul`, `fo_raider` (`fo_wastelander_group`).
+- **Languages & Dialects (`fo_languages_civic.txt`, `fo_languages_wasteland.txt`)**: `fo_vault_english` (`fo_vault_dialect`), `fo_appalachian_english` (`fo_appalachian_dialect`), `fo_ohio_english` (`fo_ohio_dialect`), `fo_wasteland_english` (`fo_wasteland_dialect`), `fo_ghoul_english` (`fo_ghoul_dialect`), `fo_raider_cant` (`fo_raider_dialect`) — 360 character/dynasty name keys (`fo_name_*`, `fo_dyn_*`).
 - **Religions (`fo_religions.txt`)**: `fo_old_world_civic`, `fo_corporate_futurism`, `fo_codex_technocracy`, `fo_survivalist` (`fo_civic_group`); `fo_mothman_cult`, `fo_children_of_atom`, `fo_tribal_animism` (`fo_wasteland_cult_group`).
 - **Goods (`fo_goods.txt`)**: `fo_salvage`, `fo_purified_water`, `fo_scrap_metal`, `fo_munitions`, `fo_stimpaks`, `fo_chems`, `fo_fusion_cores`, `fo_power_armor`.
 - **Buildings (`fo_buildings.txt`)**: `fo_scavenging_station`, `fo_water_purifier`, `fo_salvage_workshop`, `fo_chem_lab`, `fo_power_armor_bay`, `fo_relay_outpost`.
@@ -40,9 +41,11 @@
 - `fo_vault_modifiers.txt`: `fo_vault_tech_cache`, `fo_vault_trade_accord`, `fo_vault_quarantine`, `fo_vault_94_geck_ruins` (`20969` `cumberland_mountains_7`)
 - `fo_scorched_modifiers.txt`: `fo_inoculation_campaign`, `fo_fissure_perimeter`, `fo_modus_enclave_buff`, `fo_appalachia_inoculated`, `fo_defcon_4_alert`, `fo_defcon_3_lockdown`, `fo_defcon_2_priming`, `fo_defcon_1_clearance`, `fo_nuclear_blast_zone`
 - `fo_scorched_effects.txt`: `fo_apply_scorched_defcon_effects`
+- `fo_phase5b_modifiers.txt`: `fo_ultracite_salvage_surge`, `fo_skyline_storm_grid`, `fo_rust_arena_fervor`, `fo_highway_bounty_accord`, `fo_pitt_foundry_output`, `fo_boardwalk_spectacle`
 
 ## 4. Events, Situations, IOs, Movements, Disasters & Actions
-- **Events**: `fo_boot.1` (`fo_boot_events.txt`), `fo_vault.1`–`fo_vault.2` (`fo_vault_events.txt`)
+- **Events**: `fo_boot.1` (`fo_boot_events.txt`), `fo_vault.1`–`fo_vault.2` (`fo_vault_events.txt`), `fo_scorched.1`–`.5` (`fo_scorched_events.txt`), `fo_skyline.1`–`.3` (`fo_skyline_events.txt`), `fo_burning.1`–`.3` (`fo_burning_events.txt`), `fo_pitt.1`–`.3` (`fo_pitt_events.txt`), `fo_atlantic.1`–`.3` (`fo_atlantic_events.txt`), `fo_movement_evt.1`–`.2` (`fo_movement_events.txt`)
+- **On-Actions**: `fo_vault_on_actions.txt`, `fo_regional_on_actions.txt` (`yearly_country_pulse`)
 - **IOs (`fo_ios.txt`)**: `fo_io_appalachian_coalition`, `fo_io_brotherhood_chapters`
 - **Situations (`fo_situations.txt`)**: `fo_sit_scorched_crisis`, `fo_sit_enclave_awakening`, `fo_sit_regional_unification`
 - **Generic Actions**: `fo_action_fund_inoculation`, `fo_action_fortify_fissures`, `fo_action_share_field_data`, `fo_action_modus_telemetry_deal` (`fo_scorched_actions.txt`), `fo_action_launch_tactical_nuke` (`fo_modus_nuke_actions.txt`)
@@ -53,5 +56,5 @@
 - **Ages (`fo_ages.txt`)**: `fo_age_1_scavengers` (`2102`), `fo_age_2_reclamation` (`2202`), `fo_age_3_reconstruction` (`2302`)
 - **Advances (`fo_advances.txt`)**: `fo_adv_salvage_logistics`, `fo_adv_water_purification`, `fo_adv_prewar_schematics`, `fo_adv_regional_caravans`, `fo_adv_industrial_workshops`, `fo_adv_power_armor_maintenance`, `fo_adv_constitutional_reconstruction`, `fo_adv_geck_terraforming`, `fo_adv_fusion_grid`
 - **Prices (`fo_prices.txt`) & Demands (`fo_construction_costs.txt`)**: `fo_*_price`, `fo_wasteland_construction`, `fo_workshop_construction`, `fo_high_tech_construction`
-- **GUI & DDS (`mod/in_game/`)**: `fo_sit_scorched_crisis.gui` (4-face MODUS CRT + top Inoculation bar + 5-state F76 DEFCON wall sign), `z_fo_country_dossier.gui` ("Faction Information"), disaster/situation panels, `gfx/interface/fo_ui/fo_modus_face_*.dds`, `fo_defcon_board_1..5.dds` & `fo_crt_*.dds`
-- **Map Workflow Tools**: `docs/map-blueprint.json`, `tools/build-map.ts`, `tools/render-region-map.ts`, `tools/lib/map-editor-html.ts`, `tools/build-ui-sprites.ts`, `tools/build-defcon-sprites.ts`, `tools/lib/image-codec.ts`
+- **GUI, CoA & DDS (`mod/in_game/`, `mod/main_menu/`)**: `fo_sit_scorched_crisis.gui` (4-face MODUS CRT + top Inoculation bar + 5-state F76 DEFCON wall sign), `z_fo_country_dossier.gui` ("Faction Information"), `fo_coat_of_arms.txt` (`RPD` custom emblem), `gfx/interface/fo_ui/fo_modus_face_*.dds`, `fo_defcon_board_1..5.dds`, `fo_crt_*.dds`, `gfx/interface/illustrations/fo_events/fo_scorched_earth.dds`, `gfx/coat_of_arms/textured_emblems/fo_flag_rpd.dds`
+- **Map & Art Workflow Tools**: `docs/map-blueprint.json`, `tools/build-map.ts`, `tools/render-region-map.ts`, `tools/lib/map-editor-html.ts`, `tools/build-ui-sprites.ts`, `tools/build-defcon-sprites.ts`, `tools/build-custom-art.ts`, `tools/lib/image-codec.ts`

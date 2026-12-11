@@ -1,0 +1,89 @@
+﻿fo_vault_english = {
+	color = rgb { 36 105 186 }
+	family = germanic_language_family
+
+	male_names = {
+		fo_name_vd_m_1 fo_name_vd_m_2 fo_name_vd_m_3 fo_name_vd_m_4 fo_name_vd_m_5
+		fo_name_vd_m_6 fo_name_vd_m_7 fo_name_vd_m_8 fo_name_vd_m_9 fo_name_vd_m_10
+		fo_name_vd_m_11 fo_name_vd_m_12 fo_name_vd_m_13 fo_name_vd_m_14 fo_name_vd_m_15
+		fo_name_vd_m_16 fo_name_vd_m_17 fo_name_vd_m_18 fo_name_vd_m_19 fo_name_vd_m_20
+	}
+	female_names = {
+		fo_name_vd_f_1 fo_name_vd_f_2 fo_name_vd_f_3 fo_name_vd_f_4 fo_name_vd_f_5
+		fo_name_vd_f_6 fo_name_vd_f_7 fo_name_vd_f_8 fo_name_vd_f_9 fo_name_vd_f_10
+		fo_name_vd_f_11 fo_name_vd_f_12 fo_name_vd_f_13 fo_name_vd_f_14 fo_name_vd_f_15
+		fo_name_vd_f_16 fo_name_vd_f_17 fo_name_vd_f_18 fo_name_vd_f_19 fo_name_vd_f_20
+	}
+	dynasty_names = {
+		fo_dyn_vd_1 fo_dyn_vd_2 fo_dyn_vd_3 fo_dyn_vd_4 fo_dyn_vd_5
+		fo_dyn_vd_6 fo_dyn_vd_7 fo_dyn_vd_8 fo_dyn_vd_9 fo_dyn_vd_10
+		fo_dyn_vd_11 fo_dyn_vd_12 fo_dyn_vd_13 fo_dyn_vd_14 fo_dyn_vd_15
+		fo_dyn_vd_16 fo_dyn_vd_17 fo_dyn_vd_18 fo_dyn_vd_19 fo_dyn_vd_20
+	}
+	lowborn = {
+		fo_dyn_vd_1 fo_dyn_vd_2 fo_dyn_vd_3 fo_dyn_vd_4 fo_dyn_vd_5
+	}
+	dialects = {
+		fo_vault_dialect = { }
+	}
+}
+
+fo_appalachian_english = {
+	color = rgb { 154 88 54 }
+	family = germanic_language_family
+
+	male_names = {
+		fo_name_ap_m_1 fo_name_ap_m_2 fo_name_ap_m_3 fo_name_ap_m_4 fo_name_ap_m_5
+		fo_name_ap_m_6 fo_name_ap_m_7 fo_name_ap_m_8 fo_name_ap_m_9 fo_name_ap_m_10
+		fo_name_ap_m_11 fo_name_ap_m_12 fo_name_ap_m_13 fo_name_ap_m_14 fo_name_ap_m_15
+		fo_name_ap_m_16 fo_name_ap_m_17 fo_name_ap_m_18 fo_name_ap_m_19 fo_name_ap_m_20
+	}
+	female_names = {
+		fo_name_ap_f_1 fo_name_ap_f_2 fo_name_ap_f_3 fo_name_ap_f_4 fo_name_ap_f_5
+		fo_name_ap_f_6 fo_name_ap_f_7 fo_name_ap_f_8 fo_name_ap_f_9 fo_name_ap_f_10
+		fo_name_ap_f_11 fo_name_ap_f_12 fo_name_ap_f_13 fo_name_ap_f_14 fo_name_ap_f_15
+		fo_name_ap_f_16 fo_name_ap_f_17 fo_name_ap_f_18 fo_name_ap_f_19 fo_name_ap_f_20
+	}
+	dynasty_names = {
+		fo_dyn_ap_1 fo_dyn_ap_2 fo_dyn_ap_3 fo_dyn_ap_4 fo_dyn_ap_5
+		fo_dyn_ap_6 fo_dyn_ap_7 fo_dyn_ap_8 fo_dyn_ap_9 fo_dyn_ap_10
+		fo_dyn_ap_11 fo_dyn_ap_12 fo_dyn_ap_13 fo_dyn_ap_14 fo_dyn_ap_15
+		fo_dyn_ap_16 fo_dyn_ap_17 fo_dyn_ap_18 fo_dyn_ap_19 fo_dyn_ap_20
+	}
+	lowborn = {
+		fo_dyn_ap_1 fo_dyn_ap_2 fo_dyn_ap_3 fo_dyn_ap_4 fo_dyn_ap_5
+	}
+	dialects = {
+		fo_appalachian_dialect = { }
+	}
+}
+
+fo_ohio_english = {
+	color = rgb { 48 128 112 }
+	family = germanic_language_family
+
+	male_names = {
+		fo_name_or_m_1 fo_name_or_m_2 fo_name_or_m_3 fo_name_or_m_4 fo_name_or_m_5
+		fo_name_or_m_6 fo_name_or_m_7 fo_name_or_m_8 fo_name_or_m_9 fo_name_or_m_10
+		fo_name_or_m_11 fo_name_or_m_12 fo_name_or_m_13 fo_name_or_m_14 fo_name_or_m_15
+		fo_name_or_m_16 fo_name_or_m_17 fo_name_or_m_18 fo_name_or_m_19 fo_name_or_m_20
+	}
+	female_names = {
+		fo_name_or_f_1 fo_name_or_f_2 fo_name_or_f_3 fo_name_or_f_4 fo_name_or_f_5
+		fo_name_or_f_6 fo_name_or_f_7 fo_name_or_f_8 fo_name_or_f_9 fo_name_or_f_10
+		fo_name_or_f_11 fo_name_or_f_12 fo_name_or_f_13 fo_name_or_f_14 fo_name_or_f_15
+		fo_name_or_f_16 fo_name_or_f_17 fo_name_or_f_18 fo_name_or_f_19 fo_name_or_f_20
+	}
+	dynasty_names = {
+		fo_dyn_or_1 fo_dyn_or_2 fo_dyn_or_3 fo_dyn_or_4 fo_dyn_or_5
+		fo_dyn_or_6 fo_dyn_or_7 fo_dyn_or_8 fo_dyn_or_9 fo_dyn_or_10
+		fo_dyn_or_11 fo_dyn_or_12 fo_dyn_or_13 fo_dyn_or_14 fo_dyn_or_15
+		fo_dyn_or_16 fo_dyn_or_17 fo_dyn_or_18 fo_dyn_or_19 fo_dyn_or_20
+	}
+	lowborn = {
+		fo_dyn_or_1 fo_dyn_or_2 fo_dyn_or_3 fo_dyn_or_4 fo_dyn_or_5
+	}
+	dialects = {
+		fo_ohio_dialect = { }
+	}
+}

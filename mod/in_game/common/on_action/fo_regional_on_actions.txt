@@ -1,0 +1,11 @@
+﻿# Reclamation Day — Regional Narrative Event Pulse Hooks
+yearly_country_pulse = {
+	events = {
+		fo_skyline.1
+		fo_skyline.2
+		fo_skyline.3
+		fo_burning.1
+		fo_burning.2
+		fo_burning.3
+	}
+}

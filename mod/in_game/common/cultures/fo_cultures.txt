@@ -1,6 +1,6 @@
 ﻿# Reclamation Day — Fallout Cultures & Species
 fo_vault_dweller = {
-	language = english_dialect
+	language = fo_vault_dialect
 	color = rgb { 36 105 186 }
 	tags = { english_gfx british_gfx western_european_gfx european_gfx }
 	culture_groups = { fo_vault_group }
@@ -14,7 +14,7 @@ fo_vault_dweller = {
 }
 
 fo_appalachian = {
-	language = english_dialect
+	language = fo_appalachian_dialect
 	color = rgb { 154 88 54 }
 	tags = { english_gfx british_gfx western_european_gfx european_gfx }
 	culture_groups = { fo_wastelander_group }
@@ -26,7 +26,7 @@ fo_appalachian = {
 }
 
 fo_ohio_riverman = {
-	language = english_dialect
+	language = fo_ohio_dialect
 	color = rgb { 48 128 112 }
 	tags = { english_gfx british_gfx western_european_gfx european_gfx }
 	culture_groups = { fo_wastelander_group }
@@ -37,14 +37,14 @@ fo_ohio_riverman = {
 }
 
 fo_wastelander = {
-	language = english_dialect
+	language = fo_wasteland_dialect
 	color = rgb { 122 106 84 }
 	tags = { english_gfx british_gfx western_european_gfx european_gfx }
 	culture_groups = { fo_wastelander_group }
 }
 
 fo_ghoul = {
-	language = english_dialect
+	language = fo_ghoul_dialect
 	color = rgb { 138 154 78 }
 	tags = { english_gfx british_gfx western_european_gfx european_gfx }
 	culture_groups = { fo_wastelander_group }
@@ -54,7 +54,7 @@ fo_ghoul = {
 }
 
 fo_raider = {
-	language = english_dialect
+	language = fo_raider_dialect
 	color = rgb { 148 42 42 }
 	tags = { english_gfx british_gfx western_european_gfx european_gfx }
 	culture_groups = { fo_wastelander_group }

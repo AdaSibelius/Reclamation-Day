@@ -1,0 +1,9 @@
+﻿RPD = {
+	pattern = "pattern_solid.dds"
+	color1 = rgb { 24 42 86 }
+	color2 = "white"
+	textured_emblem = {
+		texture = "fo_flag_rpd.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}

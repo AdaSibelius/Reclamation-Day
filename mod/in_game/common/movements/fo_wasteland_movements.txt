@@ -52,6 +52,10 @@ fo_mothman_movement = {
 	pop_satisfaction = negative
 	location_spread_threshold = { value = 0.05 }
 
+	on_spread_to_country = {
+		trigger_event_non_silently = fo_movement_evt.1
+	}
+
 	map_color = {
 		if = {
 			limit = { "religion_percentage(religion:fo_mothman_cult)" > 0.1 }
@@ -115,6 +119,10 @@ fo_blood_eagles_movement = {
 	local_control = negative
 	pop_satisfaction = negative
 	location_spread_threshold = { value = 0.05 }
+
+	on_spread_to_country = {
+		trigger_event_non_silently = fo_movement_evt.2
+	}
 
 	map_color = {
 		if = {

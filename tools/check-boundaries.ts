@@ -100,7 +100,7 @@ function checkScriptNamespaces(findings: Finding[]): number {
     const file = relPath(filePath);
     const buf = fs.readFileSync(filePath);
     const lines = buf.toString('utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
-    const isCountryDir = file.includes('/countries/') || file.includes('/country_definitions/');
+    const isCountryDir = file.includes('/countries/') || file.includes('/country_definitions/') || file.includes('/coat_of_arms/');
     const isDefinesDir = file.includes('/common/defines/');
     const isOnActionDir = file.includes('/common/on_action/');
     const isOverride = DOCUMENTED_OVERRIDE_FILES.has(file);
@@ -121,7 +121,7 @@ function checkScriptNamespaces(findings: Finding[]): number {
         if (key && !STRUCTURAL_KEYS.has(key) && !isOverride) {
           const validTag = isCountryDir && /^[A-Z]{3}$/.test(key);
           const validDefine = isDefinesDir && /^N[A-Z][A-Za-z0-9_]*$/.test(key);
-          const validOnAction = isOnActionDir && /^on_[a-z0-9_]+$/.test(key);
+          const validOnAction = isOnActionDir && /^(?:on_|yearly_|monthly_)[a-z0-9_]+$/.test(key);
           if (!key.startsWith('fo_') && !validTag && !validDefine && !validOnAction) {
             findings.push({ level: 'error', file, message: `Line ${idx + 1}: top-level ID '${key}' violates fo_ / 3-letter tag rule` });
           }

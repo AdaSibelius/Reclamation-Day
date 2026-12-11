@@ -47,6 +47,10 @@ fo_sit_scorched_crisis = {
 				set_variable = { name = fo_scorched_outbreak value = scope:outbreak_scope }
 			}
 		}
+		every_country = {
+			limit = { capital ?= { area = area:west_virginia_area } }
+			trigger_event_non_silently = fo_scorched.1
+		}
 	}
 	on_monthly = {
 		situation:fo_sit_scorched_crisis = {
@@ -82,6 +86,28 @@ fo_sit_scorched_crisis = {
 			fo_apply_scorched_defcon_effects = yes
 			if = {
 				limit = {
+					var:fo_inoculation_progress >= 25
+					NOT = { has_variable = fo_evt_vaccine_fired }
+				}
+				set_variable = { name = fo_evt_vaccine_fired value = 1 }
+				every_country = {
+					limit = { capital ?= { area = area:west_virginia_area } }
+					trigger_event_non_silently = fo_scorched.2
+				}
+			}
+			if = {
+				limit = {
+					var:fo_modus_defcon >= 35
+					NOT = { has_variable = fo_evt_enclave_fired }
+				}
+				set_variable = { name = fo_evt_enclave_fired value = 1 }
+				every_country = {
+					limit = { capital ?= { area = area:west_virginia_area } }
+					trigger_event_non_silently = fo_scorched.3
+				}
+			}
+			if = {
+				limit = {
 					var:fo_modus_defcon >= 50
 					NOT = { disease_is_active = disease:fo_scorched_plague }
 				}
@@ -111,6 +137,7 @@ fo_sit_scorched_crisis = {
 					years = 20
 					mode = add_and_extend
 				}
+				trigger_event_non_silently = fo_scorched.4
 			}
 		}
 	}

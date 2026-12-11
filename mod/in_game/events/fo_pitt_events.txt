@@ -1,0 +1,92 @@
+﻿namespace = fo_pitt
+
+# Trogs Swarming Out of The Pitt Foundries
+fo_pitt.1 = {
+	type = country_event
+	fire_only_once = yes
+	title = fo_pitt.1.title
+	desc = fo_pitt.1.desc
+	outcome = neutral
+
+	trigger = {
+		tag = PIT
+	}
+
+	option = {
+		name = fo_pitt.1.a
+		add_gold = { value = -25 }
+		add_country_modifier = { modifier = fo_fissure_perimeter years = 8 mode = add_and_extend }
+	}
+
+	option = {
+		name = fo_pitt.1.b
+		add_stability = stability_weak_bonus
+		add_country_modifier = { modifier = fo_pitt_foundry_output years = 6 mode = add_and_extend }
+	}
+
+	option = {
+		name = fo_pitt.1.c
+		add_stability = stability_weak_penalty
+		add_gold = { value = 30 }
+	}
+}
+
+# Pittsburgh Union Blast Furnace Sabotage
+fo_pitt.2 = {
+	type = country_event
+	fire_only_once = yes
+	title = fo_pitt.2.title
+	desc = fo_pitt.2.desc
+	outcome = neutral
+
+	trigger = {
+		tag = PIT
+	}
+
+	option = {
+		name = fo_pitt.2.a
+		add_stability = stability_mild_penalty
+		add_country_modifier = { modifier = fo_pitt_foundry_output years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = fo_pitt.2.b
+		add_stability = stability_mild_bonus
+		add_country_modifier = { modifier = fo_highway_bounty_accord years = 8 mode = add_and_extend }
+	}
+
+	option = {
+		name = fo_pitt.2.c
+		add_country_modifier = { modifier = fo_ultracite_salvage_surge years = 6 mode = add_and_extend }
+	}
+}
+
+# Appalachian Steel Quotas & Pitt Diplomacy
+fo_pitt.3 = {
+	type = country_event
+	fire_only_once = yes
+	title = fo_pitt.3.title
+	desc = fo_pitt.3.desc
+	outcome = neutral
+
+	trigger = {
+		tag = PIT
+	}
+
+	option = {
+		name = fo_pitt.3.a
+		add_country_modifier = { modifier = fo_pitt_foundry_output years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = fo_pitt.3.b
+		add_stability = stability_mild_bonus
+		add_country_modifier = { modifier = fo_vault_trade_accord years = 10 mode = add_and_extend }
+	}
+
+	option = {
+		name = fo_pitt.3.c
+		add_gold = { value = 60 }
+		add_country_modifier = { modifier = fo_highway_bounty_accord years = 10 mode = add_and_extend }
+	}
+}
