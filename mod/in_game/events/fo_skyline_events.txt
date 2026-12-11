@@ -7,6 +7,7 @@ fo_skyline.1 = {
 	title = fo_skyline.1.title
 	desc = fo_skyline.1.desc
 	outcome = neutral
+	image = "gfx/interface/illustrations/fo_events/fo_sleeping_giant.dds"
 
 	trigger = {
 		tag = CPL

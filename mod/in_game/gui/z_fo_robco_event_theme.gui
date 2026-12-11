@@ -1,0 +1,225 @@
+﻿template bg_age_event_inner {
+	background = {
+		texture = "gfx/interface/fo_ui/fo_robco_terminal_inner.dds"
+		texture_density = 1
+		spriteType = corneredstretched
+		spriteBorder = { 18 18 }
+	}
+}
+
+template bg_age_event_title {
+	background = {
+		texture = "gfx/interface/fo_ui/fo_robco_header_bar.dds"
+		texture_density = 1
+		spriteType = corneredstretched
+		spriteBorder = { 36 12 }
+		margin_bottom = -2
+	}
+}
+
+template bg_expeditions_illustration_frame {
+	background = {
+		texture = "gfx/interface/fo_ui/fo_robco_crt_frame.dds"
+		texture_density = 1
+		spriteType = corneredstretched
+		spriteBorder = { 24 24 }
+	}
+}
+
+template bg_age_event_mask {
+	background = {
+		texture = "gfx/interface/fo_ui/fo_robco_desc_panel.dds"
+		texture_density = 1
+		spriteType = corneredstretched
+		spriteBorder = { 16 16 }
+	}
+}
+
+types EventWindows {
+	type AgeEventTitle = text_multi {
+		using = bg_age_event_title
+		autoresize = yes
+		margin = { 44 10 }
+		block "ageeventtitle_size" {
+			maximumsize = { 595 -1 }
+		}
+		align = center|nobaseline
+		using = Font_Type_Console
+		using = Font_Size_Big
+		default_format = "#G"
+	}
+}
+
+template event_option_entry_button_normal {
+	enabled = "[EventWindow.GetLockableInfo.IsUnlocked]"
+	tooltipwidget = {
+		ContextualTooltipType = {
+			blockoverride "title_text" {
+				text = "[EventOption.GetText]"
+			}
+			blockoverride "title_icon" {
+				icon = {
+					using = tooltip_title_icon_size
+					texture = "[GetConceptTexture('event_option')]"
+				}
+			}
+			blockoverride "concept_link" {
+				text = [event_option|e]
+			}
+			blockoverride "tooltip_content" {
+				TooltipScrolledDebugTextBlock = {
+					blockoverride "block_scrollarea" { maximumsize = { -1 400 } }
+					textcontext = "[EventOption.GetTooltip]"
+				}
+				TooltipScrolledBlockList = {
+					blockoverride "block_scrollarea" { maximumsize = { -1 600 } }
+					textcontext = "[EventOption.GetTooltip]"
+				}
+			}
+		}
+	}
+	action_tooltip = {
+		click_type = left
+		click_mode = single
+		title = "SELECT_EVENT_TT"
+		enabled = "[EventWindow.GetLockableInfo.IsUnlocked]"
+		on_action = "[EventOption.Select]"
+	}
+	size = { 514 36 }
+	using = snd_UI_event_option_generic
+
+	widget = {
+		position = { 7 0 }
+		parentanchor = left|vcenter
+		visible = "[And(EventOption.IsHistorical, Not(EventWindow.IsSingleOptionEvent))]"
+		size = { 29 29 }
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/events/history.dds"
+		}
+		tagtooltip_enabled = yes
+		tooltip = "[historical_option|e]"
+	}
+
+	vbox = {
+		margin = { 30 0 }
+		spacing = 5
+		text_single = {
+			visible = "[And(EventOption.IsHistorical, Not(EventWindow.IsSingleOptionEvent))]"
+			align = center
+			layoutpolicy_horizontal = expanding
+			size = { -1 36 }
+			autoresize = no
+			fontsize_min = 10
+			using = Font_Type_Console
+			default_format = "#G"
+			raw_text = "> [EventOption.GetText]"
+		}
+		text_single = {
+			visible = "[Or(Not(EventOption.IsHistorical), EventWindow.IsSingleOptionEvent)]"
+			align = center
+			layoutpolicy_horizontal = expanding
+			size = { -1 36 }
+			autoresize = no
+			fontsize_min = 10
+			using = Font_Type_Console
+			default_format = "#G"
+			raw_text = "> [EventOption.GetText]"
+		}
+	}
+}
+
+template event_option_entry_button_empty_tt {
+	enabled = "[EventWindow.GetLockableInfo.IsUnlocked]"
+	tooltipwidget = {
+		BasicFunctionalTooltip = {}
+	}
+	action_tooltip = {
+		click_type = left
+		click_mode = single
+		title = "SELECT_EVENT_TT"
+		enabled = "[EventWindow.GetLockableInfo.IsUnlocked]"
+		on_action = "[EventOption.Select]"
+	}
+	size = { 514 36 }
+	using = snd_UI_event_option_generic
+
+	widget = {
+		position = { 5 0 }
+		parentanchor = left|vcenter
+		visible = "[And(EventOption.IsHistorical, Not(EventWindow.IsSingleOptionEvent))]"
+		size = { 26 26 }
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/events/history.dds"
+		}
+		tagtooltip_enabled = yes
+		tooltip = "[historical_option|e]"
+	}
+
+	flowcontainer = {
+		parentanchor = center
+		margin = { 10 0 }
+		spacing = 5
+		ignoreinvisible = yes
+		layoutpolicy_horizontal = expanding
+		text_single = {
+			visible = "[And(EventOption.IsHistorical, Not(EventWindow.IsSingleOptionEvent))]"
+			parentanchor = center
+			maximumsize = { 460 36 }
+			fontsize_min = 10
+			using = Font_Type_Console
+			default_format = "#G"
+			raw_text = "> [EventOption.GetText]"
+		}
+		text_single = {
+			visible = "[Or(Not(EventOption.IsHistorical), EventWindow.IsSingleOptionEvent)]"
+			maximumsize = { 494 36 }
+			fontsize_min = 10
+			using = Font_Type_Console
+			default_format = "#G"
+			raw_text = "> [EventOption.GetText]"
+		}
+	}
+}
+
+template event_option_entry {
+	container = {
+		button_regular_diamond = {
+			visible = "[And(Not(EventOption.IsTooltipEmpty), EventOption.IsHighRisk)]"
+			using = event_option_entry_button_normal
+			blockoverride "button_regular_diamond_texture" {
+				texture = "gfx/interface/fo_ui/fo_robco_option_btn.dds"
+				texture_density = 1
+				alpha = 1
+				spriteType = corneredstretched
+				spriteborder = { 12 6 }
+				frame_grid = { 4 1 }
+			}
+		}
+		button_regular_diamond = {
+			visible = "[And(Not(EventOption.IsTooltipEmpty), Not(EventOption.IsHighRisk))]"
+			using = event_option_entry_button_normal
+			blockoverride "button_regular_diamond_texture" {
+				texture = "gfx/interface/fo_ui/fo_robco_option_btn.dds"
+				texture_density = 1
+				alpha = 1
+				spriteType = corneredstretched
+				spriteborder = { 12 6 }
+				frame_grid = { 4 1 }
+			}
+		}
+		button_regular_diamond = {
+			visible = "[EventOption.IsTooltipEmpty]"
+			using = event_option_entry_button_empty_tt
+			blockoverride "button_regular_diamond_texture" {
+				texture = "gfx/interface/fo_ui/fo_robco_option_btn.dds"
+				texture_density = 1
+				alpha = 1
+				spriteType = corneredstretched
+				spriteborder = { 12 6 }
+				frame_grid = { 4 1 }
+			}
+		}
+	}
+}

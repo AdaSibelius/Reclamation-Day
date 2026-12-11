@@ -12,6 +12,7 @@ const DOCUMENTED_OVERRIDE_FILES = new Set([
   'mod/main_menu/localization/english/replace/fo_estates_l_english.yml',
   'mod/in_game/common/customizable_localization/country_name_construction.txt',
   'mod/in_game/gui/z_fo_country_dossier.gui',
+  'mod/in_game/gui/z_fo_robco_event_theme.gui',
   'mod/main_menu/localization/english/replace/fo_government_and_reclamation_l_english.yml',
 ]);
 

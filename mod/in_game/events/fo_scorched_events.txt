@@ -51,7 +51,7 @@ fo_scorched.2 = {
 	title = fo_scorched.2.title
 	desc = fo_scorched.2.desc
 	outcome = neutral
-	image = "gfx/interface/illustrations/fo_events/fo_scorched_earth.dds"
+	image = "gfx/interface/illustrations/fo_events/fo_hudson_vaccine.dds"
 
 	option = {
 		name = fo_scorched.2.a
@@ -96,7 +96,7 @@ fo_scorched.3 = {
 	title = fo_scorched.3.title
 	desc = fo_scorched.3.desc
 	outcome = neutral
-	image = "gfx/interface/illustrations/fo_events/fo_scorched_earth.dds"
+	image = "gfx/interface/illustrations/fo_events/fo_enclave_calling.dds"
 
 	option = {
 		name = fo_scorched.3.a
@@ -141,7 +141,7 @@ fo_scorched.4 = {
 	title = fo_scorched.4.title
 	desc = fo_scorched.4.desc
 	outcome = neutral
-	image = "gfx/interface/illustrations/fo_events/fo_scorched_earth.dds"
+	image = "gfx/interface/illustrations/fo_events/fo_scorched_broken.dds"
 
 	option = {
 		name = fo_scorched.4.a
@@ -162,7 +162,7 @@ fo_scorched.5 = {
 	title = fo_scorched.5.title
 	desc = fo_scorched.5.desc
 	outcome = neutral
-	image = "gfx/interface/illustrations/fo_events/fo_scorched_earth.dds"
+	image = "gfx/interface/illustrations/fo_events/fo_mushroom_cloud.dds"
 
 	option = {
 		name = fo_scorched.5.a

@@ -27,7 +27,7 @@ export async function callOllama(req: OllamaRequest): Promise<string> {
     return `[MOCK:${req.model}] Deterministic stub response for prompt (${req.prompt.length} chars).`;
   }
 
-  const timeoutMs = req.timeoutMs ?? 60_000;
+  const timeoutMs = req.timeoutMs ?? 240_000;
   let res: Response;
   try {
     res = await fetch(OLLAMA_ENDPOINT, {
