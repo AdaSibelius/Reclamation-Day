@@ -4,7 +4,7 @@ locations = {
 building_manager = {
 	banking_office = { tag = HRW level = 1 location = kanawha }
 	banking_office = { tag = HRW level = 1 location = chinquetana }
-	banking_office = { tag = RBC level = 1 location = wihlink }
+	banking_office = { tag = RBC level = 1 location = ethapetha }
 	banking_office = { tag = RBC level = 1 location = kanawha }
 	banking_office = { tag = VTC level = 1 location = onimgohow }
 	banking_office = { tag = VTC level = 1 location = kanawha }
@@ -16,7 +16,7 @@ building_manager = {
 	fo_scavenging_station = { tag = RPD level = 1 location = kanawha }
 	fo_water_purifier = { tag = RPD level = 1 location = kanawha }
 	fo_scavenging_station = { tag = FGR level = 1 location = ouasioto }
-	fo_scavenging_station = { tag = RKA level = 1 location = wihlink }
+	fo_scavenging_station = { tag = RKA level = 1 location = ethapetha }
 	fo_water_purifier = { tag = HWT level = 1 location = muskingum }
 	fo_scavenging_station = { tag = PIT level = 1 location = allegheny }
 	fo_scavenging_station = { tag = ACV level = 1 location = cohansey }

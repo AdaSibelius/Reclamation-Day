@@ -37,6 +37,7 @@ interface MapBlueprint {
   bookmark: string;
   currentAge: string;
   discoveredRegions: string[];
+  needsRename?: string[];
   locationNames: Record<string, string>;
   tags: TagDef[];
   buildings: BuildingDef[];
@@ -164,6 +165,16 @@ function renderScenarios(bp: MapBlueprint): string {
 }
 
 function checkContiguityWarnings(bp: MapBlueprint): void {
+  for (const t of bp.tags) {
+    if (t.type === 'settled' && t.locations?.length && !t.locations.includes(t.capital)) {
+      throw new Error(`Settled tag ${t.tag} capital '${t.capital}' is not in its owned locations!`);
+    }
+    for (const loc of t.locations ?? []) {
+      if (/_mountains(?:_\d+)?$|impassable/.test(loc)) {
+        throw new Error(`Impassable location '${loc}' cannot be assigned to tag ${t.tag}!`);
+      }
+    }
+  }
   const adjPath = path.resolve(process.cwd(), 'tests/artifacts/region-adjacencies.json');
   if (!fs.existsSync(adjPath)) return;
   const raw = JSON.parse(fs.readFileSync(adjPath, 'utf8')) as Record<string, { id: number; slug: string; neighbors: number[] }>;

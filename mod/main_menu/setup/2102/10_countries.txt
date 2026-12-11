@@ -12,7 +12,7 @@ countries = {
 			country_rank = rank_county
 		}
 		FCR = {
-			own_control_core = { monongahela }
+			own_control_core = { monongahela youghiogheny }
 			capital = monongahela
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
@@ -48,7 +48,7 @@ countries = {
 			country_rank = rank_county
 		}
 		FGR = {
-			own_control_core = { ouasioto chattarawa eskalapia }
+			own_control_core = { ouasioto chattarawa eskalapia nepepimmesipi }
 			capital = ouasioto
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
@@ -75,8 +75,8 @@ countries = {
 			country_rank = rank_county
 		}
 		CPL = {
-			own_control_core = { schinhandowi torope mahock }
-			capital = schinhandowi
+			own_control_core = { kallamuckee chiswell mondongachate tutelo }
+			capital = mondongachate
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
 			include = "catholic_republic_no_coast"
@@ -84,8 +84,8 @@ countries = {
 			country_rank = rank_county
 		}
 		VST = {
-			own_control_core = { monasukapanough }
-			capital = monasukapanough
+			own_control_core = { bland }
+			capital = bland
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 3
 			include = "catholic_republic_no_coast"
@@ -93,8 +93,8 @@ countries = {
 			country_rank = rank_county
 		}
 		RKA = {
-			own_control_core = { wihlink captina conotton }
-			capital = wihlink
+			own_control_core = { conotton kokosing hocking ethapetha tuscarawas }
+			capital = ethapetha
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
 			include = "american_east_coast_tribe"
@@ -102,7 +102,7 @@ countries = {
 			country_rank = rank_county
 		}
 		HWT = {
-			own_control_core = { muskingum }
+			own_control_core = { muskingum captina }
 			capital = muskingum
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
@@ -111,8 +111,8 @@ countries = {
 			country_rank = rank_county
 		}
 		FRD = {
-			own_control_core = { mahoning_oh }
-			capital = mahoning_oh
+			own_control_core = { wihlink }
+			capital = wihlink
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 1
 			include = "american_east_coast_tribe"
@@ -120,7 +120,7 @@ countries = {
 			country_rank = rank_county
 		}
 		PIT = {
-			own_control_core = { allegheny youghiogheny loyalhanna }
+			own_control_core = { allegheny loyalhanna saucunk kittaning punxsutawney }
 			capital = allegheny
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
@@ -148,7 +148,7 @@ countries = {
 		}
 		APP = {
 			type = pop
-			add_pops_from_locations = { cuyahoga ashtabula tuscarawas olentangy chianouske scioto ethapetha hocking kokosing sandusky maumee qusquasrundee shapoquate assereniet mameiwasipi mineami pickawillany nepepimmesipi yuchi kentucky eskippakaithiki chenoka adena lewekeomi cuttawba tywhapita charquis kuttawa aaboukingon pennyrile cuttaway warioto bland tutelo }
+			add_pops_from_locations = { cuyahoga ashtabula olentangy chianouske scioto sandusky maumee qusquasrundee shapoquate assereniet mameiwasipi mineami pickawillany yuchi kentucky eskippakaithiki chenoka adena lewekeomi cuttawba tywhapita charquis kuttawa aaboukingon pennyrile cuttaway warioto xualae maniatique mosopeleacipi tazewell pintahae saponi monahassanugh massanutten cacapon wapocomo onandagoa shenandoah tegninateo rassawek appomattox nessoneick occaneechi quemahoning massawomeck antietam opequon manassas shenango conemaugh onojutta mahoning_oh schinhandowi torope mahock monasukapanough }
 			capital = kentucky
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			include = "american_east_coast_tribe"
@@ -164,7 +164,7 @@ countries = {
 		}
 		RBC = {
 			type = building
-			capital = wihlink
+			capital = ethapetha
 			discovered_regions = { east_coast_region canada_region great_plains_region }
 			starting_technology_level = 2
 			include = "catholic_republic_not_present"

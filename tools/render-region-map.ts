@@ -1,11 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { decodePng } from './lib/image-codec.ts';
 import { renderInteractiveMapHtml, type EditorTile } from './lib/map-editor-html.ts';
 
 const DEFAULT_GAME_DIR =
   '/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/Program Files (x86)/Steam/steamapps/common/Europa Universalis V/game';
-const CROP = { x0: 3720, y0: 2380, x1: 4360, y1: 2860 };
+const CROP = { x0: 200, y0: 800, x1: 5680, y1: 4820 };
+const SCALE = 2;
 const ID_OFFSET = 104;
 
 interface LocMeta {
@@ -45,13 +47,15 @@ function loadDefinitions(mapDataDir: string, namedColors: Map<string, number>): 
     } else {
       const rgb = namedColors.get(tok);
       if (rgb !== undefined) {
-        byRgb.set(rgb, {
-          id: idx + ID_OFFSET,
-          slug: tok,
-          province: stack.at(-1) ?? '',
-          area: stack.at(-2) ?? '',
-          impassable: /_mountains_|impassable/.test(tok),
-        });
+        if (stack.includes('north_america')) {
+          byRgb.set(rgb, {
+            id: idx + ID_OFFSET,
+            slug: tok,
+            province: stack.at(-1) ?? '',
+            area: stack.at(-2) ?? '',
+            impassable: /_mountains(?:_\d+)?$|impassable/.test(tok),
+          });
+        }
         idx++;
       }
       i += 1;
@@ -60,26 +64,25 @@ function loadDefinitions(mapDataDir: string, namedColors: Map<string, number>): 
   return byRgb;
 }
 
-function scanRegion(mapDataDir: string, byRgb: Map<number, LocMeta>): {
+function scanNorthAmerica(mapDataDir: string, byRgb: Map<number, LocMeta>): {
   w: number;
   h: number;
   indexGrid: Uint16Array;
   tiles: EditorTile[];
 } {
   const png = decodePng(path.join(mapDataDir, 'locations.png'), CROP);
-  const w = png.width;
-  const h = png.height;
-  const idGrid = new Int32Array(w * h);
-  const indexGrid = new Uint16Array(w * h);
+  const fullW = png.width;
+  const fullH = png.height;
+  const idGrid = new Int32Array(fullW * fullH);
   const acc = new Map<number, { meta: LocMeta; count: number; sx: number; sy: number; adj: Set<number> }>();
 
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const p = (y * w + x) * png.channels;
+  for (let y = 0; y < fullH; y++) {
+    for (let x = 0; x < fullW; x++) {
+      const p = (y * fullW + x) * png.channels;
       const rgb = ((png.pixels[p] ?? 0) << 16) | ((png.pixels[p + 1] ?? 0) << 8) | (png.pixels[p + 2] ?? 0);
       const meta = byRgb.get(rgb);
       if (!meta) continue;
-      idGrid[y * w + x] = meta.id;
+      idGrid[y * fullW + x] = meta.id;
       let entry = acc.get(meta.id);
       if (!entry) {
         entry = { meta, count: 0, sx: 0, sy: 0, adj: new Set<number>() };
@@ -91,16 +94,16 @@ function scanRegion(mapDataDir: string, byRgb: Map<number, LocMeta>): {
     }
   }
 
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const id = idGrid[y * w + x] ?? 0;
+  for (let y = 0; y < fullH; y++) {
+    for (let x = 0; x < fullW; x++) {
+      const id = idGrid[y * fullW + x] ?? 0;
       if (!id) continue;
-      if (x + 1 < w) {
-        const r = idGrid[y * w + x + 1] ?? 0;
+      if (x + 1 < fullW) {
+        const r = idGrid[y * fullW + x + 1] ?? 0;
         if (r && r !== id) { acc.get(id)?.adj.add(r); acc.get(r)?.adj.add(id); }
       }
-      if (y + 1 < h) {
-        const d = idGrid[(y + 1) * w + x] ?? 0;
+      if (y + 1 < fullH) {
+        const d = idGrid[(y + 1) * fullW + x] ?? 0;
         if (d && d !== id) { acc.get(id)?.adj.add(d); acc.get(d)?.adj.add(id); }
       }
     }
@@ -116,15 +119,22 @@ function scanRegion(mapDataDir: string, byRgb: Map<number, LocMeta>): {
       area: e.meta.area,
       province: e.meta.province,
       impassable: e.meta.impassable,
-      pixels: e.count,
-      cx: Math.round(e.sx / e.count),
-      cy: Math.round(e.sy / e.count),
+      pixels: Math.max(1, Math.round(e.count / (SCALE * SCALE))),
+      cx: Math.round(e.sx / (e.count * SCALE)),
+      cy: Math.round(e.sy / (e.count * SCALE)),
       neighbors: [...e.adj].sort((a, b) => a - b),
     });
   }
-  for (let i = 0; i < idGrid.length; i++) {
-    const id = idGrid[i] ?? 0;
-    if (id) indexGrid[i] = idToIndex.get(id) ?? 0;
+
+  const w = Math.floor(fullW / SCALE);
+  const h = Math.floor(fullH / SCALE);
+  const indexGrid = new Uint16Array(w * h);
+  for (let dy = 0; dy < h; dy++) {
+    const sy = dy * SCALE;
+    for (let dx = 0; dx < w; dx++) {
+      const id = idGrid[sy * fullW + dx * SCALE] ?? 0;
+      if (id) indexGrid[dy * w + dx] = idToIndex.get(id) ?? 0;
+    }
   }
   return { w, h, indexGrid, tiles };
 }
@@ -134,22 +144,22 @@ function main(): void {
   const mapDataDir = path.join(gameDir, 'in_game/map_data');
   const namedColors = loadNamedColors(mapDataDir);
   const byRgb = loadDefinitions(mapDataDir, namedColors);
-  const { w, h, indexGrid, tiles } = scanRegion(mapDataDir, byRgb);
+  const { w, h, indexGrid, tiles } = scanNorthAmerica(mapDataDir, byRgb);
 
   const bpPath = path.resolve(process.cwd(), 'docs/map-blueprint.json');
   const blueprintJson = fs.existsSync(bpPath)
     ? fs.readFileSync(bpPath, 'utf8')
-    : JSON.stringify({ tags: [], locationNames: {} });
+    : JSON.stringify({ tags: [], locationNames: {}, needsRename: [] });
 
   const adjOut: Record<string, EditorTile> = {};
   for (const t of tiles) adjOut[String(t.id)] = t;
   fs.mkdirSync(path.resolve(process.cwd(), 'tests/artifacts'), { recursive: true });
-  fs.writeFileSync(path.resolve(process.cwd(), 'tests/artifacts/region-adjacencies.json'), JSON.stringify(adjOut, null, 2));
+  fs.writeFileSync(path.resolve(process.cwd(), 'tests/artifacts/region-adjacencies.json'), JSON.stringify(adjOut));
 
-  const gridB64 = Buffer.from(indexGrid.buffer).toString('base64');
-  const html = renderInteractiveMapHtml(w, h, tiles, gridB64, blueprintJson);
+  const gridDeflateB64 = zlib.deflateSync(Buffer.from(indexGrid.buffer)).toString('base64');
+  const html = renderInteractiveMapHtml(w, h, tiles, gridDeflateB64, blueprintJson);
   fs.writeFileSync(path.resolve(process.cwd(), 'docs/map-preview.html'), html);
-  console.log(`[map:preview] Rendered interactive ${tiles.length}-tile studio (${w}x${h}) -> docs/map-preview.html`);
+  console.log(`[map:preview] Rendered North America studio (${tiles.length} tiles, ${w}x${h}) -> docs/map-preview.html`);
 }
 
 main();

@@ -8,7 +8,7 @@
 
 	potential = {
 		scope:actor ?= {
-			capital ?= { area = area:west_virginia_area }
+			capital ?= { OR = { area = area:west_virginia_area area = area:ohio_area area = area:virginia_area area = area:westsylvania_area } }
 		}
 	}
 
@@ -65,7 +65,7 @@ fo_action_fortify_fissures = {
 
 	potential = {
 		scope:actor ?= {
-			capital ?= { area = area:west_virginia_area }
+			capital ?= { OR = { area = area:west_virginia_area area = area:ohio_area area = area:virginia_area area = area:westsylvania_area } }
 		}
 	}
 
@@ -124,7 +124,7 @@ fo_action_share_field_data = {
 
 	potential = {
 		scope:actor ?= {
-			capital ?= { area = area:west_virginia_area }
+			capital ?= { OR = { area = area:west_virginia_area area = area:ohio_area area = area:virginia_area area = area:westsylvania_area } }
 		}
 	}
 
@@ -180,7 +180,7 @@ fo_action_modus_telemetry_deal = {
 
 	potential = {
 		scope:actor ?= {
-			capital ?= { area = area:west_virginia_area }
+			capital ?= { OR = { area = area:west_virginia_area area = area:ohio_area area = area:virginia_area area = area:westsylvania_area } }
 		}
 	}
 
