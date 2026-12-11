@@ -6,8 +6,8 @@ import { cropAndResizeRgba, decodePng, encodeDdsBgra } from './lib/image-codec.t
 const ARTIFACT_DIR =
   '/Users/emmett/.gemini/antigravity/brain/465b100d-64f8-46e9-8182-0abc95421aea/.user_uploaded';
 
-const EVENT_ILLUSTRATIONS: Array<{ src: string; dst: string }> = [
-  { src: 'media_1797030228564_491227d3.jpg', dst: 'fo_scorched_earth.dds' },
+const EVENT_ILLUSTRATIONS: Array<{ src: string; dst: string; cropY?: { y0: number; y1: number } }> = [
+  { src: 'media_1797030228564_491227d3.jpg', dst: 'fo_scorched_earth.dds', cropY: { y0: 36, y1: 476 } },
   { src: 'media_1797030228562_6f26a6e6.jpg', dst: 'fo_hudson_vaccine.dds' },
   { src: 'media_1797030228560_1ce4b540.jpg', dst: 'fo_enclave_calling.dds' },
   { src: 'media_1797030356713_3d6285a1.jpg', dst: 'fo_scorched_broken.dds' },
@@ -26,8 +26,9 @@ function convertToTempPng(srcPath: string, tmpPngPath: string): void {
   execFileSync('sips', ['-s', 'format', 'png', srcPath, '--out', tmpPngPath], { stdio: 'pipe' });
 }
 
-function writeEventIllustrationDds(tmpPngPath: string, dstFile: string): void {
-  const src = decodePng(tmpPngPath);
+function writeEventIllustrationDds(tmpPngPath: string, item: { dst: string; cropY?: { y0: number; y1: number } }): void {
+  const cropBox = item.cropY ? { x0: 0, y0: item.cropY.y0, x1: 1024, y1: item.cropY.y1 } : undefined;
+  const src = decodePng(tmpPngPath, cropBox);
   const targetH = 440;
   const targetW = 1080;
   const rawFitW = Math.round((src.width * targetH) / src.height);
@@ -53,7 +54,7 @@ function writeEventIllustrationDds(tmpPngPath: string, dstFile: string): void {
     }
   }
 
-  const dstPath = path.join(EVENT_ART_DIR, dstFile);
+  const dstPath = path.join(EVENT_ART_DIR, item.dst);
   fs.mkdirSync(EVENT_ART_DIR, { recursive: true });
   fs.writeFileSync(dstPath, encodeDdsBgra(targetW, targetH, canvas));
   console.log(`[build:art] Wrote ${path.relative(process.cwd(), dstPath)} (${targetW}x${targetH})`);
@@ -72,7 +73,7 @@ function main(): void {
   try {
     for (const item of EVENT_ILLUSTRATIONS) {
       convertToTempPng(path.join(ARTIFACT_DIR, item.src), tmpPng);
-      writeEventIllustrationDds(tmpPng, item.dst);
+      writeEventIllustrationDds(tmpPng, item);
     }
     convertToTempPng(RPD_FLAG_SRC, tmpPng);
     writeRespondersFlagDds(tmpPng);

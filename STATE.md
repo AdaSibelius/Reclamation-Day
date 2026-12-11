@@ -3,7 +3,7 @@
 ## 1. Current Status
 - **Active Tier**: Tier 3 / Phase 5c — Playable Regional Vertical Slice (6 Custom Event Illustrations, RobCo Terminal Event UI & Critic Audit)
 - **Current Phase**: Phase 5c — RobCo Terminal Event UI Theme & Widescreen Artwork Integration Complete
-- **Phase Status**: Batch-converted all **6 widescreen event illustrations** (`1080x440` BGRA `.dds`) wired into `fo_scorched.1–5` and `fo_skyline.1`; built procedural **RobCo Termlink event UI theme** (`z_fo_robco_event_theme.gui` + 5 CRT `.dds` sprites covering `bg_age_event_inner`, `AgeEventTitle`, `bg_expeditions_illustration_frame`, `bg_age_event_mask`, and `event_option_entry*`); verified CrossOver `error.log` (`0` mod errors); and completed `npm run hermes:critic` (`lfm2.5:24b`, 74s) — pausing for explicit **Tier 3 Approval** before Tier 4 promotion
+- **Phase Status**: Refactored event window into chunky 1950s industrial **OWB-style RobCo Termlink terminal** (`z_fo_event_window.gui`, `z_fo_robco_event_theme.gui`, `fo_textformatting.gui`, + 7 9-slice `.dds` hardware sprites including fused header bar, status pip, `600x248` panoramic CRT screen well, industrial hazard divider, and left-accented Pip-Boy option bars) alongside all **6 panoramic event illustrations**; pausing for explicit **Tier 3 Approval** before Tier 4 promotion
 - **Verification Gate (`npm run verify`)**: PASS (0 errors, 0 warnings)
 
 ## 2. Locked Decisions & Open Live-Test Items
@@ -28,7 +28,7 @@
 
 ## 4. Deterministic Workspace Snapshot
 <!-- SYNC_SNAPSHOT_START -->
-- **Last Sync**: 2026-12-11T23:27:25.759Z (branch: `main`)
+- **Last Sync**: 2026-12-11T23:46:27.593Z (branch: `main`)
 - **Mod Script Files (`.txt`)**: 66
 - **Localization Files (`.yml`)**: 12
 - **Cached Lore Entries (`docs/lore/*.md`)**: 15

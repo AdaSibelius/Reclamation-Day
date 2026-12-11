@@ -17,18 +17,32 @@ function makeTerminalInner(w: number, h: number): Uint8Array {
   for (let y = 0; y < h; y++) {
     const scan = y % 2 === 0 ? 0.86 : 1.0;
     for (let x = 0; x < w; x++) {
-      const dEdge = Math.min(x, w - 1 - x, y, h - 1 - y);
-      const rivet =
-        (x >= 9 && x <= 12 && y >= 9 && y <= 12) ||
-        (x >= w - 13 && x <= w - 10 && y >= 9 && y <= 12) ||
-        (x >= 9 && x <= 12 && y >= h - 13 && y <= h - 10) ||
-        (x >= w - 13 && x <= w - 10 && y >= h - 13 && y <= h - 10);
-      if (dEdge < 2) setPx(rgba, w, x, y, 16, 26, 20);
-      else if (dEdge < 6) setPx(rgba, w, x, y, 36, 54, 42);
-      else if (dEdge < 8) setPx(rgba, w, x, y, 56, 212, 110);
-      else if (dEdge === 8) setPx(rgba, w, x, y, 14, 42, 24);
-      else if (rivet) setPx(rgba, w, x, y, 74, 148, 96);
-      else setPx(rgba, w, x, y, Math.round(6 * scan), Math.round(16 * scan), Math.round(10 * scan), 252);
+      const dx = Math.min(x, w - 1 - x);
+      const dy = Math.min(y, h - 1 - y);
+      const dEdge = Math.min(dx, dy);
+      const inCornerPlate = dx < 26 && dy < 26 && dx + dy < 38;
+      const onRivetRing =
+        Math.abs(dx - 11) <= 2 && Math.abs(dy - 11) <= 2 && !(Math.abs(dx - 11) === 2 && Math.abs(dy - 11) === 2);
+
+      if (dEdge < 2) {
+        setPx(rgba, w, x, y, 10, 14, 12);
+      } else if (dEdge < 14 || inCornerPlate) {
+        const grain = ((x + y * 3) % 5 === 0 ? 4 : 0) - (dx < 4 || dy < 4 ? 4 : 0);
+        if (onRivetRing) {
+          const isHighlight = dx <= 11 && dy <= 11;
+          setPx(rgba, w, x, y, isHighlight ? 64 : 14, isHighlight ? 80 : 20, isHighlight ? 72 : 17);
+        } else if (dEdge === 13 || (inCornerPlate && dx + dy === 37)) {
+          setPx(rgba, w, x, y, 46, 58, 52);
+        } else {
+          setPx(rgba, w, x, y, 24 + grain, 31 + grain, 28 + grain);
+        }
+      } else if (dEdge < 16) {
+        setPx(rgba, w, x, y, 9, 17, 12);
+      } else if (dEdge === 16) {
+        setPx(rgba, w, x, y, 17, 138, 56);
+      } else {
+        setPx(rgba, w, x, y, Math.round(5 * scan), Math.round(12 * scan), Math.round(7 * scan), 252);
+      }
     }
   }
   return rgba;
@@ -37,18 +51,38 @@ function makeTerminalInner(w: number, h: number): Uint8Array {
 function makeHeaderBar(w: number, h: number): Uint8Array {
   const rgba = new Uint8Array(w * h * 4);
   for (let y = 0; y < h; y++) {
-    const scan = y % 2 === 0 ? 0.88 : 1.0;
+    const scan = y % 2 === 0 ? 0.86 : 1.0;
     for (let x = 0; x < w; x++) {
-      const dX = Math.min(x, w - 1 - x);
-      const dY = Math.min(y, h - 1 - y);
-      const dEdge = Math.min(dX, dY);
-      const leftLed = x >= 14 && x <= 22 && y >= 21 && y <= 31;
-      const rightLed = x >= w - 23 && x <= w - 15 && y >= 21 && y <= 31;
-      if (dEdge < 2) setPx(rgba, w, x, y, 18, 28, 22);
-      else if (dEdge < 5) setPx(rgba, w, x, y, 38, 62, 46);
-      else if (dEdge < 7) setPx(rgba, w, x, y, 68, 228, 122);
-      else if (leftLed || rightLed) setPx(rgba, w, x, y, 88, 255, 144);
-      else setPx(rgba, w, x, y, Math.round(8 * scan), Math.round(24 * scan), Math.round(14 * scan), 252);
+      const dx = Math.min(x, w - 1 - x);
+      const dy = Math.min(y, h - 1 - y);
+      if (dx < 2 || dy < 1) {
+        setPx(rgba, w, x, y, 16, 22, 19);
+      } else if (dx < 5) {
+        setPx(rgba, w, x, y, 46, 58, 52);
+      } else if (dy <= 2 || dx <= 6) {
+        setPx(rgba, w, x, y, 24, 255, 98);
+      } else if (dy === 3) {
+        setPx(rgba, w, x, y, 17, 138, 56);
+      } else {
+        setPx(rgba, w, x, y, Math.round(13 * scan), Math.round(43 * scan), Math.round(22 * scan), 252);
+      }
+    }
+  }
+  return rgba;
+}
+
+function makeStatusPip(size: number): Uint8Array {
+  const rgba = new Uint8Array(size * size * 4);
+  const c = (size - 1) / 2;
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const r2 = (x - c) * (x - c) + (y - c) * (y - c);
+      if (r2 > 76) setPx(rgba, size, x, y, 0, 0, 0, 0);
+      else if (r2 > 54) setPx(rgba, size, x, y, 24, 31, 28, 255);
+      else if (r2 > 38) setPx(rgba, size, x, y, 46, 58, 52, 255);
+      else if (r2 > 22) setPx(rgba, size, x, y, 17, 138, 56, 255);
+      else if (x - c < -0.5 && y - c < -0.5) setPx(rgba, size, x, y, 200, 247, 212, 255);
+      else setPx(rgba, size, x, y, 24, 255, 98, 255);
     }
   }
   return rgba;
@@ -58,16 +92,19 @@ function makeCrtFrame(w: number, h: number): Uint8Array {
   const rgba = new Uint8Array(w * h * 4);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
-      const dX = Math.min(x, w - 1 - x);
-      const dY = Math.min(y, h - 1 - y);
-      const dEdge = Math.min(dX, dY);
-      const cornerReticle =
-        ((dX >= 10 && dX <= 26 && dY >= 10 && dY <= 11) || (dY >= 10 && dY <= 26 && dX >= 10 && dX <= 11));
-      if (dEdge < 3) setPx(rgba, w, x, y, 26, 42, 32, 255);
-      else if (dEdge < 5) setPx(rgba, w, x, y, 62, 224, 118, 255);
-      else if (dEdge < 7) setPx(rgba, w, x, y, 12, 38, 22, 200);
-      else if (cornerReticle) setPx(rgba, w, x, y, 86, 248, 142, 185);
-      else if (y % 3 === 0) setPx(rgba, w, x, y, 24, 120, 56, 20);
+      const dx = Math.min(x, w - 1 - x);
+      const dy = Math.min(y, h - 1 - y);
+      const dEdge = Math.min(dx, dy);
+      const bracket =
+        (dx >= 9 && dx <= 27 && dy >= 9 && dy <= 10) || (dy >= 9 && dy <= 27 && dx >= 9 && dx <= 10);
+
+      if (dEdge < 3) setPx(rgba, w, x, y, 24, 31, 28, 255);
+      else if (dEdge === 3) setPx(rgba, w, x, y, x < w / 2 && y < h / 2 ? 10 : 46, x < w / 2 && y < h / 2 ? 15 : 58, x < w / 2 && y < h / 2 ? 12 : 52, 255);
+      else if (dEdge <= 5) setPx(rgba, w, x, y, 17, 138, 56, 255);
+      else if (dEdge === 6) setPx(rgba, w, x, y, 24, 255, 98, 230);
+      else if (dEdge <= 8) setPx(rgba, w, x, y, 5, 12, 7, 175);
+      else if (bracket) setPx(rgba, w, x, y, 24, 255, 98, 215);
+      else if (y % 3 === 0) setPx(rgba, w, x, y, 24, 255, 98, 12);
       else setPx(rgba, w, x, y, 0, 0, 0, 0);
     }
   }
@@ -78,47 +115,83 @@ function makeDescPanel(w: number, h: number): Uint8Array {
   const rgba = new Uint8Array(w * h * 4);
   for (let y = 0; y < h; y++) {
     const scan = y % 2 === 0 ? 0.9 : 1.0;
+    const grad = 1 - Math.abs(y / (h - 1) - 0.5) * 0.28;
     for (let x = 0; x < w; x++) {
-      const dEdge = Math.min(x, w - 1 - x, y, h - 1 - y);
-      if (dEdge < 2) setPx(rgba, w, x, y, 42, 162, 84, 255);
-      else if (x >= 4 && x <= 7 && y >= 6 && y <= h - 7) setPx(rgba, w, x, y, 26, 94, 48, 255);
-      else setPx(rgba, w, x, y, Math.round(5 * scan), Math.round(13 * scan), Math.round(8 * scan), 250);
+      const dx = Math.min(x, w - 1 - x);
+      const dy = Math.min(y, h - 1 - y);
+      const dEdge = Math.min(dx, dy);
+      const tick = (dx >= 4 && dx <= 11 && dy === 4) || (dy >= 4 && dy <= 11 && dx === 4);
+      if (dEdge === 0) setPx(rgba, w, x, y, 8, 13, 10, 255);
+      else if (dEdge <= 2) setPx(rgba, w, x, y, x < 3 || y < 3 ? 16 : 46, x < 3 || y < 3 ? 24 : 58, x < 3 || y < 3 ? 19 : 52, 255);
+      else if (dEdge === 3) setPx(rgba, w, x, y, 17, 138, 56, 255);
+      else if (tick) setPx(rgba, w, x, y, 24, 255, 98, 220);
+      else {
+        setPx(
+          rgba,
+          w,
+          x,
+          y,
+          Math.round(10 * grad * scan),
+          Math.round(26 * grad * scan),
+          Math.round(15 * grad * scan),
+          250,
+        );
+      }
+    }
+  }
+  return rgba;
+}
+
+function makeHazardDivider(w: number, h: number): Uint8Array {
+  const rgba = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const isEndCap = x < 18 || x >= w - 18;
+      if (y === 0 || y === h - 1) setPx(rgba, w, x, y, 17, 138, 56, 255);
+      else if (y === 1 || y === h - 2) setPx(rgba, w, x, y, 46, 58, 52, 255);
+      else if (isEndCap) setPx(rgba, w, x, y, x < 6 || x >= w - 6 ? 24 : 17, x < 6 || x >= w - 6 ? 255 : 138, x < 6 || x >= w - 6 ? 98 : 56, 255);
+      else {
+        const stripe = ((x + y) % 16) < 8;
+        setPx(rgba, w, x, y, stripe ? 17 : 8, stripe ? 138 : 20, stripe ? 56 : 12, 255);
+      }
     }
   }
   return rgba;
 }
 
 function makeOptionButtonStrip(): Uint8Array {
-  const frameW = 128;
+  const frameW = 160;
   const w = frameW * 4;
-  const h = 36;
+  const h = 40;
   const rgba = new Uint8Array(w * h * 4);
-  const palettes = [
-    { bg: [8, 24, 14], border: [46, 184, 92] },
-    { bg: [20, 74, 38], border: [96, 255, 152] },
-    { bg: [32, 108, 56], border: [148, 255, 186] },
-    { bg: [10, 18, 13], border: [26, 68, 40] },
+  const states = [
+    { bg: [11, 36, 19], border: [17, 138, 56], leftBar: [24, 255, 98], barW: 3, alpha: 242 },
+    { bg: [20, 66, 35], border: [24, 255, 98], leftBar: [24, 255, 98], barW: 4, alpha: 252 },
+    { bg: [30, 99, 53], border: [200, 247, 212], leftBar: [200, 247, 212], barW: 4, alpha: 255 },
+    { bg: [7, 19, 11], border: [24, 41, 30], leftBar: [17, 138, 56], barW: 3, alpha: 225 },
   ];
 
   for (let f = 0; f < 4; f++) {
-    const pal = palettes[f]!;
+    const st = states[f]!;
     for (let y = 0; y < h; y++) {
-      const scan = y % 2 === 0 ? 0.9 : 1.0;
+      const scan = y % 2 === 0 ? 0.92 : 1.0;
       for (let lx = 0; lx < frameW; lx++) {
         const x = f * frameW + lx;
-        const dEdge = Math.min(lx, frameW - 1 - lx, y, h - 1 - y);
-        if (dEdge === 0) setPx(rgba, w, x, y, 10, 18, 13);
-        else if (dEdge <= 2) setPx(rgba, w, x, y, pal.border[0]!, pal.border[1]!, pal.border[2]!);
-        else {
+        const onOuterBorder = lx === 0 || lx === frameW - 1 || y === 0 || y === h - 1;
+        const onLeftAccent = lx >= 1 && lx <= st.barW && y >= 1 && y <= h - 2;
+        if (onLeftAccent) setPx(rgba, w, x, y, st.leftBar[0]!, st.leftBar[1]!, st.leftBar[2]!, 255);
+        else if (onOuterBorder || (f === 1 && (lx === frameW - 2 || y === 1 || y === h - 2))) {
+          setPx(rgba, w, x, y, st.border[0]!, st.border[1]!, st.border[2]!, 255);
+        } else {
           setPx(
             rgba,
             w,
             x,
             y,
-            Math.round(pal.bg[0]! * scan),
-            Math.round(pal.bg[1]! * scan),
-            Math.round(pal.bg[2]! * scan),
-            246,
+            Math.round(st.bg[0]! * scan),
+            Math.round(st.bg[1]! * scan),
+            Math.round(st.bg[2]! * scan),
+            st.alpha,
           );
         }
       }
@@ -136,11 +209,13 @@ function writeDds(name: string, w: number, h: number, rgba: Uint8Array): void {
 
 function main(): void {
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  writeDds('fo_robco_terminal_inner.dds', 580, 440, makeTerminalInner(580, 440));
-  writeDds('fo_robco_header_bar.dds', 595, 54, makeHeaderBar(595, 54));
-  writeDds('fo_robco_crt_frame.dds', 540, 220, makeCrtFrame(540, 220));
-  writeDds('fo_robco_desc_panel.dds', 540, 220, makeDescPanel(540, 220));
-  writeDds('fo_robco_option_btn.dds', 512, 36, makeOptionButtonStrip());
+  writeDds('fo_robco_terminal_inner.dds', 640, 480, makeTerminalInner(640, 480));
+  writeDds('fo_robco_header_bar.dds', 600, 48, makeHeaderBar(600, 48));
+  writeDds('fo_robco_status_pip.dds', 18, 18, makeStatusPip(18));
+  writeDds('fo_robco_crt_frame.dds', 600, 248, makeCrtFrame(600, 248));
+  writeDds('fo_robco_desc_panel.dds', 600, 200, makeDescPanel(600, 200));
+  writeDds('fo_robco_hazard_divider.dds', 600, 14, makeHazardDivider(600, 14));
+  writeDds('fo_robco_option_btn.dds', 640, 40, makeOptionButtonStrip());
 }
 
 main();

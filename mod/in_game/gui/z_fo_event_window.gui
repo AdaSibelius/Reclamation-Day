@@ -1,0 +1,119 @@
+﻿window = {
+	name = "event_window"
+	parentanchor = center
+	using = Animation_Show_Hide_UI
+	movable = yes
+	layer = top
+	visible = "[ShouldShowMessages]"
+
+	vbox = {
+		set_parent_size_to_minimum = yes
+		layoutpolicy_horizontal = expanding
+		using = bg_age_event_inner
+		using = snd_UI_eventGeneric
+		margin = { 18 16 }
+		spacing = 10
+
+		using = fo_robco_event_header
+		using = fo_robco_event_viewport
+
+		scrollarea = {
+			layoutpolicy_horizontal = expanding
+			size = { 600 -1 }
+			maximumsize = { 600 320 }
+			autoresizescrollarea = yes
+			alwaystransparent = no
+			scrollbarpolicy_horizontal = always_off
+			scrollbar_vertical = { using = Scrollbar_Vertical }
+
+			vbox = {
+				using = bg_age_event_mask
+			}
+
+			scrollwidget = {
+				vbox = {
+					set_parent_dimension_to_minimum = height
+					margin = { 18 14 }
+
+					text_multi = {
+						name = "description"
+						autoresize = yes
+						minimumsize = { 564 -1 }
+						maximumsize = { 564 -1 }
+						fontsize = 15
+						default_format = "#fo_phosphor_body"
+						text = "[EventWindow.GetDescription]"
+					}
+				}
+			}
+		}
+
+		scrollarea = {
+			layoutpolicy_horizontal = expanding
+			size = { 600 -1 }
+			maximumsize = { 600 130 }
+			visible = "[Not(StringIsEmpty(EventWindow.GetHistoricalInfo))]"
+			autoresizescrollarea = yes
+			autoresizeviewport = yes
+			scrollbarpolicy_horizontal = always_off
+			scrollbar_vertical = { using = Scrollbar_Vertical }
+
+			vbox = {
+				using = bg_age_event_mask
+			}
+
+			scrollwidget = {
+				vbox = {
+					set_parent_dimension_to_minimum = height
+					margin = { 18 10 }
+					text_multi = {
+						name = "Historical_Info"
+						minimumsize = { 564 -1 }
+						maximumsize = { 564 -1 }
+						autoresize = yes
+						fontsize = 13
+						default_format = "#fo_phosphor_muted"
+						text = "[EventWindow.GetHistoricalInfo]"
+					}
+				}
+			}
+		}
+
+		icon = {
+			size = { 600 14 }
+			texture = "gfx/interface/fo_ui/fo_robco_hazard_divider.dds"
+		}
+
+		vbox = {
+			visible = "[EventWindow.ShouldShowScrollBar]"
+			layoutpolicy_horizontal = expanding
+			scrollarea = {
+				size = { 600 224 }
+				scrollbarpolicy_horizontal = always_off
+				scrollbar_vertical = { using = Scrollbar_Vertical }
+				scrollbar_horizontal = { using = editor_horizontal_scrollbar }
+				scrollwidget = {
+					fixedgridbox = {
+						name = "option_grid"
+						addcolumn = 596
+						addrow = 48
+						datamodel = "[EventWindow.GetOptions]"
+						item = { using = event_option_entry }
+					}
+				}
+			}
+		}
+
+		vbox = {
+			visible = "[Not(EventWindow.ShouldShowScrollBar)]"
+			layoutpolicy_horizontal = expanding
+			fixedgridbox = {
+				name = "option_grid"
+				addcolumn = 596
+				addrow = 48
+				datamodel = "[EventWindow.GetOptions]"
+				item = { using = event_option_entry }
+			}
+		}
+	}
+}
