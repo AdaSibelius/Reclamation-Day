@@ -69,40 +69,29 @@
 
 			hbox = {
 				layoutpolicy_horizontal = expanding
-				size = { -1 54 }
-				margin = { 8 1 }
-				spacing = 6
+				size = { -1 42 }
+				margin = { 8 2 }
+				spacing = 8
 
-				icon = { size = { 208 52 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_logo.dds" texture_density = 2 }
+				icon = { size = { 144 36 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_logo.dds" texture_density = 2 }
+				text_single = { autoresize = yes align = left|nobaseline fontsize = 18 default_format = "#fo_slocum_header_title" text = "fo_slocum_guest_check" }
 				expand = {}
-
-				vbox = {
-					spacing = 4
-					margin_top = 4
-					hbox = {
-						layoutpolicy_horizontal = expanding
-						expand = {}
-						text_single = { autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_slocum_mono_red" text = "fo_slocum_check_no" }
-					}
-					hbox = {
-						spacing = 4
-						fo_slocum_pin_btn = { visible = "[Not(Outliner.IsPinned)]" texture = "gfx/interface/fo_ui/slocum/fo_slocum_btn_pin.dds" }
-						fo_slocum_pin_btn = { visible = "[Outliner.IsPinned]" texture = "gfx/interface/fo_ui/slocum/fo_slocum_btn_pin_active.dds" }
-						fo_slocum_mode_btn = {}
-						fo_slocum_settings_btn = {}
-					}
-				}
+				text_single = { autoresize = yes align = right|nobaseline fontsize = 12 default_format = "#fo_slocum_mono_red" text = "fo_slocum_check_no" }
 			}
 
 			icon = { layoutpolicy_horizontal = expanding size = { -1 2 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_rule_red.dds" texture_density = 1 }
 
 			hbox = {
 				layoutpolicy_horizontal = expanding
-				size = { -1 17 }
-				margin = { 10 0 }
-				text_single = { autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_slocum_mono_muted" text = "fo_slocum_guest_check" }
+				size = { -1 24 }
+				margin = { 8 1 }
+				spacing = 4
+				text_single = { autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_slocum_mono_muted" text = "fo_slocum_counter_tag" }
 				expand = {}
-				text_single = { autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_slocum_mono_muted" text = "fo_slocum_counter_tag" }
+				fo_slocum_pin_btn = { visible = "[Not(Outliner.IsPinned)]" texture = "gfx/interface/fo_ui/slocum/fo_slocum_btn_pin.dds" }
+				fo_slocum_pin_btn = { visible = "[Outliner.IsPinned]" texture = "gfx/interface/fo_ui/slocum/fo_slocum_btn_pin_active.dds" }
+				fo_slocum_mode_btn = {}
+				fo_slocum_settings_btn = {}
 			}
 
 			icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_rule_ink.dds" texture_density = 1 }

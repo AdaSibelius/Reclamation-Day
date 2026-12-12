@@ -7,17 +7,19 @@ const DEFAULT_LOGO = '/Users/emmett/.gemini/antigravity/brain/9ece1b5f-554c-4be4
 type Rgba = readonly [number, number, number, number];
 
 const C = {
-  paper: [220, 216, 202, 255] as Rgba,
-  catBg: [210, 206, 190, 255] as Rgba,
-  catHover: [200, 195, 177, 255] as Rgba,
-  catPress: [189, 184, 165, 255] as Rgba,
-  catDis: [216, 212, 198, 255] as Rgba,
-  rowHover: [206, 202, 185, 255] as Rgba,
-  rowPress: [194, 189, 169, 255] as Rgba,
+  cream: [226, 222, 201, 255] as Rgba,
+  mint: [224, 231, 221, 255] as Rgba,
+  catBg: [212, 221, 208, 255] as Rgba,
+  catHover: [201, 212, 196, 255] as Rgba,
+  catPress: [190, 202, 184, 255] as Rgba,
+  catDis: [219, 226, 216, 255] as Rgba,
+  rowHover: [210, 220, 208, 255] as Rgba,
+  rowPress: [197, 209, 194, 255] as Rgba,
   ink: [28, 27, 25, 255] as Rgba,
   pressInk: [46, 44, 40, 255] as Rgba,
   muted: [74, 70, 62, 255] as Rgba,
-  ledger: [184, 179, 164, 255] as Rgba,
+  ledger: [188, 199, 184, 255] as Rgba,
+  ledgerV: [178, 192, 174, 255] as Rgba,
   red: [140, 38, 38, 255] as Rgba,
   redHover: [115, 30, 30, 255] as Rgba,
   clear: [0, 0, 0, 0] as Rgba,
@@ -80,14 +82,11 @@ function downsamplePremul2x2(srcPath: string): { w: number; h: number; rgba: Uin
 }
 
 function makePerfRule(w: number, h: number): Uint8Array {
-  const buf = makeBuf(w, h, C.paper);
+  const buf = makeBuf(w, h, C.cream);
   rect(buf, w, h, 0, 0, 1, h, C.ink);
   rect(buf, w, h, w - 1, 0, 1, h, C.ink);
   for (let x = 2; x < w - 2; x++) {
-    if ((x - 2) % 10 < 6) {
-      px(buf, w, h, x, 1, C.ink);
-      px(buf, w, h, x, 2, C.ledger);
-    }
+    if ((x - 2) % 10 < 6) { px(buf, w, h, x, 1, C.ink); px(buf, w, h, x, 2, C.muted); }
   }
   return buf;
 }
@@ -95,18 +94,17 @@ function makePerfRule(w: number, h: number): Uint8Array {
 function makeCatBtnStrip(): Uint8Array {
   const fw = 128, h = 30, w = fw * 4;
   const buf = makeBuf(w, h);
-  const frames: Array<{ fill: Rgba; top: Rgba; bot: Rgba; bar: Rgba }> = [
-    { fill: C.catBg, top: C.ink, bot: C.red, bar: C.red },
-    { fill: C.catHover, top: C.ink, bot: C.ink, bar: C.ink },
-    { fill: C.catPress, top: C.ink, bot: C.ink, bar: C.ink },
-    { fill: C.catDis, top: C.ledger, bot: C.ledger, bar: C.ledger },
+  const frames: Array<{ fill: Rgba; rule: Rgba }> = [
+    { fill: C.catBg, rule: C.ink },
+    { fill: C.catHover, rule: C.ink },
+    { fill: C.catPress, rule: C.ink },
+    { fill: C.catDis, rule: C.ledger },
   ];
   frames.forEach((f, idx) => {
     const ox = idx * fw;
     rect(buf, w, h, ox, 0, fw, h, f.fill);
-    rect(buf, w, h, ox, 0, fw, 1, f.top);
-    rect(buf, w, h, ox, h - 1, fw, 1, f.bot);
-    rect(buf, w, h, ox, 0, 3, h, f.bar);
+    rect(buf, w, h, ox, 0, fw, 1, f.rule);
+    rect(buf, w, h, ox, h - 1, fw, 1, f.rule);
   });
   return buf;
 }
@@ -115,10 +113,10 @@ function makeRowBtnStrip(): Uint8Array {
   const fw = 128, h = 30, w = fw * 4;
   const buf = makeBuf(w, h);
   const frames: Array<{ fill: Rgba; bot: Rgba; box?: Rgba; tick?: Rgba }> = [
-    { fill: C.paper, bot: C.ledger },
+    { fill: C.mint, bot: C.ledger },
     { fill: C.rowHover, bot: C.ink, tick: C.red },
     { fill: C.rowPress, bot: C.ink, box: C.ink },
-    { fill: C.paper, bot: C.ledger },
+    { fill: C.mint, bot: C.ledger },
   ];
   frames.forEach((f, idx) => {
     const ox = idx * fw;
@@ -155,9 +153,9 @@ function makeCtrlBtnStrip(kind: 'settings' | 'mode' | 'pin' | 'pin_active'): Uin
   const buf = makeBuf(w, h);
   const active = kind === 'pin_active';
   const frames: Array<{ fill: Rgba; border: Rgba; glyph: Rgba }> = [
-    { fill: active ? C.red : C.paper, border: C.ink, glyph: active ? C.paper : C.ink },
-    { fill: active ? C.redHover : C.ink, border: C.ink, glyph: C.paper },
-    { fill: C.pressInk, border: C.ink, glyph: C.paper },
+    { fill: active ? C.red : C.cream, border: C.ink, glyph: active ? C.cream : C.ink },
+    { fill: active ? C.redHover : C.ink, border: C.ink, glyph: C.cream },
+    { fill: C.pressInk, border: C.ink, glyph: C.cream },
     { fill: C.catBg, border: C.ledger, glyph: C.ledger },
   ];
   frames.forEach((f, idx) => {
@@ -200,22 +198,23 @@ function main(): void {
   }
 
   writeDds('fo_slocum_perf_rule.dds', 414, 6, makePerfRule(414, 6));
-  const hdr = makeBuf(64, 64, C.paper);
+  const hdr = makeBuf(64, 64, C.cream);
   rect(hdr, 64, 64, 0, 0, 1, 64, C.ink);
   rect(hdr, 64, 64, 63, 0, 1, 64, C.ink);
   writeDds('fo_slocum_header_bg.dds', 64, 64, hdr);
 
-  const body = makeBuf(64, 64, C.paper);
+  const body = makeBuf(64, 64, C.mint);
   rect(body, 64, 64, 0, 0, 1, 64, C.ink);
   rect(body, 64, 64, 63, 0, 1, 64, C.ink);
   rect(body, 64, 64, 0, 63, 64, 1, C.ink);
   writeDds('fo_slocum_pad_body.dds', 64, 64, body);
 
-  const ruleRed = makeBuf(414, 2, C.paper);
+  const ruleRed = makeBuf(414, 2, C.cream);
   rect(ruleRed, 414, 2, 0, 0, 414, 1, C.red);
   writeDds('fo_slocum_rule_red.dds', 414, 2, ruleRed);
   writeDds('fo_slocum_rule_ink.dds', 414, 1, makeBuf(414, 1, C.ink));
   writeDds('fo_slocum_rule_ledger.dds', 414, 1, makeBuf(414, 1, C.ledger));
+  writeDds('fo_slocum_rule_ledger_v.dds', 1, 32, makeBuf(1, 32, C.ledgerV));
 
   writeDds('fo_slocum_cat_btn.dds', 512, 30, makeCatBtnStrip());
   writeDds('fo_slocum_row_btn.dds', 512, 30, makeRowBtnStrip());
@@ -224,7 +223,7 @@ function main(): void {
   rect(slot, 30, 30, 0, 29, 30, 1, C.ledger);
   writeDds('fo_slocum_icon_slot.dds', 30, 30, slot);
 
-  const cnt = makeBuf(32, 22, C.paper);
+  const cnt = makeBuf(32, 22, C.mint);
   strokeBox(cnt, 32, 22, 0, 0, 32, 22, C.muted);
   writeDds('fo_slocum_count_box.dds', 32, 22, cnt);
 
@@ -241,7 +240,7 @@ function main(): void {
   writeDds('fo_slocum_scroll_track.dds', 8, 32, sTrack);
   const sThumb = makeBuf(16, 24);
   rect(sThumb, 16, 24, 1, 0, 6, 24, C.muted);
-  rect(sThumb, 16, 24, 9, 0, 6, 24, C.red);
+  rect(sThumb, 16, 24, 9, 0, 6, 24, C.ink);
   writeDds('fo_slocum_scroll_thumb.dds', 16, 24, sThumb);
 }
 

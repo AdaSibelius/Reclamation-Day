@@ -3,16 +3,8 @@
 @outliner_entry_spacing = 1
 
 template button_outliner_effect {
-	modify_texture = {
-		visible = no
-		block "category_color" { using = color_white_texture }
-		alpha = 0
-	}
-	modify_texture = {
-		visible = no
-		block "category_color_variant" { visible = no }
-		alpha = 0
-	}
+	modify_texture = { visible = no block "category_color" { using = color_white_texture } alpha = 0 }
+	modify_texture = { visible = no block "category_color_variant" { visible = no } alpha = 0 }
 }
 
 types OutlinerEntriesTypes {
@@ -32,7 +24,7 @@ types OutlinerEntriesTypes {
 		align = right|nobaseline
 		fontsize = 13
 		default_format = "#fo_slocum_ink_white"
-		fonttintcolor = { 0.20 0.19 0.17 1.0 }
+		fonttintcolor = { 0.16 0.15 0.14 1.0 }
 	}
 
 	type OutlinerButtonBase = button {
@@ -45,6 +37,17 @@ types OutlinerEntriesTypes {
 		using = button_common_template
 		block "texture_color" {}
 		block "button_setup" { tooltip_enabled = no }
+
+		icon = {
+			visible = "[Outliner.IsExpanded]"
+			ignore_layout = yes
+			alwaystransparent = yes
+			parentanchor = right
+			position = { -74 0 }
+			size = { 1 100% }
+			texture = "gfx/interface/fo_ui/slocum/fo_slocum_rule_ledger_v.dds"
+			texture_density = 1
+		}
 	}
 
 	type OutlinerCategoryButtonBase = button {
@@ -80,10 +83,7 @@ types OutlinerEntriesTypes {
 				parentanchor = right
 				using = outliner_mouseover_template
 				alwaystransparent = no
-				widget = {
-					using = outliner_inner_entry_size
-					block "expanded_big_content" {}
-				}
+				widget = { using = outliner_inner_entry_size block "expanded_big_content" {} }
 			}
 
 			widget = {
@@ -92,10 +92,7 @@ types OutlinerEntriesTypes {
 				parentanchor = right
 				using = outliner_mouseover_template
 				alwaystransparent = no
-				widget = {
-					using = outliner_inner_entry_size
-					block "expanded_small_content" {}
-				}
+				widget = { using = outliner_inner_entry_size block "expanded_small_content" {} }
 			}
 		}
 
@@ -103,6 +100,7 @@ types OutlinerEntriesTypes {
 			using = outliner_entry_icon_size
 			using = outliner_mouseover_template
 			parentanchor = right
+			visible = "[Not(Or3(Outliner.IsSettingsShowing, Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened))))]"
 			alwaystransparent = "[Or(Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened)))]"
 			block "icon_content" {}
 		}
@@ -114,8 +112,8 @@ template category_big_template {
 		size = { 100% 100% }
 		hbox = {
 			margin_left = 10
-			margin_right = 2
-			spacing = 6
+			margin_right = 8
+			spacing = 5
 
 			block "pin_object" {
 				widget = {
@@ -130,41 +128,31 @@ template category_big_template {
 				}
 			}
 
-			icon = { size = { 18 18 } block "category_icon_texture" { visible = no } }
-
-			OutlinerTextBase = {
-				using = layoutpolicy_expanding
-				autoresize = no
-				align = left|nobaseline
-				fontsize = 14
-				default_format = "#fo_slocum_cat_white"
-				fonttintcolor = { 0.58 0.18 0.18 1.0 }
-				block "category_name" { text = "[OutlinerCategoryEntry.GetName|T]" }
-			}
-
-			block "category_big_extra_content" {}
+			widget = { visible = no icon = { size = { 1 1 } block "category_icon_texture" { visible = no } } }
 
 			hbox = {
-				layoutpolicy_vertical = expanding
 				spacing = 4
-
-				widget = {
-					size = { 16 16 }
-					parentanchor = vcenter
-					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_right.dds" block "category_is_closed_visible" { visible = "[OutlinerCategoryEntry.IsClosed]" } }
-					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_down.dds" block "category_is_opened_visible" { visible = "[OutlinerCategoryEntry.IsOpened]" } }
+				OutlinerTextBase = {
+					autoresize = yes maximumsize = { 240 -1 } elide = right align = left|nobaseline fontsize = 13
+					default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.11 0.11 0.10 1.0 }
+					block "category_name" { text = "[OutlinerCategoryEntry.GetName]" }
 				}
-
-				widget = {
-					size = { 28 22 }
-					parentanchor = vcenter
-					background = { texture = "gfx/interface/fo_ui/slocum/fo_slocum_count_box.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
-					OutlinerTextBase = {
-						size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12
-						default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.16 0.15 0.14 1.0 }
-						block "outliner_category_count" { text = "[OutlinerCategoryEntry.GetEntryCount]" }
-					}
+				hbox = {
+					spacing = 0
+					OutlinerTextBase = { autoresize = yes fontsize = 13 default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.11 0.11 0.10 1.0 } raw_text = "(" }
+					OutlinerTextBase = { autoresize = yes fontsize = 13 default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.11 0.11 0.10 1.0 } block "outliner_category_count" { text = "[OutlinerCategoryEntry.GetEntryCount]" } }
+					OutlinerTextBase = { autoresize = yes fontsize = 13 default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.11 0.11 0.10 1.0 } raw_text = ")" }
 				}
+			}
+
+			expand = {}
+			block "category_big_extra_content" {}
+
+			widget = {
+				size = { 16 16 }
+				layoutpolicy_vertical = expanding
+				icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_right.dds" block "category_is_closed_visible" { visible = "[OutlinerCategoryEntry.IsClosed]" } }
+				icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_down.dds" block "category_is_opened_visible" { visible = "[OutlinerCategoryEntry.IsOpened]" } }
 			}
 		}
 	}
@@ -175,8 +163,8 @@ template category_small_template {
 		size = { 100% 100% }
 		hbox = {
 			margin_left = 8
-			margin_right = 2
-			spacing = 4
+			margin_right = 6
+			spacing = 3
 
 			block "pin_object" {
 				widget = {
@@ -191,30 +179,32 @@ template category_small_template {
 				}
 			}
 
-			icon = { size = { 18 18 } block "small_category_icon_texture" { visible = no } }
-			block "category_small_extra_content" { expand = {} }
+			widget = { visible = no icon = { size = { 1 1 } block "small_category_icon_texture" { visible = no } } }
 
 			hbox = {
-				layoutpolicy_vertical = expanding
 				spacing = 2
-
-				widget = {
-					size = { 14 14 }
-					parentanchor = vcenter
-					icon = { parentanchor = center size = { 12 12 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_right.dds" block "category_is_closed_visible" { visible = "[OutlinerCategoryEntry.IsClosed]" } }
-					icon = { parentanchor = center size = { 12 12 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_down.dds" block "category_is_opened_visible" { visible = "[OutlinerCategoryEntry.IsOpened]" } }
-				}
-
-				widget = {
-					size = { 28 22 }
-					parentanchor = vcenter
-					background = { texture = "gfx/interface/fo_ui/slocum/fo_slocum_count_box.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
-					OutlinerTextBase = {
-						size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12
-						default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.16 0.15 0.14 1.0 }
-						block "outliner_category_count" { text = "[OutlinerCategoryEntry.GetEntryCount|T]" }
+				OutlinerTextBase = {
+					autoresize = yes maximumsize = { 54 -1 } elide = right align = left|nobaseline fontsize = 12
+					default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.11 0.11 0.10 1.0 }
+					block "category_name" {
+						raw_text = "[Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'MARKETS'), 'MKT', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'GOVERNMENT'), 'GOV', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'DIPLOMACY'), 'DIP', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'ARMIES'), 'ARM', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'NAVIES'), 'NAV', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'CONSTRUCTIONS'), 'BLD', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'ESTATE CONSTRUCTIONS'), 'EST', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'ARMY QUEUES'), 'ARQ', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'NAVY QUEUES'), 'NVQ', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'REBELS'), 'REB', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'SIEGES'), 'SIE', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'FAVORITE MARKETS'), 'FMK', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'TRADE ORDERS'), 'TRD', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'CHARTERS'), 'CHR', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'EXPLORATIONS'), 'EXP', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'PRIVATEERS'), 'PRV', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'MISSIONS'), 'MIS', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'PLAYERS'), 'PLY', OutlinerCategoryEntry.GetName))))))))))))))))))]"
 					}
 				}
+				hbox = {
+					spacing = 0
+					OutlinerTextBase = { autoresize = yes fontsize = 12 default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.11 0.11 0.10 1.0 } raw_text = "(" }
+					OutlinerTextBase = { autoresize = yes fontsize = 12 default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.11 0.11 0.10 1.0 } block "outliner_category_count" { text = "[OutlinerCategoryEntry.GetEntryCount|T]" } }
+					OutlinerTextBase = { autoresize = yes fontsize = 12 default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.11 0.11 0.10 1.0 } raw_text = ")" }
+				}
+			}
+
+			block "category_small_extra_content" { expand = {} }
+
+			widget = {
+				size = { 14 14 }
+				layoutpolicy_vertical = expanding
+				icon = { parentanchor = center size = { 12 12 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_right.dds" block "category_is_closed_visible" { visible = "[OutlinerCategoryEntry.IsClosed]" } }
+				icon = { parentanchor = center size = { 12 12 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_down.dds" block "category_is_opened_visible" { visible = "[OutlinerCategoryEntry.IsOpened]" } }
 			}
 		}
 	}

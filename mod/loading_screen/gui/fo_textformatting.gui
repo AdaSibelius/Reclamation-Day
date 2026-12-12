@@ -141,22 +141,27 @@
 
 	format = {
 		name = fo_slocum_ink
-		format = "font:FoPressBodyFont;color:{ 0.110, 0.106, 0.098 }"
+		format = "font:FoSlocumSansFont;color:{ 0.110, 0.106, 0.098 }"
 	}
 
 	format = {
 		name = fo_slocum_ink_white
-		format = "font:FoPressBodyFont;color:{ 1.0, 1.0, 1.0 }"
+		format = "font:FoSlocumSansFont;color:{ 1.0, 1.0, 1.0 }"
 	}
 
 	format = {
 		name = fo_slocum_cat
-		format = "font:FoPressBodyFont;color:{ 0.549, 0.149, 0.149 };bold"
+		format = "font:FoSlocumSansFont;color:{ 0.110, 0.106, 0.098 };bold"
 	}
 
 	format = {
 		name = fo_slocum_cat_white
-		format = "font:FoPressBodyFont;color:{ 1.0, 1.0, 1.0 };bold"
+		format = "font:FoSlocumSansFont;color:{ 1.0, 1.0, 1.0 };bold"
+	}
+
+	format = {
+		name = fo_slocum_header_title
+		format = "font:FoSlocumSansFont;color:{ 0.110, 0.106, 0.098 };bold"
 	}
 
 	format = {

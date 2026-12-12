@@ -24,7 +24,7 @@ template outliner_inner_entry_size { size = { 100% @outliner_icon_size } }
 template outliner_agenda_entry_size { minimumsize = { @[outliner_width - 25] -1 } maximumsize = { @[outliner_width - 25] -1 } }
 template outliner_agenda_small_entry_size { minimumsize = { @[(outliner_width - 25) * 0.27] -1 } maximumsize = { @[(outliner_width - 25) * 0.27] -1 } }
 template outliner_entry_icon_size { size = { @outliner_icon_size @outliner_icon_size } }
-template outliner_entry_margin { margin_right = @[outliner_icon_size + 5] margin_left = 10 }
+template outliner_entry_margin { margin_right = 8 margin_left = 10 }
 
 types OutlinerTypes {
 	type outliner_toggle_button = widget {

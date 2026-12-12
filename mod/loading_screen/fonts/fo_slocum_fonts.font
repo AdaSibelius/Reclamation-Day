@@ -1,0 +1,32 @@
+### Reclamation Day — Slocum's Joe Guest Check Diner Sans-Serif Font (UTF-8 without BOM)
+
+font = {
+	name = "FoSlocumSansFont"
+
+	fontstyle = {
+		style = regular
+		fontfiles = "NotoSans-Regular"
+	}
+
+	fontstyle = {
+		style = semibold
+		fontfiles = "NotoSansGame-SemiBold"
+	}
+
+	fontstyle = {
+		style = bold
+		fontfiles = "NotoSansGame-Bold"
+	}
+
+	fontstyle = {
+		style = italic
+		fontfiles = "NotoSans-Italic"
+	}
+
+	underlineformats = {
+		default = {
+			thickness = 1
+			offset = 0.12
+		}
+	}
+}
