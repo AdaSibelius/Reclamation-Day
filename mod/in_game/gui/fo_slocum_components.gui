@@ -139,7 +139,7 @@
 		alwaystransparent = yes
 		parentanchor = bottom|left
 		position = { 10 -2 }
-		size = { 268 3 }
+		size = { 250 3 }
 		min = 0
 		block "bar_max" { max = 100 }
 		block "bar_value" { value = 0 }

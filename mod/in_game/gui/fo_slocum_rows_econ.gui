@@ -1,201 +1,209 @@
-﻿template fo_slocum_market_entry {
-	blockoverride "expanded_big_content" {
-		OutlinerButtonBase = {
-			size = { 100% 100% }
-			hbox = {
-				using = outliner_entry_margin spacing = 6
-				OutlinerTextBase = { visible = "[Not(GreaterThan_int32(Market.GetMerchantRanking(Player.Self), '(int32)0'))]" using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Market.GetShortNameWithNoTooltip]" }
-				OutlinerTextBase = { visible = "[GreaterThan_int32(Market.GetMerchantRanking(Player.Self), '(int32)0')]" using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline raw_text = "[Market.GetShortNameWithNoTooltip] ([Market.GetMerchantRanking(Player.Self)|O])" }
-				widget = {
-					minimumsize = { 102 -1 } maximumsize = { 102 -1 } layoutpolicy_vertical = expanding
-					hbox = {
-						visible = "[GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0')]"
-						datacontext = "[Market.GetMerchant(Player.Self)]" datacontext = "[Player]"
-						tooltipwidget = { using = market_hub_trade_tooltip }
-						OutlinerTextBase = { layoutpolicy_horizontal = expanding autoresize = no elide = right align = right|nobaseline raw_text = "[Merchant.GetProjectedTradeIncome|~+=]" }
+﻿types FoSlocumRowsEcon {
+	type fo_slocum_market_entry = OutlinerEntryBase {
+		blockoverride "expanded_big_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				hbox = {
+					using = outliner_entry_margin spacing = 6
+					OutlinerTextBase = { visible = "[Not(GreaterThan_int32(Market.GetMerchantRanking(Player.Self), '(int32)0'))]" using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Market.GetShortNameWithNoTooltip]" }
+					OutlinerTextBase = { visible = "[GreaterThan_int32(Market.GetMerchantRanking(Player.Self), '(int32)0')]" using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline raw_text = "[Market.GetShortNameWithNoTooltip] ([Market.GetMerchantRanking(Player.Self)|O])" }
+					widget = {
+						minimumsize = { 122 -1 } maximumsize = { 122 -1 } layoutpolicy_vertical = expanding
+						hbox = {
+							visible = "[GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0')]"
+							datacontext = "[Market.GetMerchant(Player.Self)]" datacontext = "[Player]"
+							tooltipwidget = { using = market_hub_trade_tooltip }
+							OutlinerTextBase = { layoutpolicy_horizontal = expanding autoresize = no elide = right align = right|nobaseline raw_text = "[Merchant.GetProjectedTradeIncome|~+=]" }
+						}
 					}
 				}
 			}
 		}
-	}
-	blockoverride "expanded_small_content" {
-		OutlinerButtonBase = {
-			size = { 100% 100% }
-			OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin elide = right align = left|nobaseline fontsize = 12 text = "[Market.GetShortNameWithNoTooltip]" }
+		blockoverride "expanded_small_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin elide = right align = left|nobaseline fontsize = 12 text = "[Market.GetShortNameWithNoTooltip]" }
+			}
 		}
-	}
-	blockoverride "icon_content" {
-		OutlinerIconBg = { OutlinerTextBase = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 text = "[Market.GetOwner.GetTag]" } }
-	}
-	blockoverride "button_setup" {
-		action_tooltip = { click_type = left click_mode = single title = "OPEN_MARKET" on_action = "[ShowMarket(Market.Self)]" }
-		tooltipwidget = { using = Market_tooltip }
-		action_tooltip = { click_type = right click_mode = single cursor = "market_menu" title = "CLICK_ACTION_MARKET_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
-		contextmenu_widget = { MarketContextMenu = {} }
-		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightMarket(Market.Self)]"
-		onmousehierarchyenter = "[PdxGuiWidget.SetTradeLinesMarket(Market.Self)]"
-		ondoubleclick = "[PanToLocation(Market.GetCenterLocation)]"
-	}
-	blockoverride "category_color" { using = color_economy_texture }
-}
+		blockoverride "icon_content" {
+			OutlinerIconBg = { OutlinerTextBase = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 text = "[Market.GetOwner.GetTag]" } }
+		}
+		blockoverride "button_setup" {
+			action_tooltip = { click_type = left click_mode = single title = "OPEN_MARKET" on_action = "[ShowMarket(Market.Self)]" }
+			tooltipwidget = { using = Market_tooltip }
+			action_tooltip = { click_type = right click_mode = single cursor = "market_menu" title = "CLICK_ACTION_MARKET_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+			contextmenu_widget = { MarketContextMenu = {} }
+			onmousehierarchyenter = "[PdxGuiWidget.SetHighlightMarket(Market.Self)]"
+			onmousehierarchyenter = "[PdxGuiWidget.SetTradeLinesMarket(Market.Self)]"
+			ondoubleclick = "[PanToLocation(Market.GetCenterLocation)]"
+		}
+		blockoverride "category_color" { using = color_economy_texture }
 
-template fo_slocum_construction_base {
-	blockoverride "expanded_big_content" {
-		OutlinerButtonBase = {
-			size = { 100% 100% }
-			fo_slocum_bar = { visible = "[Not(Construction.IsStalled)]" blockoverride "bar_value" { value = "[Construction.GetProgress]" } }
-			fo_slocum_bar_red = { visible = "[Construction.IsStalled]" blockoverride "bar_value" { value = "[Construction.GetProgress]" } }
-			hbox = {
-				name = "outliner_construction" using = outliner_entry_margin spacing = 6
-				OutlinerTextBase = { layoutpolicy_horizontal = expanding autoresize = no elide = right align = left|nobaseline using = OnlyVisibleWhenOneInLocation raw_text = "[Construction.GetNameWithNoTooltip]" }
-				OutlinerTextBase = { layoutpolicy_horizontal = expanding autoresize = no elide = right align = left|nobaseline using = OnlyVisibleWhenMultipleInLocation raw_text = "[Construction.GetNameWithNoTooltip] (+[Subtract_int32(Construction.CountAllInLocation, '(int32)1')])" }
-				OutlinerTextBase = { visible = "[Not(Construction.IsStalled)]" minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "CONSTRUCTION_DURATION_DAYS" }
-				OutlinerTextBase = { visible = "[Construction.IsStalled]" minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "CONSTRUCTION_INFO_STALLED" }
-			}
-		}
 	}
-	blockoverride "expanded_small_content" {
-		OutlinerButtonBase = {
-			size = { 100% 100% }
-			hbox = {
-				using = outliner_entry_margin spacing = 4
-				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Construction.GetNameWithNoTooltip]" }
-				OutlinerTextBase = { visible = "[Not(Construction.IsStalled)]" autoresize = yes align = right|nobaseline fontsize = 12 using = OnlyVisibleWhenOneInLocation text = "CONSTRUCTION_DURATION_DAYS" }
-				OutlinerTextBase = { visible = "[Not(Construction.IsStalled)]" autoresize = yes align = right|nobaseline fontsize = 12 using = OnlyVisibleWhenMultipleInLocation text = "CONSTRUCTION_DURATION_DAYS_PLUS_QUEUE" }
-				OutlinerTextBase = { visible = "[Construction.IsStalled]" autoresize = yes align = right|nobaseline fontsize = 12 text = "CONSTRUCTION_INFO_STALLED_SHORT" }
-			}
-		}
-	}
-	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 55% 55% } texture = "[GetConstructionIcon(Construction.Self)]" texture_density = 2 } } }
-	blockoverride "button_setup" {
-		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightLocation(Construction.GetLocation)]"
-		tooltipwidget = { using = Construction_tooltip }
-		action_tooltip = { click_type = left click_mode = single title = "GO_TO_LOCATION" on_action = "[ShowLocation(Construction.GetLocation)]" }
-		action_tooltip = { click_type = right click_mode = single title = "CANCEL_CONSTRUCTION" on_action = "[ShowConstructionCancellationDialog(Construction.Self, '(bool)no')]" }
-		action_tooltip = { click_type = right click_mode = single click_modifier = shift title = "CANCEL_CONSTRUCTION_FORCED" on_action = "[ShowConstructionCancellationDialog(Construction.Self, '(bool)yes')]" }
-	}
-	blockoverride "category_color" { using = color_production_texture }
-}
 
-template fo_slocum_charter_entry {
-	blockoverride "expanded_big_content" {
-		OutlinerButtonBase = {
-			size = { 100% 100% }
-			fo_slocum_bar = { blockoverride "bar_value" { value = "[ColonialCharter.GetProgress]" } }
-			hbox = {
-				using = outliner_entry_margin spacing = 6
-				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[ColonialCharter.GetProvinceDefinition.GetNameWithNoTooltip]" }
-				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "[ColonialCharter.GetCompletionETAShort]" }
+	type fo_slocum_construction_base = OutlinerEntryBase {
+		blockoverride "expanded_big_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				fo_slocum_bar = { visible = "[Not(Construction.IsStalled)]" blockoverride "bar_value" { value = "[Construction.GetProgress]" } }
+				fo_slocum_bar_red = { visible = "[Construction.IsStalled]" blockoverride "bar_value" { value = "[Construction.GetProgress]" } }
+				hbox = {
+					name = "outliner_construction" using = outliner_entry_margin spacing = 6
+					OutlinerTextBase = { layoutpolicy_horizontal = expanding autoresize = no elide = right align = left|nobaseline using = OnlyVisibleWhenOneInLocation raw_text = "[Construction.GetNameWithNoTooltip]" }
+					OutlinerTextBase = { layoutpolicy_horizontal = expanding autoresize = no elide = right align = left|nobaseline using = OnlyVisibleWhenMultipleInLocation raw_text = "[Construction.GetNameWithNoTooltip] (+[Subtract_int32(Construction.CountAllInLocation, '(int32)1')])" }
+					OutlinerTextBase = { visible = "[Not(Construction.IsStalled)]" minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline text = "CONSTRUCTION_DURATION_DAYS" }
+					OutlinerTextBase = { visible = "[Construction.IsStalled]" minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline text = "CONSTRUCTION_INFO_STALLED" }
+				}
 			}
 		}
-	}
-	blockoverride "expanded_small_content" {
-		OutlinerButtonBase = {
-			size = { 100% 100% }
-			hbox = {
-				using = outliner_entry_margin spacing = 4
-				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[ColonialCharter.GetProvinceDefinition.GetNameWithNoTooltip]" }
-				OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 text = "[ColonialCharter.GetCompletionETAShort]" }
+		blockoverride "expanded_small_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				hbox = {
+					using = outliner_entry_margin spacing = 4
+					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Construction.GetNameWithNoTooltip]" }
+					OutlinerTextBase = { visible = "[Not(Construction.IsStalled)]" autoresize = yes align = right|nobaseline fontsize = 12 using = OnlyVisibleWhenOneInLocation text = "CONSTRUCTION_DURATION_DAYS" }
+					OutlinerTextBase = { visible = "[Not(Construction.IsStalled)]" autoresize = yes align = right|nobaseline fontsize = 12 using = OnlyVisibleWhenMultipleInLocation text = "CONSTRUCTION_DURATION_DAYS_PLUS_QUEUE" }
+					OutlinerTextBase = { visible = "[Construction.IsStalled]" autoresize = yes align = right|nobaseline fontsize = 12 text = "CONSTRUCTION_INFO_STALLED_SHORT" }
+				}
 			}
 		}
-	}
-	blockoverride "icon_content" { OutlinerIconBg = { OutlinerTextBase = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 text = "[ColonialCharter.GetProgress|0%]" } } }
-	blockoverride "button_setup" {
-		tooltipwidget = { using = colonial_charter_progress_tooltip }
-		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightProvinceDefinition(ColonialCharter.GetProvinceDefinition)]"
-		action_tooltip = { click_type = left click_mode = single title = "GO_TO_COLONY" on_action = "[ShowProvinceDefinition(ColonialCharter.GetProvinceDefinition)]" }
-		action_tooltip = { click_type = right click_mode = single title = "AUTOMATED_SYSTEM_COLONIES_CLICK" on_action = "[OpenLateralViewWithParams('expansion', 'low_tab = colonisation')]" }
-	}
-	blockoverride "category_color" { using = color_geopolitics_texture }
-}
+		blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 55% 55% } texture = "[GetConstructionIcon(Construction.Self)]" texture_density = 2 } } }
+		blockoverride "button_setup" {
+			onmousehierarchyenter = "[PdxGuiWidget.SetHighlightLocation(Construction.GetLocation)]"
+			tooltipwidget = { using = Construction_tooltip }
+			action_tooltip = { click_type = left click_mode = single title = "GO_TO_LOCATION" on_action = "[ShowLocation(Construction.GetLocation)]" }
+			action_tooltip = { click_type = right click_mode = single title = "CANCEL_CONSTRUCTION" on_action = "[ShowConstructionCancellationDialog(Construction.Self, '(bool)no')]" }
+			action_tooltip = { click_type = right click_mode = single click_modifier = shift title = "CANCEL_CONSTRUCTION_FORCED" on_action = "[ShowConstructionCancellationDialog(Construction.Self, '(bool)yes')]" }
+		}
+		blockoverride "category_color" { using = color_production_texture }
 
-template fo_slocum_exploration_entry {
-	blockoverride "expanded_big_content" {
-		OutlinerButtonBase = {
-			size = { 100% 100% }
-			fo_slocum_bar = { blockoverride "bar_max" { max = "[FixedPointToFloat(Exploration.GetExplorationTime)]" } blockoverride "bar_value" { value = "[FixedPointToFloat(Exploration.GetCurrentProgress)]" } }
-			hbox = {
-				using = outliner_entry_margin spacing = 6
-				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline raw_text = "[Exploration.GetArea.GetNameWithNoTooltip] ([Exploration.GetArea.GetRegion.GetNameWithNoTooltip])" }
-				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "[Exploration.GetEstimatedTimeLeft]" }
-			}
-		}
 	}
-	blockoverride "expanded_small_content" {
-		OutlinerButtonBase = {
-			size = { 100% 100% }
-			hbox = {
-				using = outliner_entry_margin spacing = 4
-				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Exploration.GetArea.GetNameWithNoTooltip]" }
-				OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 text = "[Exploration.GetEstimatedTimeLeft]" }
-			}
-		}
-	}
-	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 55% 55% } texture = "gfx/interface/icons/outliner/categories/explorations.dds" } } }
-	blockoverride "button_setup" {
-		tooltipwidget = { using = exploration_total_progress_tt }
-		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightArea(Exploration.GetArea)]"
-		action_tooltip = { click_type = left click_mode = single title = "GO_TO_AREA" on_action = "[PanToLocation(Exploration.GetArea.GetCapital)]" }
-		action_tooltip = { click_type = right click_mode = single title = "GO_TO_AREA" on_action = "[OpenLateralViewWithParams('expansion', 'low_tab = exploration')]" }
-	}
-	blockoverride "category_color" { using = color_geopolitics_texture }
-}
 
-template fo_slocum_privateer_entry {
-	blockoverride "expanded_big_content" {
-		OutlinerButtonBase = {
-			size = { 100% 100% }
-			fo_slocum_bar = { blockoverride "bar_max" { max = 1 } blockoverride "bar_value" { value = "[FixedPointToFloat(Privateer.GetPower)]" } }
-			hbox = {
-				using = outliner_entry_margin spacing = 6
-				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Privateer.GetArea.GetNameWithNoTooltip]" }
-				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Privateer.GetIncome|2+=]" }
+	type fo_slocum_charter_entry = OutlinerEntryBase {
+		blockoverride "expanded_big_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				fo_slocum_bar = { blockoverride "bar_value" { value = "[ColonialCharter.GetProgress]" } }
+				hbox = {
+					using = outliner_entry_margin spacing = 6
+					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[ColonialCharter.GetProvinceDefinition.GetNameWithNoTooltip]" }
+					OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline text = "[ColonialCharter.GetCompletionETAShort]" }
+				}
 			}
 		}
-	}
-	blockoverride "expanded_small_content" {
-		OutlinerButtonBase = {
-			size = { 100% 100% }
-			hbox = {
-				using = outliner_entry_margin spacing = 4
-				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Privateer.GetArea.GetNameWithNoTooltip]" }
-				OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 raw_text = "[Privateer.GetIncome|2+=]" }
+		blockoverride "expanded_small_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				hbox = {
+					using = outliner_entry_margin spacing = 4
+					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[ColonialCharter.GetProvinceDefinition.GetNameWithNoTooltip]" }
+					OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 text = "[ColonialCharter.GetCompletionETAShort]" }
+				}
 			}
 		}
-	}
-	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 60% 60% } texture = "[GetConceptTexture('privateer')]" } } }
-	blockoverride "button_setup" {
-		tooltipwidget = { using = Privateer_tooltip }
-		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightArea(Privateer.GetArea)]"
-		action_tooltip = { click_type = left click_mode = single title = "GO_TO_AREA" on_action = "[PanToLocation(Privateer.GetArea.GetCapital)]" }
-		action_tooltip = { click_type = right click_mode = single title = "OUTLINER_ITEM_GEOPOLITICS_PRIVATEERS_TOOLTIP" on_action = "[OpenLateralViewWithParams('maritime', 'low_tab = privateers')]" }
-	}
-	blockoverride "category_color" { using = color_geopolitics_texture }
-}
+		blockoverride "icon_content" { OutlinerIconBg = { OutlinerTextBase = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 text = "[ColonialCharter.GetProgress|0%]" } } }
+		blockoverride "button_setup" {
+			tooltipwidget = { using = colonial_charter_progress_tooltip }
+			onmousehierarchyenter = "[PdxGuiWidget.SetHighlightProvinceDefinition(ColonialCharter.GetProvinceDefinition)]"
+			action_tooltip = { click_type = left click_mode = single title = "GO_TO_COLONY" on_action = "[ShowProvinceDefinition(ColonialCharter.GetProvinceDefinition)]" }
+			action_tooltip = { click_type = right click_mode = single title = "AUTOMATED_SYSTEM_COLONIES_CLICK" on_action = "[OpenLateralViewWithParams('expansion', 'low_tab = colonisation')]" }
+		}
+		blockoverride "category_color" { using = color_geopolitics_texture }
 
-template fo_slocum_expedition_entry {
-	blockoverride "expanded_big_content" {
-		OutlinerButtonBase = {
-			size = { 100% 100% }
-			hbox = {
-				using = outliner_entry_margin spacing = 6
-				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Expedition.GetNameWithNoTooltip]" }
-				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "[Expedition.GetCurrentLocation.GetNameWithNoTooltip]" }
+	}
+
+	type fo_slocum_exploration_entry = OutlinerEntryBase {
+		blockoverride "expanded_big_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				fo_slocum_bar = { blockoverride "bar_max" { max = "[FixedPointToFloat(Exploration.GetExplorationTime)]" } blockoverride "bar_value" { value = "[FixedPointToFloat(Exploration.GetCurrentProgress)]" } }
+				hbox = {
+					using = outliner_entry_margin spacing = 6
+					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline raw_text = "[Exploration.GetArea.GetNameWithNoTooltip] ([Exploration.GetArea.GetRegion.GetNameWithNoTooltip])" }
+					OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline text = "[Exploration.GetEstimatedTimeLeft]" }
+				}
 			}
 		}
-	}
-	blockoverride "expanded_small_content" {
-		OutlinerButtonBase = {
-			size = { 100% 100% }
-			OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin elide = right align = left|nobaseline fontsize = 12 text = "[Expedition.GetCurrentLocation.GetNameWithNoTooltip]" }
+		blockoverride "expanded_small_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				hbox = {
+					using = outliner_entry_margin spacing = 4
+					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Exploration.GetArea.GetNameWithNoTooltip]" }
+					OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 text = "[Exploration.GetEstimatedTimeLeft]" }
+				}
+			}
 		}
+		blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 55% 55% } texture = "gfx/interface/icons/outliner/categories/explorations.dds" } } }
+		blockoverride "button_setup" {
+			tooltipwidget = { using = exploration_total_progress_tt }
+			onmousehierarchyenter = "[PdxGuiWidget.SetHighlightArea(Exploration.GetArea)]"
+			action_tooltip = { click_type = left click_mode = single title = "GO_TO_AREA" on_action = "[PanToLocation(Exploration.GetArea.GetCapital)]" }
+			action_tooltip = { click_type = right click_mode = single title = "GO_TO_AREA" on_action = "[OpenLateralViewWithParams('expansion', 'low_tab = exploration')]" }
+		}
+		blockoverride "category_color" { using = color_geopolitics_texture }
+
 	}
-	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 60% 60% } texture = "[GetConceptTexture('expedition')]" } } }
-	blockoverride "button_setup" {
-		tooltipwidget = { using = Expedition_tooltip }
-		action_tooltip = { click_type = left click_mode = single title = "OUTLINER_OPEN_EXPEDITIONS" on_action = "[OpenLateralView('expeditions')]" }
-		action_tooltip = { click_type = right click_mode = single title = "GO_TO_LOCATION" on_action = "[PanToLocation(Expedition.GetCurrentLocation)]" }
-		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightLocation(Expedition.GetCurrentLocation)]"
+
+	type fo_slocum_privateer_entry = OutlinerEntryBase {
+		blockoverride "expanded_big_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				fo_slocum_bar = { blockoverride "bar_max" { max = 1 } blockoverride "bar_value" { value = "[FixedPointToFloat(Privateer.GetPower)]" } }
+				hbox = {
+					using = outliner_entry_margin spacing = 6
+					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Privateer.GetArea.GetNameWithNoTooltip]" }
+					OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Privateer.GetIncome|2+=]" }
+				}
+			}
+		}
+		blockoverride "expanded_small_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				hbox = {
+					using = outliner_entry_margin spacing = 4
+					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Privateer.GetArea.GetNameWithNoTooltip]" }
+					OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 raw_text = "[Privateer.GetIncome|2+=]" }
+				}
+			}
+		}
+		blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 60% 60% } texture = "[GetConceptTexture('privateer')]" } } }
+		blockoverride "button_setup" {
+			tooltipwidget = { using = Privateer_tooltip }
+			onmousehierarchyenter = "[PdxGuiWidget.SetHighlightArea(Privateer.GetArea)]"
+			action_tooltip = { click_type = left click_mode = single title = "GO_TO_AREA" on_action = "[PanToLocation(Privateer.GetArea.GetCapital)]" }
+			action_tooltip = { click_type = right click_mode = single title = "OUTLINER_ITEM_GEOPOLITICS_PRIVATEERS_TOOLTIP" on_action = "[OpenLateralViewWithParams('maritime', 'low_tab = privateers')]" }
+		}
+		blockoverride "category_color" { using = color_geopolitics_texture }
+
 	}
-	blockoverride "category_color" { using = color_geopolitics_texture }
+
+	type fo_slocum_expedition_entry = OutlinerEntryBase {
+		blockoverride "expanded_big_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				hbox = {
+					using = outliner_entry_margin spacing = 6
+					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Expedition.GetNameWithNoTooltip]" }
+					OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline text = "[Expedition.GetCurrentLocation.GetNameWithNoTooltip]" }
+				}
+			}
+		}
+		blockoverride "expanded_small_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin elide = right align = left|nobaseline fontsize = 12 text = "[Expedition.GetCurrentLocation.GetNameWithNoTooltip]" }
+			}
+		}
+		blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 60% 60% } texture = "[GetConceptTexture('expedition')]" } } }
+		blockoverride "button_setup" {
+			tooltipwidget = { using = Expedition_tooltip }
+			action_tooltip = { click_type = left click_mode = single title = "OUTLINER_OPEN_EXPEDITIONS" on_action = "[OpenLateralView('expeditions')]" }
+			action_tooltip = { click_type = right click_mode = single title = "GO_TO_LOCATION" on_action = "[PanToLocation(Expedition.GetCurrentLocation)]" }
+			onmousehierarchyenter = "[PdxGuiWidget.SetHighlightLocation(Expedition.GetCurrentLocation)]"
+		}
+		blockoverride "category_color" { using = color_geopolitics_texture }
+
+	}
 }

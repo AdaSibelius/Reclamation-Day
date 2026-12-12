@@ -47,7 +47,7 @@ types OutlinerEntriesTypes {
 			ignore_layout = yes
 			alwaystransparent = yes
 			parentanchor = right
-			position = { -114 0 }
+			position = { -134 0 }
 			size = { 1 100% }
 			texture = "gfx/interface/fo_ui/slocum/fo_slocum_rule_ledger_v.dds"
 			texture_density = 1
@@ -227,12 +227,14 @@ template category_icon_template {
 	}
 }
 
-template fo_slocum_cat_entry {
-	blockoverride "expanded_big_content" { using = category_big_template }
-	blockoverride "expanded_small_content" { using = category_small_template }
-	blockoverride "icon_content" { using = category_icon_template }
-	blockoverride "button_setup" {
-		tooltipwidget = { BasicFunctionalTooltip = {} }
-		action_tooltip = { title = "[SelectLocalization(OutlinerCategoryEntry.IsOpened, 'CLOSE_CATEGORY', 'EXPAND_CATEGORY')]" on_action = "[OutlinerCategoryEntry.Toggle]" }
+types FoSlocumCatTypes {
+	type fo_slocum_cat_entry = OutlinerEntryBase {
+		blockoverride "expanded_big_content" { using = category_big_template }
+		blockoverride "expanded_small_content" { using = category_small_template }
+		blockoverride "icon_content" { using = category_icon_template }
+		blockoverride "button_setup" {
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+			action_tooltip = { title = "[SelectLocalization(OutlinerCategoryEntry.IsOpened, 'CLOSE_CATEGORY', 'EXPAND_CATEGORY')]" on_action = "[OutlinerCategoryEntry.Toggle]" }
+		}
 	}
 }
