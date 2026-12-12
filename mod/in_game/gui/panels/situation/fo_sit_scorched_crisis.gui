@@ -77,7 +77,7 @@
 				layoutpolicy_horizontal = expanding
 				margin = { 12 10 }
 				spacing = 6
-				text_single = { layoutpolicy_horizontal = expanding autoresize = yes fontsize = 18 default_format = "#fo_press_headline" text = "fo_press_scorched_headline" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = yes fontsize = 17 default_format = "#fo_press_subhead" text = "fo_press_scorched_headline" }
 				icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/press/fo_press_rule_thin.dds" }
 				text_multi = { autoresize = yes layoutpolicy_horizontal = expanding max_width = 500 fontsize = 13 default_format = "#fo_press_body" text = "fo_scorched_status_briefing" }
 			}
@@ -90,10 +90,21 @@
 				using = layoutpolicy_expanding
 				margin = { 12 8 }
 				spacing = 2
-				text_single = { layoutpolicy_horizontal = expanding autoresize = yes fontsize = 11 default_format = "#fo_press_muted" text = "fo_scorched_inoculation_label" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = yes fontsize = 11 default_format = "#fo_press_muted" text = "fo_press_inoculation_drift_label" }
 				text_single = {
-					layoutpolicy_horizontal = expanding autoresize = yes fontsize = 15 default_format = "#fo_press_mono"
-					raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_inoculation_progress').GetValue)]%"
+					layoutpolicy_horizontal = expanding autoresize = yes fontsize = 14 default_format = "#fo_press_mono"
+					visible = "[GreaterThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_inoculation_monthly_drift').GetValue, '(CFixedPoint)0')]"
+					raw_text = "+[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_inoculation_monthly_drift').GetValue)]% / mo"
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding autoresize = yes fontsize = 14 default_format = "#fo_press_mono_muted"
+					visible = "[EqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_inoculation_monthly_drift').GetValue, '(CFixedPoint)0')]"
+					text = "fo_press_drift_stable"
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding autoresize = yes fontsize = 14 default_format = "#fo_press_mono_alert"
+					visible = "[LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_inoculation_monthly_drift').GetValue, '(CFixedPoint)0')]"
+					raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_inoculation_monthly_drift').GetValue)]% / mo"
 				}
 			}
 			icon = { layoutpolicy_vertical = expanding size = { 2 -1 } texture = "gfx/interface/fo_ui/press/fo_press_rule_v.dds" }
@@ -103,14 +114,24 @@
 				spacing = 2
 				text_single = { layoutpolicy_horizontal = expanding autoresize = yes fontsize = 11 default_format = "#fo_press_muted" text = "fo_scorched_defcon_label" }
 				text_single = {
-					layoutpolicy_horizontal = expanding autoresize = yes fontsize = 15 default_format = "#fo_press_mono"
-					visible = "[LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75')]"
-					raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue)] / 100"
+					layoutpolicy_horizontal = expanding autoresize = yes fontsize = 15 default_format = "#fo_press_mono" text = "fo_press_defcon_lvl_5"
+					visible = "[LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)25')]"
 				}
 				text_single = {
-					layoutpolicy_horizontal = expanding autoresize = yes fontsize = 15 default_format = "#fo_press_mono_alert"
-					visible = "[GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75')]"
-					raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue)] / 100"
+					layoutpolicy_horizontal = expanding autoresize = yes fontsize = 15 default_format = "#fo_press_mono" text = "fo_press_defcon_lvl_4"
+					visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)25'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50'))]"
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding autoresize = yes fontsize = 15 default_format = "#fo_press_mono" text = "fo_press_defcon_lvl_3"
+					visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'))]"
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding autoresize = yes fontsize = 15 default_format = "#fo_press_mono_alert" text = "fo_press_defcon_lvl_2"
+					visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100'))]"
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding autoresize = yes fontsize = 15 default_format = "#fo_press_mono_alert" text = "fo_press_defcon_lvl_1"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100')]"
 				}
 			}
 		}
@@ -120,32 +141,33 @@
 			background = { texture = "gfx/interface/fo_ui/press/fo_press_dispatch_box.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
 			vbox = {
 				layoutpolicy_horizontal = expanding
-				margin = { 12 10 }
+				margin = { 14 10 }
 				spacing = 6
 				hbox = {
 					layoutpolicy_horizontal = expanding
+					spacing = 8
 					text_single = { autoresize = yes fontsize = 12 default_format = "#fo_press_mono" text = "fo_press_dispatch_kicker" }
 					expand = {}
-					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_press_mono_muted" text = "fo_press_dispatch_signal" }
+					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_press_mono_muted" text = "fo_press_dispatch_signal" }
 				}
 				icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/press/fo_press_rule_thin.dds" }
 				text_multi = {
-					autoresize = yes layoutpolicy_horizontal = expanding max_width = 496 fontsize = 12 default_format = "#fo_press_mono"
+					autoresize = yes layoutpolicy_horizontal = expanding max_width = 484 fontsize = 12 default_format = "#fo_press_mono"
 					text = "fo_modus_quote_defcon_low"
 					visible = "[LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50')]"
 				}
 				text_multi = {
-					autoresize = yes layoutpolicy_horizontal = expanding max_width = 496 fontsize = 12 default_format = "#fo_press_mono"
+					autoresize = yes layoutpolicy_horizontal = expanding max_width = 484 fontsize = 12 default_format = "#fo_press_mono"
 					text = "fo_modus_quote_defcon_mid"
 					visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'))]"
 				}
 				text_multi = {
-					autoresize = yes layoutpolicy_horizontal = expanding max_width = 496 fontsize = 12 default_format = "#fo_press_mono_alert"
+					autoresize = yes layoutpolicy_horizontal = expanding max_width = 484 fontsize = 12 default_format = "#fo_press_mono_alert"
 					text = "fo_modus_quote_defcon_high"
 					visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100'))]"
 				}
 				text_multi = {
-					autoresize = yes layoutpolicy_horizontal = expanding max_width = 496 fontsize = 12 default_format = "#fo_press_mono_alert"
+					autoresize = yes layoutpolicy_horizontal = expanding max_width = 484 fontsize = 12 default_format = "#fo_press_mono_alert"
 					text = "fo_modus_quote_defcon_max"
 					visible = "[GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100')]"
 				}
@@ -166,7 +188,7 @@
 				vbox = {
 					layoutpolicy_horizontal = expanding
 					margin = { 0 6 }
-					margin_right = 12
+					margin_right = 14
 					spacing = 10
 
 					fo_press_scorched_defcon_chart = {}
@@ -176,42 +198,43 @@
 						background = { texture = "gfx/interface/fo_ui/press/fo_press_dispatch_box.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
 						vbox = {
 							layoutpolicy_horizontal = expanding
-							margin = { 12 10 }
+							margin = { 14 10 }
 							spacing = 6
 							hbox = {
 								layoutpolicy_horizontal = expanding
+								spacing = 8
 								text_single = { autoresize = yes fontsize = 12 default_format = "#fo_press_mono" text = "fo_press_dispatch_kicker" }
 								expand = {}
-								text_single = { autoresize = yes fontsize = 11 default_format = "#fo_press_mono_muted" text = "fo_press_dispatch_signal" }
+								text_single = { autoresize = yes fontsize = 10 default_format = "#fo_press_mono_muted" text = "fo_press_dispatch_signal" }
 							}
 							icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/press/fo_press_rule_thin.dds" }
 							text_single = { layoutpolicy_horizontal = expanding autoresize = yes fontsize = 12 default_format = "#fo_press_mono" text = "fo_modus_terminal_header" }
 							text_multi = {
-								autoresize = yes layoutpolicy_horizontal = expanding max_width = 496 fontsize = 12 default_format = "#fo_press_mono"
+								autoresize = yes layoutpolicy_horizontal = expanding max_width = 484 fontsize = 12 default_format = "#fo_press_mono"
 								text = "fo_defcon_status_5"
 								visible = "[LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)25')]"
 							}
 							text_multi = {
-								autoresize = yes layoutpolicy_horizontal = expanding max_width = 496 fontsize = 12 default_format = "#fo_press_mono"
+								autoresize = yes layoutpolicy_horizontal = expanding max_width = 484 fontsize = 12 default_format = "#fo_press_mono"
 								text = "fo_defcon_status_4"
 								visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)25'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50'))]"
 							}
 							text_multi = {
-								autoresize = yes layoutpolicy_horizontal = expanding max_width = 496 fontsize = 12 default_format = "#fo_press_mono"
+								autoresize = yes layoutpolicy_horizontal = expanding max_width = 484 fontsize = 12 default_format = "#fo_press_mono"
 								text = "fo_defcon_status_3"
 								visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'))]"
 							}
 							text_multi = {
-								autoresize = yes layoutpolicy_horizontal = expanding max_width = 496 fontsize = 12 default_format = "#fo_press_mono_alert"
+								autoresize = yes layoutpolicy_horizontal = expanding max_width = 484 fontsize = 12 default_format = "#fo_press_mono_alert"
 								text = "fo_defcon_status_2"
 								visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100'))]"
 							}
 							text_multi = {
-								autoresize = yes layoutpolicy_horizontal = expanding max_width = 496 fontsize = 12 default_format = "#fo_press_mono_alert"
+								autoresize = yes layoutpolicy_horizontal = expanding max_width = 484 fontsize = 12 default_format = "#fo_press_mono_alert"
 								text = "fo_defcon_status_1"
 								visible = "[GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100')]"
 							}
-							text_multi = { autoresize = yes layoutpolicy_horizontal = expanding max_width = 496 fontsize = 12 default_format = "#fo_press_mono_muted" text = "fo_modus_terminal_briefing" }
+							text_multi = { autoresize = yes layoutpolicy_horizontal = expanding max_width = 484 fontsize = 12 default_format = "#fo_press_mono_muted" text = "fo_modus_terminal_briefing" }
 						}
 					}
 					expand = {}

@@ -13,62 +13,62 @@
 		state = { name = _mouse_enter on_start = "[PdxGuiWidget.TriggerAllChildrenAnimation('hover')]" }
 		state = { name = _mouse_leave on_start = "[PdxGuiWidget.TriggerAllChildrenAnimation('unhover')]" }
 
-		widget = {
+		hbox = {
 			size = { 100% 100% }
-			hbox = {
-				visible = "[PdxGuiWidget.IsUberButtonEnabled]"
-				margin = { 12 0 }
-				text_single = {
-					layoutpolicy_horizontal = expanding
-					autoresize = no
-					size = { -1 30 }
-					align = left|nobaseline
-					elide = right
-					fontsize = 13
-					default_format = "#fo_press_subhead"
-					text = "[GenericAction.GetNameWithNoTooltip]"
-					state = { name = hover duration = 0.03 alpha = 0 }
-					state = { name = unhover duration = 0.03 alpha = 1 }
-				}
+			visible = "[PdxGuiWidget.AccessParent.IsUberButtonEnabled]"
+			margin = { 12 0 }
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				autoresize = no
+				size = { -1 30 }
+				align = left|nobaseline
+				elide = right
+				fontsize = 13
+				default_format = "#fo_press_subhead"
+				text = "[GenericAction.GetNameWithNoTooltip]"
+				state = { name = hover duration = 0.03 alpha = 0 }
+				state = { name = unhover duration = 0.03 alpha = 1 }
 			}
-			hbox = {
-				visible = "[PdxGuiWidget.IsUberButtonEnabled]"
-				margin = { 12 0 }
-				text_single = {
-					layoutpolicy_horizontal = expanding
-					autoresize = no
-					size = { -1 30 }
-					align = left|nobaseline
-					elide = right
-					fontsize = 13
-					default_format = "#fo_press_inverted"
-					text = "[GenericAction.GetNameWithNoTooltip]"
-					alpha = 0
-					state = { name = hover duration = 0.03 alpha = 1 }
-					state = { name = unhover duration = 0.03 alpha = 0 }
-				}
+		}
+		hbox = {
+			size = { 100% 100% }
+			visible = "[PdxGuiWidget.AccessParent.IsUberButtonEnabled]"
+			margin = { 12 0 }
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				autoresize = no
+				size = { -1 30 }
+				align = left|nobaseline
+				elide = right
+				fontsize = 13
+				default_format = "#fo_press_inverted"
+				text = "[GenericAction.GetNameWithNoTooltip]"
+				alpha = 0
+				state = { name = hover duration = 0.03 alpha = 1 }
+				state = { name = unhover duration = 0.03 alpha = 0 }
 			}
-			hbox = {
-				visible = "[Not(PdxGuiWidget.IsUberButtonEnabled)]"
-				margin = { 12 0 }
-				spacing = 8
-				text_single = {
-					layoutpolicy_horizontal = expanding
-					autoresize = no
-					size = { -1 30 }
-					align = left|nobaseline
-					elide = right
-					fontsize = 13
-					default_format = "#fo_press_muted"
-					text = "[GenericAction.GetNameWithNoTooltip]"
-				}
-				text_single = {
-					autoresize = yes
-					align = right|nobaseline
-					fontsize = 11
-					default_format = "#fo_press_muted"
-					text = "fo_press_action_unavailable"
-				}
+		}
+		hbox = {
+			size = { 100% 100% }
+			visible = "[Not(PdxGuiWidget.AccessParent.IsUberButtonEnabled)]"
+			margin = { 12 0 }
+			spacing = 8
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				autoresize = no
+				size = { -1 30 }
+				align = left|nobaseline
+				elide = right
+				fontsize = 13
+				default_format = "#fo_press_muted"
+				text = "[GenericAction.GetNameWithNoTooltip]"
+			}
+			text_single = {
+				autoresize = yes
+				align = right|nobaseline
+				fontsize = 11
+				default_format = "#fo_press_muted"
+				text = "fo_press_action_unavailable"
 			}
 		}
 
@@ -120,8 +120,8 @@
 				autoresize = yes
 				align = left|nobaseline
 				fontsize = 15
-				default_format = "#fo_press_headline"
-				block "card_header_text" { text = "[ActionGroup.GetName]" }
+				default_format = "#fo_press_subhead"
+				block "card_header_text" { text = "fo_press_emergency_measures" }
 			}
 			icon = {
 				layoutpolicy_horizontal = expanding

@@ -86,12 +86,28 @@
 
 			hbox = {
 				layoutpolicy_horizontal = expanding
+				spacing = 6
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					autoresize = yes
 					fontsize = 16
 					default_format = "#fo_press_subhead"
 					text = "fo_press_defcon_chart_title"
+				}
+				text_single = {
+					autoresize = yes fontsize = 11 default_format = "#fo_press_mono_alert"
+					visible = "[GreaterThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_defcon_monthly_drift').GetValue, '(CFixedPoint)0')]"
+					raw_text = "(+[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_defcon_monthly_drift').GetValue)]/mo)"
+				}
+				text_single = {
+					autoresize = yes fontsize = 11 default_format = "#fo_press_mono"
+					visible = "[LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_defcon_monthly_drift').GetValue, '(CFixedPoint)0')]"
+					raw_text = "([FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_defcon_monthly_drift').GetValue)]/mo)"
+				}
+				text_single = {
+					autoresize = yes fontsize = 11 default_format = "#fo_press_mono_muted"
+					visible = "[EqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_defcon_monthly_drift').GetValue, '(CFixedPoint)0')]"
+					raw_text = "([Localize('fo_press_drift_stable')])"
 				}
 				text_single = {
 					autoresize = yes
@@ -192,6 +208,15 @@
 						visible = "[LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100')]"
 					}
 				}
+			}
+
+			text_multi = {
+				autoresize = yes
+				layoutpolicy_horizontal = expanding
+				max_width = 486
+				fontsize = 12
+				default_format = "#fo_press_muted"
+				text = "fo_press_defcon_explainer"
 			}
 		}
 	}

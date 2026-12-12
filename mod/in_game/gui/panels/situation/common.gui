@@ -159,7 +159,7 @@
 									layoutpolicy_horizontal = expanding
 									spacing = 8
 									block "situation_panel_main_content_margin" { margin = { 0 6 } }
-									margin_right = 12
+									margin_right = 14
 									block "situation_panel_main_content_top" { using = situation_outcomes }
 									block "situation_panel_main_content" {}
 									block "situation_panel_main_actions" {
