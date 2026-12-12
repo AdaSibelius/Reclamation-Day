@@ -29,39 +29,45 @@ template fo_pipboy_left_column {
 				spriteBorder = { 8 8 }
 			}
 
-			text_single = {
-				visible = "[IsPlayerValid]"
+			widget = {
 				position = { 28 4 }
 				size = { 38 28 }
-				margin = { 0 0 }
-				align = center|vcenter
-				fontsize = 12
-				fontsize_min = 9
-				default_format = "#fo_drum_black"
-				text = "[Player.Custom('fo_pipboy_day')]"
+				text_single = {
+					visible = "[IsPlayerValid]"
+					parentanchor = center
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 13
+					default_format = "#fo_drum_black"
+					text = "[Player.Custom('fo_pipboy_day')]"
+				}
 			}
 
-			text_single = {
-				visible = "[IsPlayerValid]"
+			widget = {
 				position = { 70 4 }
 				size = { 46 28 }
-				margin = { 0 0 }
-				align = center|vcenter
-				fontsize = 12
-				fontsize_min = 9
-				default_format = "#fo_drum_black"
-				text = "[Player.Custom('fo_pipboy_month_short')]"
+				text_single = {
+					visible = "[IsPlayerValid]"
+					parentanchor = center
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 13
+					default_format = "#fo_drum_black"
+					text = "[Player.Custom('fo_pipboy_month_short')]"
+				}
 			}
 
-			text_single = {
+			widget = {
 				position = { 120 4 }
 				size = { 56 28 }
-				margin = { 0 0 }
-				align = center|vcenter
-				fontsize = 12
-				fontsize_min = 9
-				default_format = "#fo_drum_black"
-				text = "[GetCurrentYear]"
+				text_single = {
+					parentanchor = center
+					autoresize = yes
+					align = center|nobaseline
+					fontsize = 13
+					default_format = "#fo_drum_black"
+					text = "[GetCurrentYear]"
+				}
 			}
 		}
 
