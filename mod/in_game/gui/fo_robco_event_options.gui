@@ -84,7 +84,7 @@
 				fontsize = 14
 				fontsize_min = 10
 				default_format = "#fo_phosphor_muted"
-				raw_text = "> [EventOption.GetText] [LOCKED]"
+				raw_text = "> [EventOption.GetText] (LOCKED)"
 			}
 		}
 	}
@@ -176,7 +176,7 @@ template event_option_entry_button_empty_tt {
 				fontsize = 14
 				fontsize_min = 10
 				default_format = "#fo_phosphor_muted"
-				raw_text = "> [EventOption.GetText] [LOCKED]"
+				raw_text = "> [EventOption.GetText] (LOCKED)"
 			}
 		}
 	}

@@ -39,9 +39,9 @@
 					text_single = {
 						text = "[Character.GetDeathInfo]"
 						font = FoTerminalFont
-						fontsize = 10
-						default_format = "#fo_phosphor_concept_tinted"
-						fonttintcolor = { 0.55 1.0 1.0 1.0 }
+						fontsize = 11
+						default_format = "#fo_phosphor_role_base"
+						fonttintcolor = { 0.92 1.0 0.62 1.0 }
 						align = center|nobaseline
 						maximumsize = { 200 -1 }
 						autoresize = yes
@@ -60,9 +60,9 @@
 									visible = "[Not(EqualTo_string(Character.GetRoleName, ''))]"
 									text = "EVENT_CHARACTER_FOREIGN"
 									font = FoTerminalFont
-									fontsize = 10
-									default_format = "#fo_phosphor_concept_tinted"
-									fonttintcolor = { 0.55 1.0 1.0 1.0 }
+									fontsize = 11
+									default_format = "#fo_phosphor_role_base"
+									fonttintcolor = { 0.92 1.0 0.62 1.0 }
 									align = center|nobaseline
 									maximumsize = { 200 -1 }
 									autoresize = yes
@@ -71,9 +71,9 @@
 									visible = "[EqualTo_string(Character.GetRoleName, '')]"
 									text = "EVENT_CHARACTER_FOREIGN_NO_ROLE"
 									font = FoTerminalFont
-									fontsize = 10
-									default_format = "#fo_phosphor_concept_tinted"
-									fonttintcolor = { 0.55 1.0 1.0 1.0 }
+									fontsize = 11
+									default_format = "#fo_phosphor_role_base"
+									fonttintcolor = { 0.92 1.0 0.62 1.0 }
 									align = center|nobaseline
 									maximumsize = { 200 -1 }
 									autoresize = yes
@@ -85,9 +85,9 @@
 									visible = "[Not(EqualTo_string(Character.GetRoleName, ''))]"
 									text = "EVENT_CHARACTER_OURS"
 									font = FoTerminalFont
-									fontsize = 10
-									default_format = "#fo_phosphor_concept_tinted"
-									fonttintcolor = { 0.55 1.0 1.0 1.0 }
+									fontsize = 11
+									default_format = "#fo_phosphor_role_base"
+									fonttintcolor = { 0.92 1.0 0.62 1.0 }
 									align = center|nobaseline
 									maximumsize = { 200 -1 }
 									autoresize = yes
@@ -96,9 +96,9 @@
 									visible = "[EqualTo_string(Character.GetRoleName, '')]"
 									text = "EVENT_CHARACTER_OURS_NO_ROLE"
 									font = FoTerminalFont
-									fontsize = 10
-									default_format = "#fo_phosphor_concept_tinted"
-									fonttintcolor = { 0.55 1.0 1.0 1.0 }
+									fontsize = 11
+									default_format = "#fo_phosphor_role_base"
+									fonttintcolor = { 0.92 1.0 0.62 1.0 }
 									align = center|nobaseline
 									maximumsize = { 200 -1 }
 									autoresize = yes
@@ -109,11 +109,10 @@
 				}
 
 				text_single = {
-					text = "[Character.GetNameToFit('(int32)22', '(bool)yes')]"
+					raw_text = "[Character.GetNameToFitWithNoTooltip('(int32)22', '(bool)yes')]"
 					font = FoTerminalFont
 					fontsize = 12
-					default_format = "#fo_phosphor"
-					fonttintcolor = { 0.094 1.0 0.384 1.0 }
+					default_format = "#fo_phosphor_mint"
 					align = center|nobaseline
 					maximumsize = { 200 -1 }
 					autoresize = yes

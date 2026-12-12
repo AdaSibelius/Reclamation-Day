@@ -31,7 +31,7 @@
 
 template fo_2d_hair_back_layer {
 	icon = {
-		visible = "[And3(Character.IsFemale, Not(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Ghoul')), Not(And(Character.MakeScope.GetVariable('fo_hair_variant').IsSet, EqualTo_CFixedPoint(Character.MakeScope.GetVariable('fo_hair_variant').GetValue, '(CFixedPoint)3'))))]"
+		visible = "[And(Character.IsFemale, Not(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Ghoul')))]"
 		size = { 100% 100% }
 		alwaystransparent = yes
 		texture_density = 1
@@ -95,7 +95,7 @@ template fo_2d_blink_layers {
 
 template fo_2d_hair_front_and_headgear {
 	icon = {
-		visible = "[And3(Character.IsFemale, Not(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Ghoul')), Not(And(Character.MakeScope.GetVariable('fo_hair_variant').IsSet, EqualTo_CFixedPoint(Character.MakeScope.GetVariable('fo_hair_variant').GetValue, '(CFixedPoint)3'))))]"
+		visible = "[And(Character.IsFemale, Not(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Ghoul')))]"
 		size = { 100% 100% }
 		alwaystransparent = yes
 		texture_density = 1
@@ -129,12 +129,6 @@ types FoRobcoPortrait2D {
 		size = { 96 112 }
 		scissor = yes
 
-		icon = {
-			size = { 100% 100% }
-			alwaystransparent = yes
-			texture = "gfx/interface/fo_ui/fo_robco_screen_bg.dds"
-		}
-
 		widget = {
 			size = { 100% 100% }
 			visible = "[Character.IsAlive]"
@@ -142,8 +136,8 @@ types FoRobcoPortrait2D {
 			widget = {
 				size = { 100% 100% }
 				using = fo_2d_clothes_layers
-				state = { name = breath_in trigger_on_create = yes position = { 0 -1.5 } duration = 1.8 bezier = { 0.42 0.0 0.58 1.0 } next = breath_out }
-				state = { name = breath_out position = { 0 0 } duration = 1.8 bezier = { 0.42 0.0 0.58 1.0 } next = breath_in }
+				state = { name = breath_in trigger_on_create = yes position = { 0 -0.5 } duration = 2.25 bezier = { 0.42 0.0 0.58 1.0 } next = breath_out }
+				state = { name = breath_out position = { 0 0 } duration = 2.25 bezier = { 0.42 0.0 0.58 1.0 } next = breath_in }
 			}
 
 			widget = {
@@ -152,17 +146,11 @@ types FoRobcoPortrait2D {
 				using = fo_2d_head_layers
 				using = fo_2d_blink_layers
 				using = fo_2d_hair_front_and_headgear
-				state = { name = head_phase_init trigger_on_create = yes position = { 0 0 } delay = 0.35 duration = 0.01 next = head_up }
-				state = { name = head_up position = { 0 -2 } duration = 1.8 bezier = { 0.42 0.0 0.58 1.0 } next = head_down }
-				state = { name = head_down position = { 0 0 } duration = 1.8 bezier = { 0.42 0.0 0.58 1.0 } next = head_up }
-			}
-
-			icon = {
-				size = { 100% 24 }
-				alwaystransparent = yes
-				texture = "gfx/interface/fo_portraits/07_fx/crt_scanbar.dds"
-				state = { name = scan_start trigger_on_create = yes position = { 0 -24 } duration = 0.01 next = scan_sweep }
-				state = { name = scan_sweep position = { 0 120 } duration = 4.5 next = scan_start }
+				state = { name = head_phase_init trigger_on_create = yes position = { 0 0 } delay = 0.35 duration = 0.01 next = head_right }
+				state = { name = head_right position = { 1 0 } duration = 1.5 bezier = { 0.42 0.0 0.58 1.0 } next = head_center_a }
+				state = { name = head_center_a position = { 0 0 } duration = 1.5 bezier = { 0.42 0.0 0.58 1.0 } next = head_left }
+				state = { name = head_left position = { -1 0 } duration = 1.5 bezier = { 0.42 0.0 0.58 1.0 } next = head_center_b }
+				state = { name = head_center_b position = { 0 0 } duration = 1.5 bezier = { 0.42 0.0 0.58 1.0 } next = head_right }
 			}
 		}
 

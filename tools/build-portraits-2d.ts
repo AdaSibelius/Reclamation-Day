@@ -159,18 +159,6 @@ function blackOutGoggleLenses(buf: Uint8Array): void {
   }
 }
 
-function buildScanbar(): Uint8Array {
-  const out = new Uint8Array(256 * 48 * 4);
-  for (let y = 0; y < 48; y++) {
-    const d = (y - 23.5) / 11, alpha = Math.round(34 * Math.exp(-d * d) * (y % 2 === 0 ? 1 : 0.45));
-    for (let x = 0; x < 256; x++) {
-      const i = (y * 256 + x) * 4;
-      out[i] = 24; out[i + 1] = 255; out[i + 2] = 98; out[i + 3] = alpha;
-    }
-  }
-  return out;
-}
-
 function writeLayer(rel: string, w: number, h: number, rgba: Uint8Array): void {
   const dst = path.join(OUT_ROOT, rel);
   fs.mkdirSync(path.dirname(dst), { recursive: true });
@@ -230,8 +218,6 @@ function main(): void {
     blackOutGoggleLenses(gogCanvas);
     writeLayer('06_headgear/welding_goggles.dds', W, H, gogCanvas);
     console.log(`  verify goggles L(106,130)=${px(gogCanvas, 106, 130)} R(150,130)=${px(gogCanvas, 150, 130)}`);
-
-    writeLayer('07_fx/crt_scanbar.dds', 256, 48, buildScanbar());
   } finally {
     if (fs.existsSync(tmpPng)) fs.unlinkSync(tmpPng);
   }

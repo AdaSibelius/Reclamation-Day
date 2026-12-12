@@ -2,10 +2,16 @@
 fo_assign_portrait_dna = {
 	if = {
 		limit = { NOT = { has_variable = fo_hair_variant } }
-		random_list = {
-			50 = { set_variable = { name = fo_hair_variant value = 1 } }
-			35 = { set_variable = { name = fo_hair_variant value = 2 } }
-			15 = { set_variable = { name = fo_hair_variant value = 3 } }
+		if = {
+			limit = { is_female = yes }
+			set_variable = { name = fo_hair_variant value = 1 }
+		}
+		else = {
+			random_list = {
+				50 = { set_variable = { name = fo_hair_variant value = 1 } }
+				35 = { set_variable = { name = fo_hair_variant value = 2 } }
+				15 = { set_variable = { name = fo_hair_variant value = 3 } }
+			}
 		}
 	}
 	if = {

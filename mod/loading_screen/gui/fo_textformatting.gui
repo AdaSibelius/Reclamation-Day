@@ -48,4 +48,9 @@
 		name = fo_phosphor_concept_tinted
 		format = "font:FoTerminalFont;color:{ 0.98, 0.88, 0.65 };bold"
 	}
+
+	format = {
+		name = fo_phosphor_role_base
+		format = "font:FoTerminalFont;color:{ 0.10, 0.85, 0.54 };bold"
+	}
 }
