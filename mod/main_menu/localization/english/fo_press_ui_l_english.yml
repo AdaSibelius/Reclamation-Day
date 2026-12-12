@@ -32,3 +32,6 @@
  fo_press_defcon_desc_1: "LAUNCH CLEARANCE"
  fo_press_wars_active_prefix: "ACTIVE WARS:"
  fo_press_order_tooltip_kicker: "ORDER DIRECTIVE // TELETYPE"
+ fo_press_order_tooltip_ref: "SITUATION ORDER"
+ fo_press_tooltip_effects_hdr: "EFFECTS"
+ fo_press_tooltip_reqs_hdr: "CONDITIONS NOT MET"

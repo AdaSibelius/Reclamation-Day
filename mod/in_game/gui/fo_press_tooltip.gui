@@ -15,7 +15,7 @@
 			set_parent_size_to_minimum = yes
 			layoutpolicy_horizontal = shrinking
 			layoutpolicy_vertical = shrinking
-			minimumsize = { 360 -1 }
+			minimumsize = { 380 -1 }
 			margin = { 12 10 }
 			spacing = 8
 
@@ -26,41 +26,18 @@
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					spacing = 8
-					text_single = {
-						autoresize = yes
-						align = left|nobaseline
-						fontsize = 11
-						default_format = "#fo_press_mono_inverted"
-						text = "fo_press_order_tooltip_kicker"
-					}
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_press_tooltip_muted" text = "fo_press_order_tooltip_kicker" }
 					expand = {}
-					text_single = {
-						autoresize = yes
-						align = right|nobaseline
-						fontsize = 11
-						text = "[situation|e]"
-					}
+					text_single = { autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_press_tooltip_muted" text = "fo_press_order_tooltip_ref" }
 				}
 
-				icon = {
-					layoutpolicy_horizontal = expanding
-					size = { -1 1 }
-					texture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds"
-				}
+				icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds" }
 
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					spacing = 8
-					icon = {
-						size = { 26 26 }
-						visible = "[GenericAction.HasIcon]"
-						texture = "[GenericAction.GetIcon]"
-					}
-					icon = {
-						size = { 26 26 }
-						visible = "[Not(GenericAction.HasIcon)]"
-						texture = "[SituationView.GetActiveSituation.GetIcon]"
-					}
+					icon = { size = { 26 26 } visible = "[GenericAction.HasIcon]" texture = "[GenericAction.GetIcon]" }
+					icon = { size = { 26 26 } visible = "[Not(GenericAction.HasIcon)]" texture = "[SituationView.GetActiveSituation.GetIcon]" }
 					text_multi = {
 						layoutpolicy_horizontal = expanding
 						maximumsize = { 360 -1 }
@@ -74,21 +51,150 @@
 
 				TooltipLockProgress = {}
 
-				icon = {
+				icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds" }
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[Not(StringIsEmpty(UIAction.GetDescription))]"
+				background = { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+				vbox = {
 					layoutpolicy_horizontal = expanding
-					size = { -1 1 }
-					texture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds"
+					margin = { 10 8 }
+					text_multi = {
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						max_width = 410
+						align = left|nobaseline
+						fontsize = 13
+						default_format = "#fo_press_tooltip_body"
+						text = "[UIAction.GetDescription]"
+					}
 				}
 			}
 
-			TooltipContentSection = {
-				spacing = 8
-				using = action_tooltip_inner_content
-				blockoverride "conditions_list" {}
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				datacontext = "[StringToConditionListOnlyPassedAndNeutral(UIAction.GetEffects)]"
+				visible = "[ConditionList.HasItems]"
+				background = { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
 
-				TooltipUIActionBlock = {
-					visible = "[ExtraTooltipInfo.HasUIAction]"
-					datacontext = "[ExtraTooltipInfo.GetUIAction]"
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					background = { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 2 2 } }
+					margin = { 10 5 }
+					text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_press_tooltip_muted" text = "fo_press_tooltip_effects_hdr" }
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 8 6 }
+					spacing = 4
+					datamodel = "[ConditionList.GetLines]"
+					item = {
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							margin_left = "[Multiply_int32(ConditionLine.GetIndent,'(int32)8')]"
+							spacing = 6
+							TooltipYesNoCheckbox = {
+								visible = "[Or3(ConditionLine.HasPassed, ConditionLine.HasFailed, ConditionLine.IsWarning)]"
+								blockoverride "yes_visible" { visible = "[ConditionLine.HasPassed]" }
+								blockoverride "no_visible" { visible = "[ConditionLine.HasFailed]" }
+								blockoverride "warning_visible" { visible = "[ConditionLine.IsWarning]" }
+							}
+							text_multi = {
+								layoutpolicy_horizontal = expanding
+								autoresize = yes
+								max_width = 390
+								align = left|nobaseline
+								fontsize = 12
+								default_format = "#fo_press_tooltip_body"
+								text = "[ConditionLine.GetText]"
+							}
+						}
+					}
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				datacontext = "[StringToConditionListOnlyFailAndWarningCollapseRequirement(UIAction.GetLeftClickTooltip)]"
+				visible = "[And3(UIAction.IsLeftClickVisible, Not(UIAction.IsLeftClickEnabled), Not(StringIsEmpty(StringToConditionListOnlyFail(UIAction.GetLeftClickTooltip).GetOutput)))]"
+				background = { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					background = { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 2 2 } }
+					margin = { 10 5 }
+					text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_press_mono_alert" text = "fo_press_tooltip_reqs_hdr" }
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 8 6 }
+					spacing = 4
+					datamodel = "[ConditionList.GetLines]"
+					item = {
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							margin_left = "[Multiply_int32(ConditionLine.GetIndent,'(int32)8')]"
+							spacing = 6
+							TooltipYesNoCheckbox = {
+								visible = "[Or3(ConditionLine.HasPassed, ConditionLine.HasFailed, ConditionLine.IsWarning)]"
+								blockoverride "yes_visible" { visible = "[ConditionLine.HasPassed]" }
+								blockoverride "no_visible" { visible = "[ConditionLine.HasFailed]" }
+								blockoverride "warning_visible" { visible = "[ConditionLine.IsWarning]" }
+							}
+							text_multi = {
+								layoutpolicy_horizontal = expanding
+								autoresize = yes
+								max_width = 390
+								align = left|nobaseline
+								fontsize = 12
+								default_format = "#fo_press_tooltip_body"
+								text = "[ConditionLine.GetText]"
+							}
+						}
+					}
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[ExtraTooltipInfo.HasUIAction]"
+				datacontext = "[ExtraTooltipInfo.GetUIAction]"
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					visible = "[Or(UIAction.IsLeftClickVisible, UIAction.IsLeftClickAndConfirmVisible)]"
+					spacing = 6
+					icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds" }
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						margin = { 4 2 }
+						spacing = 8
+						icon = { size = { 18 22 } texture = "gfx/interface/icons/ui_controls/left_click.dds" }
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 2
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								autoresize = yes
+								align = left|nobaseline
+								fontsize = 12
+								default_format = "#fo_press_mono_inverted"
+								text = "[UIAction.GetLeftClickName][Select_CString(And(Not(StringIsEmpty(UIAction.GetLeftClickName)), Not(StringIsEmpty(UIAction.GetLeftClickAndConfirmName))), Localize('NEWLINE_BREAK'), '')][UIAction.GetLeftClickAndConfirmName]"
+							}
+							text_single = {
+								visible = "[Not(StringIsEmpty(Concatenate(UIAction.GetLeftClickCost, UIAction.GetLeftClickAndConfirmCost)))]"
+								layoutpolicy_horizontal = expanding
+								autoresize = yes
+								align = left|nobaseline
+								fontsize = 12
+								default_format = "#fo_press_tooltip_body"
+								text = "[UIAction.GetLeftClickCost][UIAction.GetLeftClickAndConfirmCost]"
+							}
+						}
+					}
 				}
 			}
 		}

@@ -1,7 +1,7 @@
 ﻿situation_panel = {
-	blockoverride "situation_panel_image_size" { size = { -1 222 } }
+	blockoverride "situation_panel_image_size" { size = { -1 218 } }
 	blockoverride "situation_panel_image" {
-		widget = { size = { 100% 100% } background = { texture = "gfx/interface/fo_ui/press/fo_press_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } vbox = { margin = { 2 2 } icon = { using = layoutpolicy_expanding texture = "gfx/interface/fo_ui/press/fo_press_scorched_map.dds" } } }
+		widget = { size = { 100% 100% } scissor = yes background = { texture = "gfx/interface/fo_ui/press/fo_press_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } vbox = { size = { 100% 100% } margin = { 2 2 } widget = { using = layoutpolicy_expanding background = { texture = "gfx/interface/fo_ui/press/fo_press_scorched_map.dds" texture_density = 1 spriteType = stretched } } } }
 	}
 
 	blockoverride "situation_top_subheader_content" {

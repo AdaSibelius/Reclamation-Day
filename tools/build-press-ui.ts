@@ -221,22 +221,18 @@ function main(): void {
   rect(redBar, 64, 16, 0, 0, 64, 1, C.ink);
   rect(redBar, 64, 16, 0, 15, 64, 1, C.ink);
   writeDds('fo_press_bar_fill_red.dds', 64, 16, redBar);
-
   const slateBar = makeBuf(64, 16, C.slate);
   rect(slateBar, 64, 16, 0, 0, 64, 1, C.ink);
   rect(slateBar, 64, 16, 0, 15, 64, 1, C.ink);
   writeDds('fo_press_bar_fill_slate.dds', 64, 16, slateBar);
-
   const sTrack = makeBuf(8, 32, C.track);
   rect(sTrack, 8, 32, 0, 0, 1, 32, C.hair);
   rect(sTrack, 8, 32, 7, 0, 1, 32, C.hair);
   writeDds('fo_press_scroll_track.dds', 8, 32, sTrack);
-
   const sThumb = makeBuf(16, 24);
   rect(sThumb, 16, 24, 1, 0, 6, 24, C.muted);
   rect(sThumb, 16, 24, 9, 0, 6, 24, C.ink);
   writeDds('fo_press_scroll_thumb.dds', 16, 24, sThumb);
-
   writeDds('fo_press_btn_back.dds', 112, 28, makeIconBtnStrip('back'));
   writeDds('fo_press_btn_close.dds', 112, 28, makeIconBtnStrip('close'));
   writeDds('fo_press_chevron_right.dds', 16, 16, makeChevron('right'));
@@ -245,6 +241,10 @@ function main(): void {
   writeDds('fo_press_defcon_alert.dds', 64, 24, makeBuf(64, 24, C.red));
   writeDds('fo_press_tooltip_bg.dds', 64, 64, makeFramedPlate(64, 64, [28, 27, 25, 248], 1, C.card, 3, C.slate));
   writeDds('fo_press_tooltip_rule.dds', 256, 1, makeBuf(256, 1, C.slate));
+  writeDds('fo_press_tooltip_inset.dds', 64, 64, makeFramedPlate(64, 64, [38, 36, 33, 255], 1, C.slate));
+  const hdr = makeBuf(64, 24, [48, 46, 42, 255]);
+  rect(hdr, 64, 24, 0, 23, 64, 1, C.slate);
+  writeDds('fo_press_tooltip_hdr.dds', 64, 24, hdr);
 }
 
 main();
