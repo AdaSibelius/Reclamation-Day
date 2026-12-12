@@ -3,7 +3,7 @@
 ## 1. Current Status
 - **Active Tier**: Tier 3 / Phase 5c — Playable Regional Vertical Slice (6 Custom Event Illustrations, RobCo Terminal Event UI & Critic Audit)
 - **Current Phase**: Phase 5c — RobCo Terminal Event UI Theme & Widescreen Artwork Integration Complete
-- **Phase Status**: Stage 1 animated 2D Vault-Tec / Pip-Boy paper-doll portrait polish complete ([fo_robco_portrait_2d.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/gui/fo_robco_portrait_2d.gui), [fo_robco_character_dossier.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/gui/fo_robco_character_dossier.gui), [fo_textformatting.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/loading_screen/gui/fo_textformatting.gui), [build-portraits-2d.ts](file:///Users/emmett/Desktop/EU5%20Fallout/tools/build-portraits-2d.ts)): stationary Head rig (`0.5px` `4.5s` torso breath + eye blinks), `92×108` inset portrait viewport clearing the lower `#18FF62` border, re-sliced flat-bottom `01_clothes/` torsos flush at `y = 300`, and raw `textbox` `#fo_phosphor_white` (`#B8FFCE`) character nameplates; pausing for **Tier 3 Approval** before Tier 4 promotion
+- **Phase Status**: Stage 1 animated 2D Vault-Tec / Pip-Boy paper-doll portrait polish + reusable Python slicing pipeline complete ([slice_portrait_sheet.py](file:///Users/emmett/Desktop/EU5%20Fallout/tools/slice_portrait_sheet.py), [portrait_sheet_01.json](file:///Users/emmett/Desktop/EU5%20Fallout/tools/manifests/portrait_sheet_01.json), [PORTRAIT_PIPELINE.md](file:///Users/emmett/Desktop/EU5%20Fallout/tools/PORTRAIT_PIPELINE.md), [fo_robco_portrait_2d.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/gui/fo_robco_portrait_2d.gui), [fo_robco_character_dossier.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/gui/fo_robco_character_dossier.gui)): verified reusable `3×3` sprite slicing into `256×300` BGRA `.dds` + full Stage 2 non-event portrait rollout spec (`portraits.gui` 10 button types, `cards.gui`, `left_panel.gui`, `character_lateralview.gui`, and engine bypasses); pausing for **Tier 3 Approval** before Tier 4 promotion
 - **Verification Gate (`npm run verify`)**: PASS (0 errors, 0 warnings)
 
 ## 2. Locked Decisions & Open Live-Test Items
@@ -28,7 +28,7 @@
 
 ## 4. Deterministic Workspace Snapshot
 <!-- SYNC_SNAPSHOT_START -->
-- **Last Sync**: 2026-12-12T04:36:31.178Z (branch: `main`)
+- **Last Sync**: 2026-12-12T04:54:28.787Z (branch: `main`)
 - **Mod Script Files (`.txt`)**: 69
 - **Localization Files (`.yml`)**: 13
 - **Cached Lore Entries (`docs/lore/*.md`)**: 15

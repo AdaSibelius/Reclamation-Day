@@ -1,0 +1,28 @@
+{
+  "cells": {
+    "1": { "category": "02_head", "filename": "m_young", "anchor": "head", "trim_neck": true },
+    "2": { "category": "02_head", "filename": "m_old", "anchor": "head", "trim_neck": true },
+    "3": { "category": "02_head", "filename": "ghoul_m", "anchor": "head", "trim_neck": true },
+    "4": { "category": "01_clothes", "filename": "vault_suit", "anchor": "clothes", "flush_bottom": true },
+    "5": { "category": "01_clothes", "filename": "responder_coat", "anchor": "clothes", "flush_bottom": true },
+    "6": { "category": "01_clothes", "filename": "raider_spikes", "anchor": "clothes", "flush_bottom": true },
+    "7": { "category": "05_hair", "filename": "pompadour_front", "anchor": "hair" },
+    "8": { "category": "05_hair", "filename": "bob", "anchor": "hair", "split_hair": true },
+    "9": [
+      {
+        "category": "06_headgear",
+        "filename": "ranger_hat",
+        "anchor": "headgear",
+        "clip_band": { "x_min": 0.24, "x_max": 0.76, "y_split": 0.59, "mode": "above" }
+      },
+      {
+        "category": "06_headgear",
+        "filename": "welding_goggles",
+        "anchor": "headgear",
+        "eye_centered": true,
+        "blackout_lenses": true,
+        "clip_band": { "x_min": 0.24, "x_max": 0.76, "y_split": 0.59, "mode": "below" }
+      }
+    ]
+  }
+}
