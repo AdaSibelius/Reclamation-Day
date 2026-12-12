@@ -1,0 +1,175 @@
+﻿# Slocum's Joe Guest Check Outliner — 92-entry C++ registry
+
+OutlinerEntryBase = { name = "player_entry" using = fo_slocum_player_entry }
+OutlinerEntryBase = {
+	name = "agenda_category_entry"
+	using = fo_slocum_cat_entry
+	blockoverride "outliner_category_count" { text = "[CountYes3(GetQuickMissionList.ArePlaystyleMissionsCompletedWithKey('ADMINISTRATIVE'), GetQuickMissionList.ArePlaystyleMissionsCompletedWithKey('DIPLOMATIC'), GetQuickMissionList.ArePlaystyleMissionsCompletedWithKey('MILITARY'))]" }
+}
+widget = { name = "agenda_entry" using = fo_slocum_agenda_entry }
+
+OutlinerEntryBase = { name = "country_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "fav_country_entry" using = fo_slocum_fav_country_entry }
+OutlinerEntryBase = { name = "io_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "fav_io_entry" using = fo_slocum_fav_io_entry }
+OutlinerEntryBase = { name = "character_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "fav_character_entry" using = fo_slocum_fav_character_entry }
+OutlinerEntryBase = { name = "conquistador_construction_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "conquistador_construction_entry" using = fo_slocum_construction_base }
+OutlinerEntryBase = { name = "location_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "fav_location_entry" using = fo_slocum_fav_location_entry }
+OutlinerEntryBase = { name = "seazone_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "fav_seazone_entry" using = fo_slocum_fav_seazone_entry }
+OutlinerEntryBase = { name = "goods_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "fav_trade_order_entry" using = fo_slocum_fav_trade_order_entry }
+OutlinerEntryBase = { name = "fav_goods_entry" using = fo_slocum_fav_goods_entry }
+
+vbox = { name = "war_entry" layoutpolicy_horizontal = expanding visible = "[OutlinerEntry.IsVisible]" ignoreinvisible = yes alwaystransparent = yes spacing = 0 using = fo_slocum_war_entry }
+OutlinerEntryBase = { name = "siege_entry" using = fo_slocum_siege_entry }
+OutlinerEntryBase = { name = "army_combat_entry" using = fo_slocum_combat_base }
+OutlinerEntryBase = { name = "navy_combat_entry" using = fo_slocum_combat_base }
+OutlinerEntryBase = { name = "army_unit_entry" using = fo_slocum_army_unit_entry }
+OutlinerEntryBase = { name = "navy_unit_entry" using = fo_slocum_navy_unit_entry }
+OutlinerEntryBase = { name = "parliament_entry" using = fo_slocum_parliament_entry }
+OutlinerEntryBase = { name = "io_law_entry" using = fo_slocum_io_law_entry }
+OutlinerEntryBase = { name = "gov_reform_entry" using = fo_slocum_gov_reform_entry }
+OutlinerEntryBase = { name = "law_entry" using = fo_slocum_law_entry }
+
+OutlinerEntryBase = { name = "cabinet_entry" using = fo_slocum_cabinet_entry }
+OutlinerEntryBase = { name = "rebel_crackdown_cabinet_entry" using = fo_slocum_cabinet_action_base }
+OutlinerEntryBase = { name = "develop_province_cabinet_entry" using = fo_slocum_cabinet_action_base blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillPositiveOnlyEffect])" } }
+OutlinerEntryBase = { name = "encourage_migration_cabinet_entry" using = fo_slocum_cabinet_action_base }
+OutlinerEntryBase = { name = "form_new_culture_cabinet_entry" using = fo_slocum_cabinet_action_base }
+OutlinerEntryBase = { name = "merge_culture_group_cabinet_entry" using = fo_slocum_cabinet_action_base }
+OutlinerEntryBase = { name = "increase_control_province_cabinet_entry" using = fo_slocum_cabinet_action_base }
+OutlinerEntryBase = { name = "increase_control_area_cabinet_entry" using = fo_slocum_cabinet_action_base }
+OutlinerEntryBase = { name = "reduce_inflation_cabinet_entry" using = fo_slocum_cabinet_action_base blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillOnlyEffect])" } }
+OutlinerEntryBase = { name = "alleviate_concerns_cabinet_entry" using = fo_slocum_cabinet_action_base }
+OutlinerEntryBase = { name = "change_societal_values_cabinet_entry" using = fo_slocum_cabinet_societal }
+OutlinerEntryBase = { name = "expel_people_cabinet_entry" using = fo_slocum_cabinet_action_base }
+OutlinerEntryBase = { name = "counter_espionage_action_cabinet_entry" using = fo_slocum_cabinet_action_base blockoverride "cab_prog_text" { text = "[Cabinet.GetActionProgressWordier]" } }
+OutlinerEntryBase = { name = "diplomatic_endeavors_cabinet_entry" using = fo_slocum_cabinet_action_base }
+OutlinerEntryBase = { name = "promote_culture_cabinet_entry" using = fo_slocum_cabinet_action_base blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillPositiveOnlyEffect])" } }
+OutlinerEntryBase = { name = "recovery_effort_cabinet_entry" using = fo_slocum_cabinet_action_base }
+OutlinerEntryBase = { name = "integrate_province_cabinet_entry" using = fo_slocum_cabinet_action_prog blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillOnlyEffect])" } }
+OutlinerEntryBase = { name = "pru_deal_with_robber_barons_cabinet_entry" using = fo_slocum_cabinet_action_prog }
+OutlinerEntryBase = { name = "pacify_population_cabinet_entry" using = fo_slocum_cabinet_action_base }
+OutlinerEntryBase = { name = "promote_religion_cabinet_entry" using = fo_slocum_cabinet_action_base blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillPositiveOnlyEffect])" } }
+OutlinerEntryBase = { name = "stabilize_country_cabinet_entry" using = fo_slocum_cabinet_action_base blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillOnlyEffect])" } }
+OutlinerEntryBase = { name = "strengthen_government_cabinet_entry" using = fo_slocum_cabinet_action_base blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetGovernmentPowerMonthlyModifier|+=2])" } }
+OutlinerEntryBase = { name = "integrate_area_cabinet_entry" using = fo_slocum_cabinet_action_prog }
+OutlinerEntryBase = { name = "assimilate_area_cabinet_entry" using = fo_slocum_cabinet_action_prog blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillPositiveOnlyEffect])" } }
+OutlinerEntryBase = { name = "reduce_war_exhaustion_cabinet_entry" using = fo_slocum_cabinet_action_base blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillOnlyEffect])" } }
+OutlinerEntryBase = { name = "study_institutions_cabinet_entry" using = fo_slocum_cabinet_action_base blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillPositiveOnlyEffect])" } }
+OutlinerEntryBase = { name = "pop_promote_action_cabinet_entry" using = fo_slocum_cabinet_action_prog blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillOnlyEffect])" } }
+OutlinerEntryBase = { name = "send_people_to_colonial_charter_cabinet_entry" using = fo_slocum_cabinet_action_base }
+OutlinerEntryBase = { name = "send_people_to_the_colonies_cabinet_entry" using = fo_slocum_cabinet_action_base }
+
+OutlinerEntryBase = { name = "market_entry" using = fo_slocum_market_entry }
+OutlinerEntryBase = { name = "player_construction_entry" using = fo_slocum_construction_base }
+OutlinerEntryBase = { name = "estate_construction_entry" using = fo_slocum_construction_base }
+OutlinerEntryBase = { name = "army_construction_entry" using = fo_slocum_construction_base blockoverride "category_color" { using = color_military_texture } }
+OutlinerEntryBase = { name = "navy_construction_entry" using = fo_slocum_construction_base blockoverride "category_color" { using = color_military_texture } }
+OutlinerEntryBase = { name = "rebel_entry" using = fo_slocum_rebel_entry }
+
+OutlinerEntryBase = {
+	name = "diplomatic_entry"
+	blockoverride "expanded_big_content" { using = diplomacy_expanded_big_content }
+	blockoverride "expanded_small_content" { using = diplomacy_expanded_small_content }
+	blockoverride "icon_content" { using = diplomacy_icon_content }
+	blockoverride "button_setup" {
+		action_tooltip = { click_type = left click_mode = single title = "TAB_TOOLTIP_DIPLOMACY_LEFT_CLICK" on_action = "[OutlinerDiplomacyEntry.OnClick]" }
+		action_tooltip = { visible = "[Country.IsValid]" click_type = right click_mode = single cursor = "country_menu" title = "CLICK_ACTION_COUNTRY_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+		contextmenu_enabled = "[Country.IsValid]" contextmenu_widget = { CountryContextMenu = {} }
+	}
+	blockoverride "category_color" { using = color_diplomacy_texture }
+}
+OutlinerEntryBase = {
+	name = "improve_opinion_diplomatic_entry"
+	blockoverride "expanded_big_content" { using = diplomacy_expanded_big_content }
+	blockoverride "expanded_small_content" { using = diplomacy_expanded_small_content }
+	blockoverride "icon_content" { using = diplomacy_icon_content }
+	blockoverride "button_setup" {
+		datacontext = "[OutlinerDiplomacyEntry.GetTemporaryRelationCountry]" datacontext = "[OngoingRelationCountry.GetCountry]"
+		tooltipwidget = { using = improve_opinion_tooltip }
+		action_tooltip = { click_type = left click_mode = single title = "TAB_TOOLTIP_DIPLOMACY_LEFT_CLICK" on_action = "[OutlinerDiplomacyEntry.OnClick]" }
+		action_tooltip = { click_type = right click_mode = single enabled = "[OutlinerDiplomacyEntry.CanRightClick]" title = "CANCEL_IMPROVE_RELATIONTITLE" on_action = "[OutlinerDiplomacyEntry.OnRightClick]" }
+	}
+	blockoverride "category_color" { using = color_diplomacy_texture }
+}
+OutlinerEntryBase = {
+	name = "spy_network_diplomatic_entry"
+	blockoverride "expanded_big_content" { using = diplomacy_expanded_big_content }
+	blockoverride "expanded_small_content" { using = diplomacy_expanded_small_content }
+	blockoverride "icon_content" { using = diplomacy_icon_content }
+	blockoverride "button_setup" {
+		datacontext = "[OutlinerDiplomacyEntry.GetTemporaryRelationCountry]"
+		tooltipwidget = { datacontext = "[OngoingRelationCountry.GetCountry]" using = spy_network_tooltip }
+		action_tooltip = { click_type = left click_mode = single title = "TAB_TOOLTIP_DIPLOMACY_LEFT_CLICK" on_action = "[OutlinerDiplomacyEntry.OnClick]" }
+		action_tooltip = { click_type = right click_mode = single enabled = "[OutlinerDiplomacyEntry.CanRightClick]" title = "CANCEL_BUILD_SPYNETWORKTITLE" on_action = "[OutlinerDiplomacyEntry.OnRightClick]" }
+	}
+	blockoverride "category_color" { using = color_diplomacy_texture }
+}
+OutlinerEntryBase = {
+	name = "casus_belli_creation_diplomatic_entry"
+	blockoverride "expanded_big_content" { using = diplomacy_expanded_big_content }
+	blockoverride "expanded_small_content" { using = diplomacy_expanded_small_content }
+	blockoverride "icon_content" { using = diplomacy_icon_content }
+	blockoverride "button_setup" {
+		datacontext = "[OutlinerDiplomacyEntry.GetTemporaryRelationCountry]"
+		tooltipwidget = { using = casus_belli_tooltip blockoverride "casus_belli_tooltip_countrycontext" { datacontext = "[OngoingRelationCountry.GetCountry]" } }
+		action_tooltip = { click_type = left click_mode = single title = "TAB_TOOLTIP_DIPLOMACY_LEFT_CLICK" on_action = "[OutlinerDiplomacyEntry.OnClick]" }
+		action_tooltip = { click_type = right click_mode = single enabled = "[OutlinerDiplomacyEntry.CanRightClick]" title = "CANCEL_CREATE_CASUS_BELLITITLE" on_action = "[OutlinerDiplomacyEntry.OnRightClick]" }
+	}
+	blockoverride "category_color" { using = color_diplomacy_texture }
+}
+OutlinerEntryBase = {
+	name = "curry_favors_diplomatic_entry"
+	blockoverride "expanded_big_content" { using = diplomacy_expanded_big_content }
+	blockoverride "expanded_small_content" { using = diplomacy_expanded_small_content }
+	blockoverride "icon_content" { using = diplomacy_icon_content }
+	blockoverride "button_setup" {
+		datacontext = "[OutlinerDiplomacyEntry.GetTemporaryRelationCountry]"
+		tooltipwidget = { datacontext = "[OngoingRelationCountry.GetCountry]" using = currying_favors_tooltip }
+		action_tooltip = { click_type = left click_mode = single title = "TAB_TOOLTIP_DIPLOMACY_LEFT_CLICK" on_action = "[OutlinerDiplomacyEntry.OnClick]" }
+		action_tooltip = { click_type = right click_mode = single enabled = "[OutlinerDiplomacyEntry.CanRightClick]" title = "CANCEL_CURRY_FAVORSTITLE" conditions = "[OutlinerDiplomacyEntry.CanRightClickConditions]" on_action = "[OutlinerDiplomacyEntry.OnRightClick]" }
+	}
+	blockoverride "category_color" { using = color_diplomacy_texture }
+}
+OutlinerEntryBase = {
+	name = "annexation_diplomatic_entry"
+	blockoverride "expanded_big_content" { using = diplomacy_expanded_big_content }
+	blockoverride "expanded_small_content" { using = diplomacy_expanded_small_content blockoverride "diplomacy_small_modifier_text" { raw_text = "[OutlinerDiplomacyEntry.GetTotalNumber|1]%" } }
+	blockoverride "icon_content" { using = diplomacy_icon_content }
+	blockoverride "button_setup" {
+		datacontext = "[OutlinerDiplomacyEntry.GetTargetCountry]" tooltipwidget = { using = Annexation_tooltip }
+		action_tooltip = { click_type = left click_mode = single title = "TAB_TOOLTIP_DIPLOMACY_LEFT_CLICK" on_action = "[OutlinerDiplomacyEntry.OnClick]" }
+		action_tooltip = { click_type = right click_mode = single enabled = "[OutlinerDiplomacyEntry.CanRightClick]" title = "ABORTANNEXTITLE" conditions = "[OutlinerDiplomacyEntry.CanRightClickConditions]" on_action = "[OutlinerDiplomacyEntry.OnRightClick]" }
+	}
+	blockoverride "category_color" { using = color_diplomacy_texture }
+}
+
+OutlinerEntryBase = { name = "charter_entry" using = fo_slocum_charter_entry }
+OutlinerEntryBase = { name = "exploration_entry" using = fo_slocum_exploration_entry }
+OutlinerEntryBase = { name = "privateer_entry" using = fo_slocum_privateer_entry }
+OutlinerEntryBase = { name = "expedition_entry" using = fo_slocum_expedition_entry }
+OutlinerEntryBase = { name = "empty_entry" using = fo_slocum_empty_entry }
+
+OutlinerEntryBase = { name = "category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "player_category_entry" using = fo_slocum_cat_entry blockoverride "pin_object" { expand = {} } }
+OutlinerEntryBase = { name = "siege_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "unit_army_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "unit_navy_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "government_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "market_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "fav_market_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "trade_order_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "player_construction_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "estate_construction_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "army_construction_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "navy_construction_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "rebel_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "diplomacy_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "charter_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "exploration_category_entry" using = fo_slocum_cat_entry }
+OutlinerEntryBase = { name = "privateer_category_entry" using = fo_slocum_cat_entry }

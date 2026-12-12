@@ -1,0 +1,222 @@
+﻿template cabinet_entry_action_progress {
+	block "cabinet_entry_title_text" { OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Cabinet.GetNameWithNoTooltip]" } }
+	block "cabinet_entry_progress_text" { OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "[Cabinet.GetActionProgress]" } }
+}
+
+template cabinet_entry_small_action_progress {
+	OutlinerButtonBase = {
+		size = { 100% 100% }
+		hbox = {
+			visible = "[Not(Cabinet.IsActive)]" using = outliner_entry_margin
+			OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "EMPTY_CABINET_SLOT_SHORT" }
+		}
+		hbox = {
+			visible = "[Cabinet.IsActive]" using = outliner_entry_margin spacing = 4
+			OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Cabinet.GetNameWithNoTooltip]" }
+			OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 text = "[Cabinet.GetActionProgress]" }
+		}
+	}
+}
+
+template cabinet_entry_icon_empty {
+	OutlinerIconBg = {
+		OutlinerTextBase = { visible = "[Not(Cabinet.IsActive)]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 raw_text = "-" }
+		icon = { visible = "[Cabinet.IsActive]" parentanchor = center size = { 60% 60% } texture = "[GetCabinetActionIcon(Cabinet.GetAction)]" }
+	}
+}
+
+template cabinet_entry_icon {
+	OutlinerIconBg = {
+		block "cabinet_entry_icon_piechart" {}
+		icon = { parentanchor = center size = { 60% 60% } block "cabinet_entry_icon_texture" {} }
+	}
+}
+
+template cabinet_entry_actions {
+	action_tooltip = { click_type = left click_mode = single title = "CABINET_ACTION_SIDEMENU" on_action = "[CabinetItem.SelectCabinetAction]" }
+	action_tooltip = { click_type = right click_mode = single title = "CABINET_ACTION_SIDEMENU_RMB" on_action = "[CabinetItem.ChangeCabinetActionTarget]" visible = "[CabinetItem.IsChangeCabinetActionTargetVisible]" }
+	tooltipwidget = { BasicFunctionalTooltip = {} }
+}
+
+template fo_slocum_cabinet_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = { visible = "[Not(Cabinet.IsActive)]" using = outliner_entry_margin OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "EMPTY_CABINET_SLOT" } }
+			hbox = {
+				visible = "[Cabinet.IsActive]" datacontext = "[Cabinet.GetCharacter]" using = outliner_entry_margin spacing = 6
+				using = cabinet_entry_action_progress
+				blockoverride "cabinet_entry_progress_text" {
+					OutlinerTextBase = { visible = "[Not(StringIsEmpty(Cabinet.GetEffectiveSkillOnlyEffect))]" minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillOnlyEffect])" }
+					OutlinerTextBase = { visible = "[StringIsEmpty(Cabinet.GetEffectiveSkillOnlyEffect)]" minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Cabinet.GetActionProgress]" }
+				}
+			}
+		}
+	}
+	blockoverride "expanded_small_content" { using = cabinet_entry_small_action_progress }
+	blockoverride "icon_content" { using = cabinet_entry_icon_empty }
+	blockoverride "button_setup" { using = cabinet_entry_actions tooltipwidget = { using = action_progress_tooltip } }
+	blockoverride "category_color" { using = cabinet_entry_color }
+}
+
+template fo_slocum_cabinet_action_base {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				visible = "[Cabinet.IsActive]" datacontext = "[Cabinet.GetCharacter]" using = outliner_entry_margin spacing = 6
+				using = cabinet_entry_action_progress
+				blockoverride "cabinet_entry_progress_text" {
+					OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline block "cab_prog_text" { text = "[Cabinet.GetActionProgress]" } }
+				}
+			}
+		}
+	}
+	blockoverride "expanded_small_content" { using = cabinet_entry_small_action_progress }
+	blockoverride "icon_content" { using = cabinet_entry_icon blockoverride "cabinet_entry_icon_texture" { texture = "[GetCabinetActionIcon(Cabinet.GetAction)]" } }
+	blockoverride "button_setup" { using = cabinet_entry_actions tooltipwidget = { using = action_progress_tooltip } }
+	blockoverride "category_color" { using = cabinet_entry_color }
+}
+
+template fo_slocum_cabinet_action_prog {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			fo_slocum_bar = { blockoverride "bar_max" { max = 1 } blockoverride "bar_value" { value = "[FixedPointToFloat(Cabinet.GetActionNumProgress)]" } }
+			hbox = {
+				visible = "[Cabinet.IsActive]" datacontext = "[Cabinet.GetCharacter]" using = outliner_entry_margin spacing = 6
+				using = cabinet_entry_action_progress
+				blockoverride "cabinet_entry_progress_text" {
+					OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline block "cab_prog_text" { text = "[Cabinet.GetActionProgress]" } }
+				}
+			}
+		}
+	}
+	blockoverride "expanded_small_content" { using = cabinet_entry_small_action_progress }
+	blockoverride "icon_content" { using = cabinet_entry_icon blockoverride "cabinet_entry_icon_texture" { texture = "[GetCabinetActionIcon(Cabinet.GetAction)]" } }
+	blockoverride "button_setup" { using = cabinet_entry_actions tooltipwidget = { using = action_progress_tooltip } }
+	blockoverride "category_color" { using = cabinet_entry_color }
+}
+
+template fo_slocum_cabinet_societal {
+	using = fo_slocum_cabinet_action_base
+	blockoverride "cabinet_entry_title_text" { OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Cabinet.GetSocietalValue]" } }
+	blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetSocietalValueCurrentNumber]" }
+}
+
+template fo_slocum_parliament_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			fo_slocum_bar = { blockoverride "bar_max" { max = 1 } blockoverride "bar_value" { value = "[FixedPointToFloat(Parliament.GetParliamentIssueSupport)]" } }
+			hbox = {
+				using = outliner_entry_margin spacing = 6
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "PARLIAMENT_LOCATION_OUTLINER_TITLE" }
+				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "OUTLINER_ENTRY_PARLIAMENT_CURRENT_SUPPORT" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" {
+		OutlinerButtonBase = { size = { 100% 100% } OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin autoresize = no align = right|nobaseline fontsize = 12 text = "OUTLINER_ENTRY_PARLIAMENT_CURRENT_SUPPORT" } }
+	}
+	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 60% 60% } texture = "gfx/interface/icons/flat_icons/parliament.dds" } } }
+	blockoverride "button_setup" { tooltipwidget = { using = ParliamentInSession_tooltip } action_tooltip = { click_type = left click_mode = single title = "AUTOMATED_SYSTEM_PARLIAMENT_CLICK" on_action = "[OpenLateralViewWithParams('government', 'tabcontent = parliament')]" } }
+	blockoverride "category_color" { using = color_government_texture }
+}
+
+template fo_slocum_io_law_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			fo_slocum_bar = { blockoverride "bar_value" { value = "[FixedPointToFloat(IOLawOutlinerEntry.GetProgressToDeadline)]" } }
+			hbox = {
+				using = outliner_entry_margin spacing = 6 datacontext = "[IOLawOutlinerEntry]"
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "OUTLINER_IO_LAW_DEBATE" }
+				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "OUTLINER_IO_LAW_DEBATE_SHORT" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" {
+		OutlinerButtonBase = { size = { 100% 100% } OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin datacontext = "[IOLawOutlinerEntry]" autoresize = no align = right|nobaseline fontsize = 12 text = "OUTLINER_IO_LAW_DEBATE_SHORT" } }
+	}
+	blockoverride "icon_content" { OutlinerIconBg = { OutlinerTextBase = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 raw_text = "[FixedPointToFloat(IOLawOutlinerEntry.GetProgressToDeadline)|0]%" } } }
+	blockoverride "button_setup" { tooltipwidget = { using = international_organization_resolution_voting_outliner_tooltip } action_tooltip = { click_type = left click_mode = single title = "AUTOMATED_SYSTEM_PARLIAMENT_CLICK" on_action = "[IOLawOutlinerEntry.OnClick]" } }
+	blockoverride "category_color" { using = color_government_texture }
+}
+
+template fo_slocum_gov_reform_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			fo_slocum_bar = { blockoverride "bar_value" { value = "[GovReformOutlinerEntry.GetReformProgress]" } }
+			hbox = {
+				using = outliner_entry_margin spacing = 6
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[GovReformOutlinerEntry.GetName]" }
+				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[GovReformOutlinerEntry.GetReformProgress|2]%" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" {
+		OutlinerButtonBase = { size = { 100% 100% } OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin autoresize = no align = right|nobaseline fontsize = 12 raw_text = "[GovReformOutlinerEntry.GetReformProgress|2]%" } }
+	}
+	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 60% 60% } texture = "gfx/interface/icons/flat_icons/reforms.dds" } } }
+	blockoverride "button_setup" {
+		datacontext = "[GovReformOutlinerEntry.GetReformItem.GetReform]" datacontext = "[GovReformOutlinerEntry.GetReformItem]" using = reform_item_action_provider
+		tooltipwidget = {
+			using = GovernmentReform_tooltip
+			blockoverride "UIActionDescription" {
+				TooltipBlockList = { visible = "[And(ReformItem.ShowImplementedTooltip, Not(StringIsEmpty(ReformItem.GetImplementedTooltip)))]" textcontext = "[ReformItem.GetImplementedTooltip]" }
+				TooltipConditionList = { visible = "[Not(StringIsEmpty(ReformItem.CanRemoveReformTooltip))]" textcontext = "[ReformItem.CanRemoveReformTooltip]" }
+			}
+		}
+	}
+	blockoverride "category_color" { using = color_government_texture }
+}
+
+template fo_slocum_law_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			fo_slocum_bar = { blockoverride "bar_value" { value = "[FixedPointToFloat(Player.GetGovernment.GetPolicyProgressForLaw(Law.Self))]" } }
+			hbox = {
+				using = outliner_entry_margin spacing = 6
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline raw_text = "[Law.GetNameWithNoTooltip]: [Player.GetGovernment.GetPolicyForLaw(Law.Self).GetNameWithNoTooltip]" }
+				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[FixedPointToFloat(Player.GetGovernment.GetPolicyProgressForLaw(Law.Self))|2]%" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" {
+		OutlinerButtonBase = { size = { 100% 100% } OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin autoresize = no align = right|nobaseline fontsize = 12 raw_text = "[FixedPointToFloat(Player.GetGovernment.GetPolicyProgressForLaw(Law.Self))|2]%" } }
+	}
+	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 65% 65% } texture = "[GetLawIcon(Law.Self)]" } } }
+	blockoverride "button_setup" { tooltipwidget = { using = Law_tooltip } action_tooltip = { click_type = left click_mode = single title = "[Localize('OUTLINER_LAW_SIDEMENU')] [Law.GetName]" on_action = "[ShowSelectPolicies(Law.Self)]" } }
+	blockoverride "category_color" { using = color_government_texture }
+}
+
+template "diplomacy_expanded_big_content" {
+	OutlinerButtonBase = {
+		size = { 100% 100% }
+		hbox = {
+			using = outliner_entry_margin spacing = 6
+			OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline raw_text = "[Select_CString(OutlinerDiplomacyEntry.GetTargetCountry.IsValid, Concatenate(Concatenate(OutlinerDiplomacyEntry.GetText, ' — '), OutlinerDiplomacyEntry.GetTargetCountry.GetNameWithNoTooltip), OutlinerDiplomacyEntry.GetText)]" }
+			OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "[OutlinerDiplomacyEntry.GetStatus]" }
+		}
+	}
+}
+
+template "diplomacy_expanded_small_content" {
+	OutlinerButtonBase = {
+		size = { 100% 100% }
+		hbox = {
+			using = outliner_entry_margin spacing = 4
+			OutlinerTextBase = { visible = "[OutlinerDiplomacyEntry.GetTargetCountry.IsValid]" autoresize = yes align = left|nobaseline fontsize = 12 text = "[OutlinerDiplomacyEntry.GetTargetCountry.GetTag]" }
+			expand = {}
+			OutlinerTextBase = { visible = "[And(Not(StringIsEmpty(OutlinerDiplomacyEntry.GetStatus)), EqualTo_CFixedPoint(OutlinerDiplomacyEntry.GetModifier, '(CFixedPoint)0'))]" using = layoutpolicy_expanding autoresize = no align = right|nobaseline fontsize = 12 text = "[OutlinerDiplomacyEntry.GetStatus]" }
+			OutlinerTextBase = { visible = "[Not(EqualTo_CFixedPoint(OutlinerDiplomacyEntry.GetModifier, '(CFixedPoint)0'))]" minimumsize = { 35 10 } maximumsize = { 35 30 } autoresize = yes align = right|nobaseline fontsize = 12 block "diplomacy_small_modifier_text" { text = "[OutlinerDiplomacyEntry.GetModifier|+=1]" } }
+		}
+	}
+}
+
+template "diplomacy_icon_content" {
+	OutlinerIconBg = { icon = { size = { 60% 60% } parentanchor = center texture = "[OutlinerDiplomacyEntry.GetIcon]" } }
+}

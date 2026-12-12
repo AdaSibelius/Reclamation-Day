@@ -1,0 +1,233 @@
+﻿template fo_slocum_player_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				using = outliner_entry_margin spacing = 6 onmousehierarchyenter = "[PdxGuiWidget.PushMapModeOverride('players')]"
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[OutlinerPlayerEntry.GetName]" }
+				OutlinerTextBase = { visible = "[OutlinerPlayerEntry.GetCountry.IsValid]" minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "[OutlinerPlayerEntry.GetCountry.GetName]" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				using = outliner_entry_margin
+				OutlinerTextBase = { visible = "[OutlinerPlayerEntry.GetCountry.IsValid]" using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[OutlinerPlayerEntry.GetCountry.GetTag]" }
+				OutlinerTextBase = { visible = "[Not(OutlinerPlayerEntry.GetCountry.IsValid)]" using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[OutlinerPlayerEntry.GetName]" }
+			}
+		}
+	}
+	blockoverride "icon_content" { OutlinerIconBg = { icon = { size = { 20 20 } parentanchor = center texture = "[OutlinerPlayerEntry.GetIcon]" } } }
+	blockoverride "button_setup" {
+		datacontext = "[OutlinerPlayerEntry.GetCountry]" tooltip_enabled = "[Country.Exists]" tagtooltip_enabled = "[Country.IsValid]" tooltip = "[Country.GetName]"
+		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightCountry(Country.Self)]"
+		action_tooltip = { visible = "[OutlinerPlayerEntry.GetCountry.IsValid]" click_type = left click_mode = single title = "COUNTRY_CLICK_TOOLTIP_LEFT_CLICK" on_action = "[OpenDiplomacy(OutlinerPlayerEntry.GetCountry)]" }
+		action_tooltip = { visible = "[OutlinerPlayerEntry.GetCountry.IsValid]" click_type = right click_mode = single cursor = "country_menu" title = "CLICK_ACTION_COUNTRY_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+		contextmenu_enabled = "[Country.IsValid]" contextmenu_widget = { CountryContextMenu = {} }
+	}
+	blockoverride "category_color" { using = color_light_blue_texture }
+}
+
+template fo_slocum_fav_country_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				using = outliner_entry_margin spacing = 6
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Country.GetLongNameWithNoTooltip]" }
+				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "[Country.GetDiplomacy.GetOpinionOf(GetPlayer)|+=]" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				using = outliner_entry_margin spacing = 4
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Country.GetTag]" }
+				OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 text = "[Country.GetDiplomacy.GetOpinionOf(GetPlayer)|+=]" }
+			}
+		}
+	}
+	blockoverride "icon_content" { OutlinerIconBg = { OutlinerTextBase = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 text = "[Country.GetTag]" } } }
+	blockoverride "button_setup" {
+		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightCountry(Country.Self)]"
+		action_tooltip = { click_type = left click_mode = single title = "COUNTRY_CLICK_TOOLTIP_LEFT_CLICK" on_action = "[OpenDiplomacy(Country.Self)]" }
+		action_tooltip = { click_type = right click_mode = single cursor = "country_menu" title = "CLICK_ACTION_COUNTRY_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+		contextmenu_enabled = "[Country.IsValid]" contextmenu_widget = { CountryContextMenu = {} }
+	}
+	blockoverride "category_color" { using = color_government_texture }
+}
+
+template fo_slocum_fav_io_entry {
+	blockoverride "expanded_big_content" { OutlinerButtonBase = { size = { 100% 100% } hbox = { using = outliner_entry_margin OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[InternationalOrganization.GetNameWithNoTooltip]" } } } }
+	blockoverride "expanded_small_content" { OutlinerButtonBase = { size = { 100% 100% } hbox = { using = outliner_entry_margin OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[InternationalOrganization.GetNameWithNoTooltip]" } } } }
+	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 65% 65% } texture = "[InternationalOrganization.GetIcon]" } } }
+	blockoverride "button_setup" {
+		tooltipwidget = { using = InternationalOrganization_tooltip }
+		action_tooltip = { click_type = left click_mode = single title = "ORGANIZATIONS_LEFT_CLICK" on_action = "[OpenInternationalOrganizationView(InternationalOrganization.Self)]" }
+		ondoubleclick = "[PanToCountry(Country.Self)]"
+		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightInternationalOrganization(InternationalOrganization.Self)]"
+	}
+	blockoverride "category_color" { using = color_diplomacy_texture }
+}
+
+template fo_slocum_fav_character_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				using = outliner_entry_margin spacing = 6
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Character.GetNameToFitWithNoTooltip('(int32)-1', '(bool)yes')]" }
+				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Character.GetAge|Y]" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" {
+		OutlinerButtonBase = { size = { 100% 100% } OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin elide = right align = left|nobaseline fontsize = 12 text = "[Character.GetShortNameWithNoTooltip]" } }
+	}
+	blockoverride "icon_content" { OutlinerIconBg = { OutlinerTextBase = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 raw_text = "[Character.GetAge]" } } }
+	blockoverride "button_setup" {
+		datacontext = "[Character]" tooltipwidget = { using = Character_tooltip }
+		contextmenu_enabled = "[And3(Character.IsValid, Not(IsLobbyOpen), IsPlayerValid)]" contextmenu_widget = { CharacterContextMenu = {} }
+		action_tooltip = { click_type = left click_mode = single title = "CHARACTER_CLICK_TOOLTIP_LEFT_CLICK" on_action = "[ShowCharacter(Character.Self)]" }
+		action_tooltip = { click_type = right click_mode = single title = "CHARACTER_CLICK_TOOLTIP_RIGHT_CLICK" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+	}
+	blockoverride "category_color" { using = color_society_texture }
+}
+
+template fo_slocum_fav_location_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				using = outliner_entry_margin spacing = 6
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Location.GetNameWithNoTooltip]" }
+				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Location.GetTotalTaxBase|2]" tooltipwidget = { using = location_tax_base_tooltip } }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" { OutlinerButtonBase = { size = { 100% 100% } OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin elide = right align = left|nobaseline fontsize = 12 text = "[Location.GetNameWithNoTooltip]" } } }
+	blockoverride "icon_content" { OutlinerIconBg = { OutlinerTextBase = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 raw_text = "[Location.GetTotalTaxBase|1]" } } }
+	blockoverride "button_setup" {
+		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightLocation(Location.Self)]" tooltipwidget = { using = location_simple_tooltip }
+		action_tooltip = { click_type = left click_mode = single title = "GO_TO_LOCATION" on_action = "[ShowLocation(Location.Self)]" }
+		action_tooltip = { click_type = right click_mode = single title = "CLICK_ACTION_LOCATION_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+		contextmenu_widget = { LocationContextMenu = {} }
+	}
+	blockoverride "category_color" { using = color_geopolitics_texture }
+}
+
+template fo_slocum_fav_seazone_entry {
+	blockoverride "expanded_big_content" { OutlinerButtonBase = { size = { 100% 100% } hbox = { using = outliner_entry_margin OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Location.GetNameWithNoTooltip]" } } } }
+	blockoverride "expanded_small_content" { OutlinerButtonBase = { size = { 100% 100% } OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin elide = right align = left|nobaseline fontsize = 12 text = "[Location.GetNameWithNoTooltip]" } } }
+	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 60% 60% } texture = "[GetConceptTexture('seazone')]" } } }
+	blockoverride "button_setup" {
+		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightLocation(Location.Self)]" tooltipwidget = { using = location_simple_tooltip }
+		action_tooltip = { click_type = left click_mode = single title = "GO_TO_LOCATION" on_action = "[ShowLocation(Location.Self)]" }
+		action_tooltip = { click_type = right click_mode = single title = "CLICK_ACTION_LOCATION_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+		contextmenu_widget = { LocationContextMenu = {} }
+	}
+	blockoverride "category_color" { using = color_geopolitics_texture }
+}
+
+template fo_slocum_fav_trade_order_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				datacontext = "[TradeOrder.GetMarket]" using = outliner_entry_margin spacing = 6
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Market.GetShortNameWithNoTooltip]" }
+				OutlinerTextBase = { visible = "[GreaterThan_int32(TradeOrderItem.GetTradeCount, '(int32)0')]" minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[TradeOrderItem.GetTradeCount] ([TradeOrderItem.GetProfitPerCapacity|+=2])" }
+				OutlinerTextBase = { visible = "[Not(GreaterThan_int32(TradeOrderItem.GetTradeCount, '(int32)0'))]" minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "0 (0.00)" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" { OutlinerButtonBase = { size = { 100% 100% } OutlinerTextBase = { datacontext = "[TradeOrder.GetMarket]" size = { 100% 100% } using = outliner_entry_margin elide = right align = left|nobaseline fontsize = 12 text = "[Market.GetShortNameWithNoTooltip]" } } }
+	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 20 20 } texture = "[GetConceptTexture('trade_order')]" } } }
+	blockoverride "button_setup" {
+		action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_EDIT_TT" on_action = "[TradeOrderItem.Edit]" }
+		action_tooltip = { click_type = right click_mode = single title = "OPEN_MARKET" on_action = "[OpenLateralViewWithParams('trade', 'subtab = trades')]" }
+		onmousehierarchyenter = "[PdxGuiWidget.SetTradeLinesTradeOrder(TradeOrder.Self)]" tooltipwidget = { using = trade_order_trades_tooltip }
+	}
+	blockoverride "category_color" { using = color_economy_texture }
+}
+
+template fo_slocum_fav_goods_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% } datacontext = "[Player.GetCapital.GetMarket]" datacontext = "[Market.GetMarketEntry(Goods.Self)]"
+			fo_slocum_bar = { blockoverride "bar_max" { max = "[FixedPointToFloat(Market.GetCenterLocation.GetModifierValueFixed('maximum_stockpile_capacity'))]" } blockoverride "bar_value" { value = "[FixedPointToFloat(GoodsMarketEntry.GetStockpile)]" } }
+			hbox = {
+				using = outliner_entry_margin spacing = 6
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Goods.GetNameWithNoTooltip]" }
+				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[GoodsMarketEntry.GetPrice|1] ([Subtract_CFixedPoint(Market.GetSupply(GoodsMarketEntry.GetGoods), Market.GetDemand(GoodsMarketEntry.GetGoods))|+=2])" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% } datacontext = "[Player.GetCapital.GetMarket]" datacontext = "[Market.GetMarketEntry(Goods.Self)]"
+			hbox = {
+				using = outliner_entry_margin spacing = 4
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Goods.GetNameWithNoTooltip]" }
+				OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 text = "[GoodsMarketEntry.GetPrice|2]" }
+			}
+		}
+	}
+	blockoverride "icon_content" { OutlinerIconBg = { icon = { size = { 70% 70% } parentanchor = center texture = "[GetGoodsIcon(Goods.Self)]" } } }
+	blockoverride "button_setup" {
+		datacontext = "[Player.GetCapital.GetMarket]" datacontext = "[Market.GetMarketEntry(Goods.Self)]" tooltipwidget = { using = SpecificGoodsMarket_tooltip }
+		action_tooltip = { click_type = left click_mode = single title = "OPEN_GOOD_PANEL" on_action = "[ShowGoods(Goods.Self)]" }
+		action_tooltip = { click_type = right click_mode = single title = "GOODS_MARKET_CTXMENU_OPEN" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+		contextmenu_widget = { GoodsMarketContextMenu = {} }
+	}
+	blockoverride "category_color" { using = color_production_texture }
+}
+
+template fo_slocum_empty_entry {
+	blockoverride "expanded_big_content" { OutlinerButtonBase = { size = { 100% 100% } hbox = { using = outliner_entry_margin OutlinerTextBase = { using = layoutpolicy_expanding align = left|nobaseline raw_text = "-" } } } }
+	blockoverride "expanded_small_content" { OutlinerButtonBase = { size = { 100% 100% } hbox = { using = outliner_entry_margin OutlinerTextBase = { using = layoutpolicy_expanding align = left|nobaseline raw_text = "-" } } } }
+	blockoverride "icon_content" { OutlinerIconBg = {} }
+	blockoverride "category_color" { using = color_government_texture }
+}
+
+template fo_slocum_agenda_entry {
+	alwaystransparent = yes
+	size = { 405 96 }
+	parentanchor = right
+	visible = "[OutlinerEntry.IsVisible]"
+	vbox = {
+		using = outliner_mouseover_template
+		ignoreinvisible = yes
+		state = { using = outliner_hide_animation_template position = { 400 0 } }
+		state = { using = outliner_show_animation_template position = { 0 0 } }
+		vbox = {
+			visible = "[And(Or3(Outliner.IsSettingsShowing, Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened))), And(OutlinerAgendaEntry.IsOpened, OutlinerAgendaEntry.AreMissionsEnabled))]"
+			using = outliner_agenda_entry_size
+			layoutpolicy_horizontal = expanding
+			spacing = 1
+			OutlinerButtonBase = {
+				size = { 100% 30 }
+				datacontext = "[GetPlayStyleItem('ADMINISTRATIVE')]"
+				using = playstyle_button_actions
+				hbox = { using = outliner_entry_margin OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "PLAYER_PLAYSTYLE_ADMINISTRATIVE_LONG" } OutlinerTextBase = { autoresize = yes align = right|nobaseline text = "MISSIONS_ITEM_COMPLETED_SHORT" } }
+			}
+			OutlinerButtonBase = {
+				size = { 100% 30 }
+				datacontext = "[GetPlayStyleItem('DIPLOMATIC')]"
+				using = playstyle_button_actions
+				hbox = { using = outliner_entry_margin OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "PLAYER_PLAYSTYLE_DIPLOMATIC_LONG" } OutlinerTextBase = { autoresize = yes align = right|nobaseline text = "MISSIONS_ITEM_COMPLETED_SHORT" } }
+			}
+			OutlinerButtonBase = {
+				size = { 100% 30 }
+				datacontext = "[GetPlayStyleItem('MILITARY')]"
+				using = playstyle_button_actions
+				hbox = { using = outliner_entry_margin OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "PLAYER_PLAYSTYLE_MILITARY_LONG" } OutlinerTextBase = { autoresize = yes align = right|nobaseline text = "MISSIONS_ITEM_COMPLETED_SHORT" } }
+			}
+		}
+	}
+}
+

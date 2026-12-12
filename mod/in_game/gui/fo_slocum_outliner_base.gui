@@ -7,6 +7,10 @@ template button_outliner_effect {
 	modify_texture = { visible = no block "category_color_variant" { visible = no } alpha = 0 }
 }
 
+template cabinet_entry_color { using = color_government_texture }
+template OnlyVisibleWhenOneInLocation { visible = "[LessThan_int32(Construction.CountAllInLocation, '(int32)2')]" }
+template OnlyVisibleWhenMultipleInLocation { visible = "[Not(LessThan_int32(Construction.CountAllInLocation, '(int32)2'))]" }
+
 types OutlinerEntriesTypes {
 	type OutlinerIconBg = widget {
 		alwaystransparent = yes
@@ -43,7 +47,7 @@ types OutlinerEntriesTypes {
 			ignore_layout = yes
 			alwaystransparent = yes
 			parentanchor = right
-			position = { -74 0 }
+			position = { -114 0 }
 			size = { 1 100% }
 			texture = "gfx/interface/fo_ui/slocum/fo_slocum_rule_ledger_v.dds"
 			texture_density = 1
@@ -187,7 +191,7 @@ template category_small_template {
 					autoresize = yes maximumsize = { 54 -1 } elide = right align = left|nobaseline fontsize = 12
 					default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.11 0.11 0.10 1.0 }
 					block "category_name" {
-						raw_text = "[Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'MARKETS'), 'MKT', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'GOVERNMENT'), 'GOV', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'DIPLOMACY'), 'DIP', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'ARMIES'), 'ARM', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'NAVIES'), 'NAV', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'CONSTRUCTIONS'), 'BLD', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'ESTATE CONSTRUCTIONS'), 'EST', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'ARMY QUEUES'), 'ARQ', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'NAVY QUEUES'), 'NVQ', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'REBELS'), 'REB', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'SIEGES'), 'SIE', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'FAVORITE MARKETS'), 'FMK', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'TRADE ORDERS'), 'TRD', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'CHARTERS'), 'CHR', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'EXPLORATIONS'), 'EXP', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'PRIVATEERS'), 'PRV', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'MISSIONS'), 'MIS', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'PLAYERS'), 'PLY', OutlinerCategoryEntry.GetName))))))))))))))))))]"
+						raw_text = "[Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'MARKETS'), 'MKT', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'FAVORITE MARKETS'), 'MKT', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'TRADE ORDERS'), 'TRD', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'GOVERNMENT'), 'GOV', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'DIPLOMACY'), 'DIP', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'ARMIES'), 'ARM', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'NAVIES'), 'NAV', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'SIEGES'), 'SGE', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'COMBATS'), 'CMB', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'CONSTRUCTIONS'), 'BLD', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'ESTATE CONSTRUCTIONS'), 'EST', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'ARMY QUEUES'), 'REC', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'NAVY QUEUES'), 'SHP', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'CONQUISTADOR QUEUES'), 'CNQ', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'CHARTERS'), 'COL', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'EXPLORATIONS'), 'EXP', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'EXPEDITIONS'), 'EXP', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'PRIVATEERS'), 'PRV', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'REBELS'), 'REB', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'REFORMS'), 'REF', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'LAWS'), 'LAW', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'MISSIONS'), 'MIS', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'PLAYERS'), 'PLY', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'COUNTRIES'), 'PIN', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'LOCATIONS'), 'LOC', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'CHARACTERS'), 'CHR', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'ORGANIZATIONS'), 'ORG', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'GOODS'), 'GDS', Select_CString(EqualTo_string(OutlinerCategoryEntry.GetName, 'SEAZONES'), 'SEA', OutlinerCategoryEntry.GetName)))))))))))))))))))))))))))))]"
 					}
 				}
 				hbox = {
@@ -220,5 +224,15 @@ template category_icon_template {
 			default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.16 0.15 0.14 1.0 }
 			block "outliner_category_count" { text = "[OutlinerCategoryEntry.GetEntryCount]" }
 		}
+	}
+}
+
+template fo_slocum_cat_entry {
+	blockoverride "expanded_big_content" { using = category_big_template }
+	blockoverride "expanded_small_content" { using = category_small_template }
+	blockoverride "icon_content" { using = category_icon_template }
+	blockoverride "button_setup" {
+		tooltipwidget = { BasicFunctionalTooltip = {} }
+		action_tooltip = { title = "[SelectLocalization(OutlinerCategoryEntry.IsOpened, 'CLOSE_CATEGORY', 'EXPAND_CATEGORY')]" on_action = "[OutlinerCategoryEntry.Toggle]" }
 	}
 }

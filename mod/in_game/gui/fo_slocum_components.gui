@@ -133,6 +133,23 @@
 		icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_rule_ledger.dds" texture_density = 1 }
 		text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_slocum_mono_muted" text = "fo_slocum_footer_thanks" }
 	}
+
+	type fo_slocum_bar = progressbar {
+		ignore_layout = yes
+		alwaystransparent = yes
+		parentanchor = bottom|left
+		position = { 10 -2 }
+		size = { 268 3 }
+		min = 0
+		block "bar_max" { max = 100 }
+		block "bar_value" { value = 0 }
+		noprogresstexture = "gfx/interface/fo_ui/slocum/fo_slocum_bar_track.dds"
+		block "bar_fill" { progresstexture = "gfx/interface/fo_ui/slocum/fo_slocum_bar_ink.dds" }
+	}
+
+	type fo_slocum_bar_red = fo_slocum_bar {
+		blockoverride "bar_fill" { progresstexture = "gfx/interface/fo_ui/slocum/fo_slocum_bar_red.dds" }
+	}
 }
 
 template fo_slocum_scrollbar_vertical {

@@ -10,3 +10,5 @@
  fo_slocum_btn_mode_desc: "Switch between full Guest Check order rows and compact counter strips."
  fo_slocum_btn_pin_tt: "Pin / Unpin Guest Check"
  fo_slocum_btn_pin_desc: "Keep the Slocum's Joe Outliner pinned open when not hovered."
+ fo_slocum_wars_header: "WARS"
+ fo_slocum_wars_short: "WAR"

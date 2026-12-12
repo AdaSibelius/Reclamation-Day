@@ -1,0 +1,228 @@
+﻿template fo_slocum_war_entry {
+	widget = {
+		size = { 405 30 }
+		visible = "[Or3(Outliner.IsSettingsShowing, Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened)))]"
+		widget = {
+			visible = "[Outliner.IsExpanded]"
+			size = { 405 30 }
+			background = { texture = "gfx/interface/fo_ui/slocum/fo_slocum_cat_hdr.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 8 4 } }
+			hbox = {
+				margin_left = 10 margin_right = 8 spacing = 4
+				OutlinerTextBase = { autoresize = yes align = left|nobaseline fontsize = 13 default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.11 0.11 0.10 1.0 } text = "fo_slocum_wars_header" }
+				OutlinerTextBase = { autoresize = yes align = left|nobaseline fontsize = 13 default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.11 0.11 0.10 1.0 } raw_text = "([GetDataModelSize(Player.GetDiplomacy.GetCurrentWars)])" }
+				expand = {}
+			}
+		}
+		widget = {
+			visible = "[Not(Outliner.IsExpanded)]"
+			parentanchor = right
+			size = { 122 30 }
+			background = { texture = "gfx/interface/fo_ui/slocum/fo_slocum_cat_hdr.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 8 4 } }
+			hbox = {
+				margin_left = 8 margin_right = 6 spacing = 2
+				OutlinerTextBase = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.11 0.11 0.10 1.0 } text = "fo_slocum_wars_short" }
+				OutlinerTextBase = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.11 0.11 0.10 1.0 } raw_text = "([GetDataModelSize(Player.GetDiplomacy.GetCurrentWars)])" }
+				expand = {}
+			}
+		}
+	}
+
+	OutlinerEntryBase = {
+		blockoverride "expanded_big_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				hbox = {
+					using = outliner_entry_margin spacing = 6
+					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[War.GetNameWithNoTooltip]" }
+					widget = {
+						size = { 12 12 } layoutpolicy_vertical = expanding
+						icon = { parentanchor = center size = { 10 10 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_right.dds" visible = "[OutlinerWarEntry.IsClosed]" }
+						icon = { parentanchor = center size = { 10 10 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_down.dds" visible = "[OutlinerWarEntry.IsOpened]" }
+					}
+					OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "[War.GetWarScore|+=0%/]" }
+				}
+			}
+		}
+		blockoverride "expanded_small_content" {
+			OutlinerButtonBase = {
+				size = { 100% 100% }
+				hbox = {
+					using = outliner_entry_margin spacing = 4
+					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[WarsOverviewWar.GetMainEnemy.GetTag]" }
+					OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 text = "[War.GetWarScore|+=0%/]" }
+				}
+			}
+		}
+		blockoverride "icon_content" { using = category_icon_template blockoverride "outliner_category_count" { text = "[OutlinerWarEntry.GetEntryCount|T]" } }
+		blockoverride "button_setup" {
+			tooltipwidget = { using = War_tooltip }
+			action_tooltip = { click_type = left title = "[SelectLocalization(OutlinerWarEntry.IsOpened, 'CLOSE_CATEGORY', 'EXPAND_CATEGORY')]" on_action = "[OutlinerWarEntry.Toggle]" }
+		}
+		blockoverride "category_color" { using = color_military_texture }
+	}
+}
+
+template fo_slocum_siege_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			fo_slocum_bar = { visible = "[And(Not(Siege.GetSiegeDefender.IsPlayer), Not(Siege.GetSiegeDefender.IsAllied))]" blockoverride "bar_value" { value = "[Siege.GetSiegePhaseProgress]" } }
+			fo_slocum_bar_red = { visible = "[Or(Siege.GetSiegeDefender.IsPlayer, Siege.GetSiegeDefender.IsAllied)]" blockoverride "bar_value" { value = "[Siege.GetSiegePhaseProgress]" } }
+			hbox = {
+				using = outliner_entry_margin spacing = 6
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Siege.GetNameWithNoTooltip]" }
+				OutlinerTextBase = { visible = "[And(Not(Siege.IsTooFewMen), Siege.IsSiege)]" minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "[Siege.GetFallChance|2%]" }
+				OutlinerTextBase = { visible = "[And(Not(Siege.IsTooFewMen), Not(Siege.IsSiege))]" minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "[Siege.GetOccupationDaysLeftShort]" }
+				OutlinerTextBase = { visible = "[Siege.IsTooFewMen]" minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline text = "SIEGE_TOO_FEW_MEN_TXT" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				using = outliner_entry_margin spacing = 4
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Siege.GetNameWithNoTooltip]" }
+				OutlinerTextBase = { visible = "[And(Not(Siege.IsTooFewMen), Siege.IsSiege)]" autoresize = yes align = right|nobaseline fontsize = 12 text = "[Siege.GetFallChance|2%]" }
+				OutlinerTextBase = { visible = "[And(Not(Siege.IsTooFewMen), Not(Siege.IsSiege))]" autoresize = yes align = right|nobaseline fontsize = 12 text = "[Siege.GetOccupationDaysLeftShort]" }
+				OutlinerTextBase = { visible = "[Siege.IsTooFewMen]" autoresize = yes align = right|nobaseline fontsize = 12 text = "SIEGE_TOO_FEW_MEN_TXT" }
+			}
+		}
+	}
+	blockoverride "icon_content" { OutlinerIconBg = { OutlinerTextBase = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 text = "[Siege.GetFallChance|0%]" } } }
+	blockoverride "button_setup" {
+		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightLocation(Siege.GetLocation)]"
+		tooltipwidget = {
+			using = SiegeMarker_tooltip blockoverride "siege_tooltip_visibility" { visible = "[Siege.IsSiege]" }
+			using = OccupationMarker_tooltip blockoverride "occupation_tooltip_visibility" { visible = "[Not(Siege.IsSiege)]" }
+		}
+		action_tooltip = { click_type = left click_mode = single title = "GO_TO_SIEGE" on_action = "[SelectLocation(Siege.GetLocation)]" }
+		action_tooltip = { click_type = right click_mode = single title = "ALERT_HINT" using = snd_UI_alert_openAndCycle on_action = "[SelectLocation(Siege.GetLocation)]" on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_siege_and_occupation')]" }
+	}
+	blockoverride "category_color" { using = color_military_texture }
+}
+
+template fo_slocum_combat_base {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			fo_slocum_bar = { blockoverride "bar_value" { value = "[Combat.GetAttacker.GetMoralePercent]" } }
+			hbox = {
+				using = outliner_entry_margin spacing = 6
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Combat.GetNameWithNoTooltip]" }
+				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Combat.GetAttacker.GetEngagedUnitsStrengthShort] v [Combat.GetDefender.GetEngagedUnitsStrengthShort]" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				using = outliner_entry_margin spacing = 2
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 11 raw_text = "[Combat.GetAttacker.GetEngagedUnitsStrengthShort]" }
+				OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 11 raw_text = "[Combat.GetDefender.GetEngagedUnitsStrengthShort]" }
+			}
+		}
+	}
+	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 65% 65% } texture = "gfx/interface/icons/outliner/unit_combat.dds" } } }
+	blockoverride "button_setup" {
+		tooltipwidget = { using = Combat_tooltip }
+		action_tooltip = { click_type = left click_mode = single title = "WAR_GO_TO" on_action = "[ShowCombat(Combat.Self)]" on_action = "[PanToLocation(Combat.GetLocation)]" }
+		action_tooltip = { click_type = right click_mode = single title = "ALERT_HINT" using = snd_UI_alert_openAndCycle on_action = "[PanToLocation(Combat.GetLocation)]" on_action = "[ShowCombat(Combat.Self)]" on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_battle')]" }
+		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightLocation(Combat.GetLocation)]"
+	}
+	blockoverride "category_color" { using = color_military_texture }
+}
+
+template fo_slocum_army_unit_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				using = outliner_entry_margin spacing = 6
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Unit.GetNameWithNoTooltip]" }
+				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Unit.GetVisualStrength]" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				using = outliner_entry_margin spacing = 4
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Unit.GetNameWithNoTooltip]" }
+				OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 text = "[Unit.GetVisualStrengthShort]" }
+			}
+		}
+	}
+	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 80% 65% } texture = "[GetConceptTexture('army')]" } } }
+	blockoverride "button_setup" {
+		tooltipwidget = { using = Unit_tooltip }
+		action_tooltip = { click_type = left click_mode = single title = "UNIT_CLICK_TOOLTIP_LEFT_CLICK" on_action = "[SelectUnit(Unit.Self)]" }
+		contextmenu_widget = { UnitContextMenu = {} }
+		ondoubleclick = "[PanToLocation(Unit.GetLocation)]"
+		action_tooltip = { click_type = right click_mode = single cursor = "unit_menu" title = "UNIT_CLICK_TOOLTIP_RIGHT_CLICK" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+		action_tooltip = { click_type = left click_mode = single click_modifier = ctrl title = "TOGGLE_UNIT_SELECTION_TT" on_action = "[ToggleSelectUnit(Unit.Self)]" }
+	}
+	blockoverride "category_color" { using = color_military_texture }
+}
+
+template fo_slocum_navy_unit_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				using = outliner_entry_margin spacing = 6
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Unit.GetNameWithNoTooltip]" }
+				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Unit.GetNumSubUnits]" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			hbox = {
+				using = outliner_entry_margin spacing = 4
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Unit.GetNameWithNoTooltip]" }
+				OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 raw_text = "[Unit.GetNumSubUnits]" }
+			}
+		}
+	}
+	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 75% 75% } using = navy_strength_texture } } }
+	blockoverride "button_setup" {
+		tooltipwidget = { using = Unit_tooltip }
+		action_tooltip = { click_type = left click_mode = single title = "UNIT_CLICK_TOOLTIP_LEFT_CLICK" on_action = "[SelectUnit(Unit.Self)]" }
+		contextmenu_widget = { UnitContextMenu = {} }
+		ondoubleclick = "[PanToLocation(Unit.GetLocation)]"
+		action_tooltip = { click_type = right click_mode = single cursor = "unit_menu" title = "UNIT_CLICK_TOOLTIP_RIGHT_CLICK" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+		action_tooltip = { click_type = left click_mode = single click_modifier = ctrl title = "TOGGLE_UNIT_SELECTION_TT" on_action = "[ToggleSelectUnit(Unit.Self)]" }
+	}
+	blockoverride "category_color" { using = color_military_texture }
+}
+
+template fo_slocum_rebel_entry {
+	blockoverride "expanded_big_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			fo_slocum_bar_red = { blockoverride "bar_value" { value = "[Multiply_float(FixedPointToFloat(Rebel.GetProgress), '(float)100.0')]" } }
+			hbox = {
+				using = outliner_entry_margin spacing = 6
+				OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Rebel.GetNameWithNoTooltip]" }
+				OutlinerTextBase = { minimumsize = { 102 -1 } maximumsize = { 102 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Rebel.GetProgress|-V%2] ([Rebel.GetLastMonthsProgress|-=%2])" }
+			}
+		}
+	}
+	blockoverride "expanded_small_content" {
+		OutlinerButtonBase = {
+			size = { 100% 100% }
+			OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin autoresize = no align = right|nobaseline fontsize = 12 text = "[Rebel.GetProgress|-V%2] ([Rebel.GetLastMonthsProgress|-=%2])" }
+		}
+	}
+	blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 65% 65% } texture = "[GetRebelsIcon(Rebel.Self)]" } } }
+	blockoverride "button_setup" {
+		tooltipwidget = { using = Rebel_tooltip }
+		action_tooltip = { click_type = left click_mode = single title = "OUTLINER_ITEM_SOCIETY_REBELS_TOOLTIP" on_action = "[ShowRebel(Rebel.Self)]" }
+		action_tooltip = { click_type = right click_mode = single title = "OUTLINER_ITEM_SOCIETY_REBELS_LIST_TOOLTIP" on_action = "[OpenLateralViewWithParams('country_turmoils', 'subtab = rebels')]" }
+	}
+	blockoverride "category_color" { using = color_military_texture }
+}

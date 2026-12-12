@@ -10,6 +10,7 @@ const C = {
   cream: [226, 222, 201, 255] as Rgba,
   mint: [224, 231, 221, 255] as Rgba,
   catBg: [212, 221, 208, 255] as Rgba,
+  barTrack: [199, 209, 195, 255] as Rgba,
   catHover: [201, 212, 196, 255] as Rgba,
   catPress: [190, 202, 184, 255] as Rgba,
   catDis: [219, 226, 216, 255] as Rgba,
@@ -199,15 +200,16 @@ function main(): void {
 
   writeDds('fo_slocum_perf_rule.dds', 414, 6, makePerfRule(414, 6));
   const hdr = makeBuf(64, 64, C.cream);
-  rect(hdr, 64, 64, 0, 0, 1, 64, C.ink);
-  rect(hdr, 64, 64, 63, 0, 1, 64, C.ink);
+  rect(hdr, 64, 64, 0, 0, 1, 64, C.ink); rect(hdr, 64, 64, 63, 0, 1, 64, C.ink);
   writeDds('fo_slocum_header_bg.dds', 64, 64, hdr);
 
   const body = makeBuf(64, 64, C.mint);
-  rect(body, 64, 64, 0, 0, 1, 64, C.ink);
-  rect(body, 64, 64, 63, 0, 1, 64, C.ink);
-  rect(body, 64, 64, 0, 63, 64, 1, C.ink);
+  rect(body, 64, 64, 0, 0, 1, 64, C.ink); rect(body, 64, 64, 63, 0, 1, 64, C.ink); rect(body, 64, 64, 0, 63, 64, 1, C.ink);
   writeDds('fo_slocum_pad_body.dds', 64, 64, body);
+
+  const catHdr = makeBuf(64, 30, C.catBg);
+  rect(catHdr, 64, 30, 0, 0, 64, 1, C.ink); rect(catHdr, 64, 30, 0, 29, 64, 1, C.ink);
+  writeDds('fo_slocum_cat_hdr.dds', 64, 30, catHdr);
 
   const ruleRed = makeBuf(414, 2, C.cream);
   rect(ruleRed, 414, 2, 0, 0, 414, 1, C.red);
@@ -215,16 +217,17 @@ function main(): void {
   writeDds('fo_slocum_rule_ink.dds', 414, 1, makeBuf(414, 1, C.ink));
   writeDds('fo_slocum_rule_ledger.dds', 414, 1, makeBuf(414, 1, C.ledger));
   writeDds('fo_slocum_rule_ledger_v.dds', 1, 32, makeBuf(1, 32, C.ledgerV));
+  writeDds('fo_slocum_bar_track.dds', 64, 4, makeBuf(64, 4, C.barTrack));
+  writeDds('fo_slocum_bar_ink.dds', 64, 4, makeBuf(64, 4, C.ink));
+  writeDds('fo_slocum_bar_red.dds', 64, 4, makeBuf(64, 4, C.red));
 
   writeDds('fo_slocum_cat_btn.dds', 512, 30, makeCatBtnStrip());
   writeDds('fo_slocum_row_btn.dds', 512, 30, makeRowBtnStrip());
   const slot = makeBuf(30, 30, C.catBg);
-  rect(slot, 30, 30, 0, 0, 1, 30, C.ledger);
-  rect(slot, 30, 30, 0, 29, 30, 1, C.ledger);
+  rect(slot, 30, 30, 0, 0, 1, 30, C.ledger); rect(slot, 30, 30, 0, 29, 30, 1, C.ledger);
   writeDds('fo_slocum_icon_slot.dds', 30, 30, slot);
 
-  const cnt = makeBuf(32, 22, C.mint);
-  strokeBox(cnt, 32, 22, 0, 0, 32, 22, C.muted);
+  const cnt = makeBuf(32, 22, C.mint); strokeBox(cnt, 32, 22, 0, 0, 32, 22, C.muted);
   writeDds('fo_slocum_count_box.dds', 32, 22, cnt);
 
   writeDds('fo_slocum_btn_settings.dds', 88, 22, makeCtrlBtnStrip('settings'));
@@ -235,12 +238,10 @@ function main(): void {
   writeDds('fo_slocum_chevron_down.dds', 14, 14, makeChevron('down'));
 
   const sTrack = makeBuf(8, 32, C.catBg);
-  rect(sTrack, 8, 32, 0, 0, 1, 32, C.ledger);
-  rect(sTrack, 8, 32, 7, 0, 1, 32, C.ledger);
+  rect(sTrack, 8, 32, 0, 0, 1, 32, C.ledger); rect(sTrack, 8, 32, 7, 0, 1, 32, C.ledger);
   writeDds('fo_slocum_scroll_track.dds', 8, 32, sTrack);
   const sThumb = makeBuf(16, 24);
-  rect(sThumb, 16, 24, 1, 0, 6, 24, C.muted);
-  rect(sThumb, 16, 24, 9, 0, 6, 24, C.ink);
+  rect(sThumb, 16, 24, 1, 0, 6, 24, C.muted); rect(sThumb, 16, 24, 9, 0, 6, 24, C.ink);
   writeDds('fo_slocum_scroll_thumb.dds', 16, 24, sThumb);
 }
 
