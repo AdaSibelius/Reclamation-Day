@@ -1,0 +1,47 @@
+### Reclamation Day — Bold RobCo Terminal Monospace Font
+
+fontfiles = {
+	name = "FoMono-SemiBold"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_simp_chinese" "l_korean" "l_japanese" "l_polish" "l_braz_por" "l_turkish" }
+		files = { "fonts/NotoSansMono/NotoSansMono_SemiCondensed-SemiBold.ttf" "fonts/NotoSansSC/NotoSansSC-Medium.ttf" "fonts/NotoSansJP/NotoSansJP-Medium.ttf" "fonts/NotoSansKR/NotoSansKR-Medium.ttf" }
+	}
+}
+
+fontfiles = {
+	name = "FoMono-Bold"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_simp_chinese" "l_korean" "l_japanese" "l_polish" "l_braz_por" "l_turkish" }
+		files = { "fonts/NotoSansMono/NotoSansMono_SemiCondensed-Bold.ttf" "fonts/NotoSansSC/NotoSansSC-Bold.ttf" "fonts/NotoSansJP/NotoSansJP-Bold.ttf" "fonts/NotoSansKR/NotoSansKR-Bold.ttf" }
+	}
+}
+
+font = {
+	name = "FoTerminalFont"
+
+	fontstyle = {
+		style = regular
+		fontfiles = "FoMono-SemiBold"
+	}
+
+	fontstyle = {
+		style = semibold
+		fontfiles = "FoMono-SemiBold"
+	}
+
+	fontstyle = {
+		style = bold
+		fontfiles = "FoMono-Bold"
+	}
+
+	underlineformats = {
+		default = {
+			thickness = 1
+			offset = 0.12
+		}
+	}
+}

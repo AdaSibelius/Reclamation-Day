@@ -1,0 +1,130 @@
+﻿types FoQuestTooltips {
+	type FoQuestOptionTooltip = tooltip_widget {
+		alwaystransparent = no
+		filter_mouse = all
+		using = snd_UI_tooltip_handling
+
+		background = {
+			texture = "gfx/interface/fo_ui/fo_quest_hud_bg.dds"
+			texture_density = 1
+			spriteType = corneredstretched
+			spriteBorder = { 24 24 }
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			layoutpolicy_horizontal = shrinking
+			layoutpolicy_vertical = shrinking
+			minimumsize = { 340 -1 }
+			margin = { 14 12 }
+			spacing = 8
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 2
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					align = left|nobaseline
+					fontsize = 11
+					default_format = "#fo_phosphor_muted"
+					raw_text = "▪ DIRECTIVE // EVENT OUTCOME"
+				}
+
+				text_multi = {
+					layoutpolicy_horizontal = expanding
+					maximumsize = { 420 -1 }
+					autoresize = yes
+					align = left|nobaseline
+					fontsize = 16
+					default_format = "#fo_phosphor_header"
+					text = "[EventOption.GetText]"
+				}
+			}
+
+			icon = {
+				layoutpolicy_horizontal = expanding
+				size = { -1 2 }
+				texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
+			}
+
+			TooltipScrolledDebugTextBlock = {
+				blockoverride "block_scrollarea" {
+					maximumsize = { -1 300 }
+				}
+				textcontext = "[EventOption.GetTooltip]"
+			}
+
+			TooltipScrolledBlockList = {
+				blockoverride "bg_listbase" {}
+				blockoverride "field_background" {}
+				blockoverride "block_scrollarea" {
+					maximumsize = { -1 520 }
+				}
+				blockoverride "conditionlist_item_setup" {
+					text_single = {
+						raw_text = "▪ "
+						fontsize = 12
+						default_format = "#fo_phosphor"
+						autoresize = yes
+						align = nobaseline
+					}
+				}
+				blockoverride "field_left" {
+					text_single = {
+						raw_text = "▪ "
+						fontsize = 12
+						default_format = "#fo_phosphor"
+						autoresize = yes
+						align = nobaseline
+					}
+				}
+				blockoverride "field_text_format" {
+					font = FoTerminalFont
+					fontsize = 13
+				}
+				textcontext = "[EventOption.GetTooltip]"
+			}
+
+			TooltipUIActionBlock = {
+				visible = "[ExtraTooltipInfo.HasUIAction]"
+				datacontext = "[ExtraTooltipInfo.GetUIAction]"
+			}
+		}
+	}
+
+	type FoQuestSimpleTooltip = tooltip_widget {
+		alwaystransparent = no
+		filter_mouse = all
+		using = snd_UI_tooltip_handling
+
+		background = {
+			texture = "gfx/interface/fo_ui/fo_quest_hud_bg.dds"
+			texture_density = 1
+			spriteType = corneredstretched
+			spriteBorder = { 24 24 }
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			minimumsize = { 280 -1 }
+			margin = { 14 12 }
+			spacing = 6
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				autoresize = yes
+				align = left|nobaseline
+				fontsize = 11
+				default_format = "#fo_phosphor_muted"
+				raw_text = "▪ DIRECTIVE // TERMINAL ACTION"
+			}
+
+			TooltipUIActionBlock = {
+				visible = "[ExtraTooltipInfo.HasUIAction]"
+				datacontext = "[ExtraTooltipInfo.GetUIAction]"
+			}
+		}
+	}
+}

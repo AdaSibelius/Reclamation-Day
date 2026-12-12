@@ -15,11 +15,12 @@
 
 		vbox = {
 			layoutpolicy_horizontal = expanding
+			margin = { 4 0 }
 			spacing = 1
 			text_single = {
 				layoutpolicy_horizontal = expanding
 				autoresize = yes
-				align = center|nobaseline
+				align = left|nobaseline
 				fontsize = 12
 				default_format = "#fo_phosphor_muted"
 				raw_text = "ROBCO INDUSTRIES UNIFIED OPERATING SYSTEM"
@@ -27,8 +28,8 @@
 			text_single = {
 				layoutpolicy_horizontal = expanding
 				autoresize = yes
-				align = center|nobaseline
-				fontsize = 10
+				align = left|nobaseline
+				fontsize = 11
 				default_format = "#fo_phosphor_muted"
 				raw_text = "COPYRIGHT 2075-2077 ROBCO INDUSTRIES"
 			}
@@ -130,13 +131,13 @@
 			scrollwidget = {
 				vbox = {
 					set_parent_dimension_to_minimum = height
-					margin = { 12 6 }
+					margin = { 6 4 }
 
 					text_multi = {
 						name = "description"
 						autoresize = yes
-						minimumsize = { 536 -1 }
-						maximumsize = { 536 -1 }
+						minimumsize = { 548 -1 }
+						maximumsize = { 548 -1 }
 						multiline = yes
 						fontsize = 14
 						default_format = "#fo_phosphor_body"

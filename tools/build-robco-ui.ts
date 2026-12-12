@@ -15,31 +15,29 @@ function setPx(buf: Uint8Array, w: number, x: number, y: number, r: number, g: n
 function makeContinuousCrtBezel(w: number, h: number): Uint8Array {
   const rgba = new Uint8Array(w * h * 4);
   for (let y = 0; y < h; y++) {
-    const scan = y % 2 === 0 ? 0.86 : 1.0;
     for (let x = 0; x < w; x++) {
       const dx = Math.min(x, w - 1 - x);
       const dy = Math.min(y, h - 1 - y);
       const dEdge = Math.min(dx, dy);
-      const inCornerPlate = dx < 24 && dy < 24 && dx + dy < 36;
+      const inCornerPlate = dx < 22 && dy < 22 && dx + dy < 32;
       const rivet =
-        Math.abs(dx - 10) <= 2 && Math.abs(dy - 10) <= 2 && !(Math.abs(dx - 10) === 2 && Math.abs(dy - 10) === 2);
+        Math.abs(dx - 9) <= 1 && Math.abs(dy - 9) <= 1;
 
       if (dEdge < 2) {
         setPx(rgba, w, x, y, 11, 16, 13);
-      } else if (dEdge < 14 || inCornerPlate) {
-        const grain = ((x + y * 3) % 5 === 0 ? 3 : 0) - (dx < 4 || dy < 4 ? 3 : 0);
+      } else if (dEdge < 12 || inCornerPlate) {
         if (rivet) {
-          const hi = dx <= 10 && dy <= 10;
+          const hi = dx <= 9 && dy <= 9;
           setPx(rgba, w, x, y, hi ? 64 : 15, hi ? 78 : 20, hi ? 71 : 18);
-        } else if (dEdge === 13 || (inCornerPlate && dx + dy === 35)) {
+        } else if (dEdge === 11 || (inCornerPlate && dx + dy === 31)) {
           setPx(rgba, w, x, y, 46, 58, 52);
         } else {
-          setPx(rgba, w, x, y, 28 + grain, 36 + grain, 32 + grain);
+          setPx(rgba, w, x, y, 28, 36, 32);
         }
-      } else if (dEdge < 17) {
-        setPx(rgba, w, x, y, 8, 12, 10);
+      } else if (dEdge === 12) {
+        setPx(rgba, w, x, y, 9, 14, 11);
       } else {
-        setPx(rgba, w, x, y, Math.round(5 * scan), Math.round(12 * scan), Math.round(7 * scan), 255);
+        setPx(rgba, w, x, y, 5, 12, 7, 255);
       }
     }
   }
@@ -84,6 +82,28 @@ function makeInvertedOptionStrip(): Uint8Array {
   return rgba;
 }
 
+function makeQuestHudBackdrop(w: number, h: number): Uint8Array {
+  const rgba = new Uint8Array(w * h * 4);
+  const arm = 18;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const dx = Math.min(x, w - 1 - x);
+      const dy = Math.min(y, h - 1 - y);
+      const onBracket =
+        (dx <= 1 && dy < arm) || (dy <= 1 && dx < arm);
+      const onOuterHairline = dx === 0 || dy === 0;
+      if (onBracket) {
+        setPx(rgba, w, x, y, 24, 255, 98, 255);
+      } else if (onOuterHairline) {
+        setPx(rgba, w, x, y, 17, 138, 56, 115);
+      } else {
+        setPx(rgba, w, x, y, 6, 14, 9, 235);
+      }
+    }
+  }
+  return rgba;
+}
+
 function writeDds(name: string, w: number, h: number, rgba: Uint8Array): void {
   const dst = path.join(OUT_DIR, name);
   const dds = encodeDdsBgra(w, h, rgba);
@@ -96,6 +116,7 @@ function main(): void {
   writeDds('fo_robco_terminal_inner.dds', 620, 480, makeContinuousCrtBezel(620, 480));
   writeDds('fo_robco_rule.dds', 560, 2, makeTerminalRule(560, 2));
   writeDds('fo_robco_option_btn.dds', 512, 32, makeInvertedOptionStrip());
+  writeDds('fo_quest_hud_bg.dds', 320, 200, makeQuestHudBackdrop(320, 200));
 }
 
 main();

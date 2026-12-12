@@ -38,12 +38,11 @@ function writeEventIllustrationDds(tmpPngPath: string, item: { dst: string; crop
 
   const canvas = new Uint8Array(targetW * targetH * 4);
   for (let y = 0; y < targetH; y++) {
-    const scan = y % 2 === 0 ? 0.86 : 1.0;
     for (let x = 0; x < targetW; x++) {
       const d = (y * targetW + x) * 4;
-      canvas[d] = Math.round(5 * scan);
-      canvas[d + 1] = Math.round(12 * scan);
-      canvas[d + 2] = Math.round(7 * scan);
+      canvas[d] = 5;
+      canvas[d + 1] = 12;
+      canvas[d + 2] = 7;
       canvas[d + 3] = 255;
     }
   }
@@ -52,10 +51,6 @@ function writeEventIllustrationDds(tmpPngPath: string, item: { dst: string; crop
   const offsetY = Math.max(0, Math.floor((targetH - fitH) / 2));
   for (let y = 0; y < fitH && offsetY + y < targetH; y++) {
     const absY = offsetY + y;
-    const scan = absY % 2 === 0 ? 0.86 : 1.0;
-    const crtR = Math.round(5 * scan);
-    const crtG = Math.round(12 * scan);
-    const crtB = Math.round(7 * scan);
     for (let x = 0; x < fitW && offsetX + x < targetW; x++) {
       const s = (y * fitW + x) * 4;
       const d = (absY * targetW + (offsetX + x)) * 4;
@@ -63,13 +58,13 @@ function writeEventIllustrationDds(tmpPngPath: string, item: { dst: string; crop
       const g = scaled[s + 1] ?? 0;
       const b = scaled[s + 2] ?? 0;
       if (r < 14 && g < 20 && b < 14) {
-        canvas[d] = crtR;
-        canvas[d + 1] = crtG;
-        canvas[d + 2] = crtB;
+        canvas[d] = 5;
+        canvas[d + 1] = 12;
+        canvas[d + 2] = 7;
       } else {
-        canvas[d] = Math.max(crtR, Math.round(r * scan));
-        canvas[d + 1] = Math.max(crtG, Math.round(g * scan));
-        canvas[d + 2] = Math.max(crtB, Math.round(b * scan));
+        canvas[d] = Math.max(5, r);
+        canvas[d + 1] = Math.max(12, g);
+        canvas[d + 2] = Math.max(7, b);
       }
       canvas[d + 3] = 255;
     }

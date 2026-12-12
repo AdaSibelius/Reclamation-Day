@@ -8,30 +8,7 @@
 template event_option_entry_button_normal {
 	enabled = "[EventWindow.GetLockableInfo.IsUnlocked]"
 	tooltipwidget = {
-		ContextualTooltipType = {
-			blockoverride "title_text" {
-				text = "[EventOption.GetText]"
-			}
-			blockoverride "title_icon" {
-				icon = {
-					using = tooltip_title_icon_size
-					texture = "[GetConceptTexture('event_option')]"
-				}
-			}
-			blockoverride "concept_link" {
-				text = [event_option|e]
-			}
-			blockoverride "tooltip_content" {
-				TooltipScrolledDebugTextBlock = {
-					blockoverride "block_scrollarea" { maximumsize = { -1 400 } }
-					textcontext = "[EventOption.GetTooltip]"
-				}
-				TooltipScrolledBlockList = {
-					blockoverride "block_scrollarea" { maximumsize = { -1 600 } }
-					textcontext = "[EventOption.GetTooltip]"
-				}
-			}
-		}
+		FoQuestOptionTooltip = {}
 	}
 	action_tooltip = {
 		click_type = left
@@ -94,7 +71,7 @@ template event_option_entry_button_normal {
 				fontsize = 14
 				fontsize_min = 10
 				default_format = "#fo_phosphor_inverted"
-				raw_text = "> [EventOption.GetText]"
+				raw_text = "> [EventOption.GetText] █"
 				alpha = 0
 				state = { name = hover duration = 0.03 alpha = 1 }
 				state = { name = unhover duration = 0.03 alpha = 0 }
@@ -106,7 +83,7 @@ template event_option_entry_button_normal {
 template event_option_entry_button_empty_tt {
 	enabled = "[EventWindow.GetLockableInfo.IsUnlocked]"
 	tooltipwidget = {
-		BasicFunctionalTooltip = {}
+		FoQuestSimpleTooltip = {}
 	}
 	action_tooltip = {
 		click_type = left
@@ -169,7 +146,7 @@ template event_option_entry_button_empty_tt {
 				fontsize = 14
 				fontsize_min = 10
 				default_format = "#fo_phosphor_inverted"
-				raw_text = "> [EventOption.GetText]"
+				raw_text = "> [EventOption.GetText] █"
 				alpha = 0
 				state = { name = hover duration = 0.03 alpha = 1 }
 				state = { name = unhover duration = 0.03 alpha = 0 }
