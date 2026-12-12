@@ -89,8 +89,8 @@
 				text_single = {
 					layoutpolicy_horizontal = expanding
 					autoresize = yes
-					fontsize = 15
-					default_format = "#fo_press_headline"
+					fontsize = 16
+					default_format = "#fo_press_subhead"
 					text = "fo_press_defcon_chart_title"
 				}
 				text_single = {

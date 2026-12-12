@@ -55,11 +55,12 @@
 							layoutpolicy_horizontal = expanding
 							margin = { 2 0 }
 							spacing = 4
-							text_single = { autoresize = yes fontsize = 11 default_format = "#fo_press_muted" text = "fo_press_dateline_started" }
 							text_single = { autoresize = yes fontsize = 11 default_format = "#fo_press_subhead" text = "[SituationView.GetActiveSituation.GetStartDate]" }
 							expand = {}
-							text_single = { autoresize = yes fontsize = 11 default_format = "#fo_press_muted" text = "fo_press_dateline_edition" }
-							text_single = { autoresize = yes fontsize = 11 default_format = "#fo_press_subhead" raw_text = "[GetCurrentYear]" }
+							text_single = {
+								autoresize = yes fontsize = 11 default_format = "#fo_press_muted"
+								block "situation_dateline_right" { text = "fo_press_dateline_special" }
+							}
 						}
 						icon = {
 							layoutpolicy_horizontal = expanding
@@ -111,7 +112,7 @@
 							fo_press_tab_button = {
 								using = layoutpolicy_expanding
 								block "situation_breakdown_tab_size" {}
-								blockoverride "tab_text" { text = "SITUATION_BREAKDOWN" }
+								blockoverride "tab_text" { text = "fo_press_tab_breakdown" }
 								down = "[SituationView.Vars.NotExistOrHasValue( 'situation_tab', 'situation_breakdown' )]"
 								action_tooltip = { title = "OPEN_TAB" on_action = "[SituationView.Vars.Set( 'situation_tab', 'situation_breakdown' )]" }
 								tooltipwidget = {
@@ -132,9 +133,16 @@
 					vbox = {
 						using = layoutpolicy_expanding
 						visible = "[SituationView.Vars.NotExistOrHasValue( 'situation_tab', 'situation_breakdown' )]"
-						block "situation_subheader_content" {
-							block "situation_subheader_extra" {}
-							block "situation_subheader_right" { visible = no }
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = preferred
+							block "situation_subheader_content" {
+								block "situation_subheader_extra" {}
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									block "situation_subheader_right" { visible = no }
+								}
+							}
 						}
 						block "situation_main_panel_top_margins" {}
 						scrollarea = {
