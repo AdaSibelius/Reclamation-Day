@@ -18,19 +18,9 @@
 					spriteBorder = { 6 6 }
 				}
 
-				portrait_standard_head_framed_button = {
+				fo_robco_2d_portrait = {
 					parentanchor = center
 					size = { 96 112 }
-					framesize = { 96 112 }
-					tintcolor = { 0.30 1.0 0.48 1.0 }
-					portrait_texture = "[Character.GetPortrait( 'head_portrait', 'camera_head_close', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
-				}
-
-				icon = {
-					parentanchor = center
-					size = { 96 112 }
-					alwaystransparent = yes
-					texture = "gfx/interface/fo_ui/fo_robco_portrait_tint.dds"
 				}
 			}
 

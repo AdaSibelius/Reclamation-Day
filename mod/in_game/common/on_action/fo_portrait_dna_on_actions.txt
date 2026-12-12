@@ -1,0 +1,36 @@
+﻿# Reclamation Day — 2D Portrait DNA Initialization Hooks
+on_game_start = {
+	on_actions = { fo_on_portrait_dna_game_start }
+}
+
+on_character_birth = {
+	on_actions = { fo_on_portrait_dna_birth }
+}
+
+on_character_created = {
+	on_actions = { fo_on_portrait_dna_created }
+}
+
+fo_on_portrait_dna_game_start = {
+	effect = {
+		every_country = {
+			every_character = {
+				fo_assign_portrait_dna = yes
+			}
+		}
+	}
+}
+
+fo_on_portrait_dna_birth = {
+	effect = {
+		scope:character = {
+			fo_assign_portrait_dna = yes
+		}
+	}
+}
+
+fo_on_portrait_dna_created = {
+	effect = {
+		fo_assign_portrait_dna = yes
+	}
+}

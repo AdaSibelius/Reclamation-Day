@@ -1,0 +1,206 @@
+﻿template fo_2d_clothes_layers {
+	icon = {
+		visible = "[Or(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Vault Dweller'), Or4(EqualTo_string(Character.GetCourtCountry.GetTag, 'V76'), EqualTo_string(Character.GetCourtCountry.GetTag, 'V63'), EqualTo_string(Character.GetCourtCountry.GetTag, 'V79'), EqualTo_string(Character.GetCourtCountry.GetTag, 'VLT')))]"
+		size = { 100% 100% }
+		alwaystransparent = yes
+		texture_density = 1
+		texture = "gfx/interface/fo_portraits/01_clothes/vault_suit.dds"
+	}
+	icon = {
+		visible = "[Or(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Raider'), Or4(EqualTo_string(Character.GetCourtCountry.GetTag, 'SDR'), EqualTo_string(Character.GetCourtCountry.GetTag, 'RKA'), EqualTo_string(Character.GetCourtCountry.GetTag, 'FCR'), EqualTo_string(Character.GetCourtCountry.GetTag, 'PIT')))]"
+		size = { 100% 100% }
+		alwaystransparent = yes
+		texture_density = 1
+		texture = "gfx/interface/fo_portraits/01_clothes/raider_spikes.dds"
+	}
+	icon = {
+		visible = "[And(Not(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Vault Dweller')), And(Not(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Raider')), Or5(EqualTo_string(Character.GetCourtCountry.GetTag, 'RPD'), EqualTo_string(Character.GetCourtCountry.GetTag, 'FRD'), EqualTo_string(Character.GetCourtCountry.GetTag, 'FND'), EqualTo_string(Character.GetCourtCountry.GetTag, 'HWT'), EqualTo_string(Character.GetCourtCountry.GetTag, 'BHS'))))]"
+		size = { 100% 100% }
+		alwaystransparent = yes
+		texture_density = 1
+		texture = "gfx/interface/fo_portraits/01_clothes/responder_coat.dds"
+	}
+	icon = {
+		visible = "[And3(Not(Or(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Vault Dweller'), Or4(EqualTo_string(Character.GetCourtCountry.GetTag, 'V76'), EqualTo_string(Character.GetCourtCountry.GetTag, 'V63'), EqualTo_string(Character.GetCourtCountry.GetTag, 'V79'), EqualTo_string(Character.GetCourtCountry.GetTag, 'VLT')))), Not(Or(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Raider'), Or4(EqualTo_string(Character.GetCourtCountry.GetTag, 'SDR'), EqualTo_string(Character.GetCourtCountry.GetTag, 'RKA'), EqualTo_string(Character.GetCourtCountry.GetTag, 'FCR'), EqualTo_string(Character.GetCourtCountry.GetTag, 'PIT')))), Not(Or5(EqualTo_string(Character.GetCourtCountry.GetTag, 'RPD'), EqualTo_string(Character.GetCourtCountry.GetTag, 'FRD'), EqualTo_string(Character.GetCourtCountry.GetTag, 'FND'), EqualTo_string(Character.GetCourtCountry.GetTag, 'HWT'), EqualTo_string(Character.GetCourtCountry.GetTag, 'BHS'))))]"
+		size = { 100% 100% }
+		alwaystransparent = yes
+		texture_density = 1
+		texture = "gfx/interface/fo_portraits/01_clothes/corporate_suit.dds"
+	}
+}
+
+template fo_2d_hair_back_layer {
+	icon = {
+		visible = "[And3(Character.IsFemale, Not(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Ghoul')), Not(And(Character.MakeScope.GetVariable('fo_hair_variant').IsSet, EqualTo_CFixedPoint(Character.MakeScope.GetVariable('fo_hair_variant').GetValue, '(CFixedPoint)3'))))]"
+		size = { 100% 100% }
+		alwaystransparent = yes
+		texture_density = 1
+		texture = "gfx/interface/fo_portraits/05_hair/bob_back.dds"
+	}
+}
+
+template fo_2d_head_layers {
+	icon = {
+		visible = "[EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Ghoul')]"
+		size = { 100% 100% }
+		alwaystransparent = yes
+		texture_density = 1
+		texture = "gfx/interface/fo_portraits/02_head/ghoul_m.dds"
+	}
+	icon = {
+		visible = "[And(Not(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Ghoul')), Or(GreaterThanOrEqualTo_int32(Character.GetAge, '(int32)48'), And(Character.MakeScope.GetVariable('fo_face_variant').IsSet, EqualTo_CFixedPoint(Character.MakeScope.GetVariable('fo_face_variant').GetValue, '(CFixedPoint)2'))))]"
+		size = { 100% 100% }
+		alwaystransparent = yes
+		texture_density = 1
+		texture = "gfx/interface/fo_portraits/02_head/m_old.dds"
+	}
+	icon = {
+		visible = "[And(Not(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Ghoul')), Not(Or(GreaterThanOrEqualTo_int32(Character.GetAge, '(int32)48'), And(Character.MakeScope.GetVariable('fo_face_variant').IsSet, EqualTo_CFixedPoint(Character.MakeScope.GetVariable('fo_face_variant').GetValue, '(CFixedPoint)2')))))]"
+		size = { 100% 100% }
+		alwaystransparent = yes
+		texture_density = 1
+		texture = "gfx/interface/fo_portraits/02_head/m_young.dds"
+	}
+}
+
+template fo_2d_blink_layers {
+	widget = {
+		size = { 100% 100% }
+		alpha = 0
+		visible = "[Not(And(Character.MakeScope.GetVariable('fo_accessory_variant').IsSet, EqualTo_CFixedPoint(Character.MakeScope.GetVariable('fo_accessory_variant').GetValue, '(CFixedPoint)2')))]"
+		state = { name = blink_wait_a trigger_on_create = yes delay = 3.8 duration = 0.01 alpha = 0 next = blink_shut_a }
+		state = { name = blink_shut_a duration = 0.04 alpha = 1 next = blink_hold_a }
+		state = { name = blink_hold_a duration = 0.10 alpha = 1 next = blink_open_a }
+		state = { name = blink_open_a duration = 0.06 alpha = 0 next = blink_wait_b }
+		state = { name = blink_wait_b delay = 5.4 duration = 0.01 alpha = 0 next = blink_shut_b }
+		state = { name = blink_shut_b duration = 0.04 alpha = 1 next = blink_hold_b }
+		state = { name = blink_hold_b duration = 0.10 alpha = 1 next = blink_open_b }
+		state = { name = blink_open_b duration = 0.06 alpha = 0 next = blink_wait_a }
+		icon = {
+			visible = "[EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Ghoul')]"
+			size = { 100% 100% }
+			alwaystransparent = yes
+			texture_density = 1
+			texture = "gfx/interface/fo_portraits/03_blink/blink_ghoul.dds"
+		}
+		icon = {
+			visible = "[Not(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Ghoul'))]"
+			size = { 100% 100% }
+			alwaystransparent = yes
+			texture_density = 1
+			texture = "gfx/interface/fo_portraits/03_blink/blink_human.dds"
+		}
+	}
+}
+
+template fo_2d_hair_front_and_headgear {
+	icon = {
+		visible = "[And3(Character.IsFemale, Not(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Ghoul')), Not(And(Character.MakeScope.GetVariable('fo_hair_variant').IsSet, EqualTo_CFixedPoint(Character.MakeScope.GetVariable('fo_hair_variant').GetValue, '(CFixedPoint)3'))))]"
+		size = { 100% 100% }
+		alwaystransparent = yes
+		texture_density = 1
+		texture = "gfx/interface/fo_portraits/05_hair/bob_front.dds"
+	}
+	icon = {
+		visible = "[And4(Not(Character.IsFemale), Not(EqualTo_string(Character.GetCulture.GetNameWithNoTooltip, 'Ghoul')), Not(And(Character.MakeScope.GetVariable('fo_hair_variant').IsSet, EqualTo_CFixedPoint(Character.MakeScope.GetVariable('fo_hair_variant').GetValue, '(CFixedPoint)3'))), Not(Or(And(Character.MakeScope.GetVariable('fo_accessory_variant').IsSet, EqualTo_CFixedPoint(Character.MakeScope.GetVariable('fo_accessory_variant').GetValue, '(CFixedPoint)1')), And(Not(Character.MakeScope.GetVariable('fo_accessory_variant').IsSet), Character.HasArmy))))]"
+		size = { 100% 100% }
+		alwaystransparent = yes
+		texture_density = 1
+		texture = "gfx/interface/fo_portraits/05_hair/pompadour_front.dds"
+	}
+	icon = {
+		visible = "[And(Character.MakeScope.GetVariable('fo_accessory_variant').IsSet, EqualTo_CFixedPoint(Character.MakeScope.GetVariable('fo_accessory_variant').GetValue, '(CFixedPoint)2'))]"
+		size = { 100% 100% }
+		alwaystransparent = yes
+		texture_density = 1
+		texture = "gfx/interface/fo_portraits/06_headgear/welding_goggles.dds"
+	}
+	icon = {
+		visible = "[Or(And(Character.MakeScope.GetVariable('fo_accessory_variant').IsSet, EqualTo_CFixedPoint(Character.MakeScope.GetVariable('fo_accessory_variant').GetValue, '(CFixedPoint)1')), And(Not(Character.MakeScope.GetVariable('fo_accessory_variant').IsSet), Character.HasArmy))]"
+		size = { 100% 100% }
+		alwaystransparent = yes
+		texture_density = 1
+		texture = "gfx/interface/fo_portraits/06_headgear/ranger_hat.dds"
+	}
+}
+
+types FoRobcoPortrait2D {
+	type fo_robco_2d_portrait = widget {
+		size = { 96 112 }
+		scissor = yes
+
+		icon = {
+			size = { 100% 100% }
+			alwaystransparent = yes
+			texture = "gfx/interface/fo_ui/fo_robco_screen_bg.dds"
+		}
+
+		widget = {
+			size = { 100% 100% }
+			visible = "[Character.IsAlive]"
+
+			widget = {
+				size = { 100% 100% }
+				using = fo_2d_clothes_layers
+				state = { name = breath_in trigger_on_create = yes position = { 0 -1.5 } duration = 1.8 bezier = { 0.42 0.0 0.58 1.0 } next = breath_out }
+				state = { name = breath_out position = { 0 0 } duration = 1.8 bezier = { 0.42 0.0 0.58 1.0 } next = breath_in }
+			}
+
+			widget = {
+				size = { 100% 100% }
+				using = fo_2d_hair_back_layer
+				using = fo_2d_head_layers
+				using = fo_2d_blink_layers
+				using = fo_2d_hair_front_and_headgear
+				state = { name = head_phase_init trigger_on_create = yes position = { 0 0 } delay = 0.35 duration = 0.01 next = head_up }
+				state = { name = head_up position = { 0 -2 } duration = 1.8 bezier = { 0.42 0.0 0.58 1.0 } next = head_down }
+				state = { name = head_down position = { 0 0 } duration = 1.8 bezier = { 0.42 0.0 0.58 1.0 } next = head_up }
+			}
+
+			icon = {
+				size = { 100% 24 }
+				alwaystransparent = yes
+				texture = "gfx/interface/fo_portraits/07_fx/crt_scanbar.dds"
+				state = { name = scan_start trigger_on_create = yes position = { 0 -24 } duration = 0.01 next = scan_sweep }
+				state = { name = scan_sweep position = { 0 120 } duration = 4.5 next = scan_start }
+			}
+		}
+
+		widget = {
+			size = { 100% 100% }
+			alpha = 0.72
+			visible = "[Not(Character.IsAlive)]"
+			widget = { size = { 100% 100% } using = fo_2d_clothes_layers }
+			widget = {
+				size = { 100% 100% }
+				using = fo_2d_hair_back_layer
+				using = fo_2d_head_layers
+				using = fo_2d_hair_front_and_headgear
+			}
+		}
+
+		button = {
+			size = { 100% 100% }
+			tooltip_enabled = "[Character.IsValid]"
+			tooltipwidget = { using = Character_tooltip }
+			contextmenu_enabled = "[And(Character.IsValid, And(Not(IsLobbyOpen), IsPlayerValid))]"
+			contextmenu_widget = { CharacterContextMenu = {} }
+			action_tooltip = {
+				click_type = left
+				click_mode = single
+				visible = "[And(Not(IsLobbyOpen), IsPlayerValid)]"
+				title = "CHARACTER_CLICK_TOOLTIP_LEFT_CLICK"
+				on_action = "[ShowCharacter(Character.Self)]"
+			}
+			ondoubleclick = "[PanToCharacter(Character.Self)]"
+			action_tooltip = {
+				click_type = right
+				click_mode = single
+				cursor = "character_menu"
+				title = "CHARACTER_CLICK_TOOLTIP_RIGHT_CLICK"
+				on_action = "[PdxGuiWidget.ToggleContextMenu]"
+			}
+			onmousehierarchyenter = "[PdxGuiWidget.SetHighlightCharacter(Character.Self)]"
+		}
+	}
+}
