@@ -39,8 +39,8 @@
 ## 3. Modifiers & Scripted Effects (`fo_*`)
 - `fo_boot_modifiers.txt`: `fo_reclamation_day_boot`
 - `fo_vault_modifiers.txt`: `fo_vault_tech_cache`, `fo_vault_trade_accord`, `fo_vault_quarantine`, `fo_vault_94_geck_ruins` (`20969` `cumberland_mountains_7`)
-- `fo_scorched_modifiers.txt`: `fo_inoculation_campaign`, `fo_medical_telemetry_shared`, `fo_fissure_perimeter`, `fo_modus_enclave_buff`, `fo_appalachia_inoculated`, `fo_defcon_4_alert`, `fo_defcon_3_lockdown`, `fo_defcon_2_priming`, `fo_defcon_1_clearance`, `fo_nuclear_blast_zone`
-- `fo_scorched_effects.txt`: `fo_apply_scorched_defcon_effects`
+- `fo_scorched_modifiers.txt`: `fo_inoculation_campaign`, `fo_medical_telemetry_shared`, `fo_fissure_perimeter`, `fo_modus_enclave_buff`, `fo_appalachia_inoculated`, `fo_defcon_4_alert`, `fo_defcon_3_lockdown`, `fo_defcon_2_priming`, `fo_defcon_1_clearance`, `fo_nuclear_blast_zone`, `fo_modus_silo_victor`, `fo_scorched_earth_aftermath`
+- `fo_scorched_effects.txt`: `fo_apply_scorched_defcon_effects`, `fo_scorched_crisis_monthly_pulse`
 - `fo_portrait_effects.txt`: `fo_assign_portrait_dna` (`fo_hair_variant`, `fo_face_variant`, `fo_accessory_variant`)
 - `fo_phase5b_modifiers.txt`: `fo_ultracite_salvage_surge`, `fo_skyline_storm_grid`, `fo_rust_arena_fervor`, `fo_highway_bounty_accord`, `fo_pitt_foundry_output`, `fo_boardwalk_spectacle`
 

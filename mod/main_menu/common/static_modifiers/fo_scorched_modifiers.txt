@@ -83,3 +83,20 @@ fo_nuclear_blast_zone = {
 	local_max_control = -0.50
 	local_disease_resistance = -0.50
 }
+
+fo_modus_silo_victor = {
+	game_data = {
+		category = country
+	}
+	discipline = 0.05
+	global_manpower_modifier = 0.10
+	monthly_prestige = 0.15
+}
+
+fo_scorched_earth_aftermath = {
+	game_data = {
+		category = country
+	}
+	stability_investment = -0.05
+	global_population_growth = -0.001
+}

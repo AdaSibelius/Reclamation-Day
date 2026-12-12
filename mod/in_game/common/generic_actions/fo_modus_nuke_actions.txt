@@ -16,9 +16,12 @@
 		scope:actor ?= {
 			has_country_modifier = fo_modus_enclave_buff
 		}
-		situation:fo_sit_scorched_crisis ?= {
-			has_variable = fo_modus_defcon
-			var:fo_modus_defcon >= 100
+		custom_tooltip = {
+			text = fo_nuke_requires_defcon_1_tt
+			situation:fo_sit_scorched_crisis ?= {
+				has_variable = fo_modus_defcon
+				var:fo_modus_defcon >= 100
+			}
 		}
 	}
 
@@ -40,43 +43,42 @@
 		}
 	}
 
-	select_trigger = {
-		looking_for_a = location
-		target_flag = target
-		name = "choose_location"
-		column = { data = name }
-		visible = {
-			region = region:east_coast_region
-			has_owner = yes
-			owner != scope:actor
-		}
-	}
-
 	effect = {
-		if = {
-			limit = { exists = scope:target }
-			scope:target = {
-				add_location_modifier = {
-					modifier = fo_nuclear_blast_zone
-					years = 15
-					mode = replace
+		location:weotowe = {
+			add_location_modifier = {
+				modifier = fo_nuclear_blast_zone
+				years = 15
+				mode = replace
+			}
+			spawn_disease = {
+				disease = disease:fo_radiation_storm
+				value = 0.8
+				save_scope_as = outbreak_scope
+			}
+			if = {
+				limit = {
+					has_owner = yes
+					owner != scope:actor
 				}
-				spawn_disease = {
-					disease = disease:fo_radiation_storm
-					value = 0.8
-					save_scope_as = outbreak_scope
-				}
-				owner ?= {
+				owner = {
 					trigger_event_non_silently = fo_scorched.5
 				}
 			}
 		}
 		scope:actor ?= {
+			add_country_modifier = {
+				modifier = fo_modus_silo_victor
+				years = 15
+				mode = add_and_extend
+			}
 			trigger_event_non_silently = fo_scorched.5
+		}
+		situation:fo_sit_scorched_crisis ?= {
+			set_variable = { name = fo_scorched_prime_nuked value = 1 }
 		}
 	}
 
 	ai_will_do = {
-		add = { value = 2 }
+		add = 5
 	}
 }

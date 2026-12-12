@@ -2,7 +2,7 @@
 	type = situation
 
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	automation_tick = monthly
 	automation_tick_frequency = 6
 
@@ -45,13 +45,14 @@
 			}
 		}
 		situation:fo_sit_scorched_crisis ?= {
-			change_variable = { name = fo_inoculation_progress add = 10 }
+			change_variable = { name = fo_inoculation_progress add = 3 }
 			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
 		}
 	}
 
 	ai_will_do = {
-		add = { value = 3 }
+		add = -2
+		if = { limit = { scope:actor ?= { gold >= 60 } } add = 4 }
 	}
 }
 
@@ -59,7 +60,7 @@ fo_action_fortify_fissures = {
 	type = situation
 
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 24
 	automation_tick = never
 	automation_tick_frequency = 12
 
@@ -102,15 +103,16 @@ fo_action_fortify_fissures = {
 			}
 		}
 		situation:fo_sit_scorched_crisis ?= {
-			change_variable = { name = fo_inoculation_progress add = 4 }
-			change_variable = { name = fo_modus_defcon subtract = 12 }
+			change_variable = { name = fo_inoculation_progress add = 1 }
+			change_variable = { name = fo_modus_defcon subtract = 4 }
 			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
 			clamp_variable = { name = fo_modus_defcon min = 0 max = 100 }
 		}
 	}
 
 	ai_will_do = {
-		add = { value = 2 }
+		add = -4
+		if = { limit = { scope:actor ?= { gold >= 45 } situation:fo_sit_scorched_crisis ?= { var:fo_modus_defcon >= 35 } } add = 6 }
 	}
 }
 
@@ -118,7 +120,7 @@ fo_action_share_field_data = {
 	type = situation
 
 	ai_tick = monthly
-	ai_tick_frequency = 18
+	ai_tick_frequency = 36
 	automation_tick = never
 	automation_tick_frequency = 12
 
@@ -160,13 +162,14 @@ fo_action_share_field_data = {
 			}
 		}
 		situation:fo_sit_scorched_crisis ?= {
-			change_variable = { name = fo_inoculation_progress add = 6 }
+			change_variable = { name = fo_inoculation_progress add = 2 }
 			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
 		}
 	}
 
 	ai_will_do = {
-		add = { value = 1 }
+		add = -3
+		if = { limit = { scope:actor ?= { capital ?= { area = area:west_virginia_area } } situation:fo_sit_scorched_crisis ?= { years_since_situation_start >= 1 } } add = 4 }
 	}
 }
 
@@ -174,7 +177,7 @@ fo_action_modus_telemetry_deal = {
 	type = situation
 
 	ai_tick = monthly
-	ai_tick_frequency = 12
+	ai_tick_frequency = 36
 	automation_tick = never
 	automation_tick_frequency = 12
 
@@ -217,14 +220,15 @@ fo_action_modus_telemetry_deal = {
 			}
 		}
 		situation:fo_sit_scorched_crisis ?= {
-			change_variable = { name = fo_modus_defcon add = 15 }
-			change_variable = { name = fo_inoculation_progress subtract = 4 }
+			change_variable = { name = fo_modus_defcon add = 4 }
+			change_variable = { name = fo_inoculation_progress subtract = 1 }
 			clamp_variable = { name = fo_modus_defcon min = 0 max = 100 }
 			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
 		}
 	}
 
 	ai_will_do = {
-		add = { value = 2 }
+		add = -8
+		if = { limit = { scope:actor ?= { at_war = yes } } add = 10 }
 	}
 }
