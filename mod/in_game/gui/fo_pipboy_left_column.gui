@@ -1,4 +1,4 @@
-﻿﻿template fo_pipboy_left_column {
+﻿template fo_pipboy_left_column {
 	vbox = {
 		layoutpolicy_vertical = expanding
 		size = { 184 -1 }

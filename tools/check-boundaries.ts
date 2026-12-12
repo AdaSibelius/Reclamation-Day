@@ -24,6 +24,18 @@ function hasUtf8Bom(buf: Buffer): boolean {
   return buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf;
 }
 
+function hasDoubleUtf8Bom(buf: Buffer): boolean {
+  return (
+    buf.length >= 6 &&
+    buf[0] === 0xef &&
+    buf[1] === 0xbb &&
+    buf[2] === 0xbf &&
+    buf[3] === 0xef &&
+    buf[4] === 0xbb &&
+    buf[5] === 0xbf
+  );
+}
+
 interface Finding {
   level: 'error' | 'warning';
   file: string;
@@ -77,8 +89,15 @@ function checkLineLimits(findings: Finding[]): number {
   }
   for (const filePath of modTxtFiles) {
     const file = relPath(filePath);
-    const bomPresent = hasUtf8Bom(fs.readFileSync(filePath));
-    if (file.startsWith('mod/main_menu/setup/')) {
+    const buf = fs.readFileSync(filePath);
+    const bomPresent = hasUtf8Bom(buf);
+    if (hasDoubleUtf8Bom(buf)) {
+      findings.push({
+        level: 'error',
+        file,
+        message: 'Duplicate UTF-8 BOM (0xEF 0xBB 0xBF repeated) — breaks EU5 pdx_gui_factory/lexer parsing',
+      });
+    } else if (file.startsWith('mod/main_menu/setup/')) {
       if (bomPresent) {
         findings.push({ level: 'error', file, message: 'Unexpected UTF-8 BOM — EU5 pdx_persistent_reader rejects BOM in main_menu/setup/' });
       }
