@@ -1,0 +1,122 @@
+﻿template fo_pipboy_left_column {
+	vbox = {
+		layoutpolicy_vertical = expanding
+		size = { 184 -1 }
+		spacing = 6
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			margin = { 8 8 }
+			spacing = 6
+			background = {
+				texture = "gfx/interface/fo_ui/fo_pipboy_panel.dds"
+				texture_density = 1
+				spriteType = corneredtiled
+				spriteBorder = { 16 16 }
+			}
+
+			widget = {
+				size = { 168 34 }
+				background = {
+					texture = "gfx/interface/fo_ui/fo_pipboy_counter.dds"
+					texture_density = 1
+					spriteType = corneredtiled
+					spriteBorder = { 8 8 }
+				}
+
+				text_single = {
+					size = { 100% 100% }
+					margin_left = 26
+					margin_right = 6
+					align = center|nobaseline
+					elide = right
+					fontsize = 11
+					fontsize_min = 9
+					default_format = "#fo_phosphor"
+					text = "[GetDateStringWithHour]"
+				}
+			}
+
+			icon = {
+				size = { 168 58 }
+				texture = "gfx/interface/fo_ui/fo_pipboy_badge.dds"
+			}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			margin = { 8 8 }
+			background = {
+				texture = "gfx/interface/fo_ui/fo_pipboy_panel.dds"
+				texture_density = 1
+				spriteType = corneredtiled
+				spriteBorder = { 16 16 }
+			}
+
+			icon = {
+				size = { 168 92 }
+				texture = "gfx/interface/fo_ui/fo_pipboy_tubes.dds"
+			}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			margin = { 8 8 }
+			background = {
+				texture = "gfx/interface/fo_ui/fo_pipboy_panel.dds"
+				texture_density = 1
+				spriteType = corneredtiled
+				spriteBorder = { 16 16 }
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 10
+
+				icon = {
+					size = { 14 136 }
+					texture = "gfx/interface/fo_ui/fo_pipboy_hazard_strip.dds"
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 11
+					margin = { 2 6 }
+
+					hbox = {
+						spacing = 8
+						icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
+						text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "STATUS" }
+						expand = {}
+					}
+					hbox = {
+						spacing = 8
+						icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
+						text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "MAPS" }
+						expand = {}
+					}
+					hbox = {
+						spacing = 8
+						icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_lit.dds" }
+						text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor" raw_text = "DATA" }
+						expand = {}
+					}
+					hbox = {
+						spacing = 8
+						icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
+						text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "ARCHIVES" }
+						expand = {}
+					}
+					hbox = {
+						spacing = 8
+						icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
+						text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "CLOSE" }
+						expand = {}
+					}
+				}
+			}
+		}
+
+		expand = {}
+	}
+}

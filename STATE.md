@@ -3,7 +3,7 @@
 ## 1. Current Status
 - **Active Tier**: Tier 3 / Phase 5c — Playable Regional Vertical Slice (6 Custom Event Illustrations, RobCo Terminal Event UI & Critic Audit)
 - **Current Phase**: Phase 5c — RobCo Terminal Event UI Theme & Widescreen Artwork Integration Complete
-- **Phase Status**: Upgraded event housing to a hybrid 9-slice + anchored **Pip-Boy 2000 casing** (`fo_pipboy2000_chassis.dds` `corneredtiled` `spriteBorder = { 58 58 }`, `fo_pipboy2000_top_module.dds` speaker louver / LED / `PIP-BOY 2000` badge, `fo_pipboy2000_controls.dds` rotary dials & tactile buttons), fixed top rule stacking via inline `fo_robco_rule.dds` dividers, and refined `FoQuestOptionTooltip` (`QUEST UPDATE` header, single-bullet `#18FF62` bold `FoTerminalFont` rows, and custom `fo_mouse_left_click.dds` footer); pausing for **Tier 3 Approval** before Tier 4 promotion
+- **Phase Status**: Refactored event window into a clean, geometric two-column **Classic Pip-Boy 2000** native strategy UI ([fo_pipboy_left_column.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/gui/fo_pipboy_left_column.gui), [fo_robco_event_body.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/gui/fo_robco_event_body.gui) + 9 flat-shaded `corneredtiled`/modular `.dds` sprites): left column displays live `[GetDateStringWithHour]`, `PIP-BOY 2000` Future Boy badge, diamond mesh dual amber vacuum tubes, hazard strip + `STATUS`/`MAPS`/`DATA`[lit green]/`ARCHIVES`/`CLOSE` LEDs + 4 jumper wires connected to the clean olive-slate CRT screen panel (`fo_pipboy_crt_frame.dds`); pausing for **Tier 3 Approval** before Tier 4 promotion
 - **Verification Gate (`npm run verify`)**: PASS (0 errors, 0 warnings)
 
 ## 2. Locked Decisions & Open Live-Test Items
@@ -11,7 +11,7 @@
 - **Map Scope / Heightmap**: Full Continental North America (`4,160` tiles in `docs/map-preview.html`) reusing EU5's **vanilla heightmap**; all map edits flow deterministically through [`docs/map-blueprint.json`](./docs/map-blueprint.json) -> `npm run build:map` -> `npm run map:preview`.
 - **Flavor Text Handoff**: [`docs/FLAVOR_TEXT_BRIEF.md`](./docs/FLAVOR_TEXT_BRIEF.md) documents every required MODUS quote, faction dossier, regional event chain, and culture name list.
 - **Pending Phase 5c Live Verification & Tier 3 Gate**:
-  1. Live-test the **Pip-Boy 2000** event window & **Quest Update HUD tooltip** in CrossOver EU5 `1.4.10` (`event fo_scorched.1`–`.5`, `event fo_skyline.1`): verify clean boot header with zero lines above it, `PIP-BOY 2000` speaker/LED top bezel & bottom-right dials/buttons, `QUEST UPDATE` header, bright `#18FF62` monospace tooltip rows without double `▪•` bullets, and phosphor mouse icon beside `Select Option`.
+  1. Live-test the two-column **Classic Pip-Boy 2000** event window in CrossOver EU5 `1.4.10` (`event fo_scorched.1`–`.5`, `event fo_skyline.1`): confirm live date counter + Future Boy badge, amber vacuum tubes behind diamond mesh, hazard strip + lit `DATA` green LED + jumper wires, and clean flat olive-slate CRT frame.
   2. Confirm **Tier 3 Approval** before promoting Tier 4 (Continental North America Societies of Pops expansion, Enclave/Master Situations, or broader RobCo UI skinning).
 - **Verified Environment Paths**:
   - **EU5 Install (CrossOver)**: `/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/Program Files (x86)/Steam/steamapps/common/Europa Universalis V/game`
@@ -28,10 +28,10 @@
 
 ## 4. Deterministic Workspace Snapshot
 <!-- SYNC_SNAPSHOT_START -->
-- **Last Sync**: 2026-12-12T00:56:37.073Z (branch: `main`)
+- **Last Sync**: 2026-12-12T01:17:18.080Z (branch: `main`)
 - **Mod Script Files (`.txt`)**: 66
 - **Localization Files (`.yml`)**: 12
 - **Cached Lore Entries (`docs/lore/*.md`)**: 15
-- **Tooling Scripts (`.ts`)**: 19
+- **Tooling Scripts (`.ts`)**: 20
 - **Error Log Audit**: Present (`tests/artifacts/errorlog-audit.md`)
 <!-- SYNC_SNAPSHOT_END -->

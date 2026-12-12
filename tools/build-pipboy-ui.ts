@@ -26,167 +26,156 @@ function setPx(buf: Uint8Array, w: number, x: number, y: number, r: number, g: n
   buf[p + 3] = a;
 }
 
-function drawRectBevel(
-  buf: Uint8Array,
-  w: number,
-  x0: number,
-  y0: number,
-  x1: number,
-  y1: number,
-  fill: [number, number, number],
-  hi: [number, number, number],
-  sh: [number, number, number],
-): void {
-  for (let y = y0; y <= y1; y++) {
-    for (let x = x0; x <= x1; x++) {
-      if (x === x0 || y === y0) setPx(buf, w, x, y, hi[0], hi[1], hi[2]);
-      else if (x === x1 || y === y1) setPx(buf, w, x, y, sh[0], sh[1], sh[2]);
-      else setPx(buf, w, x, y, fill[0], fill[1], fill[2]);
-    }
-  }
-}
-
-function makePipBoyChassis(w: number, h: number): Uint8Array {
-  const rgba = new Uint8Array(w * h * 4);
-  const rad = 22;
-  const gx0 = 49;
-  const gx1 = w - 50;
-  const gy0 = 49;
-  const gy1 = h - 50;
-
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const cx = x < rad ? rad : x > w - 1 - rad ? w - 1 - rad : x;
-      const cy = y < rad ? rad : y > h - 1 - rad ? h - 1 - rad : y;
-      const dist = Math.hypot(x - cx, y - cy);
-      if (dist > rad) {
-        setPx(rgba, w, x, y, 0, 0, 0, 0);
-        continue;
-      }
-
-      if (x >= gx0 && x <= gx1 && y >= gy0 && y <= gy1) {
-        const dIn = Math.min(x - gx0, gx1 - x, y - gy0, gy1 - y);
-        if (dIn < 6) setPx(rgba, w, x, y, 18, 22, 19);
-        else if (dIn < 9) setPx(rgba, w, x, y, 7, 11, 8);
-        else setPx(rgba, w, x, y, 5, 12, 7);
-        continue;
-      }
-
-      const dOut = rad - dist;
-      const dx = Math.min(x, w - 1 - x);
-      const dy = Math.min(y, h - 1 - y);
-      const isTopLeft = x + y < (w + h) * 0.5 && (dx < 5 || dy < 5);
-      const seam = dx === 44 || dy === 44;
-
-      if (dOut < 2.2) {
-        setPx(rgba, w, x, y, 18, 22, 19);
-      } else if (dOut < 4.5 || isTopLeft) {
-        const hi = x < w * 0.55 || y < h * 0.45;
-        setPx(rgba, w, x, y, hi ? 78 : 26, hi ? 89 : 31, hi ? 76 : 26);
-      } else if (seam) {
-        setPx(rgba, w, x, y, 26, 31, 26);
-      } else {
-        setPx(rgba, w, x, y, 53, 61, 52);
-      }
-
-      // 4 recessed corner hex bolts centered at (24, 24)
-      for (const [bx, by] of [[24, 24], [w - 25, 24], [24, h - 25], [w - 25, h - 25]] as const) {
-        const bd = Math.hypot(x - bx, y - by);
-        if (bd <= 10.5) {
-          if (bd > 8.5) setPx(rgba, w, x, y, 24, 29, 24);
-          else if (bd > 6.5) setPx(rgba, w, x, y, x < bx ? 84 : 32, x < bx ? 95 : 38, x < bx ? 82 : 32);
-          else if (Math.abs(x - y - (bx - by)) <= 1.2) setPx(rgba, w, x, y, 16, 20, 17);
-          else setPx(rgba, w, x, y, 68, 78, 66);
-        }
-      }
-    }
-  }
-  return rgba;
-}
-
-function makeTopModule(w: number, h: number): Uint8Array {
-  const rgba = new Uint8Array(w * h * 4);
-  drawRectBevel(rgba, w, 2, 2, w - 3, h - 3, [46, 54, 45], [78, 89, 76], [24, 29, 24]);
-
-  // Speaker grille louver (x=14..148, y=9..32)
-  drawRectBevel(rgba, w, 14, 9, 148, 32, [28, 33, 28], [20, 24, 20], [72, 82, 70]);
-  for (let row = 0; row < 4; row++) {
-    const sy = 12 + row * 5;
-    for (let x = 20; x <= 142; x++) {
-      setPx(rgba, w, x, sy, 10, 13, 10);
-      setPx(rgba, w, x, sy + 1, 12, 16, 12);
-      setPx(rgba, w, x, sy + 2, 66, 76, 64);
-    }
-  }
-
-  // Amber-red power LED (#E04F26) at x=170, y=21
-  for (let y = 11; y <= 31; y++) {
-    for (let x = 160; x <= 180; x++) {
-      const d = Math.hypot(x - 170, y - 21);
-      if (d > 8.5) continue;
-      if (d > 6.2) setPx(rgba, w, x, y, 24, 29, 24);
-      else if (d > 4.5) setPx(rgba, w, x, y, 110, 36, 16);
-      else if (x < 169 && y < 20) setPx(rgba, w, x, y, 255, 148, 102);
-      else setPx(rgba, w, x, y, 224, 79, 38);
-    }
-  }
-
-  // Stamped PIP-BOY 2000 badge (x=196..364, y=9..32)
-  drawRectBevel(rgba, w, 196, 9, 364, 32, [34, 40, 34], [78, 89, 76], [18, 22, 19]);
-  const text = 'PIP-BOY 2000';
-  let curX = 212;
+function drawText(buf: Uint8Array, w: number, text: string, startX: number, startY: number, scale: number, col: [number, number, number]): void {
+  let cx = startX;
   for (const ch of text) {
     const rows = FONT_5X7[ch] ?? FONT_5X7[' ']!;
     for (let r = 0; r < 7; r++) {
       const mask = rows[r] ?? 0;
       for (let c = 0; c < 5; c++) {
         if ((mask >> (4 - c)) & 1) {
-          const px = curX + c * 2;
-          const py = 14 + r * 2;
-          setPx(rgba, w, px + 1, py + 1, 18, 22, 19);
-          setPx(rgba, w, px, py, 168, 182, 165);
-          setPx(rgba, w, px + 1, py, 168, 182, 165);
-          setPx(rgba, w, px, py + 1, 148, 162, 145);
+          for (let sy = 0; sy < scale; sy++) {
+            for (let sx = 0; sx < scale; sx++) {
+              setPx(buf, w, cx + c * scale + sx, startY + r * scale + sy, col[0], col[1], col[2]);
+            }
+          }
         }
       }
     }
-    curX += ch === ' ' ? 8 : 12;
+    cx += (ch === ' ' ? 4 : 6) * scale;
+  }
+}
+
+function makeFlatBevelBox(
+  w: number,
+  h: number,
+  rim: number,
+  outer: [number, number, number],
+  hi: [number, number, number],
+  sh: [number, number, number],
+  face: [number, number, number],
+  innerFill: [number, number, number],
+): Uint8Array {
+  const rgba = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const dx = Math.min(x, w - 1 - x);
+      const dy = Math.min(y, h - 1 - y);
+      const d = Math.min(dx, dy);
+      if (d < 2) setPx(rgba, w, x, y, outer[0], outer[1], outer[2]);
+      else if (d < 4) {
+        const isHi = x === dx || y === dy;
+        const c = isHi ? hi : sh;
+        setPx(rgba, w, x, y, c[0], c[1], c[2]);
+      } else if (d < rim) {
+        setPx(rgba, w, x, y, face[0], face[1], face[2]);
+      } else if (d < rim + 2) {
+        setPx(rgba, w, x, y, outer[0], outer[1], outer[2]);
+      } else {
+        setPx(rgba, w, x, y, innerFill[0], innerFill[1], innerFill[2]);
+      }
+    }
   }
   return rgba;
 }
 
-function makeControlModule(w: number, h: number): Uint8Array {
-  const rgba = new Uint8Array(w * h * 4);
-  drawRectBevel(rgba, w, 2, 2, w - 3, h - 3, [46, 54, 45], [78, 89, 76], [24, 29, 24]);
+function makeCrtFrame(w: number, h: number): Uint8Array {
+  const rgba = makeFlatBevelBox(w, h, 16, [20, 24, 20], [74, 84, 72], [24, 29, 24], [51, 59, 50], [5, 12, 7]);
+  for (const [rx, ry] of [[8, 8], [w - 9, 8], [8, h - 9], [w - 9, h - 9]] as const) {
+    for (let y = ry - 4; y <= ry + 4; y++) {
+      for (let x = rx - 4; x <= rx + 4; x++) {
+        const d = Math.hypot(x - rx, y - ry);
+        if (d <= 3.5) setPx(rgba, w, x, y, d > 2.2 ? 20 : 88, d > 2.2 ? 24 : 99, d > 2.2 ? 20 : 86);
+      }
+    }
+  }
+  return rgba;
+}
 
-  // Two knurled rotary dials
-  for (const [cx, ang] of [[28, -0.7], [74, 0.5]] as const) {
-    for (let y = 4; y <= 35; y++) {
-      for (let x = cx - 16; x <= cx + 16; x++) {
-        const d = Math.hypot(x - cx, y - 20);
-        if (d > 15) continue;
-        if (d > 13) setPx(rgba, w, x, y, 20, 24, 20);
-        else if (d > 10.5) setPx(rgba, w, x, y, y < 20 ? 82 : 34, y < 20 ? 92 : 40, y < 20 ? 80 : 34);
-        else {
-          const ridge = Math.abs(Math.sin(Math.atan2(y - 20, x - cx) * 8)) > 0.7 ? 12 : 0;
-          setPx(rgba, w, x, y, 48 + ridge, 56 + ridge, 47 + ridge);
+function makeCounterBar(w: number, h: number): Uint8Array {
+  const rgba = makeFlatBevelBox(w, h, 4, [17, 21, 18], [58, 66, 56], [14, 17, 14], [28, 33, 28], [22, 27, 22]);
+  for (let x = 28; x < w - 8; x += 22) {
+    for (let y = 5; y <= 7; y++) setPx(rgba, w, x, y, 38, 45, 38);
+    for (let y = h - 8; y <= h - 6; y++) setPx(rgba, w, x, y, 38, 45, 38);
+  }
+  // Crisp flat amber bell icon on left
+  for (let y = 9; y <= 23; y++) {
+    const hw = y < 12 ? 3 : y < 20 ? 5 : y === 21 ? 7 : 0;
+    for (let x = 15 - hw; x <= 15 + hw; x++) setPx(rgba, w, x, y, 217, 138, 43);
+  }
+  for (let x = 13; x <= 17; x++) setPx(rgba, w, x, 24, 217, 138, 43);
+  setPx(rgba, w, 15, 8, 217, 138, 43);
+  return rgba;
+}
+
+function makeBadge(w: number, h: number): Uint8Array {
+  const rgba = makeFlatBevelBox(w, h, 4, [20, 24, 20], [74, 84, 72], [24, 29, 24], [28, 33, 28], [28, 33, 28]);
+  // Clean flat Future Boy portrait emblem (x=9..53, y=7..50)
+  for (let y = 7; y <= 50; y++) {
+    for (let x = 9; x <= 53; x++) {
+      if (x === 9 || x === 53 || y === 7 || y === 50) setPx(rgba, w, x, y, 20, 24, 20);
+      else setPx(rgba, w, x, y, 38, 46, 38);
+    }
+  }
+  // Collar shoulders
+  for (let y = 37; y <= 49; y++) {
+    const span = Math.min(18, 10 + (y - 37));
+    for (let x = 31 - span; x <= 31 + span; x++) {
+      setPx(rgba, w, x, y, y <= 39 ? 217 : 43, y <= 39 ? 168 : 70, y <= 39 ? 78 : 102);
+    }
+  }
+  // Head oval & hair wave
+  for (let y = 13; y <= 38; y++) {
+    for (let x = 20; x <= 42; x++) {
+      const d = Math.hypot((x - 31) / 10.5, (y - 26) / 12);
+      if (d <= 1.0) {
+        if (d > 0.86) setPx(rgba, w, x, y, 20, 24, 20);
+        else if (y < 21 || (y < 24 && x < 26)) setPx(rgba, w, x, y, 217, 168, 78);
+        else setPx(rgba, w, x, y, 230, 194, 156);
+      }
+    }
+  }
+  // Crisp eyes & smile
+  setPx(rgba, w, 27, 25, 20, 24, 20);
+  setPx(rgba, w, 35, 25, 20, 24, 20);
+  for (let x = 27; x <= 35; x++) setPx(rgba, w, x, x === 27 || x === 35 ? 31 : 32, 20, 24, 20);
+
+  drawText(rgba, w, 'PIP-BOY', 62, 13, 2, [197, 209, 195]);
+  for (let x = 62; x <= 156; x++) setPx(rgba, w, x, 31, 217, 138, 43);
+  drawText(rgba, w, '2000', 84, 36, 2, [217, 138, 43]);
+  return rgba;
+}
+
+function makeVacuumTubes(w: number, h: number): Uint8Array {
+  const rgba = makeFlatBevelBox(w, h, 4, [17, 21, 18], [24, 29, 24], [74, 84, 72], [28, 33, 28], [17, 21, 18]);
+  // Two flat-shaded warm amber vacuum tube silhouettes
+  for (const cx of [54, 114]) {
+    for (let y = 16; y <= 66; y++) {
+      const topR = y < 32 ? Math.sqrt(Math.max(0, 16 * 16 - (32 - y) * (32 - y))) : 16;
+      const hw = Math.round(topR);
+      for (let x = cx - hw; x <= cx + hw; x++) {
+        if (Math.abs(x - cx) >= hw - 1 || (y < 32 && Math.hypot(x - cx, 32 - y) > 14.5)) {
+          setPx(rgba, w, x, y, 118, 72, 20);
+        } else if (Math.abs(x - cx) <= 2 && y >= 26 && y <= 58) {
+          setPx(rgba, w, x, y, 245, 198, 110);
+        } else {
+          setPx(rgba, w, x, y, 217, 138, 43);
         }
       }
     }
-    for (let t = 2; t <= 10; t++) {
-      setPx(rgba, w, Math.round(cx + Math.cos(ang) * t), Math.round(20 + Math.sin(ang) * t), 224, 150, 96);
+    for (let y = 67; y <= 78; y++) {
+      for (let x = cx - 17; x <= cx + 17; x++) {
+        setPx(rgba, w, x, y, x < cx - 15 || x > cx + 15 || y > 76 ? 24 : 74, x < cx - 15 || x > cx + 15 || y > 76 ? 29 : 84, x < cx - 15 || x > cx + 15 || y > 76 ? 24 : 72);
+      }
     }
   }
-
-  // Three square tactile push-buttons
-  const buttons: Array<[number, [number, number, number]]> = [
-    [116, [72, 82, 70]],
-    [154, [168, 66, 34]],
-    [192, [64, 76, 62]],
-  ];
-  for (const [bx, cap] of buttons) {
-    drawRectBevel(rgba, w, bx, 8, bx + 26, 31, [20, 24, 20], [14, 17, 14], [64, 74, 62]);
-    drawRectBevel(rgba, w, bx + 3, 11, bx + 23, 28, cap, [Math.min(255, cap[0] + 34), Math.min(255, cap[1] + 34), Math.min(255, cap[2] + 34)], [24, 28, 24]);
+  // Clean 1px diagonal diamond wire-mesh overlay
+  for (let y = 6; y < h - 6; y++) {
+    for (let x = 6; x < w - 6; x++) {
+      if ((x + y) % 14 === 0 || (x - y + 256) % 14 === 0) {
+        setPx(rgba, w, x, y, 40, 49, 40, 210);
+      }
+    }
   }
   return rgba;
 }
@@ -200,9 +189,11 @@ function writeDds(name: string, w: number, h: number, rgba: Uint8Array): void {
 
 function main(): void {
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  writeDds('fo_pipboy2000_chassis.dds', 680, 520, makePipBoyChassis(680, 520));
-  writeDds('fo_pipboy2000_top_module.dds', 380, 42, makeTopModule(380, 42));
-  writeDds('fo_pipboy2000_controls.dds', 236, 40, makeControlModule(236, 40));
+  writeDds('fo_pipboy_crt_frame.dds', 600, 480, makeCrtFrame(600, 480));
+  writeDds('fo_pipboy_panel.dds', 184, 160, makeFlatBevelBox(184, 160, 4, [20, 24, 20], [74, 84, 72], [24, 29, 24], [51, 59, 50], [36, 43, 36]));
+  writeDds('fo_pipboy_counter.dds', 168, 34, makeCounterBar(168, 34));
+  writeDds('fo_pipboy_badge.dds', 168, 58, makeBadge(168, 58));
+  writeDds('fo_pipboy_tubes.dds', 168, 92, makeVacuumTubes(168, 92));
 }
 
 main();

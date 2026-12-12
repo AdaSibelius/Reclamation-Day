@@ -1,239 +1,238 @@
 ﻿template fo_robco_event_window_body {
-	vbox = {
+	hbox = {
 		set_parent_size_to_minimum = yes
-		layoutpolicy_horizontal = expanding
-		margin_left = 64
-		margin_right = 64
-		margin_top = 60
-		margin_bottom = 62
-		spacing = 8
+		spacing = 0
 		using = snd_UI_eventGeneric
 
-		background = {
-			texture = "gfx/interface/fo_ui/fo_pipboy2000_chassis.dds"
-			texture_density = 1
-			spriteType = corneredtiled
-			spriteBorder = { 58 58 }
-		}
-
-		icon = {
-			ignore_layout = yes
-			parentanchor = top|hcenter
-			position = { 0 7 }
-			size = { 380 42 }
-			texture = "gfx/interface/fo_ui/fo_pipboy2000_top_module.dds"
-		}
-
-		icon = {
-			ignore_layout = yes
-			parentanchor = bottom|right
-			position = { -58 -6 }
-			size = { 236 40 }
-			texture = "gfx/interface/fo_ui/fo_pipboy2000_controls.dds"
-		}
+		using = fo_pipboy_left_column
 
 		vbox = {
-			layoutpolicy_horizontal = expanding
-			margin = { 4 0 }
-			spacing = 1
-			text_single = {
-				layoutpolicy_horizontal = expanding
-				autoresize = yes
-				align = left|nobaseline
-				fontsize = 12
-				default_format = "#fo_phosphor_muted"
-				raw_text = "ROBCO INDUSTRIES UNIFIED OPERATING SYSTEM"
-			}
-			text_single = {
-				layoutpolicy_horizontal = expanding
-				autoresize = yes
-				align = left|nobaseline
-				fontsize = 11
-				default_format = "#fo_phosphor_muted"
-				raw_text = "COPYRIGHT 2075-2077 ROBCO INDUSTRIES"
-			}
-		}
-
-		icon = {
-			size = { 560 2 }
-			texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
-		}
-
-		hbox = {
-			layoutpolicy_horizontal = expanding
-			margin = { 4 2 }
-			spacing = 8
-			tooltip = "[EventWindow.GetDebugInfo]"
-
-			text_multi = {
-				layoutpolicy_horizontal = expanding
-				maximumsize = { 460 -1 }
-				autoresize = yes
-				align = left|nobaseline
-				fontsize = 18
-				fontsize_min = 13
-				default_format = "#fo_phosphor_header"
-				raw_text = "> [EventWindow.GetTitle]"
-			}
-
-			text_single = {
-				visible = "[IsBuildDebug]"
-				autoresize = yes
-				align = right|nobaseline
-				fontsize = 10
-				using = Font_Type_Console
-				raw_text = "#debug [EventWindow.GetEventKey]#!"
-			}
-		}
-
-		icon = {
-			size = { 560 2 }
-			texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
-		}
-
-		widget = {
-			size = { 560 228 }
-			tooltip = "[EventWindow.GetDebugInfo]"
+			layoutpolicy_vertical = expanding
+			margin_top = 278
 
 			icon = {
-				size = { 560 228 }
-				visible = "[EventWindow.HasUniqueImage]"
-				texture = "[EventWindow.GetUniqueImage]"
+				size = { 14 76 }
+				texture = "gfx/interface/fo_ui/fo_pipboy_wires.dds"
 			}
 
-			ecs_scene_viewer_widget = {
-				size = { 560 228 }
-				visible = "[And(Not(EventWindow.HasUniqueImage), GreaterThan_float(PdxGuiWidget.GetAlpha, '(float)0.5'))]"
-				name = "event_window_scene_viewer"
-				scene = "[EventWindow.GenerateSceneDesc]"
-			}
-
-			hbox = {
-				character_frame_medium_with_labels = {
-					block "character_right_visible" { visible = yes }
-					size = { 250 228 }
-					datacontext = "[EventWindow.GetFirstCharacter]"
-					visible = "[And(EventWindow.GetFirstCharacter.IsValid, Not(EventWindow.GetSecondCharacter.IsValid))]"
-				}
-			}
-
-			hbox = {
-				visible = "[And(EventWindow.GetFirstCharacter.IsValid, EventWindow.GetSecondCharacter.IsValid)]"
-				character_frame_medium_with_labels = {
-					block "character_right_visible" { visible = yes }
-					size = { 250 228 }
-					datacontext = "[EventWindow.GetFirstCharacter]"
-					visible = "[EventWindow.GetFirstCharacter.IsValid]"
-				}
-				character_frame_medium_with_labels = {
-					size = { 250 228 }
-					datacontext = "[EventWindow.GetSecondCharacter]"
-					visible = "[EventWindow.GetSecondCharacter.IsValid]"
-				}
-			}
-
-			text_single = {
-				visible = "[GameIsMultiplayer]"
-				parentanchor = hcenter|top
-				align = right|nobaseline
-				autoresize = yes
-				fontsize = 13
-				default_format = "#fo_phosphor"
-				text = "age_event_timeout"
-				tooltip = "age_event_timeout_tt"
-			}
-		}
-
-		scrollarea = {
-			layoutpolicy_horizontal = expanding
-			size = { 560 -1 }
-			maximumsize = { 560 260 }
-			autoresizescrollarea = yes
-			alwaystransparent = no
-			scrollbarpolicy_horizontal = always_off
-			scrollbar_vertical = { using = Scrollbar_Vertical }
-
-			scrollwidget = {
-				vbox = {
-					set_parent_dimension_to_minimum = height
-					margin = { 6 4 }
-
-					text_multi = {
-						name = "description"
-						autoresize = yes
-						minimumsize = { 548 -1 }
-						maximumsize = { 548 -1 }
-						multiline = yes
-						fontsize = 14
-						default_format = "#fo_phosphor_body"
-						text = "[EventWindow.GetDescription]"
-					}
-				}
-			}
-		}
-
-		scrollarea = {
-			layoutpolicy_horizontal = expanding
-			size = { 560 -1 }
-			maximumsize = { 560 120 }
-			visible = "[Not(StringIsEmpty(EventWindow.GetHistoricalInfo))]"
-			autoresizescrollarea = yes
-			autoresizeviewport = yes
-			scrollbarpolicy_horizontal = always_off
-			scrollbar_vertical = { using = Scrollbar_Vertical }
-
-			scrollwidget = {
-				vbox = {
-					set_parent_dimension_to_minimum = height
-					margin = { 12 4 }
-					text_multi = {
-						name = "Historical_Info"
-						minimumsize = { 536 -1 }
-						maximumsize = { 536 -1 }
-						autoresize = yes
-						multiline = yes
-						fontsize = 12
-						default_format = "#fo_phosphor_muted"
-						text = "[EventWindow.GetHistoricalInfo]"
-					}
-				}
-			}
-		}
-
-		icon = {
-			size = { 560 2 }
-			texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
+			expand = {}
 		}
 
 		vbox = {
-			visible = "[EventWindow.ShouldShowScrollBar]"
 			layoutpolicy_horizontal = expanding
+			margin = { 24 22 }
+			spacing = 8
+
+			background = {
+				texture = "gfx/interface/fo_ui/fo_pipboy_crt_frame.dds"
+				texture_density = 1
+				spriteType = corneredtiled
+				spriteBorder = { 24 24 }
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 4 0 }
+				spacing = 1
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					align = left|nobaseline
+					fontsize = 12
+					default_format = "#fo_phosphor_muted"
+					raw_text = "ROBCO INDUSTRIES UNIFIED OPERATING SYSTEM"
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					align = left|nobaseline
+					fontsize = 11
+					default_format = "#fo_phosphor_muted"
+					raw_text = "COPYRIGHT 2075-2077 ROBCO INDUSTRIES"
+				}
+			}
+
+			icon = {
+				size = { 560 2 }
+				texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 4 2 }
+				spacing = 8
+				tooltip = "[EventWindow.GetDebugInfo]"
+
+				text_multi = {
+					layoutpolicy_horizontal = expanding
+					maximumsize = { 460 -1 }
+					autoresize = yes
+					align = left|nobaseline
+					fontsize = 18
+					fontsize_min = 13
+					default_format = "#fo_phosphor_header"
+					raw_text = "> [EventWindow.GetTitle]"
+				}
+
+				text_single = {
+					visible = "[IsBuildDebug]"
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 10
+					using = Font_Type_Console
+					raw_text = "#debug [EventWindow.GetEventKey]#!"
+				}
+			}
+
+			icon = {
+				size = { 560 2 }
+				texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
+			}
+
+			widget = {
+				size = { 560 228 }
+				tooltip = "[EventWindow.GetDebugInfo]"
+
+				icon = {
+					size = { 560 228 }
+					visible = "[EventWindow.HasUniqueImage]"
+					texture = "[EventWindow.GetUniqueImage]"
+				}
+
+				ecs_scene_viewer_widget = {
+					size = { 560 228 }
+					visible = "[And(Not(EventWindow.HasUniqueImage), GreaterThan_float(PdxGuiWidget.GetAlpha, '(float)0.5'))]"
+					name = "event_window_scene_viewer"
+					scene = "[EventWindow.GenerateSceneDesc]"
+				}
+
+				hbox = {
+					character_frame_medium_with_labels = {
+						block "character_right_visible" { visible = yes }
+						size = { 250 228 }
+						datacontext = "[EventWindow.GetFirstCharacter]"
+						visible = "[And(EventWindow.GetFirstCharacter.IsValid, Not(EventWindow.GetSecondCharacter.IsValid))]"
+					}
+				}
+
+				hbox = {
+					visible = "[And(EventWindow.GetFirstCharacter.IsValid, EventWindow.GetSecondCharacter.IsValid)]"
+					character_frame_medium_with_labels = {
+						block "character_right_visible" { visible = yes }
+						size = { 250 228 }
+						datacontext = "[EventWindow.GetFirstCharacter]"
+						visible = "[EventWindow.GetFirstCharacter.IsValid]"
+					}
+					character_frame_medium_with_labels = {
+						size = { 250 228 }
+						datacontext = "[EventWindow.GetSecondCharacter]"
+						visible = "[EventWindow.GetSecondCharacter.IsValid]"
+					}
+				}
+
+				text_single = {
+					visible = "[GameIsMultiplayer]"
+					parentanchor = hcenter|top
+					align = right|nobaseline
+					autoresize = yes
+					fontsize = 13
+					default_format = "#fo_phosphor"
+					text = "age_event_timeout"
+					tooltip = "age_event_timeout_tt"
+				}
+			}
+
 			scrollarea = {
-				size = { 560 192 }
+				layoutpolicy_horizontal = expanding
+				size = { 560 -1 }
+				maximumsize = { 560 260 }
+				autoresizescrollarea = yes
+				alwaystransparent = no
 				scrollbarpolicy_horizontal = always_off
 				scrollbar_vertical = { using = Scrollbar_Vertical }
-				scrollbar_horizontal = { using = editor_horizontal_scrollbar }
+
 				scrollwidget = {
-					fixedgridbox = {
-						name = "option_grid"
-						addcolumn = 560
-						addrow = 36
-						datamodel = "[EventWindow.GetOptions]"
-						item = { using = event_option_entry }
+					vbox = {
+						set_parent_dimension_to_minimum = height
+						margin = { 6 4 }
+
+						text_multi = {
+							name = "description"
+							autoresize = yes
+							minimumsize = { 548 -1 }
+							maximumsize = { 548 -1 }
+							multiline = yes
+							fontsize = 14
+							default_format = "#fo_phosphor_body"
+							text = "[EventWindow.GetDescription]"
+						}
 					}
 				}
 			}
-		}
 
-		vbox = {
-			visible = "[Not(EventWindow.ShouldShowScrollBar)]"
-			layoutpolicy_horizontal = expanding
-			fixedgridbox = {
-				name = "option_grid"
-				addcolumn = 560
-				addrow = 36
-				datamodel = "[EventWindow.GetOptions]"
-				item = { using = event_option_entry }
+			scrollarea = {
+				layoutpolicy_horizontal = expanding
+				size = { 560 -1 }
+				maximumsize = { 560 120 }
+				visible = "[Not(StringIsEmpty(EventWindow.GetHistoricalInfo))]"
+				autoresizescrollarea = yes
+				autoresizeviewport = yes
+				scrollbarpolicy_horizontal = always_off
+				scrollbar_vertical = { using = Scrollbar_Vertical }
+
+				scrollwidget = {
+					vbox = {
+						set_parent_dimension_to_minimum = height
+						margin = { 12 4 }
+						text_multi = {
+							name = "Historical_Info"
+							minimumsize = { 536 -1 }
+							maximumsize = { 536 -1 }
+							autoresize = yes
+							multiline = yes
+							fontsize = 12
+							default_format = "#fo_phosphor_muted"
+							text = "[EventWindow.GetHistoricalInfo]"
+						}
+					}
+				}
+			}
+
+			icon = {
+				size = { 560 2 }
+				texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
+			}
+
+			vbox = {
+				visible = "[EventWindow.ShouldShowScrollBar]"
+				layoutpolicy_horizontal = expanding
+				scrollarea = {
+					size = { 560 192 }
+					scrollbarpolicy_horizontal = always_off
+					scrollbar_vertical = { using = Scrollbar_Vertical }
+					scrollbar_horizontal = { using = editor_horizontal_scrollbar }
+					scrollwidget = {
+						fixedgridbox = {
+							name = "option_grid"
+							addcolumn = 560
+							addrow = 36
+							datamodel = "[EventWindow.GetOptions]"
+							item = { using = event_option_entry }
+						}
+					}
+				}
+			}
+
+			vbox = {
+				visible = "[Not(EventWindow.ShouldShowScrollBar)]"
+				layoutpolicy_horizontal = expanding
+				fixedgridbox = {
+					name = "option_grid"
+					addcolumn = 560
+					addrow = 36
+					datamodel = "[EventWindow.GetOptions]"
+					item = { using = event_option_entry }
+				}
 			}
 		}
 	}
