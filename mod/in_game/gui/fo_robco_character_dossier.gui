@@ -48,8 +48,9 @@
 					visible = "[Not(Character.IsAlive)]"
 					text_single = {
 						text = "[Character.GetDeathInfo]"
+						font = FoTerminalFont
 						fontsize = 10
-						default_format = "#fo_phosphor_body_tinted"
+						default_format = "#fo_phosphor_concept_tinted"
 						fonttintcolor = { 0.55 1.0 1.0 1.0 }
 						align = center|nobaseline
 						maximumsize = { 200 -1 }
@@ -68,8 +69,9 @@
 								text_single = {
 									visible = "[Not(EqualTo_string(Character.GetRoleName, ''))]"
 									text = "EVENT_CHARACTER_FOREIGN"
+									font = FoTerminalFont
 									fontsize = 10
-									default_format = "#fo_phosphor_body_tinted"
+									default_format = "#fo_phosphor_concept_tinted"
 									fonttintcolor = { 0.55 1.0 1.0 1.0 }
 									align = center|nobaseline
 									maximumsize = { 200 -1 }
@@ -78,8 +80,9 @@
 								text_single = {
 									visible = "[EqualTo_string(Character.GetRoleName, '')]"
 									text = "EVENT_CHARACTER_FOREIGN_NO_ROLE"
+									font = FoTerminalFont
 									fontsize = 10
-									default_format = "#fo_phosphor_body_tinted"
+									default_format = "#fo_phosphor_concept_tinted"
 									fonttintcolor = { 0.55 1.0 1.0 1.0 }
 									align = center|nobaseline
 									maximumsize = { 200 -1 }
@@ -91,8 +94,9 @@
 								text_single = {
 									visible = "[Not(EqualTo_string(Character.GetRoleName, ''))]"
 									text = "EVENT_CHARACTER_OURS"
+									font = FoTerminalFont
 									fontsize = 10
-									default_format = "#fo_phosphor_body_tinted"
+									default_format = "#fo_phosphor_concept_tinted"
 									fonttintcolor = { 0.55 1.0 1.0 1.0 }
 									align = center|nobaseline
 									maximumsize = { 200 -1 }
@@ -101,8 +105,9 @@
 								text_single = {
 									visible = "[EqualTo_string(Character.GetRoleName, '')]"
 									text = "EVENT_CHARACTER_OURS_NO_ROLE"
+									font = FoTerminalFont
 									fontsize = 10
-									default_format = "#fo_phosphor_body_tinted"
+									default_format = "#fo_phosphor_concept_tinted"
 									fonttintcolor = { 0.55 1.0 1.0 1.0 }
 									align = center|nobaseline
 									maximumsize = { 200 -1 }
@@ -115,8 +120,10 @@
 
 				text_single = {
 					text = "[Character.GetNameToFit('(int32)22', '(bool)yes')]"
+					font = FoTerminalFont
 					fontsize = 12
-					default_format = "#fo_phosphor_mint"
+					default_format = "#fo_phosphor"
+					fonttintcolor = { 0.094 1.0 0.384 1.0 }
 					align = center|nobaseline
 					maximumsize = { 200 -1 }
 					autoresize = yes

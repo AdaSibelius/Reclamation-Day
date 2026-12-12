@@ -43,4 +43,9 @@
 		name = fo_phosphor_body_tinted
 		format = "font:FoTerminalFont;color:{ 0.171, 1.0, 0.384 };bold"
 	}
+
+	format = {
+		name = fo_phosphor_concept_tinted
+		format = "font:FoTerminalFont;color:{ 0.98, 0.88, 0.65 };bold"
+	}
 }
