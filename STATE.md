@@ -25,14 +25,15 @@
 - **Strict Namespacing**: All custom IDs, modifiers, events, and loc keys MUST use `fo_` (or 3-letter uppercase country tags), excluding Paradox define blocks (`N*` under `*/common/defines/`).
 - **Dual-Parser UTF-8 BOM Contract**: `mod/main_menu/setup/<bookmark>/*.txt` MUST have **NO** UTF-8 BOM (`pdx_persistent_reader`); all other `mod/**/*.txt` and `*.yml` files MUST have UTF-8 BOM (`lexer`).
 - **Line Limit Enforcement**: Keep all `.ts` and `.txt` files `<= 250` lines (hard failure at `300` lines).
+- **Balance Simulation Gate**: Run `npm run sim:balance` (and update `tools/sim/` + `mod/in_game/common/tests/` for new/altered Situations) whenever changing Situation drift math, actions, crisis events, modifiers, or `ai_will_do` weights; parse EU5 `observe` logs via `npm run check:telemetry`.
 - **Anti-Rescue & Lore Grounding**: Cache `fallout.wiki` extracts via `npm run fetch:lore` into `docs/lore/` before generating bulk prose via local Ollama; never fall back to cloud tokens for bulk `.yml`/`.txt` content.
 
 ## 4. Deterministic Workspace Snapshot
 <!-- SYNC_SNAPSHOT_START -->
-- **Last Sync**: 2026-12-12T15:47:09.936Z (branch: `main`)
-- **Mod Script Files (`.txt`)**: 69
+- **Last Sync**: 2026-12-12T17:40:58.257Z (branch: `main`)
+- **Mod Script Files (`.txt`)**: 70
 - **Localization Files (`.yml`)**: 14
 - **Cached Lore Entries (`docs/lore/*.md`)**: 15
-- **Tooling Scripts (`.ts`)**: 21
+- **Tooling Scripts (`.ts`)**: 25
 - **Error Log Audit**: Present (`tests/artifacts/errorlog-audit.md`)
 <!-- SYNC_SNAPSHOT_END -->

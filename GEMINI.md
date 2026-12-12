@@ -26,6 +26,8 @@ Every turn that modifies files MUST pass these checks before reporting completio
 
 ## 4. Standard Tooling Commands
 - `npm run verify` — Full deterministic 4-stage verification gate (`tsc`, syntax, boundaries/BOM/namespaces, cross-references).
+- `npm run sim:balance` — Headless Monte Carlo balance simulator (`tools/sim-balance.ts` -> `tests/artifacts/balance-sim.md`); run and update `tools/sim/` + `mod/in_game/common/tests/` whenever modifying Situations, drift math, actions, modifiers, or `ai_will_do` weights.
+- `npm run check:telemetry -- --file <path>` — Streaming parser for EU5 `game.log` / `debug.log` (`[TEST_NAME]` observer results + `[FO_TELEMETRY]` series -> `tests/artifacts/telemetry-audit.md`).
 - `npm run check:errorlog -- --file <path>` — Deduplicate and summarize EU5 `error.log` into `tests/artifacts/errorlog-audit.md`.
 - `npm run fetch:lore -- --title "<Page>"` — Fetch clean Fallout Wiki text into `docs/lore/` from `https://fallout.wiki/api.php`.
 - `npm run hermes:scout` / `npm run hermes:split` — Tier 2 local Ollama (`gemma4:12b-extended`) AST/script scouting and file splitting (`BypassSandbox: true`).

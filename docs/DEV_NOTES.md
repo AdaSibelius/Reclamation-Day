@@ -59,6 +59,11 @@ Generated deterministically via [build-custom-art.ts](file:///Users/emmett/Deskt
   - `gui.log`: same folder (`gui.log`) — check for `Missing file`, `Failed parsing localized text`, and `not a valid widget`.
   - CLI summarizer (`BypassSandbox: true`):
     `npm run check:errorlog -- --file "/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/users/crossover/Documents/Paradox Interactive/Europa Universalis V/logs/error.log"`
+- **Observer Mode & Balance Telemetry**:
+  - `mod/in_game/common/tests/fo_scorched_tests.txt` runs automatically in `-debug_mode` observer sessions (`observe`), emitting `[TEST_NAME]` pass/fail assertions without touching Situation pulse effects.
+  - Parse `game.log` or `debug.log` after an `observe` run (`BypassSandbox: true`):
+    `npm run check:telemetry -- --file "/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/users/crossover/Documents/Paradox Interactive/Europa Universalis V/logs/game.log"`
+  - Before adding any `[FO_TELEMETRY]` lines to `on_monthly` / `on_yearly` effects, test EU5 `1.4.10`'s live log effect via console (`effect debug_log = "[FO_TELEMETRY] ping"`) and confirm zero `error.log` errors and where it lands (`debug.log` vs `game.log`).
 - **Large Binary `.dds` Git Pushes (`BypassSandbox: true`)**:
   ```bash
   git -c http.postBuffer=524288000 -c http.version=HTTP/1.1 push origin main

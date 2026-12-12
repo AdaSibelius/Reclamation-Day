@@ -1,0 +1,53 @@
+﻿# EU5 Observer Automated Tests — The Scorched Crisis
+fo_test_scorched_starts_2103 = {
+	year = 2103
+	end_year = 2105
+	fail_on_end_year = yes
+	success = {
+		is_situation_active = situation:fo_sit_scorched_crisis
+	}
+}
+
+fo_test_scorched_no_instant_pileon = {
+	year = 2104
+	end_year = 2105
+	fail_on_end_year = yes
+	failure = {
+		situation:fo_sit_scorched_crisis ?= {
+			OR = {
+				AND = {
+					has_variable = fo_inoculation_progress
+					var:fo_inoculation_progress >= 100
+				}
+				AND = {
+					has_variable = fo_modus_defcon
+					var:fo_modus_defcon >= 100
+				}
+			}
+		}
+	}
+	success = {
+		always = yes
+	}
+}
+
+fo_test_scorched_resolves_by_2125 = {
+	year = 2104
+	end_year = 2125
+	fail_on_end_year = yes
+	success = {
+		NOT = { is_situation_active = situation:fo_sit_scorched_crisis }
+	}
+	success_child = {
+		desc = "Inoculation Victory"
+		trigger = {
+			any_country = { has_country_modifier = fo_appalachia_inoculated }
+		}
+	}
+	success_child = {
+		desc = "Operation: Scorched Earth"
+		trigger = {
+			any_country = { has_country_modifier = fo_modus_silo_victor }
+		}
+	}
+}

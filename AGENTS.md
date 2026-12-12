@@ -90,3 +90,14 @@ Before implementing new faction concepts, lore renames, government type theming,
 
 ## 12. Mandatory Map Blueprint Workflow
 All faction territory, tag color, pop, building, and tile-name changes MUST flow through [`docs/map-blueprint.json`](./docs/map-blueprint.json) -> `npm run build:map` -> `npm run map:preview` (`BypassSandbox: true`), verifying pixel contiguity via `tests/artifacts/region-adjacencies.json` and previewing borders in `docs/map-preview.html` rather than hand-editing `setup/2102/` files separately.
+
+---
+
+## 13. Balance Verification & Simulation Gate
+1. **Available Balance Tools**:
+   - **Headless Multi-Tag Simulator**: `npm run sim:balance` (implemented in [`tools/sim-balance.ts`](./tools/sim-balance.ts), [`tools/lib/sim-engine.ts`](./tools/lib/sim-engine.ts), and scenario modules under `tools/sim/`, outputting [`tests/artifacts/balance-sim.md`](./tests/artifacts/balance-sim.md)). Parses live mod scripts and runs Monte Carlo campaigns across `peaceful`, `baseline`, and `chaotic` war regimes to catch instant multi-tag pile-ons (`< 12` months), deadlocks (`> 25%` timeout), or unreachable endings before launching EU5.
+   - **Observer & Telemetry Parser**: `npm run check:telemetry -- --file "<path-to-log>"` (implemented in [`tools/parse-telemetry.ts`](./tools/parse-telemetry.ts), outputting [`tests/artifacts/telemetry-audit.md`](./tests/artifacts/telemetry-audit.md)), paired with EU5-native observer assertions in `mod/in_game/common/tests/fo_*_tests.txt`. Streams multi-hundred-MB `game.log` / `debug.log` files for native `[TEST_NAME]` results and optional `[FO_TELEMETRY]` series.
+2. **Mandatory Agent Trigger**: Whenever adding, removing, or modifying Situations, monthly pulses, Situation/generic actions, crisis events, balance modifiers, or `ai_will_do` weights, agents MUST:
+   - Run `npm run sim:balance` and inspect [`tests/artifacts/balance-sim.md`](./tests/artifacts/balance-sim.md) for health warnings.
+   - Update the matching scenario module under `tools/sim/` (or register a new `BalanceScenario` + `mod/in_game/common/tests/fo_*_tests.txt` suite when introducing a new active Situation).
+   - Run `npm run check:telemetry -- --file "<log>"` alongside `npm run check:errorlog` whenever reviewing a live EU5 `observe` run.
