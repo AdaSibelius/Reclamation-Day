@@ -29,7 +29,7 @@
 		size = { 22 22 }
 		icon = {
 			size = { 100% 100% }
-			texture = "gfx/interface/icons/events/history.dds"
+			texture = "gfx/interface/fo_ui/fo_robco_history_pip.dds"
 		}
 		tagtooltip_enabled = yes
 		tooltip = "[historical_option|e]"
@@ -38,6 +38,7 @@
 	widget = {
 		size = { 100% 100% }
 		vbox = {
+			visible = "[EventWindow.GetLockableInfo.IsUnlocked]"
 			margin = { 8 2 }
 			margin_right = 32
 			text_multi = {
@@ -54,6 +55,7 @@
 			}
 		}
 		vbox = {
+			visible = "[EventWindow.GetLockableInfo.IsUnlocked]"
 			margin = { 8 2 }
 			margin_right = 32
 			text_multi = {
@@ -68,6 +70,21 @@
 				alpha = 0
 				state = { name = hover duration = 0.03 alpha = 1 }
 				state = { name = unhover duration = 0.03 alpha = 0 }
+			}
+		}
+		vbox = {
+			visible = "[Not(EventWindow.GetLockableInfo.IsUnlocked)]"
+			margin = { 8 2 }
+			margin_right = 32
+			text_multi = {
+				align = left|nobaseline
+				layoutpolicy_horizontal = expanding
+				size = { -1 28 }
+				autoresize = no
+				fontsize = 14
+				fontsize_min = 10
+				default_format = "#fo_phosphor_muted"
+				raw_text = "> [EventOption.GetText] [LOCKED]"
 			}
 		}
 	}
@@ -104,7 +121,7 @@ template event_option_entry_button_empty_tt {
 		size = { 22 22 }
 		icon = {
 			size = { 100% 100% }
-			texture = "gfx/interface/icons/events/history.dds"
+			texture = "gfx/interface/fo_ui/fo_robco_history_pip.dds"
 		}
 		tagtooltip_enabled = yes
 		tooltip = "[historical_option|e]"
@@ -113,6 +130,7 @@ template event_option_entry_button_empty_tt {
 	widget = {
 		size = { 100% 100% }
 		vbox = {
+			visible = "[EventWindow.GetLockableInfo.IsUnlocked]"
 			margin = { 8 2 }
 			margin_right = 32
 			text_multi = {
@@ -129,6 +147,7 @@ template event_option_entry_button_empty_tt {
 			}
 		}
 		vbox = {
+			visible = "[EventWindow.GetLockableInfo.IsUnlocked]"
 			margin = { 8 2 }
 			margin_right = 32
 			text_multi = {
@@ -145,6 +164,60 @@ template event_option_entry_button_empty_tt {
 				state = { name = unhover duration = 0.03 alpha = 0 }
 			}
 		}
+		vbox = {
+			visible = "[Not(EventWindow.GetLockableInfo.IsUnlocked)]"
+			margin = { 8 2 }
+			margin_right = 32
+			text_multi = {
+				align = left|nobaseline
+				layoutpolicy_horizontal = expanding
+				size = { -1 28 }
+				autoresize = no
+				fontsize = 14
+				fontsize_min = 10
+				default_format = "#fo_phosphor_muted"
+				raw_text = "> [EventOption.GetText] [LOCKED]"
+			}
+		}
+	}
+}
+
+template fo_robco_scrollbar_vertical {
+	scrollbar = {
+		size = { 10 10 }
+		wheelstep = 50
+		direction = vertical
+
+		track = {
+			button = {
+				gfxtype = buttongfx
+				maximumsize = { 6 -1 }
+				texture = "gfx/interface/fo_ui/fo_robco_scroll_track.dds"
+				texture_density = 1
+				spriteType = Corneredtiled
+				spriteborder = { 0 6 }
+				effectname = "NoHighlight"
+			}
+		}
+
+		slider = {
+			button = {
+				gfxtype = framedbuttongfx
+				effectname = "NoHighlight"
+				texture = "gfx/interface/fo_ui/fo_robco_scroll_thumb.dds"
+				texture_density = 1
+				spriteType = Corneredtiled
+				spriteborder = { 0 4 }
+				framesize = { 8 24 }
+				maximumsize = { 8 -1 }
+				upframe = 1
+				overframe = 2
+				downframe = 2
+			}
+		}
+
+		dec_button = { button = {} }
+		inc_button = { button = {} }
 	}
 }
 

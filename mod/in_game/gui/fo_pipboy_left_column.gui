@@ -1,9 +1,9 @@
 ﻿template fo_pipboy_loc_rows {
-	text_single = { layoutpolicy_horizontal = expanding size = { 166 14 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" raw_text = "LOC: [Location.GetNameWithNoTooltip]" }
-	icon = { size = { 166 2 } texture = "gfx/interface/fo_ui/fo_robco_rule.dds" }
-	text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" raw_text = "CTRL: [Location.GetControl|0%]" }
-	text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" raw_text = "PROX: [Location.GetProximityToOwnerCapitalCapped|0%]" }
-	text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "UNREST: [Location.GetProvince.GetLargestRebelProgress|0%]" }
+	text_single = { layoutpolicy_horizontal = expanding size = { 156 14 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" raw_text = "LOC: [Location.GetNameWithNoTooltip]" }
+	icon = { size = { 156 2 } texture = "gfx/interface/fo_ui/fo_robco_rule.dds" }
+	text_single = { layoutpolicy_horizontal = expanding size = { 156 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" raw_text = "CTRL: [Location.GetControl|0%]" }
+	text_single = { layoutpolicy_horizontal = expanding size = { 156 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" raw_text = "PROX: [Location.GetProximityToOwnerCapitalCapped|0%]" }
+	text_single = { layoutpolicy_horizontal = expanding size = { 156 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "UNREST: [Location.GetProvince.GetLargestRebelProgress|0%]" }
 }
 
 template fo_pipboy_left_column {
@@ -31,11 +31,10 @@ template fo_pipboy_left_column {
 
 			text_single = {
 				visible = "[IsPlayerValid]"
-				parentanchor = left|vcenter
-				position = { 28 0 }
-				size = { 38 36 }
-				align = center|vcenter|nobaseline
-				elide = right
+				position = { 28 4 }
+				size = { 38 28 }
+				margin = { 0 0 }
+				align = center|vcenter
 				fontsize = 12
 				fontsize_min = 9
 				default_format = "#fo_drum_black"
@@ -44,11 +43,10 @@ template fo_pipboy_left_column {
 
 			text_single = {
 				visible = "[IsPlayerValid]"
-				parentanchor = left|vcenter
-				position = { 70 0 }
-				size = { 46 36 }
-				align = center|vcenter|nobaseline
-				elide = right
+				position = { 70 4 }
+				size = { 46 28 }
+				margin = { 0 0 }
+				align = center|vcenter
 				fontsize = 12
 				fontsize_min = 9
 				default_format = "#fo_drum_black"
@@ -56,11 +54,10 @@ template fo_pipboy_left_column {
 			}
 
 			text_single = {
-				parentanchor = left|vcenter
-				position = { 120 0 }
-				size = { 56 36 }
-				align = center|vcenter|nobaseline
-				elide = right
+				position = { 120 4 }
+				size = { 56 28 }
+				margin = { 0 0 }
+				align = center|vcenter
 				fontsize = 12
 				fontsize_min = 9
 				default_format = "#fo_drum_black"
@@ -75,7 +72,7 @@ template fo_pipboy_left_column {
 
 		vbox = {
 			layoutpolicy_horizontal = expanding
-			margin = { 7 6 }
+			margin = { 12 10 }
 			spacing = 2
 
 			background = {
@@ -86,9 +83,9 @@ template fo_pipboy_left_column {
 			}
 
 			text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_phosphor" raw_text = "DISPATCH // ACTIVE" }
-			icon = { size = { 166 2 } texture = "gfx/interface/fo_ui/fo_robco_rule.dds" }
+			icon = { size = { 156 2 } texture = "gfx/interface/fo_ui/fo_robco_rule.dds" }
 			text_single = { visible = "[IsPlayerValid]" layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_phosphor_muted" raw_text = "TAG: [Player.GetTag]" }
-			text_single = { visible = "[IsPlayerValid]" layoutpolicy_horizontal = expanding size = { 166 14 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" text = "[Player.GetNameWithNoTooltip]" }
+			text_single = { visible = "[IsPlayerValid]" layoutpolicy_horizontal = expanding size = { 156 14 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" text = "[Player.GetNameWithNoTooltip]" }
 
 			vbox = {
 				visible = "[And(IsPlayerValid, Player.MakeScope.GetVariable('fo_event_location').IsSet)]"
@@ -135,17 +132,17 @@ template fo_pipboy_left_column {
 				layoutpolicy_horizontal = expanding
 				spacing = 2
 
-				text_single = { layoutpolicy_horizontal = expanding size = { 166 14 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "LOC: CORRUPTED" }
-				icon = { size = { 166 2 } texture = "gfx/interface/fo_ui/fo_robco_rule.dds" }
-				text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "CTRL: CORRUPTED" }
-				text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "PROX: CORRUPTED" }
-				text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "UNREST: CORRUPTED" }
+				text_single = { layoutpolicy_horizontal = expanding size = { 156 14 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "LOC: CORRUPTED" }
+				icon = { size = { 156 2 } texture = "gfx/interface/fo_ui/fo_robco_rule.dds" }
+				text_single = { layoutpolicy_horizontal = expanding size = { 156 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "CTRL: CORRUPTED" }
+				text_single = { layoutpolicy_horizontal = expanding size = { 156 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "PROX: CORRUPTED" }
+				text_single = { layoutpolicy_horizontal = expanding size = { 156 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "UNREST: CORRUPTED" }
 			}
 
-			text_single = { visible = "[IsPlayerValid]" layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "WAR EXH: [Player.GetFixedPointCurrencyValue('war_exhaustion')|2]" }
-			text_single = { visible = "[IsPlayerValid]" layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "INFL: [Player.GetFixedPointCurrencyValue('inflation')|2%]" }
-			text_single = { visible = "[And(IsPlayerValid, Player.GetCurrentResearch.IsActive)]" layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" raw_text = "TECH: [Player.GetCurrentResearch.GetProgress|1%]" }
-			text_single = { visible = "[And(IsPlayerValid, Not(Player.GetCurrentResearch.IsActive))]" layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "TECH: IDLE" }
+			text_single = { visible = "[IsPlayerValid]" layoutpolicy_horizontal = expanding size = { 156 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "WAR EXH: [Player.GetFixedPointCurrencyValue('war_exhaustion')|2]" }
+			text_single = { visible = "[IsPlayerValid]" layoutpolicy_horizontal = expanding size = { 156 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "INFL: [Player.GetFixedPointCurrencyValue('inflation')|2%]" }
+			text_single = { visible = "[And(IsPlayerValid, Player.GetCurrentResearch.IsActive)]" layoutpolicy_horizontal = expanding size = { 156 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" raw_text = "TECH: [Player.GetCurrentResearch.GetProgress|1%]" }
+			text_single = { visible = "[And(IsPlayerValid, Not(Player.GetCurrentResearch.IsActive))]" layoutpolicy_horizontal = expanding size = { 156 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "TECH: IDLE" }
 		}
 
 		expand = {}

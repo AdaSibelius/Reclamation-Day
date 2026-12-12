@@ -33,4 +33,14 @@
 		name = fo_drum_black
 		format = "font:FoTerminalFont;color:{ 0.067, 0.075, 0.067 };bold"
 	}
+
+	format = {
+		name = fo_phosphor_mint
+		format = "font:FoTerminalFont;color:{ 0.722, 1.0, 0.808 };bold"
+	}
+
+	format = {
+		name = fo_phosphor_body_tinted
+		format = "font:FoTerminalFont;color:{ 0.171, 1.0, 0.384 };bold"
+	}
 }

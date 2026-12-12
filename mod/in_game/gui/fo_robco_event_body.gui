@@ -95,24 +95,27 @@
 				}
 
 				hbox = {
-					character_frame_medium_with_labels = {
+					parentanchor = center
+					fo_robco_character_dossier = {
 						block "character_right_visible" { visible = yes }
-						size = { 250 228 }
+						size = { 224 216 }
 						datacontext = "[EventWindow.GetFirstCharacter]"
 						visible = "[And(EventWindow.GetFirstCharacter.IsValid, Not(EventWindow.GetSecondCharacter.IsValid))]"
 					}
 				}
 
 				hbox = {
+					parentanchor = center
+					spacing = 16
 					visible = "[And(EventWindow.GetFirstCharacter.IsValid, EventWindow.GetSecondCharacter.IsValid)]"
-					character_frame_medium_with_labels = {
+					fo_robco_character_dossier = {
 						block "character_right_visible" { visible = yes }
-						size = { 250 228 }
+						size = { 224 216 }
 						datacontext = "[EventWindow.GetFirstCharacter]"
 						visible = "[EventWindow.GetFirstCharacter.IsValid]"
 					}
-					character_frame_medium_with_labels = {
-						size = { 250 228 }
+					fo_robco_character_dossier = {
+						size = { 224 216 }
 						datacontext = "[EventWindow.GetSecondCharacter]"
 						visible = "[EventWindow.GetSecondCharacter.IsValid]"
 					}
@@ -137,7 +140,7 @@
 				autoresizescrollarea = yes
 				alwaystransparent = no
 				scrollbarpolicy_horizontal = always_off
-				scrollbar_vertical = { using = Scrollbar_Vertical }
+				scrollbar_vertical = { using = fo_robco_scrollbar_vertical }
 
 				scrollwidget = {
 					vbox = {
@@ -151,7 +154,8 @@
 							maximumsize = { 548 -1 }
 							multiline = yes
 							fontsize = 14
-							default_format = "#fo_phosphor_body"
+							default_format = "#fo_phosphor_body_tinted"
+							fonttintcolor = { 0.55 1.0 1.0 1.0 }
 							text = "[EventWindow.GetDescription]"
 						}
 					}
@@ -166,7 +170,7 @@
 				autoresizescrollarea = yes
 				autoresizeviewport = yes
 				scrollbarpolicy_horizontal = always_off
-				scrollbar_vertical = { using = Scrollbar_Vertical }
+				scrollbar_vertical = { using = fo_robco_scrollbar_vertical }
 
 				scrollwidget = {
 					vbox = {
@@ -180,6 +184,7 @@
 							multiline = yes
 							fontsize = 12
 							default_format = "#fo_phosphor_muted"
+							fonttintcolor = { 0.55 1.0 1.0 1.0 }
 							text = "[EventWindow.GetHistoricalInfo]"
 						}
 					}
@@ -197,8 +202,7 @@
 				scrollarea = {
 					size = { 560 192 }
 					scrollbarpolicy_horizontal = always_off
-					scrollbar_vertical = { using = Scrollbar_Vertical }
-					scrollbar_horizontal = { using = editor_horizontal_scrollbar }
+					scrollbar_vertical = { using = fo_robco_scrollbar_vertical }
 					scrollwidget = {
 						fixedgridbox = {
 							name = "option_grid"

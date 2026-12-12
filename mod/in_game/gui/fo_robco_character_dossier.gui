@@ -1,0 +1,127 @@
+﻿types FoRobcoPortraits {
+	type fo_robco_character_dossier = widget {
+		block "portrait_datacontext" {
+			datacontext = "[Player.GetGovernment.GetRulerOrRegent]"
+		}
+
+		vbox = {
+			parentanchor = center
+			spacing = 4
+			margin = { 4 4 }
+
+			widget = {
+				size = { 104 120 }
+				background = {
+					texture = "gfx/interface/fo_ui/fo_robco_portrait_frame.dds"
+					texture_density = 1
+					spriteType = corneredtiled
+					spriteBorder = { 6 6 }
+				}
+
+				portrait_standard_head_framed_button = {
+					parentanchor = center
+					size = { 96 112 }
+					framesize = { 96 112 }
+					tintcolor = { 0.30 1.0 0.48 1.0 }
+					portrait_texture = "[Character.GetPortrait( 'head_portrait', 'camera_head_close', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+				}
+
+				icon = {
+					parentanchor = center
+					size = { 96 112 }
+					alwaystransparent = yes
+					texture = "gfx/interface/fo_ui/fo_robco_portrait_tint.dds"
+				}
+			}
+
+			vbox = {
+				margin = { 8 4 }
+				spacing = 1
+				background = {
+					texture = "gfx/interface/fo_ui/fo_robco_nameplate.dds"
+					texture_density = 1
+					spriteType = corneredtiled
+					spriteBorder = { 4 4 }
+				}
+
+				vbox = {
+					visible = "[Not(Character.IsAlive)]"
+					text_single = {
+						text = "[Character.GetDeathInfo]"
+						fontsize = 10
+						default_format = "#fo_phosphor_body_tinted"
+						fonttintcolor = { 0.55 1.0 1.0 1.0 }
+						align = center|nobaseline
+						maximumsize = { 200 -1 }
+						autoresize = yes
+					}
+				}
+
+				vbox = {
+					visible = "[Character.IsAlive]"
+					vbox = {
+						visible = "[Character.HasCourtCountry]"
+						vbox = {
+							visible = "[Character.GetCourtCountry.IsReal]"
+							vbox = {
+								visible = "[Not(ObjectsEqual(Character.GetCourtCountry, Player.GetCountry))]"
+								text_single = {
+									visible = "[Not(EqualTo_string(Character.GetRoleName, ''))]"
+									text = "EVENT_CHARACTER_FOREIGN"
+									fontsize = 10
+									default_format = "#fo_phosphor_body_tinted"
+									fonttintcolor = { 0.55 1.0 1.0 1.0 }
+									align = center|nobaseline
+									maximumsize = { 200 -1 }
+									autoresize = yes
+								}
+								text_single = {
+									visible = "[EqualTo_string(Character.GetRoleName, '')]"
+									text = "EVENT_CHARACTER_FOREIGN_NO_ROLE"
+									fontsize = 10
+									default_format = "#fo_phosphor_body_tinted"
+									fonttintcolor = { 0.55 1.0 1.0 1.0 }
+									align = center|nobaseline
+									maximumsize = { 200 -1 }
+									autoresize = yes
+								}
+							}
+							vbox = {
+								visible = "[ObjectsEqual(Character.GetCourtCountry, Player.GetCountry)]"
+								text_single = {
+									visible = "[Not(EqualTo_string(Character.GetRoleName, ''))]"
+									text = "EVENT_CHARACTER_OURS"
+									fontsize = 10
+									default_format = "#fo_phosphor_body_tinted"
+									fonttintcolor = { 0.55 1.0 1.0 1.0 }
+									align = center|nobaseline
+									maximumsize = { 200 -1 }
+									autoresize = yes
+								}
+								text_single = {
+									visible = "[EqualTo_string(Character.GetRoleName, '')]"
+									text = "EVENT_CHARACTER_OURS_NO_ROLE"
+									fontsize = 10
+									default_format = "#fo_phosphor_body_tinted"
+									fonttintcolor = { 0.55 1.0 1.0 1.0 }
+									align = center|nobaseline
+									maximumsize = { 200 -1 }
+									autoresize = yes
+								}
+							}
+						}
+					}
+				}
+
+				text_single = {
+					text = "[Character.GetNameToFit('(int32)22', '(bool)yes')]"
+					fontsize = 12
+					default_format = "#fo_phosphor_mint"
+					align = center|nobaseline
+					maximumsize = { 200 -1 }
+					autoresize = yes
+				}
+			}
+		}
+	}
+}
