@@ -28,4 +28,9 @@
 		name = fo_phosphor_inverted
 		format = "font:FoTerminalFont;color:{ 0.020, 0.047, 0.027 };bold"
 	}
+
+	format = {
+		name = fo_drum_cream
+		format = "font:FoTerminalFont;color:{ 0.918, 0.902, 0.875 };bold"
+	}
 }

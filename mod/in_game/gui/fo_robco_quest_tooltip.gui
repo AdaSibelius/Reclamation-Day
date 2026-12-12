@@ -66,6 +66,8 @@
 					font = FoTerminalFont
 					fontsize = 13
 					default_format = "#fo_phosphor"
+					fontcolor = { 0.094 1.0 0.384 1.0 }
+					fonttintcolor = { 0.094 1.0 0.384 1.0 }
 				}
 				textcontext = "[EventOption.GetTooltip]"
 			}
