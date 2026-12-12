@@ -1,0 +1,216 @@
+﻿# this must be in sync with ingame_topbar.gui
+@topbar_height = 40
+@right_panel_width = 400
+@panel_x = 0
+@panel_bar_height = 90
+@lateralview_margin_bottom = 0
+@outliner_collapsed_width = 30
+
+@right_panel_width_plus = @[right_panel_width + outliner_collapsed_width]
+@outliner_width = @right_panel_width_plus
+@outliner_width_small = @[right_panel_width_plus * 0.3 + 15]
+@outliner_icon_size = @outliner_collapsed_width
+@outliner_entry_spacing = 1
+
+@animation_show_duration = 0.25
+@animation_hide_duration = 0.1
+
+template outliner_hide_animation_template { name = _hide_removed bezier = { 1.0 0.0 1.0 0.0 } duration = @animation_show_duration }
+template outliner_show_animation_template { name = _show_removed bezier = { 0.0 1.0 0.0 1.0 } duration = @animation_hide_duration }
+template outliner_mouseover_template { onmousehierarchyenter = "[Outliner.MouseOver('(float)0.1', '(bool)no')]" onmousehierarchyleave = "[Outliner.MouseLeave('(float)0.2')]" }
+template outliner_mouseover_with_settings_template { onmousehierarchyenter = "[Outliner.MouseOver('(float)0.4', '(bool)yes')]" onmousehierarchyleave = "[Outliner.MouseLeave('(float)0.2')]" }
+template outliner_base_entry_size { size = { @[outliner_width - 25] @[outliner_icon_size + outliner_entry_spacing] } }
+template outliner_inner_entry_size { size = { 100% @outliner_icon_size } }
+template outliner_agenda_entry_size { minimumsize = { @[outliner_width - 25] -1 } maximumsize = { @[outliner_width - 25] -1 } }
+template outliner_agenda_small_entry_size { minimumsize = { @[(outliner_width - 25) * 0.27] -1 } maximumsize = { @[(outliner_width - 25) * 0.27] -1 } }
+template outliner_entry_icon_size { size = { @outliner_icon_size @outliner_icon_size } }
+template outliner_entry_margin { margin_right = @[outliner_icon_size + 5] margin_left = 10 }
+
+types OutlinerTypes {
+	type outliner_toggle_button = widget {
+		visible = "[Not(Or(RightView.IsShown, IsLateralViewFullScreen))]"
+		size = { 30 30 }
+
+		button = {
+			parentanchor = center
+			size = { 30 30 }
+			using = outliner_mouseover_with_settings_template
+			texture = "gfx/interface/fo_ui/slocum/fo_slocum_btn_settings.dds"
+			texture_density = 1
+			frame_grid = { 4 1 }
+			using = button_common_properties_template
+
+			action_tooltip = {
+				click_mode = single
+				click_type = left
+				title = "OUTLINER_SETTINGS_TOGGLE"
+				on_action = "[Outliner.ToggleSettings]"
+			}
+
+			action_tooltip = {
+				click_mode = single
+				click_type = right
+				title = "OUTLINER_MODE_TOGGLE"
+				on_action = "[Outliner.Toggle]"
+			}
+
+			tooltipwidget = {
+				FoPressSimpleTooltip = {
+					blockoverride "tooltip_title" { text = "fo_slocum_btn_settings_tt" }
+					blockoverride "tooltip_desc" { text = "fo_slocum_btn_settings_desc" }
+				}
+			}
+		}
+	}
+}
+
+window = {
+	name = "outliner"
+	using = lateralview_right_setup
+	layer = outliner
+	allow_outside = yes
+	alwaystransparent = yes
+	filter_mouse = none
+	movable = no
+
+	vbox = {
+		visible = "[Not(TutorialHasVar('intro_hide_ui_8'))]"
+		allow_outside = yes
+		using = lateralview_margins
+
+		widget = {
+			using = layoutpolicy_expanding
+			allow_outside = yes
+
+			icon = {
+				visible = "[And(Outliner.IsAnyOccludingPanelOpened, Or(Outliner.IsMouseOver, Outliner.IsSettingsShowing))]"
+				alwaystransparent = "[Outliner.IsExpanded]"
+				size = { @right_panel_width_plus 100% }
+				parentanchor = right
+				using = color_black_texture
+				alpha = 0.5
+				state = { using = outliner_hide_animation_template alpha = 0.0 }
+				state = { using = outliner_show_animation_template alpha = 0.5 }
+				modify_texture = {
+					visible = "[Or(Not(Outliner.IsExpanded), IsLateralViewFullScreen)]"
+					texture = "gfx/interface/component_masks/mask_fade_horizontal.dds"
+					texture_density = 2
+					blend_mode = alphamultiply
+				}
+			}
+
+			widget = {
+				visible = yes
+				allow_outside = yes
+				size = { @outliner_width 100% }
+				parentanchor = right
+				state = { using = outliner_hide_animation_template position = { @outliner_width 0 } }
+				state = { using = outliner_show_animation_template position = { 0 0 } }
+
+				vbox = {
+					margin_top = 8
+					allow_outside = yes
+					alwaystransparent = yes
+					spacing = 0
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						margin_right = 8
+						expand = {}
+						fo_slocum_header = {
+							visible = "[And(Outliner.IsExpanded, Or3(Outliner.IsSettingsShowing, Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened))))]"
+						}
+						fo_slocum_compact_header = {
+							visible = "[And(Not(Outliner.IsExpanded), Or3(Outliner.IsSettingsShowing, Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened))))]"
+						}
+						outliner_toggle_button = {
+							visible = "[And(Not(Or(RightView.IsShown, IsLateralViewFullScreen)), Not(Or3(Outliner.IsSettingsShowing, Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened)))))]"
+						}
+					}
+
+					expand = {
+						visible = "[And(Or(RightView.IsShown, IsLateralViewFullScreen), Not(Or3(Outliner.IsSettingsShowing, Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened)))))]"
+						size = { 0 28 }
+					}
+
+					scrollarea = {
+						name = "outliner_intro_uses_this" # do not change this name
+						using = layoutpolicy_expanding
+						scrollbarpolicy_horizontal = always_off
+						alwaystransparent = yes
+						scrollbaralign_vertical = noalign
+						scrollbar_vertical = {
+							using = fo_slocum_scrollbar_vertical
+							blockoverride "scrollbar_setup" {
+								position = { 422 0 }
+								size = { 8 100% }
+							}
+							blockoverride "scrollbar_visible" {
+								visible = "[Outliner.IsMouseOver]"
+								using = outliner_mouseover_template
+							}
+						}
+
+						scrollwidget = {
+							vbox = {
+								margin_right = 8
+								alwaystransparent = yes
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									alwaystransparent = yes
+									expand = {}
+
+									vbox = {
+										margin_left = 5
+										margin_right = 4
+										margin_bottom = 4
+										alwaystransparent = "[Not(Or3(Outliner.IsSettingsShowing, Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened))))]"
+
+										widget = {
+											ignore_layout = yes
+											size = { 100% 100% }
+											alwaystransparent = yes
+
+											widget = {
+												size = { 100% 100% }
+												visible = "[And(Outliner.IsExpanded, Or3(Outliner.IsSettingsShowing, Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened))))]"
+												background = { texture = "gfx/interface/fo_ui/slocum/fo_slocum_pad_body.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+											}
+											widget = {
+												size = { 130 100% }
+												parentanchor = right
+												visible = "[And(Not(Outliner.IsExpanded), Or3(Outliner.IsSettingsShowing, Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened))))]"
+												background = { texture = "gfx/interface/fo_ui/slocum/fo_slocum_pad_body.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+											}
+										}
+
+										container = {
+											# Do not change the name nor the type (container) - expected by code
+											name = "outliner_entries"
+										}
+										container = {
+											visible = no
+											name = "outliner_outside_scrollarea_entries"
+										}
+										fo_slocum_footer = {
+											visible = "[And(Outliner.IsExpanded, Or3(Outliner.IsSettingsShowing, Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened))))]"
+										}
+									}
+								}
+								expand = {}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		widget = {
+			visible = "[AccessMessageLog.IsExpanded]"
+			layoutpolicy_horizontal = expanding
+			size = { -1 240 }
+			state = { using = outliner_hide_animation_template }
+			state = { using = outliner_show_animation_template }
+		}
+	}
+}

@@ -17,6 +17,8 @@ const DOCUMENTED_OVERRIDE_FILES = new Set([
   'mod/in_game/gui/fo_robco_event_options.gui',
   'mod/in_game/gui/fo_event_compat_types.gui',
   'mod/in_game/gui/panels/situation/common.gui',
+  'mod/in_game/gui/outliner.gui',
+  'mod/in_game/gui/z_fo_outliner_entries.gui',
   'mod/loading_screen/gui/fo_textformatting.gui',
   'mod/main_menu/localization/english/replace/fo_government_and_reclamation_l_english.yml',
 ]);

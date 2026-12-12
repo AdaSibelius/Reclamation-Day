@@ -1,0 +1,183 @@
+﻿types FoSlocumComponents {
+	type fo_slocum_ctrl_btn = button {
+		size = { 22 22 }
+		texture_density = 1
+		frame_grid = { 4 1 }
+		using = button_common_properties_template
+		using = outliner_mouseover_with_settings_template
+		tooltipwidget = {
+			FoPressSimpleTooltip = {
+				blockoverride "tooltip_title" { block "ctrl_tt_title" { text = "" } }
+				blockoverride "tooltip_desc" { block "ctrl_tt_desc" { text = "" } }
+			}
+		}
+	}
+
+	type fo_slocum_mode_btn = fo_slocum_ctrl_btn {
+		texture = "gfx/interface/fo_ui/slocum/fo_slocum_btn_mode.dds"
+		action_tooltip = {
+			click_mode = single
+			click_type = left
+			title = "OUTLINER_MODE_TOGGLE"
+			on_action = "[Outliner.Toggle]"
+			on_action = "[Outliner.MakeDefault]"
+		}
+		blockoverride "ctrl_tt_title" { text = "fo_slocum_btn_mode_tt" }
+		blockoverride "ctrl_tt_desc" { text = "fo_slocum_btn_mode_desc" }
+	}
+
+	type fo_slocum_settings_btn = fo_slocum_ctrl_btn {
+		texture = "gfx/interface/fo_ui/slocum/fo_slocum_btn_settings.dds"
+		action_tooltip = {
+			click_mode = single
+			click_type = left
+			title = "OUTLINER_SETTINGS_TOGGLE"
+			on_action = "[Outliner.ToggleSettings]"
+		}
+		action_tooltip = {
+			click_mode = single
+			click_type = right
+			title = "OUTLINER_MODE_TOGGLE"
+			on_action = "[Outliner.Toggle]"
+		}
+		blockoverride "ctrl_tt_title" { text = "fo_slocum_btn_settings_tt" }
+		blockoverride "ctrl_tt_desc" { text = "fo_slocum_btn_settings_desc" }
+	}
+
+	type fo_slocum_pin_btn = fo_slocum_ctrl_btn {
+		action_tooltip = {
+			click_mode = single
+			click_type = left
+			title = "TAB_TOOLTIP_OUTLINER_LOCK"
+			on_action = "[Outliner.TogglePinned]"
+		}
+		blockoverride "ctrl_tt_title" { text = "fo_slocum_btn_pin_tt" }
+		blockoverride "ctrl_tt_desc" { text = "fo_slocum_btn_pin_desc" }
+	}
+
+	type fo_slocum_header = vbox {
+		minimumsize = { 414 -1 }
+		maximumsize = { 414 -1 }
+		alwaystransparent = no
+		using = outliner_mouseover_with_settings_template
+
+		icon = { size = { 414 6 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_perf_rule.dds" texture_density = 1 }
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			background = { texture = "gfx/interface/fo_ui/slocum/fo_slocum_header_bg.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				size = { -1 54 }
+				margin = { 8 1 }
+				spacing = 6
+
+				icon = { size = { 208 52 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_logo.dds" texture_density = 2 }
+				expand = {}
+
+				vbox = {
+					spacing = 4
+					margin_top = 4
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						expand = {}
+						text_single = { autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_slocum_mono_red" text = "fo_slocum_check_no" }
+					}
+					hbox = {
+						spacing = 4
+						fo_slocum_pin_btn = { visible = "[Not(Outliner.IsPinned)]" texture = "gfx/interface/fo_ui/slocum/fo_slocum_btn_pin.dds" }
+						fo_slocum_pin_btn = { visible = "[Outliner.IsPinned]" texture = "gfx/interface/fo_ui/slocum/fo_slocum_btn_pin_active.dds" }
+						fo_slocum_mode_btn = {}
+						fo_slocum_settings_btn = {}
+					}
+				}
+			}
+
+			icon = { layoutpolicy_horizontal = expanding size = { -1 2 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_rule_red.dds" texture_density = 1 }
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				size = { -1 17 }
+				margin = { 10 0 }
+				text_single = { autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_slocum_mono_muted" text = "fo_slocum_guest_check" }
+				expand = {}
+				text_single = { autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_slocum_mono_muted" text = "fo_slocum_counter_tag" }
+			}
+
+			icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_rule_ink.dds" texture_density = 1 }
+		}
+	}
+
+	type fo_slocum_compact_header = vbox {
+		minimumsize = { 130 -1 }
+		maximumsize = { 130 -1 }
+		alwaystransparent = no
+		using = outliner_mouseover_with_settings_template
+
+		icon = { size = { 130 6 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_perf_rule.dds" texture_density = 1 }
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			background = { texture = "gfx/interface/fo_ui/slocum/fo_slocum_header_bg.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				size = { -1 28 }
+				margin = { 6 2 }
+				spacing = 4
+				text_single = { autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_slocum_mono_red" text = "fo_slocum_compact_title" }
+				expand = {}
+				fo_slocum_mode_btn = {}
+				fo_slocum_settings_btn = {}
+			}
+
+			icon = { layoutpolicy_horizontal = expanding size = { -1 2 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_rule_red.dds" texture_density = 1 }
+			icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_rule_ink.dds" texture_density = 1 }
+		}
+	}
+
+	type fo_slocum_footer = vbox {
+		layoutpolicy_horizontal = expanding
+		margin = { 8 4 }
+		spacing = 2
+		icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_rule_ledger.dds" texture_density = 1 }
+		text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_slocum_mono_muted" text = "fo_slocum_footer_thanks" }
+	}
+}
+
+template fo_slocum_scrollbar_vertical {
+	scrollbar = {
+		size = { 8 100% }
+		wheelstep = 50
+		direction = vertical
+		track = {
+			button = {
+				gfxtype = buttongfx
+				maximumsize = { 8 -1 }
+				texture = "gfx/interface/fo_ui/slocum/fo_slocum_scroll_track.dds"
+				texture_density = 1
+				spriteType = Corneredtiled
+				spriteborder = { 0 4 }
+				effectname = "NoHighlight"
+			}
+		}
+		slider = {
+			button = {
+				gfxtype = framedbuttongfx
+				effectname = "NoHighlight"
+				texture = "gfx/interface/fo_ui/slocum/fo_slocum_scroll_thumb.dds"
+				texture_density = 1
+				spriteType = Corneredtiled
+				spriteborder = { 0 4 }
+				framesize = { 8 24 }
+				maximumsize = { 8 -1 }
+				upframe = 1
+				overframe = 2
+				downframe = 2
+			}
+		}
+		dec_button = { button = {} }
+		inc_button = { button = {} }
+	}
+}

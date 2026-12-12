@@ -1,0 +1,12 @@
+﻿l_english:
+ fo_slocum_guest_check: "GUEST CHECK"
+ fo_slocum_check_no: "NO. 042"
+ fo_slocum_counter_tag: "COUNTER 76"
+ fo_slocum_compact_title: "CHK 042"
+ fo_slocum_footer_thanks: "THANK YOU — CALL AGAIN"
+ fo_slocum_btn_settings_tt: "Guest Check Settings"
+ fo_slocum_btn_settings_desc: "Left-click to open Outliner settings. Right-click to switch full or compact width."
+ fo_slocum_btn_mode_tt: "Toggle Check Width"
+ fo_slocum_btn_mode_desc: "Switch between full Guest Check order rows and compact counter strips."
+ fo_slocum_btn_pin_tt: "Pin / Unpin Guest Check"
+ fo_slocum_btn_pin_desc: "Keep the Slocum's Joe Outliner pinned open when not hovered."

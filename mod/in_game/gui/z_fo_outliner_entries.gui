@@ -1,0 +1,234 @@
+﻿@outliner_width = 430
+@outliner_icon_size = 30
+@outliner_entry_spacing = 1
+
+template button_outliner_effect {
+	modify_texture = {
+		visible = no
+		block "category_color" { using = color_white_texture }
+		alpha = 0
+	}
+	modify_texture = {
+		visible = no
+		block "category_color_variant" { visible = no }
+		alpha = 0
+	}
+}
+
+types OutlinerEntriesTypes {
+	type OutlinerIconBg = widget {
+		alwaystransparent = yes
+		size = { 100% 100% }
+		background = {
+			texture = "gfx/interface/fo_ui/slocum/fo_slocum_icon_slot.dds"
+			texture_density = 1
+			spriteType = corneredtiled
+			spriteBorder = { 2 2 }
+			using = button_outliner_effect
+		}
+	}
+
+	type OutlinerTextBase = text_single {
+		align = right|nobaseline
+		fontsize = 13
+		default_format = "#fo_slocum_ink_white"
+		fonttintcolor = { 0.20 0.19 0.17 1.0 }
+	}
+
+	type OutlinerButtonBase = button {
+		parentanchor = right
+		texture = "gfx/interface/fo_ui/slocum/fo_slocum_row_btn.dds"
+		texture_density = 1
+		spriteType = corneredstretched
+		spriteborder = { 8 4 }
+		frame_grid = { 4 1 }
+		using = button_common_template
+		block "texture_color" {}
+		block "button_setup" { tooltip_enabled = no }
+	}
+
+	type OutlinerCategoryButtonBase = button {
+		parentanchor = right
+		texture = "gfx/interface/fo_ui/slocum/fo_slocum_cat_btn.dds"
+		texture_density = 1
+		spriteType = corneredstretched
+		spriteborder = { 8 4 }
+		frame_grid = { 4 1 }
+		using = button_common_template
+		using = button_outliner_effect
+		block "button_setup" {}
+	}
+
+	type OutlinerEntryBase = widget {
+		layoutpolicy_horizontal = expanding
+		using = outliner_base_entry_size
+		alwaystransparent = yes
+		visible = "[OutlinerEntry.IsVisible]"
+		block "outliner_entry_size" { size = { 405 31 } }
+
+		widget = {
+			alwaystransparent = yes
+			visible = "[Or3(Outliner.IsSettingsShowing, Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened)))]"
+			size = { 100% 100% }
+			parentanchor = right
+			state = { using = outliner_hide_animation_template position = { 400 0 } }
+			state = { using = outliner_show_animation_template position = { 0 0 } }
+
+			widget = {
+				visible = "[Outliner.IsExpanded]"
+				size = { 100% 100% }
+				parentanchor = right
+				using = outliner_mouseover_template
+				alwaystransparent = no
+				widget = {
+					using = outliner_inner_entry_size
+					block "expanded_big_content" {}
+				}
+			}
+
+			widget = {
+				visible = "[Not(Outliner.IsExpanded)]"
+				size = { 30% 100% }
+				parentanchor = right
+				using = outliner_mouseover_template
+				alwaystransparent = no
+				widget = {
+					using = outliner_inner_entry_size
+					block "expanded_small_content" {}
+				}
+			}
+		}
+
+		widget = {
+			using = outliner_entry_icon_size
+			using = outliner_mouseover_template
+			parentanchor = right
+			alwaystransparent = "[Or(Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened)))]"
+			block "icon_content" {}
+		}
+	}
+}
+
+template category_big_template {
+	OutlinerCategoryButtonBase = {
+		size = { 100% 100% }
+		hbox = {
+			margin_left = 10
+			margin_right = 2
+			spacing = 6
+
+			block "pin_object" {
+				widget = {
+					size = { 18 18 }
+					visible = "[Outliner.IsSettingsShowing]"
+					button_pin = {
+						size = { 100% 100% }
+						onclick = "[OutlinerCategoryEntry.TogglePin]"
+						down = "[OutlinerCategoryEntry.IsPinned]"
+						tooltipwidget = { LeftClickButtonTooltip = { text = "[SelectLocalization(OutlinerCategoryEntry.IsPinned, 'UNPIN_CATEGORY', 'PIN_CATEGORY')]" } }
+					}
+				}
+			}
+
+			icon = { size = { 18 18 } block "category_icon_texture" { visible = no } }
+
+			OutlinerTextBase = {
+				using = layoutpolicy_expanding
+				autoresize = no
+				align = left|nobaseline
+				fontsize = 14
+				default_format = "#fo_slocum_cat_white"
+				fonttintcolor = { 0.58 0.18 0.18 1.0 }
+				block "category_name" { text = "[OutlinerCategoryEntry.GetName|T]" }
+			}
+
+			block "category_big_extra_content" {}
+
+			hbox = {
+				layoutpolicy_vertical = expanding
+				spacing = 4
+
+				widget = {
+					size = { 16 16 }
+					parentanchor = vcenter
+					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_right.dds" block "category_is_closed_visible" { visible = "[OutlinerCategoryEntry.IsClosed]" } }
+					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_down.dds" block "category_is_opened_visible" { visible = "[OutlinerCategoryEntry.IsOpened]" } }
+				}
+
+				widget = {
+					size = { 28 22 }
+					parentanchor = vcenter
+					background = { texture = "gfx/interface/fo_ui/slocum/fo_slocum_count_box.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+					OutlinerTextBase = {
+						size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12
+						default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.16 0.15 0.14 1.0 }
+						block "outliner_category_count" { text = "[OutlinerCategoryEntry.GetEntryCount]" }
+					}
+				}
+			}
+		}
+	}
+}
+
+template category_small_template {
+	OutlinerCategoryButtonBase = {
+		size = { 100% 100% }
+		hbox = {
+			margin_left = 8
+			margin_right = 2
+			spacing = 4
+
+			block "pin_object" {
+				widget = {
+					size = { 16 16 }
+					visible = "[Outliner.IsSettingsShowing]"
+					button_pin = {
+						size = { 100% 100% }
+						action_tooltip = { title = "[SelectLocalization(OutlinerCategoryEntry.IsPinned, 'UNPIN_CATEGORY', 'PIN_CATEGORY')]" on_action = "[OutlinerCategoryEntry.TogglePin]" }
+						tooltipwidget = { BasicFunctionalTooltip = {} }
+						down = "[OutlinerCategoryEntry.IsPinned]"
+					}
+				}
+			}
+
+			icon = { size = { 18 18 } block "small_category_icon_texture" { visible = no } }
+			block "category_small_extra_content" { expand = {} }
+
+			hbox = {
+				layoutpolicy_vertical = expanding
+				spacing = 2
+
+				widget = {
+					size = { 14 14 }
+					parentanchor = vcenter
+					icon = { parentanchor = center size = { 12 12 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_right.dds" block "category_is_closed_visible" { visible = "[OutlinerCategoryEntry.IsClosed]" } }
+					icon = { parentanchor = center size = { 12 12 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_down.dds" block "category_is_opened_visible" { visible = "[OutlinerCategoryEntry.IsOpened]" } }
+				}
+
+				widget = {
+					size = { 28 22 }
+					parentanchor = vcenter
+					background = { texture = "gfx/interface/fo_ui/slocum/fo_slocum_count_box.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+					OutlinerTextBase = {
+						size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12
+						default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.16 0.15 0.14 1.0 }
+						block "outliner_category_count" { text = "[OutlinerCategoryEntry.GetEntryCount|T]" }
+					}
+				}
+			}
+		}
+	}
+}
+
+template category_icon_template {
+	visible = "[Not(Or3(Outliner.IsSettingsShowing, Outliner.IsMouseOver, And(Outliner.IsPinned, Not(Outliner.IsAnyOccludingPanelOpened))))]"
+	widget = {
+		size = { 100% 100% }
+		background = { texture = "gfx/interface/fo_ui/slocum/fo_slocum_icon_slot.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 2 2 } using = button_outliner_effect }
+		OutlinerTextBase = {
+			size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 13
+			default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.16 0.15 0.14 1.0 }
+			block "outliner_category_count" { text = "[OutlinerCategoryEntry.GetEntryCount]" }
+		}
+	}
+}
