@@ -3,9 +3,9 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { decodePng, encodeDdsBgra, type DecodedPng } from './lib/image-codec.ts';
 
-const SRC_JPG = '/Users/emmett/.gemini/antigravity/brain/465b100d-64f8-46e9-8182-0abc95421aea/.user_uploaded/media_1797046806339_37fdcda8.jpg';
+const SRC_JPG = '/Users/emmett/.gemini/antigravity/brain/465b100d-64f8-46e9-8182-0abc95421aea/.user_uploaded/media_1797049995129_1a416fc6.jpg';
 const OUT_ROOT = path.resolve(process.cwd(), 'mod/in_game/gfx/interface/fo_portraits');
-const [W, H, SCALE, CX, EYE_Y, COLLAR_Y] = [256, 300, 0.62, 128, 128, 200];
+const [W, H, SCALE, CX, EYE_Y, COLLAR_Y] = [256, 300, 0.62, 128, 128, 194];
 
 interface Rect { x0: number; y0: number; x1: number; y1: number; }
 interface Rgb { r: number; g: number; b: number; }
@@ -15,14 +15,22 @@ function readPx(img: DecodedPng, x: number, y: number): Rgb {
   return { r: img.pixels[i] ?? 0, g: img.pixels[i + 1] ?? 0, b: img.pixels[i + 2] ?? 0 };
 }
 
-function keyCell(img: DecodedPng, box: Rect, keep?: (sx: number, sy: number) => boolean) {
+function keyCell(
+  img: DecodedPng,
+  box: Rect,
+  keep?: (sx: number, sy: number) => boolean,
+  sealInterior?: (sx: number, sy: number) => boolean,
+) {
   const pad = 2, cw = box.x1 - box.x0 + 1 + pad * 2, ch = box.y1 - box.y0 + 1 + pad * 2;
   const ox = box.x0 - pad, oy = box.y0 - pad;
   const isDark = new Uint8Array(cw * ch);
   for (let y = 0; y < ch; y++) {
     for (let x = 0; x < cw; x++) {
       const sx = ox + x, sy = oy + y;
-      if (sx < box.x0 || sx > box.x1 || sy < box.y0 || sy > box.y1 || (keep && !keep(sx, sy))) {
+      if (sealInterior && sealInterior(sx, sy)) {
+        const p = readPx(img, sx, sy);
+        if (p.g < 42 && p.r < 42 && p.b < 42) isDark[y * cw + x] = 2;
+      } else if (sx < box.x0 || sx > box.x1 || sy < box.y0 || sy > box.y1 || (keep && !keep(sx, sy))) {
         isDark[y * cw + x] = 1;
       } else {
         const p = readPx(img, sx, sy);
@@ -32,7 +40,7 @@ function keyCell(img: DecodedPng, box: Rect, keep?: (sx: number, sy: number) => 
   }
   const ext = new Uint8Array(cw * ch), q = new Int32Array(cw * ch);
   let qh = 0, qt = 0;
-  const push = (i: number) => { if (!ext[i] && isDark[i]) { ext[i] = 1; q[qt++] = i; } };
+  const push = (i: number) => { if (!ext[i] && isDark[i] === 1) { ext[i] = 1; q[qt++] = i; } };
   for (let x = 0; x < cw; x++) { push(x); push((ch - 1) * cw + x); }
   for (let y = 0; y < ch; y++) { push(y * cw); push(y * cw + cw - 1); }
   while (qh < qt) {
@@ -118,21 +126,19 @@ function buildBlink(cheek: Rgb, isGhoul: boolean): Uint8Array {
 
 function buildCorporateSuit(cheek: Rgb): Uint8Array {
   const out = new Uint8Array(W * H * 4);
-  for (let y = 188; y < H; y++) {
-    const t = Math.max(0, y - 200);
-    const halfW = y < 200 ? 18 : Math.min(89, 18 + Math.pow(t / 58, 0.72) * 71);
-    const clip = y > 266 ? ((y - 266) / 34) * 28 : 0;
-    const xL = Math.round(CX - halfW + clip * 0.3), xR = Math.round(CX + halfW - clip * 0.3);
-    if (xR - xL < 8) continue;
+  for (let y = 182; y < H; y++) {
+    const t = Math.max(0, y - COLLAR_Y);
+    const halfW = y < COLLAR_Y ? 18 : Math.min(92, 18 + Math.pow(t / 58, 0.72) * 74);
+    const xL = Math.round(CX - halfW), xR = Math.round(CX + halfW);
     for (let x = xL; x <= xR; x++) {
       const dx = Math.abs(x - CX);
-      const outer = Math.abs(x - xL) < 3 || Math.abs(x - xR) < 3 || y >= H - 3;
-      const collar = Math.abs(y - 201) < 2.2 && dx < 22;
-      const lapel = (Math.abs(dx - Math.max(0, 22 - (y - 201) * 0.36)) < 2.3 && y >= 201 && y <= 262)
-        || (Math.abs(dx - (23 + (y - 205) * 0.45)) < 2.2 && y >= 205 && y <= 232)
+      const outer = Math.abs(x - xL) < 3 || Math.abs(x - xR) < 3;
+      const collar = Math.abs(y - (COLLAR_Y + 1)) < 2.2 && dx < 22;
+      const lapel = (Math.abs(dx - Math.max(0, 22 - (y - (COLLAR_Y + 1)) * 0.36)) < 2.3 && y >= COLLAR_Y + 1 && y <= 262)
+        || (Math.abs(dx - (23 + (y - (COLLAR_Y + 5)) * 0.45)) < 2.2 && y >= COLLAR_Y + 5 && y <= 232)
         || (Math.abs(y - 232) < 2 && dx >= 14 && dx <= 35);
-      const tieEdge = y >= 204 && y <= 284 && dx <= (y < 214 ? 5.5 : Math.max(2.5, 6.5 - Math.abs(y - 252) * 0.08))
-        && dx >= (y < 214 ? 3.2 : Math.max(1.0, 4.2 - Math.abs(y - 252) * 0.08));
+      const tieEdge = y >= COLLAR_Y + 4 && y <= 284 && dx <= (y < COLLAR_Y + 14 ? 5.5 : Math.max(2.5, 6.5 - Math.abs(y - 252) * 0.08))
+        && dx >= (y < COLLAR_Y + 14 ? 3.2 : Math.max(1.0, 4.2 - Math.abs(y - 252) * 0.08));
       const pocket = x >= 152 && x <= 182 && y >= 252 && y <= 268 && (y <= 254 || y >= 266 || x <= 154 || x >= 180);
       const dark = outer || collar || lapel || tieEdge || pocket;
       const i = (y * W + x) * 4;
@@ -197,13 +203,17 @@ function main(): void {
     console.log(`  verify blink lid(106,131)=${px(blinkH, 106, 131)} patch(106,124)=${px(blinkH, 106, 124)}`);
 
     for (const [outPath, box, cx] of [
-      ['01_clothes/vault_suit.dds', { x0: 27, y0: 414, x1: 313, y1: 621 }, 170.0],
-      ['01_clothes/responder_coat.dds', { x0: 368, y0: 414, x1: 655, y1: 621 }, 511.5],
-      ['01_clothes/raider_spikes.dds', { x0: 704, y0: 414, x1: 1001, y1: 621 }, 852.5],
+      ['01_clothes/vault_suit.dds', { x0: 19, y0: 414, x1: 321, y1: 618 }, 170.0],
+      ['01_clothes/responder_coat.dds', { x0: 360, y0: 414, x1: 663, y1: 618 }, 511.5],
+      ['01_clothes/raider_spikes.dds', { x0: 704, y0: 414, x1: 1002, y1: 618 }, 853.0],
     ] as const) {
-      writeLayer(outPath, W, H, placeOnCanvas(keyCell(img, box), cx, 434, CX, COLLAR_Y));
+      const c = placeOnCanvas(keyCell(img, box, undefined, (sx, sy) => sy >= 440 && Math.abs(sx - cx) <= 64), cx, 434, CX, COLLAR_Y);
+      writeLayer(outPath, W, H, c);
+      console.log(`  verify bottom y=299: L58=${px(c, 58, 299)} C128=${px(c, 128, 299)} R198=${px(c, 198, 299)}`);
     }
-    writeLayer('01_clothes/corporate_suit.dds', W, H, buildCorporateSuit(cheek));
+    const suit = buildCorporateSuit(cheek);
+    writeLayer('01_clothes/corporate_suit.dds', W, H, suit);
+    console.log(`  verify bottom y=299: L58=${px(suit, 58, 299)} C128=${px(suit, 128, 299)} R198=${px(suit, 198, 299)}`);
 
     writeLayer('05_hair/pompadour_front.dds', W, H, placeOnCanvas(keyCell(img, { x0: 70, y0: 725, x1: 271, y1: 868 }), 170.5, 725, CX, 48));
     const bobCell = keyCell(img, { x0: 377, y0: 722, x1: 646, y1: 956 });

@@ -134,7 +134,8 @@ types FoRobcoPortrait2D {
 			visible = "[Character.IsAlive]"
 
 			widget = {
-				size = { 100% 100% }
+				size = { 100% 102% }
+				parentanchor = top|hcenter
 				using = fo_2d_clothes_layers
 				state = { name = breath_in trigger_on_create = yes position = { 0 -0.5 } duration = 2.25 bezier = { 0.42 0.0 0.58 1.0 } next = breath_out }
 				state = { name = breath_out position = { 0 0 } duration = 2.25 bezier = { 0.42 0.0 0.58 1.0 } next = breath_in }
@@ -146,11 +147,6 @@ types FoRobcoPortrait2D {
 				using = fo_2d_head_layers
 				using = fo_2d_blink_layers
 				using = fo_2d_hair_front_and_headgear
-				state = { name = head_phase_init trigger_on_create = yes position = { 0 0 } delay = 0.35 duration = 0.01 next = head_right }
-				state = { name = head_right position = { 1 0 } duration = 1.5 bezier = { 0.42 0.0 0.58 1.0 } next = head_center_a }
-				state = { name = head_center_a position = { 0 0 } duration = 1.5 bezier = { 0.42 0.0 0.58 1.0 } next = head_left }
-				state = { name = head_left position = { -1 0 } duration = 1.5 bezier = { 0.42 0.0 0.58 1.0 } next = head_center_b }
-				state = { name = head_center_b position = { 0 0 } duration = 1.5 bezier = { 0.42 0.0 0.58 1.0 } next = head_right }
 			}
 		}
 

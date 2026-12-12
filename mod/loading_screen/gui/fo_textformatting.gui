@@ -53,4 +53,9 @@
 		name = fo_phosphor_role_base
 		format = "font:FoTerminalFont;color:{ 0.10, 0.85, 0.54 };bold"
 	}
+
+	format = {
+		name = fo_phosphor_white
+		format = "font:FoTerminalFont;color:{ 1.0, 1.0, 1.0 };bold"
+	}
 }
