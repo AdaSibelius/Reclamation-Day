@@ -27,24 +27,24 @@
 
 					vbox = {
 						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = preferred
 						spacing = 3
 						text_single = {
 							layoutpolicy_horizontal = expanding
 							autoresize = yes
 							align = center|nobaseline
-							fontsize = 10
+							fontsize = 11
 							default_format = "#fo_press_muted"
 							text = "fo_press_masthead_kicker"
 						}
 						text_single = {
 							layoutpolicy_horizontal = expanding
-							maximumsize = { 440 -1 }
-							parentanchor = hcenter
+							margin = { 36 0 }
 							autoresize = yes
 							align = center|nobaseline
-							fontsize = 22
+							fontsize = 24
 							default_format = "#fo_press_masthead"
-							text = "[SituationView.GetActiveSituation.GetName]"
+							text = "[SituationView.GetActiveSituation.GetSituation.GetNameWithNoTooltip]"
 						}
 						icon = {
 							layoutpolicy_horizontal = expanding
@@ -70,6 +70,7 @@
 
 					vbox = {
 						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = preferred
 						block "situation_top_subheader_content" {
 							hbox = {
 								layoutpolicy_horizontal = expanding
@@ -93,7 +94,8 @@
 
 					widget = {
 						layoutpolicy_horizontal = expanding
-						size = { -1 200 }
+						layoutpolicy_vertical = fixed
+						size = { -1 176 }
 						block "situation_panel_image" {
 							background = {
 								texture = "[GetSituationIllustration(SituationView.GetActiveSituation.GetSituation)]"
@@ -104,6 +106,7 @@
 					block "situation_tab_buttons" {
 						hbox = {
 							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = fixed
 							spacing = 4
 							fo_press_tab_button = {
 								using = layoutpolicy_expanding
@@ -140,7 +143,7 @@
 							scrollbarpolicy_horizontal = always_off
 							block "situation_panel_autoresize_scroll_area" {
 								autoresizeviewport = yes
-								viewportwidget = { widget { scissor = no } }
+								viewportwidget = { widget = { scissor = yes } }
 							}
 							scrollbar_vertical = { using = fo_press_scrollbar_vertical }
 							scrollwidget = {
@@ -169,13 +172,16 @@
 					using = layoutpolicy_expanding
 					visible = "[SituationView.GetActiveSituation.HasEnded]"
 					margin = { 24 24 }
+					expand = {}
 					text_single = {
-						parentanchor = center
+						layoutpolicy_horizontal = expanding
 						autoresize = yes
+						align = center|nobaseline
 						fontsize = 18
 						default_format = "#fo_press_masthead"
 						text = "SITUATION_LATERAL_VIEW_SITUATION_ENDED"
 					}
+					expand = {}
 				}
 			}
 		}

@@ -144,7 +144,7 @@ template situation_outcomes {
 		blockoverride "header_button_onclick" { onclick = "[LateralView.Vars.Toggle('situation_outcomes_section')]" }
 		blockoverride "header_text" {
 			block "situation_panel_outcomes_header_text" {
-				raw_text = "[SituationView.GetActiveSituation.GetName] [Localize('SITUATION_OUTCOMES')]"
+				raw_text = "[SituationView.GetActiveSituation.GetSituation.GetNameWithNoTooltip] [Localize('SITUATION_OUTCOMES')]"
 			}
 		}
 		blockoverride "bottom_content_onclick" { visible = "[LateralView.Vars.Exists('situation_outcomes_section')]" }

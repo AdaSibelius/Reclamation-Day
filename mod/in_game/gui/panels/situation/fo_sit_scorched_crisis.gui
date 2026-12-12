@@ -159,7 +159,7 @@
 			visible = "[SituationView.Vars.HasValue( 'situation_tab', 'fo_modus_terminal' )]"
 			scrollbarpolicy_horizontal = always_off
 			autoresizeviewport = yes
-			viewportwidget = { widget { scissor = no } }
+			viewportwidget = { widget = { scissor = yes } }
 			scrollbar_vertical = { using = fo_press_scrollbar_vertical }
 
 			scrollwidget = {
