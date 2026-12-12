@@ -37,19 +37,40 @@ function writeEventIllustrationDds(tmpPngPath: string, item: { dst: string; crop
   const scaled = cropAndResizeRgba(src, 0, 0, src.width, src.height, fitW, fitH);
 
   const canvas = new Uint8Array(targetW * targetH * 4);
-  for (let i = 0; i < targetW * targetH; i++) {
-    canvas[i * 4 + 3] = 255;
+  for (let y = 0; y < targetH; y++) {
+    const scan = y % 2 === 0 ? 0.86 : 1.0;
+    for (let x = 0; x < targetW; x++) {
+      const d = (y * targetW + x) * 4;
+      canvas[d] = Math.round(5 * scan);
+      canvas[d + 1] = Math.round(12 * scan);
+      canvas[d + 2] = Math.round(7 * scan);
+      canvas[d + 3] = 255;
+    }
   }
 
   const offsetX = Math.max(0, Math.floor((targetW - fitW) / 2));
   const offsetY = Math.max(0, Math.floor((targetH - fitH) / 2));
   for (let y = 0; y < fitH && offsetY + y < targetH; y++) {
+    const absY = offsetY + y;
+    const scan = absY % 2 === 0 ? 0.86 : 1.0;
+    const crtR = Math.round(5 * scan);
+    const crtG = Math.round(12 * scan);
+    const crtB = Math.round(7 * scan);
     for (let x = 0; x < fitW && offsetX + x < targetW; x++) {
       const s = (y * fitW + x) * 4;
-      const d = ((offsetY + y) * targetW + (offsetX + x)) * 4;
-      canvas[d] = scaled[s] ?? 0;
-      canvas[d + 1] = scaled[s + 1] ?? 0;
-      canvas[d + 2] = scaled[s + 2] ?? 0;
+      const d = (absY * targetW + (offsetX + x)) * 4;
+      const r = scaled[s] ?? 0;
+      const g = scaled[s + 1] ?? 0;
+      const b = scaled[s + 2] ?? 0;
+      if (r < 14 && g < 20 && b < 14) {
+        canvas[d] = crtR;
+        canvas[d + 1] = crtG;
+        canvas[d + 2] = crtB;
+      } else {
+        canvas[d] = Math.max(crtR, Math.round(r * scan));
+        canvas[d + 1] = Math.max(crtG, Math.round(g * scan));
+        canvas[d + 2] = Math.max(crtB, Math.round(b * scan));
+      }
       canvas[d + 3] = 255;
     }
   }

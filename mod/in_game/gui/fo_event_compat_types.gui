@@ -1,0 +1,140 @@
+﻿types EventWindows {
+	type ModifiersList = vbox {
+		block "datamodel" {}
+		item = {
+			text_multi = {
+				layoutpolicy_horizontal = expanding
+				block "modifiers_list_size" {
+					size = { -1 27 }
+				}
+				autoresize = no
+				align = center
+				block "modifiers_list_bg" {
+					background = {
+						using = bg_omen_modifier_texture
+						alpha = 0.6
+						margin = { 0 4 }
+					}
+				}
+				raw_text = "[CPdxStringView.GetStringView]"
+			}
+		}
+	}
+
+	type HorizontalModifiersList = hbox {
+		block "datamodel" {}
+		item = {
+			text_multi = {
+				layoutpolicy_horizontal = expanding
+				block "modifiers_list_size" {
+					size = { -1 27 }
+				}
+				autoresize = no
+				align = center
+				block "modifiers_list_bg" {
+					background = {
+						using = bg_omen_modifier_texture
+						alpha = 0.6
+						margin = { 0 4 }
+					}
+				}
+				raw_text = "[CPdxStringView.GetStringView]"
+			}
+		}
+	}
+
+	type AgeEventTitle = text_multi {
+		using = bg_age_event_title
+		autoresize = yes
+		margin = { 100 10 }
+		block "ageeventtitle_size" {
+			maximumsize = { 595 -1 }
+		}
+		align = center|nobaseline
+		using = Font_Type_Headers
+		using = Font_Size_Big
+
+		AgeEventDecorationTop = {
+			position = { 18 -3 }
+			parentanchor = left|top
+			widgetanchor = hcenter|top
+		}
+
+		AgeEventDecorationTop = {
+			position = { -18 -3 }
+			parentanchor = right|top
+			widgetanchor = hcenter|top
+			mirror = horizontal
+		}
+	}
+
+	type ExpeditionEventTitle = text_single {
+		using = bg_expeditions_dialog_header
+		autoresize = yes
+		minimumsize = { 351 -1 }
+		maximumsize = { 351 -1 }
+		margin = { 30 10 }
+		margin_top = 20
+		align = center|nobaseline
+		using = Font_Type_Headers
+		using = Font_Size_Big
+	}
+
+	type AnimatedScrollBackground = hbox {
+		widget = {
+			layoutpolicy_vertical = expanding
+			size = { 0 -1 }
+			state = { name = "on_open" size = { 269 -1 } next = "open_scroll" }
+			state = { name = "open_scroll" size = { 0 -1 } duration = 0.15 bezier = { 0.05 0.4 0.6 0.95 } }
+			state = { name = "close_scroll" size = { 269 -1 } duration = 0.15 }
+		}
+
+		widget = {
+			using = layoutpolicy_expanding
+			size = { -1 -1 }
+			using = bg_expedition_scroll_bg
+			blockoverride "bg_expedition_scroll_extra" { margin = { 40 30 } }
+			blockoverride "bg_expedition_scroll_shadow_extra" { margin = { 34 32 } }
+		}
+
+		widget = {
+			layoutpolicy_vertical = expanding
+			size = { 0 -1 }
+			state = { name = "on_open" size = { 269 -1 } next = "open_scroll" }
+			state = { name = "open_scroll" size = { 0 -1 } duration = 0.15 bezier = { 0.05 0.4 0.6 0.95 } }
+			state = { name = "close_scroll" size = { 269 -1 } duration = 0.15 }
+		}
+	}
+}
+
+template AnimatedScrollFadeInOut_template {
+	state = { name = "on_open" alpha = 0 next = "open_scroll" }
+	state = { name = "open_scroll" duration = 0.1 alpha = 0 next = "to_visible" }
+	state = { name = "to_visible" duration = 0.1 alpha = 1 }
+	state = { name = "close_scroll" duration = 0.1 alpha = 0 }
+}
+
+template event_window_category_icon {
+	icon = {
+		texture = "[GetGraphicalCultureTexture('circle_frame')]"
+		texture_density = 2
+		size = { 100% 100% }
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/advance/backgrounds/blue.dds"
+			icon = {
+				parentanchor = center
+				size = { 90% 90% }
+				texture = "[EventWindow.GetEventCategoryIcon]"
+				texture_density = 2
+			}
+		}
+	}
+}
+
+template event_window_dhe_icon {
+	country_flag_small_plus = {
+		datacontext = "[Player]"
+		size = { 44 29 }
+	}
+}

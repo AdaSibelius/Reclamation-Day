@@ -1,0 +1,40 @@
+﻿window = {
+	name = "event_window"
+	parentanchor = center
+	using = Animation_Show_Hide_UI
+	movable = yes
+	layer = top
+	visible = "[ShouldShowMessages]"
+	using = fo_robco_event_window_body
+}
+
+window = {
+	name = "expeditions_event_window"
+	parentanchor = center
+	using = Animation_Show_Hide_UI
+	movable = yes
+	layer = top
+	allow_outside = yes
+	visible = "[ShouldShowMessages]"
+	using = fo_robco_event_window_body
+}
+
+window = {
+	name = "age_event_window"
+	parentanchor = center
+	using = Animation_Show_Hide_UI
+	movable = yes
+	layer = top
+	visible = "[ShouldShowMessages]"
+	using = fo_robco_event_window_body
+}
+
+window = {
+	name = "omens_event_window"
+	parentanchor = center
+	using = Animation_Show_Hide_UI
+	movable = yes
+	layer = top
+	visible = "[And(ShouldShowMessages, Player.IsInvokingOmen)]"
+	using = fo_robco_event_window_body
+}

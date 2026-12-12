@@ -1,12 +1,12 @@
 ﻿textformatting = {
 	format = {
 		name = fo_phosphor
-		format = "color:{ 0.094, 1.0, 0.384 }"
+		format = "font:ConsoleFont;color:{ 0.094, 1.0, 0.384 }"
 	}
 
 	format = {
 		name = fo_phosphor_body
-		format = "color:{ 0.784, 0.969, 0.831 }"
+		format = "font:ConsoleFont;color:{ 0.784, 0.969, 0.831 }"
 	}
 
 	format = {
@@ -16,11 +16,16 @@
 
 	format = {
 		name = fo_phosphor_header
-		format = "font:ConsoleFont;color:{ 0.094, 1.0, 0.384 };bold;glow_color:{0.094,1.0,0.384,0.30};glow_offset:{0.0,0.0}"
+		format = "font:ConsoleFont;color:{ 0.094, 1.0, 0.384 };bold;glow_color:{0.094,1.0,0.384,0.28};glow_offset:{0.0,0.0}"
 	}
 
 	format = {
 		name = fo_phosphor_option
-		format = "font:ConsoleFont;color:{ 0.784, 0.969, 0.831 };bold"
+		format = "font:ConsoleFont;color:{ 0.094, 1.0, 0.384 };bold"
+	}
+
+	format = {
+		name = fo_phosphor_inverted
+		format = "font:ConsoleFont;color:{ 0.020, 0.047, 0.027 };bold"
 	}
 }

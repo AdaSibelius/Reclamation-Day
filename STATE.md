@@ -3,7 +3,7 @@
 ## 1. Current Status
 - **Active Tier**: Tier 3 / Phase 5c — Playable Regional Vertical Slice (6 Custom Event Illustrations, RobCo Terminal Event UI & Critic Audit)
 - **Current Phase**: Phase 5c — RobCo Terminal Event UI Theme & Widescreen Artwork Integration Complete
-- **Phase Status**: Fixed OWB-style **RobCo Termlink event UI theme** via EU5's live `template` & `types` override hooks ([z_fo_robco_event_theme.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/gui/z_fo_robco_event_theme.gui), [fo_textformatting.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/loading_screen/gui/fo_textformatting.gui) + 6 matching `590px`/`540px`/`514px` `.dds` hardware sprites): removed uninstantiated `z_fo_event_window.gui`, aligned `514x38` Pip-Boy option bars to vanilla's `514px` grid, welded full-width `590x48` gunmetal header bar (`fo_robco_status_pip.dds` + `ROBCO // EVT-01`) into top edge, and baked industrial hazard-stripe divider into `fo_robco_desc_panel.dds` alongside all 6 panoramic illustrations; pausing for explicit **Tier 3 Approval** before Tier 4 promotion
+- **Phase Status**: Refactored event UI via explicit modular override of [eventwindow.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/gui/eventwindow.gui) (`fo_robco_event_body.gui`, `fo_robco_event_options.gui`, `fo_event_compat_types.gui`, `fo_textformatting.gui`) into **one continuous RobCo Industries UOS CRT screen** (`#050C07` inside one riveted `#1C2420` gunmetal bezel, zero nested inner frames, `#118A38` rules, seamless `#050C07`-blended illustrations, `#C8F7D4` `ConsoleFont` prose, and inverted `#18FF62`/`#050C07` hover options); pausing for **Tier 3 Approval** before Tier 4 promotion
 - **Verification Gate (`npm run verify`)**: PASS (0 errors, 0 warnings)
 
 ## 2. Locked Decisions & Open Live-Test Items
@@ -11,7 +11,7 @@
 - **Map Scope / Heightmap**: Full Continental North America (`4,160` tiles in `docs/map-preview.html`) reusing EU5's **vanilla heightmap**; all map edits flow deterministically through [`docs/map-blueprint.json`](./docs/map-blueprint.json) -> `npm run build:map` -> `npm run map:preview`.
 - **Flavor Text Handoff**: [`docs/FLAVOR_TEXT_BRIEF.md`](./docs/FLAVOR_TEXT_BRIEF.md) documents every required MODUS quote, faction dossier, regional event chain, and culture name list.
 - **Pending Phase 5c Live Verification & Tier 3 Gate**:
-  1. Live-test updated RobCo Terminal event UI in CrossOver EU5 `1.4.10` (`event fo_scorched.1`–`.5`, `event fo_skyline.1`): confirm `514x38` Pip-Boy option bars fit cleanly inside the gunmetal bezel, full-width `590x48` fused header displays status pip + `ROBCO // EVT-01`, and bottom hazard-stripe divider renders beneath the description box.
+  1. Live-test the continuous **RobCo UOS CRT** event screen in CrossOver EU5 `1.4.10` (`event fo_scorched.1`–`.5`, `event fo_skyline.1`): confirm single outer bezel, `ROBCO INDUSTRIES UNIFIED OPERATING SYSTEM` header, `> TITLE`, seamless illustrations, `#C8F7D4` monospace prose, and inverted `#18FF62`/`#050C07` hover selection bars.
   2. Confirm **Tier 3 Approval** before promoting Tier 4 (Continental North America Societies of Pops expansion, Enclave/Master Situations, or broader RobCo UI skinning).
 - **Verified Environment Paths**:
   - **EU5 Install (CrossOver)**: `/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/Program Files (x86)/Steam/steamapps/common/Europa Universalis V/game`
@@ -28,7 +28,7 @@
 
 ## 4. Deterministic Workspace Snapshot
 <!-- SYNC_SNAPSHOT_START -->
-- **Last Sync**: 2026-12-11T23:53:48.071Z (branch: `main`)
+- **Last Sync**: 2026-12-12T00:16:13.000Z (branch: `main`)
 - **Mod Script Files (`.txt`)**: 66
 - **Localization Files (`.yml`)**: 12
 - **Cached Lore Entries (`docs/lore/*.md`)**: 15

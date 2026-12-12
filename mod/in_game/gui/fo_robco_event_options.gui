@@ -1,0 +1,202 @@
+﻿template fo_robco_rule {
+	icon = {
+		size = { 560 2 }
+		texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
+	}
+}
+
+template event_option_entry_button_normal {
+	enabled = "[EventWindow.GetLockableInfo.IsUnlocked]"
+	tooltipwidget = {
+		ContextualTooltipType = {
+			blockoverride "title_text" {
+				text = "[EventOption.GetText]"
+			}
+			blockoverride "title_icon" {
+				icon = {
+					using = tooltip_title_icon_size
+					texture = "[GetConceptTexture('event_option')]"
+				}
+			}
+			blockoverride "concept_link" {
+				text = [event_option|e]
+			}
+			blockoverride "tooltip_content" {
+				TooltipScrolledDebugTextBlock = {
+					blockoverride "block_scrollarea" { maximumsize = { -1 400 } }
+					textcontext = "[EventOption.GetTooltip]"
+				}
+				TooltipScrolledBlockList = {
+					blockoverride "block_scrollarea" { maximumsize = { -1 600 } }
+					textcontext = "[EventOption.GetTooltip]"
+				}
+			}
+		}
+	}
+	action_tooltip = {
+		click_type = left
+		click_mode = single
+		title = "SELECT_EVENT_TT"
+		enabled = "[EventWindow.GetLockableInfo.IsUnlocked]"
+		on_action = "[EventOption.Select]"
+	}
+	size = { 560 32 }
+	using = snd_UI_event_option_generic
+
+	state = {
+		name = _mouse_enter
+		on_start = "[PdxGuiWidget.TriggerAllChildrenAnimation('hover')]"
+	}
+	state = {
+		name = _mouse_leave
+		on_start = "[PdxGuiWidget.TriggerAllChildrenAnimation('unhover')]"
+	}
+
+	widget = {
+		position = { -8 0 }
+		parentanchor = right|vcenter
+		visible = "[And(EventOption.IsHistorical, Not(EventWindow.IsSingleOptionEvent))]"
+		size = { 22 22 }
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/events/history.dds"
+		}
+		tagtooltip_enabled = yes
+		tooltip = "[historical_option|e]"
+	}
+
+	widget = {
+		size = { 100% 100% }
+		vbox = {
+			margin = { 8 2 }
+			margin_right = 32
+			text_multi = {
+				align = left|nobaseline
+				layoutpolicy_horizontal = expanding
+				size = { -1 28 }
+				autoresize = no
+				fontsize = 14
+				fontsize_min = 10
+				default_format = "#fo_phosphor_option"
+				raw_text = "> [EventOption.GetText]"
+				state = { name = hover duration = 0.03 alpha = 0 }
+				state = { name = unhover duration = 0.03 alpha = 1 }
+			}
+		}
+		vbox = {
+			margin = { 8 2 }
+			margin_right = 32
+			text_multi = {
+				align = left|nobaseline
+				layoutpolicy_horizontal = expanding
+				size = { -1 28 }
+				autoresize = no
+				fontsize = 14
+				fontsize_min = 10
+				default_format = "#fo_phosphor_inverted"
+				raw_text = "> [EventOption.GetText]"
+				alpha = 0
+				state = { name = hover duration = 0.03 alpha = 1 }
+				state = { name = unhover duration = 0.03 alpha = 0 }
+			}
+		}
+	}
+}
+
+template event_option_entry_button_empty_tt {
+	enabled = "[EventWindow.GetLockableInfo.IsUnlocked]"
+	tooltipwidget = {
+		BasicFunctionalTooltip = {}
+	}
+	action_tooltip = {
+		click_type = left
+		click_mode = single
+		title = "SELECT_EVENT_TT"
+		enabled = "[EventWindow.GetLockableInfo.IsUnlocked]"
+		on_action = "[EventOption.Select]"
+	}
+	size = { 560 32 }
+	using = snd_UI_event_option_generic
+
+	state = {
+		name = _mouse_enter
+		on_start = "[PdxGuiWidget.TriggerAllChildrenAnimation('hover')]"
+	}
+	state = {
+		name = _mouse_leave
+		on_start = "[PdxGuiWidget.TriggerAllChildrenAnimation('unhover')]"
+	}
+
+	widget = {
+		position = { -8 0 }
+		parentanchor = right|vcenter
+		visible = "[And(EventOption.IsHistorical, Not(EventWindow.IsSingleOptionEvent))]"
+		size = { 22 22 }
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/icons/events/history.dds"
+		}
+		tagtooltip_enabled = yes
+		tooltip = "[historical_option|e]"
+	}
+
+	widget = {
+		size = { 100% 100% }
+		vbox = {
+			margin = { 8 2 }
+			margin_right = 32
+			text_multi = {
+				align = left|nobaseline
+				layoutpolicy_horizontal = expanding
+				size = { -1 28 }
+				autoresize = no
+				fontsize = 14
+				fontsize_min = 10
+				default_format = "#fo_phosphor_option"
+				raw_text = "> [EventOption.GetText]"
+				state = { name = hover duration = 0.03 alpha = 0 }
+				state = { name = unhover duration = 0.03 alpha = 1 }
+			}
+		}
+		vbox = {
+			margin = { 8 2 }
+			margin_right = 32
+			text_multi = {
+				align = left|nobaseline
+				layoutpolicy_horizontal = expanding
+				size = { -1 28 }
+				autoresize = no
+				fontsize = 14
+				fontsize_min = 10
+				default_format = "#fo_phosphor_inverted"
+				raw_text = "> [EventOption.GetText]"
+				alpha = 0
+				state = { name = hover duration = 0.03 alpha = 1 }
+				state = { name = unhover duration = 0.03 alpha = 0 }
+			}
+		}
+	}
+}
+
+template event_option_entry {
+	container = {
+		button = {
+			visible = "[Not(EventOption.IsTooltipEmpty)]"
+			texture = "gfx/interface/fo_ui/fo_robco_option_btn.dds"
+			texture_density = 1
+			spriteType = stretched
+			frame_grid = { 4 1 }
+			using = button_common_properties_template
+			using = event_option_entry_button_normal
+		}
+		button = {
+			visible = "[EventOption.IsTooltipEmpty]"
+			texture = "gfx/interface/fo_ui/fo_robco_option_btn.dds"
+			texture_density = 1
+			spriteType = stretched
+			frame_grid = { 4 1 }
+			using = button_common_properties_template
+			using = event_option_entry_button_empty_tt
+		}
+	}
+}
