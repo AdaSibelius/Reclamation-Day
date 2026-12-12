@@ -13,6 +13,8 @@ EU5 Fallout/
 ├── tsconfig.json               # Strict TypeScript config (ES2023 / NodeNext)
 ├── docs/
 │   ├── DESIGN_INTENT.md        # Locked creative pillars, 2102 start date & map scope
+│   ├── UI_THEME_CRT.md         # Hardware-agnostic CRT screen, phosphor palette & font spec
+│   ├── UI_THEME_PIPBOY.md      # Diegetic Classic Pip-Boy 2000 hardware framing & LEDs spec
 │   ├── registry-map.md         # Canonical index of all fo_* IDs & 3-letter tags
 │   └── lore/                   # Local cached Fallout Wiki extracts (fetch-lore.ts)
 ├── mod/                        # Europa Universalis V mod root ("Reclamation Day")

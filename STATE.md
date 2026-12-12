@@ -28,7 +28,7 @@
 
 ## 4. Deterministic Workspace Snapshot
 <!-- SYNC_SNAPSHOT_START -->
-- **Last Sync**: 2026-12-12T04:54:28.787Z (branch: `main`)
+- **Last Sync**: 2026-12-12T05:03:04.897Z (branch: `main`)
 - **Mod Script Files (`.txt`)**: 69
 - **Localization Files (`.yml`)**: 13
 - **Cached Lore Entries (`docs/lore/*.md`)**: 15
