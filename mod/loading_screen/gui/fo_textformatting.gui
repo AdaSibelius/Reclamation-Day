@@ -30,7 +30,7 @@
 	}
 
 	format = {
-		name = fo_drum_cream
-		format = "font:FoTerminalFont;color:{ 0.918, 0.902, 0.875 };bold"
+		name = fo_drum_black
+		format = "font:FoTerminalFont;color:{ 0.067, 0.075, 0.067 };bold"
 	}
 }

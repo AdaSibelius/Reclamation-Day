@@ -64,35 +64,46 @@ function makeCrtFrame(w: number, h: number): Uint8Array {
 }
 
 function makeCounterBar(w: number, h: number): Uint8Array {
-  // Classic Pip-Boy 2000 recessed analog mechanical roller/odometer drum housing (#141714)
-  const rgba = makeFlatBevelBox(w, h, 4, [12, 14, 12], [14, 17, 14], [59, 67, 58], [20, 23, 20], [20, 23, 20]);
-  // Right drum aperture (x = 28..w-5, y = 4..h-5) with cylindrical vertical roller shading
+  // Recessed gunmetal housing (#141714) with 3 off-white ivory mechanical odometer drums (#EAE4D7)
+  const rgba = makeFlatBevelBox(w, h, 4, [12, 14, 12], [14, 17, 14], [59, 67, 58], [20, 23, 20], [17, 19, 17]);
+  const drums: Array<[number, number]> = [
+    [28, 65],
+    [70, 115],
+    [120, 175],
+  ];
   const innerTop = 4;
   const innerBot = h - 5;
-  const innerSpan = Math.max(1, innerBot - innerTop);
-  for (let y = innerTop; y <= innerBot; y++) {
-    const t = (y - innerTop) / innerSpan;
-    const cyl = Math.sin(Math.PI * t);
-    const r = Math.round(12 + cyl * 25);
-    const g = Math.round(15 + cyl * 27);
-    const b = Math.round(12 + cyl * 25);
-    for (let x = 28; x <= w - 5; x++) {
-      setPx(rgba, w, x, y, r, g, b);
-    }
-  }
-  // Vertical mechanical drum slot dividers every 24px inside aperture
-  for (let x = 52; x < w - 8; x += 24) {
+  const shadeTop = innerTop + 1;
+  const shadeBot = innerBot - 1;
+  const span = Math.max(1, shadeBot - shadeTop);
+
+  for (const [x0, x1] of drums) {
     for (let y = innerTop; y <= innerBot; y++) {
-      setPx(rgba, w, x, y, 11, 13, 11);
-      setPx(rgba, w, x + 1, y, 45, 51, 45);
+      for (let x = x0; x <= x1; x++) {
+        if (y === innerTop || y === innerBot) {
+          setPx(rgba, w, x, y, 20, 23, 20);
+        } else if (x === x0 || x === x1) {
+          setPx(rgba, w, x, y, 42, 46, 42);
+        } else {
+          const t = (y - shadeTop) / span;
+          const cyl = Math.sin(Math.PI * t);
+          const r = Math.round(181 + cyl * 63);
+          const g = Math.round(175 + cyl * 64);
+          const b = Math.round(162 + cyl * 66);
+          setPx(rgba, w, x, y, r, g, b);
+        }
+      }
     }
   }
-  // 2px dark divider wall separating amber bell compartment from mechanical drums
-  for (let y = innerTop; y <= innerBot; y++) {
-    setPx(rgba, w, 26, y, 12, 14, 12);
-    setPx(rgba, w, 27, y, 12, 14, 12);
+
+  // Dark divider wall (x=26..27) and mechanical bezel dividers (x=66..69, x=116..119)
+  for (const [dx0, dx1] of [[26, 27], [66, 69], [116, 119]] as const) {
+    for (let y = innerTop; y <= innerBot; y++) {
+      for (let x = dx0; x <= dx1; x++) setPx(rgba, w, x, y, 17, 19, 17);
+    }
   }
-  // Crisp flat amber bell icon centered vertically in left compartment (x = 4..25, y = 10..26)
+
+  // Amber bell icon centered vertically in left compartment (x = 4..25)
   for (let y = 11; y <= 24; y++) {
     const hw = y < 14 ? 3 : y < 22 ? 5 : y === 23 ? 7 : 0;
     for (let x = 15 - hw; x <= 15 + hw; x++) setPx(rgba, w, x, y, 217, 138, 43);
@@ -121,7 +132,6 @@ function writeAttachedBadgeDds(): void {
   try {
     execFileSync('sips', ['-s', 'format', 'png', BADGE_SRC, '--out', tmpPng], { stdio: 'pipe' });
     const src = decodePng(tmpPng);
-    // Exact 4:3 (360x270) 2x scale for crisp 180x135 display without stretching or clipping.
     const rgba = cropAndResizeRgba(src, 0, 0, src.width, src.height, 360, 270);
     writeDds('fo_pipboy_badge.dds', 360, 270, rgba);
   } finally {
@@ -134,7 +144,7 @@ function main(): void {
   writeDds('fo_pipboy_crt_frame.dds', 600, 480, makeCrtFrame(600, 480));
   writeDds('fo_pipboy_panel.dds', 196, 160, makeFlatBevelBox(196, 160, 4, [20, 24, 20], [74, 84, 72], [24, 29, 24], [51, 59, 50], [36, 43, 36]));
   writeDds('fo_pipboy_counter.dds', 180, 36, makeCounterBar(180, 36));
-  writeDds('fo_pipboy_telemetry.dds', 180, 116, makeTelemetryWell(180, 116));
+  writeDds('fo_pipboy_telemetry.dds', 180, 148, makeTelemetryWell(180, 148));
   writeAttachedBadgeDds();
 }
 

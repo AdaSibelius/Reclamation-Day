@@ -1,4 +1,12 @@
-﻿template fo_pipboy_left_column {
+﻿template fo_pipboy_loc_rows {
+	text_single = { layoutpolicy_horizontal = expanding size = { 166 14 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" raw_text = "LOC: [Location.GetNameWithNoTooltip]" }
+	icon = { size = { 166 2 } texture = "gfx/interface/fo_ui/fo_robco_rule.dds" }
+	text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" raw_text = "CTRL: [Location.GetControl|0%]" }
+	text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" raw_text = "PROX: [Location.GetProximityToOwnerCapitalCapped|0%]" }
+	text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "UNREST: [Location.GetProvince.GetLargestRebelProgress|0%]" }
+}
+
+template fo_pipboy_left_column {
 	vbox = {
 		layoutpolicy_vertical = expanding
 		size = { 196 -1 }
@@ -22,15 +30,41 @@
 			}
 
 			text_single = {
+				visible = "[IsPlayerValid]"
 				parentanchor = left|vcenter
 				position = { 28 0 }
-				size = { 146 24 }
+				size = { 38 36 }
 				align = center|vcenter|nobaseline
 				elide = right
-				fontsize = 11
+				fontsize = 12
 				fontsize_min = 9
-				default_format = "#fo_drum_cream"
-				text = "[GetDateStringWithHour]"
+				default_format = "#fo_drum_black"
+				text = "[Player.Custom('fo_pipboy_day')]"
+			}
+
+			text_single = {
+				visible = "[IsPlayerValid]"
+				parentanchor = left|vcenter
+				position = { 70 0 }
+				size = { 46 36 }
+				align = center|vcenter|nobaseline
+				elide = right
+				fontsize = 12
+				fontsize_min = 9
+				default_format = "#fo_drum_black"
+				text = "[Player.Custom('fo_pipboy_month_short')]"
+			}
+
+			text_single = {
+				parentanchor = left|vcenter
+				position = { 120 0 }
+				size = { 56 36 }
+				align = center|vcenter|nobaseline
+				elide = right
+				fontsize = 12
+				fontsize_min = 9
+				default_format = "#fo_drum_black"
+				text = "[GetCurrentYear]"
 			}
 		}
 
@@ -42,7 +76,7 @@
 		vbox = {
 			layoutpolicy_horizontal = expanding
 			margin = { 7 6 }
-			spacing = 3
+			spacing = 2
 
 			background = {
 				texture = "gfx/interface/fo_ui/fo_pipboy_telemetry.dds"
@@ -51,88 +85,67 @@
 				spriteBorder = { 6 6 }
 			}
 
-			text_single = {
-				layoutpolicy_horizontal = expanding
-				autoresize = yes
-				align = left|nobaseline
-				fontsize = 11
-				default_format = "#fo_phosphor"
-				raw_text = "DISPATCH // ACTIVE"
-			}
+			text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_phosphor" raw_text = "DISPATCH // ACTIVE" }
+			icon = { size = { 166 2 } texture = "gfx/interface/fo_ui/fo_robco_rule.dds" }
+			text_single = { visible = "[IsPlayerValid]" layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_phosphor_muted" raw_text = "TAG: [Player.GetTag]" }
+			text_single = { visible = "[IsPlayerValid]" layoutpolicy_horizontal = expanding size = { 166 14 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" text = "[Player.GetNameWithNoTooltip]" }
 
-			icon = {
-				size = { 166 2 }
-				texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
-			}
-
-			text_single = {
-				visible = "[IsPlayerValid]"
+			vbox = {
+				visible = "[And(IsPlayerValid, Player.MakeScope.GetVariable('fo_event_location').IsSet)]"
+				datacontext = "[Player.MakeScope.GetVariable('fo_event_location').GetLocation]"
 				layoutpolicy_horizontal = expanding
-				autoresize = yes
-				align = left|nobaseline
-				fontsize = 10
-				default_format = "#fo_phosphor_muted"
-				raw_text = "TAG: [Player.GetTag]"
-			}
-
-			text_single = {
-				visible = "[IsPlayerValid]"
-				layoutpolicy_horizontal = expanding
-				size = { 166 14 }
-				align = left|nobaseline
-				elide = right
-				fontsize = 10
-				fontsize_min = 8
-				default_format = "#fo_phosphor"
-				text = "[Player.GetNameWithNoTooltip]"
+				spacing = 2
+				using = fo_pipboy_loc_rows
 			}
 
 			vbox = {
-				visible = "[And(EventWindow.GetFirstCharacter.IsValid, Not(StringIsEmpty(EventWindow.GetFirstCharacter.GetLocation.GetNameWithNoTooltip)))]"
+				visible = "[And3(IsPlayerValid, Not(Player.MakeScope.GetVariable('fo_event_location').IsSet), Player.MakeScope.GetVariable('target_location').IsSet)]"
+				datacontext = "[Player.MakeScope.GetVariable('target_location').GetLocation]"
+				layoutpolicy_horizontal = expanding
+				spacing = 2
+				using = fo_pipboy_loc_rows
+			}
+
+			vbox = {
+				visible = "[And3(Not(Player.MakeScope.GetVariable('fo_event_location').IsSet), Not(Player.MakeScope.GetVariable('target_location').IsSet), EventWindow.HasHolySite)]"
+				datacontext = "[EventWindow.GetHolySite.GetLocation]"
+				layoutpolicy_horizontal = expanding
+				spacing = 2
+				using = fo_pipboy_loc_rows
+			}
+
+			vbox = {
+				visible = "[And4(Not(Player.MakeScope.GetVariable('fo_event_location').IsSet), Not(Player.MakeScope.GetVariable('target_location').IsSet), Not(EventWindow.HasHolySite), EventWindow.HasWorkOfArt)]"
+				datacontext = "[EventWindow.GetWorkOfArt.GetLocation]"
+				layoutpolicy_horizontal = expanding
+				spacing = 2
+				using = fo_pipboy_loc_rows
+			}
+
+			vbox = {
+				visible = "[And5(Not(Player.MakeScope.GetVariable('fo_event_location').IsSet), Not(Player.MakeScope.GetVariable('target_location').IsSet), Not(EventWindow.HasHolySite), Not(EventWindow.HasWorkOfArt), And(EventWindow.GetFirstCharacter.IsValid, Not(StringIsEmpty(EventWindow.GetFirstCharacter.GetLocation.GetNameWithNoTooltip))))]"
 				datacontext = "[EventWindow.GetFirstCharacter.GetLocation]"
 				layoutpolicy_horizontal = expanding
 				spacing = 2
-
-				text_single = { layoutpolicy_horizontal = expanding size = { 166 14 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" raw_text = "LOC: [Location.GetNameWithNoTooltip]" }
-				icon = { size = { 166 2 } texture = "gfx/interface/fo_ui/fo_robco_rule.dds" }
-				text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 9 fontsize_min = 7 default_format = "#fo_phosphor" raw_text = "CTRL: [Location.GetControl|0%] | PROX: [Location.GetProximityToOwnerCapitalCapped|0%]" }
-				text_single = { visible = "[IsPlayerValid]" layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 9 fontsize_min = 7 default_format = "#fo_phosphor_muted" raw_text = "UNREST: [Location.GetProvince.GetLargestRebelProgress|0%] | SAT: [Min_float(Min_float(Select_float(Player.GetGovernment.GetEstateFromKey('nobles_estate').ExistsForCountry, FixedPointToFloat(Player.GetGovernment.GetEstateFromKey('nobles_estate').GetSatisfaction), '(float)1.0'), Select_float(Player.GetGovernment.GetEstateFromKey('clergy_estate').ExistsForCountry, FixedPointToFloat(Player.GetGovernment.GetEstateFromKey('clergy_estate').GetSatisfaction), '(float)1.0')), Min_float(Select_float(Player.GetGovernment.GetEstateFromKey('burghers_estate').ExistsForCountry, FixedPointToFloat(Player.GetGovernment.GetEstateFromKey('burghers_estate').GetSatisfaction), '(float)1.0'), Min_float(Select_float(Player.GetGovernment.GetEstateFromKey('peasants_estate').ExistsForCountry, FixedPointToFloat(Player.GetGovernment.GetEstateFromKey('peasants_estate').GetSatisfaction), '(float)1.0'), Select_float(Player.GetGovernment.GetEstateFromKey('tribes_estate').ExistsForCountry, FixedPointToFloat(Player.GetGovernment.GetEstateFromKey('tribes_estate').GetSatisfaction), '(float)1.0'))))|0%]" }
+				using = fo_pipboy_loc_rows
 			}
 
 			vbox = {
-				visible = "[Or(Not(EventWindow.GetFirstCharacter.IsValid), StringIsEmpty(EventWindow.GetFirstCharacter.GetLocation.GetNameWithNoTooltip))]"
+				visible = "[And5(Not(Player.MakeScope.GetVariable('fo_event_location').IsSet), Not(Player.MakeScope.GetVariable('target_location').IsSet), Not(EventWindow.HasHolySite), Not(EventWindow.HasWorkOfArt), Or(Not(EventWindow.GetFirstCharacter.IsValid), StringIsEmpty(EventWindow.GetFirstCharacter.GetLocation.GetNameWithNoTooltip)))]"
 				layoutpolicy_horizontal = expanding
 				spacing = 2
 
 				text_single = { layoutpolicy_horizontal = expanding size = { 166 14 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "LOC: CORRUPTED" }
 				icon = { size = { 166 2 } texture = "gfx/interface/fo_ui/fo_robco_rule.dds" }
-				text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 9 fontsize_min = 7 default_format = "#fo_phosphor_muted" raw_text = "CTRL: CORRUPTED | PROX: CORRUPTED" }
-				text_single = { visible = "[IsPlayerValid]" layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 9 fontsize_min = 7 default_format = "#fo_phosphor_muted" raw_text = "UNREST: CORRUPTED | SAT: [Min_float(Min_float(Select_float(Player.GetGovernment.GetEstateFromKey('nobles_estate').ExistsForCountry, FixedPointToFloat(Player.GetGovernment.GetEstateFromKey('nobles_estate').GetSatisfaction), '(float)1.0'), Select_float(Player.GetGovernment.GetEstateFromKey('clergy_estate').ExistsForCountry, FixedPointToFloat(Player.GetGovernment.GetEstateFromKey('clergy_estate').GetSatisfaction), '(float)1.0')), Min_float(Select_float(Player.GetGovernment.GetEstateFromKey('burghers_estate').ExistsForCountry, FixedPointToFloat(Player.GetGovernment.GetEstateFromKey('burghers_estate').GetSatisfaction), '(float)1.0'), Min_float(Select_float(Player.GetGovernment.GetEstateFromKey('peasants_estate').ExistsForCountry, FixedPointToFloat(Player.GetGovernment.GetEstateFromKey('peasants_estate').GetSatisfaction), '(float)1.0'), Select_float(Player.GetGovernment.GetEstateFromKey('tribes_estate').ExistsForCountry, FixedPointToFloat(Player.GetGovernment.GetEstateFromKey('tribes_estate').GetSatisfaction), '(float)1.0'))))|0%]" }
+				text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "CTRL: CORRUPTED" }
+				text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "PROX: CORRUPTED" }
+				text_single = { layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "UNREST: CORRUPTED" }
 			}
 
-			text_single = {
-				visible = "[And(IsPlayerValid, Player.GetCurrentResearch.IsActive)]"
-				layoutpolicy_horizontal = expanding
-				size = { 166 13 }
-				align = left|nobaseline
-				elide = right
-				fontsize = 9
-				fontsize_min = 7
-				default_format = "#fo_phosphor"
-				raw_text = "ANTAG: [GetDataModelSize(Player.GetDiplomacy.GetInternationalOrganizationsWeAreTheTargetOf)] | TECH: [Player.GetCurrentResearch.GetProgress|1%]"
-			}
-
-			text_single = {
-				visible = "[And(IsPlayerValid, Not(Player.GetCurrentResearch.IsActive))]"
-				layoutpolicy_horizontal = expanding
-				size = { 166 13 }
-				align = left|nobaseline
-				elide = right
-				fontsize = 9
-				fontsize_min = 7
-				default_format = "#fo_phosphor_muted"
-				raw_text = "ANTAG: [GetDataModelSize(Player.GetDiplomacy.GetInternationalOrganizationsWeAreTheTargetOf)] | TECH: IDLE"
-			}
+			text_single = { visible = "[IsPlayerValid]" layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "WAR EXH: [Player.GetFixedPointCurrencyValue('war_exhaustion')|2]" }
+			text_single = { visible = "[IsPlayerValid]" layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "INFL: [Player.GetFixedPointCurrencyValue('inflation')|2%]" }
+			text_single = { visible = "[And(IsPlayerValid, Player.GetCurrentResearch.IsActive)]" layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor" raw_text = "TECH: [Player.GetCurrentResearch.GetProgress|1%]" }
+			text_single = { visible = "[And(IsPlayerValid, Not(Player.GetCurrentResearch.IsActive))]" layoutpolicy_horizontal = expanding size = { 166 13 } align = left|nobaseline elide = right fontsize = 10 fontsize_min = 8 default_format = "#fo_phosphor_muted" raw_text = "TECH: IDLE" }
 		}
 
 		expand = {}
@@ -160,35 +173,35 @@
 					layoutpolicy_horizontal = expanding
 					spacing = 8
 					icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
-					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "STATUS" }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" text = "fo_pipboy_led_status" }
 					expand = {}
 				}
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					spacing = 8
 					icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
-					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "MAPS" }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" text = "fo_pipboy_led_maps" }
 					expand = {}
 				}
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					spacing = 8
 					icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_lit.dds" }
-					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor" raw_text = "DATA" }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor" text = "fo_pipboy_led_data" }
 					expand = {}
 				}
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					spacing = 8
 					icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
-					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "ARCHIVES" }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" text = "fo_pipboy_led_archives" }
 					expand = {}
 				}
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					spacing = 8
 					icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
-					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "CLOSE" }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" text = "fo_pipboy_led_close" }
 					expand = {}
 				}
 			}

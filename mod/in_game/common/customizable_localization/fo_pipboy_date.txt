@@ -1,0 +1,54 @@
+﻿fo_pipboy_day = {
+	type = country
+	random_valid = no
+	text = { localization_key = fo_day_01 trigger = { current_day = 1 } }
+	text = { localization_key = fo_day_02 trigger = { current_day = 2 } }
+	text = { localization_key = fo_day_03 trigger = { current_day = 3 } }
+	text = { localization_key = fo_day_04 trigger = { current_day = 4 } }
+	text = { localization_key = fo_day_05 trigger = { current_day = 5 } }
+	text = { localization_key = fo_day_06 trigger = { current_day = 6 } }
+	text = { localization_key = fo_day_07 trigger = { current_day = 7 } }
+	text = { localization_key = fo_day_08 trigger = { current_day = 8 } }
+	text = { localization_key = fo_day_09 trigger = { current_day = 9 } }
+	text = { localization_key = fo_day_10 trigger = { current_day = 10 } }
+	text = { localization_key = fo_day_11 trigger = { current_day = 11 } }
+	text = { localization_key = fo_day_12 trigger = { current_day = 12 } }
+	text = { localization_key = fo_day_13 trigger = { current_day = 13 } }
+	text = { localization_key = fo_day_14 trigger = { current_day = 14 } }
+	text = { localization_key = fo_day_15 trigger = { current_day = 15 } }
+	text = { localization_key = fo_day_16 trigger = { current_day = 16 } }
+	text = { localization_key = fo_day_17 trigger = { current_day = 17 } }
+	text = { localization_key = fo_day_18 trigger = { current_day = 18 } }
+	text = { localization_key = fo_day_19 trigger = { current_day = 19 } }
+	text = { localization_key = fo_day_20 trigger = { current_day = 20 } }
+	text = { localization_key = fo_day_21 trigger = { current_day = 21 } }
+	text = { localization_key = fo_day_22 trigger = { current_day = 22 } }
+	text = { localization_key = fo_day_23 trigger = { current_day = 23 } }
+	text = { localization_key = fo_day_24 trigger = { current_day = 24 } }
+	text = { localization_key = fo_day_25 trigger = { current_day = 25 } }
+	text = { localization_key = fo_day_26 trigger = { current_day = 26 } }
+	text = { localization_key = fo_day_27 trigger = { current_day = 27 } }
+	text = { localization_key = fo_day_28 trigger = { current_day = 28 } }
+	text = { localization_key = fo_day_29 trigger = { current_day = 29 } }
+	text = { localization_key = fo_day_30 trigger = { current_day = 30 } }
+	text = { localization_key = fo_day_31 trigger = { current_day = 31 } }
+	text = { localization_key = fo_day_01 fallback = yes }
+}
+
+fo_pipboy_month_short = {
+	type = country
+	random_valid = no
+	text = { localization_key = fo_month_01 trigger = { current_month = 1 } }
+	text = { localization_key = fo_month_02 trigger = { current_month = 2 } }
+	text = { localization_key = fo_month_03 trigger = { current_month = 3 } }
+	text = { localization_key = fo_month_04 trigger = { current_month = 4 } }
+	text = { localization_key = fo_month_05 trigger = { current_month = 5 } }
+	text = { localization_key = fo_month_06 trigger = { current_month = 6 } }
+	text = { localization_key = fo_month_07 trigger = { current_month = 7 } }
+	text = { localization_key = fo_month_08 trigger = { current_month = 8 } }
+	text = { localization_key = fo_month_09 trigger = { current_month = 9 } }
+	text = { localization_key = fo_month_10 trigger = { current_month = 10 } }
+	text = { localization_key = fo_month_11 trigger = { current_month = 11 } }
+	text = { localization_key = fo_month_12 trigger = { current_month = 12 } }
+	text = { localization_key = fo_month_01 fallback = yes }
+}
