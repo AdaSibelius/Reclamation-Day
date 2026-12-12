@@ -1,0 +1,198 @@
+﻿types FoPressDefconCharts {
+	type fo_press_defcon_row = widget {
+		layoutpolicy_horizontal = expanding
+		size = { -1 26 }
+
+		widget = {
+			size = { 100% 100% }
+			block "row_inactive_visible" { visible = yes }
+			hbox = {
+				margin = { 8 0 }
+				spacing = 8
+				text_single = {
+					size = { 76 22 } autoresize = no align = left|nobaseline fontsize = 12
+					default_format = "#fo_press_mono"
+					block "row_level_text" { raw_text = "" }
+				}
+				text_single = {
+					size = { 48 22 } autoresize = no align = left|nobaseline fontsize = 11
+					default_format = "#fo_press_muted"
+					block "row_range_text" { raw_text = "" }
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 }
+					align = left|nobaseline elide = right fontsize = 12
+					default_format = "#fo_press_body"
+					block "row_desc_text" { raw_text = "" }
+				}
+			}
+		}
+
+		widget = {
+			size = { 100% 100% }
+			block "row_active_visible" { visible = no }
+			block "row_active_bg" {
+				background = {
+					texture = "gfx/interface/fo_ui/press/fo_press_defcon_active.dds"
+					spriteType = stretched
+				}
+			}
+			hbox = {
+				margin = { 8 0 }
+				spacing = 8
+				text_single = {
+					size = { 76 22 } autoresize = no align = left|nobaseline fontsize = 12
+					default_format = "#fo_press_mono_inverted"
+					block "row_level_text" { raw_text = "" }
+				}
+				text_single = {
+					size = { 48 22 } autoresize = no align = left|nobaseline fontsize = 11
+					default_format = "#fo_press_mono_inverted"
+					block "row_range_text" { raw_text = "" }
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 }
+					align = left|nobaseline elide = right fontsize = 12
+					default_format = "#fo_press_mono_inverted"
+					block "row_desc_text" { raw_text = "" }
+				}
+				text_single = {
+					autoresize = yes align = right|nobaseline fontsize = 11
+					default_format = "#fo_press_mono_inverted"
+					text = "fo_press_defcon_active_stamp"
+				}
+			}
+		}
+
+		icon = {
+			parentanchor = bottom
+			size = { 100% 1 }
+			texture = "gfx/interface/fo_ui/press/fo_press_rule_thin.dds"
+		}
+	}
+
+	type fo_press_scorched_defcon_chart = vbox {
+		layoutpolicy_horizontal = expanding
+		background = {
+			texture = "gfx/interface/fo_ui/press/fo_press_card.dds"
+			texture_density = 1
+			spriteType = corneredtiled
+			spriteBorder = { 4 4 }
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			margin = { 12 10 }
+			spacing = 8
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					fontsize = 15
+					default_format = "#fo_press_headline"
+					text = "fo_press_defcon_chart_title"
+				}
+				text_single = {
+					autoresize = yes
+					fontsize = 13
+					default_format = "#fo_press_mono"
+					visible = "[LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75')]"
+					raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue)] / 100"
+				}
+				text_single = {
+					autoresize = yes
+					fontsize = 13
+					default_format = "#fo_press_mono_alert"
+					visible = "[GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75')]"
+					raw_text = "[FixedPointToInt(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue)] / 100"
+				}
+			}
+
+			widget = {
+				layoutpolicy_horizontal = expanding
+				size = { -1 16 }
+				progressbar = {
+					size = { 100% 100% }
+					noprogresstexture = "gfx/interface/fo_ui/press/fo_press_bar_track.dds"
+					progresstexture = "gfx/interface/fo_ui/press/fo_press_bar_fill_red.dds"
+					spriteType = Corneredstretched
+					spriteborder = { 2 2 }
+					min = 0
+					max = 100
+					value = "[FixedPointToFloat(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue)]"
+				}
+				icon = { position = { 25% 0 } size = { 1 16 } texture = "gfx/interface/fo_ui/press/fo_press_rule_v.dds" }
+				icon = { position = { 50% 0 } size = { 1 16 } texture = "gfx/interface/fo_ui/press/fo_press_rule_v.dds" }
+				icon = { position = { 75% 0 } size = { 1 16 } texture = "gfx/interface/fo_ui/press/fo_press_rule_v.dds" }
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 0
+
+				fo_press_defcon_row = {
+					blockoverride "row_level_text" { text = "fo_press_defcon_lvl_5" }
+					blockoverride "row_range_text" { text = "fo_press_defcon_rng_5" }
+					blockoverride "row_desc_text" { text = "fo_press_defcon_desc_5" }
+					blockoverride "row_active_visible" {
+						visible = "[LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)25')]"
+					}
+					blockoverride "row_inactive_visible" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)25')]"
+					}
+				}
+				fo_press_defcon_row = {
+					blockoverride "row_level_text" { text = "fo_press_defcon_lvl_4" }
+					blockoverride "row_range_text" { text = "fo_press_defcon_rng_4" }
+					blockoverride "row_desc_text" { text = "fo_press_defcon_desc_4" }
+					blockoverride "row_active_visible" {
+						visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)25'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50'))]"
+					}
+					blockoverride "row_inactive_visible" {
+						visible = "[Or(LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)25'), GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50'))]"
+					}
+				}
+				fo_press_defcon_row = {
+					blockoverride "row_level_text" { text = "fo_press_defcon_lvl_3" }
+					blockoverride "row_range_text" { text = "fo_press_defcon_rng_3" }
+					blockoverride "row_desc_text" { text = "fo_press_defcon_desc_3" }
+					blockoverride "row_active_visible" {
+						visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'))]"
+					}
+					blockoverride "row_inactive_visible" {
+						visible = "[Or(LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)50'), GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'))]"
+					}
+				}
+				fo_press_defcon_row = {
+					blockoverride "row_level_text" { text = "fo_press_defcon_lvl_2" }
+					blockoverride "row_range_text" { text = "fo_press_defcon_rng_2" }
+					blockoverride "row_desc_text" { text = "fo_press_defcon_desc_2" }
+					blockoverride "row_active_bg" {
+						background = { texture = "gfx/interface/fo_ui/press/fo_press_defcon_alert.dds" spriteType = stretched }
+					}
+					blockoverride "row_active_visible" {
+						visible = "[And(GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'), LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100'))]"
+					}
+					blockoverride "row_inactive_visible" {
+						visible = "[Or(LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)75'), GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100'))]"
+					}
+				}
+				fo_press_defcon_row = {
+					blockoverride "row_level_text" { text = "fo_press_defcon_lvl_1" }
+					blockoverride "row_range_text" { text = "fo_press_defcon_rng_1" }
+					blockoverride "row_desc_text" { text = "fo_press_defcon_desc_1" }
+					blockoverride "row_active_bg" {
+						background = { texture = "gfx/interface/fo_ui/press/fo_press_defcon_alert.dds" spriteType = stretched }
+					}
+					blockoverride "row_active_visible" {
+						visible = "[GreaterThanOrEqualTo_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100')]"
+					}
+					blockoverride "row_inactive_visible" {
+						visible = "[LessThan_CFixedPoint(SituationView.GetActiveSituation.GetSituation.MakeScope.GetVariable('fo_modus_defcon').GetValue, '(CFixedPoint)100')]"
+					}
+				}
+			}
+		}
+	}
+}

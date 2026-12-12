@@ -1,0 +1,219 @@
+﻿types FoPressActions {
+	type fo_press_action_button = button {
+		size = { -1 34 }
+		layoutpolicy_horizontal = expanding
+		texture = "gfx/interface/fo_ui/press/fo_press_action_btn.dds"
+		texture_density = 1
+		spriteType = Corneredtiled
+		spriteborder = { 8 8 }
+		framesize = { 128 34 }
+		using = button_common_properties_template
+		enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+
+		state = { name = _mouse_enter on_start = "[PdxGuiWidget.TriggerAllChildrenAnimation('hover')]" }
+		state = { name = _mouse_leave on_start = "[PdxGuiWidget.TriggerAllChildrenAnimation('unhover')]" }
+
+		widget = {
+			size = { 100% 100% }
+			hbox = {
+				visible = "[PdxGuiWidget.IsUberButtonEnabled]"
+				margin = { 12 0 }
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					autoresize = no
+					size = { -1 30 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 13
+					default_format = "#fo_press_subhead"
+					text = "[GenericAction.GetNameWithNoTooltip]"
+					state = { name = hover duration = 0.03 alpha = 0 }
+					state = { name = unhover duration = 0.03 alpha = 1 }
+				}
+			}
+			hbox = {
+				visible = "[PdxGuiWidget.IsUberButtonEnabled]"
+				margin = { 12 0 }
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					autoresize = no
+					size = { -1 30 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 13
+					default_format = "#fo_press_inverted"
+					text = "[GenericAction.GetNameWithNoTooltip]"
+					alpha = 0
+					state = { name = hover duration = 0.03 alpha = 1 }
+					state = { name = unhover duration = 0.03 alpha = 0 }
+				}
+			}
+			hbox = {
+				visible = "[Not(PdxGuiWidget.IsUberButtonEnabled)]"
+				margin = { 12 0 }
+				spacing = 8
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					autoresize = no
+					size = { -1 30 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 13
+					default_format = "#fo_press_muted"
+					text = "[GenericAction.GetNameWithNoTooltip]"
+				}
+				text_single = {
+					autoresize = yes
+					align = right|nobaseline
+					fontsize = 11
+					default_format = "#fo_press_muted"
+					text = "fo_press_action_unavailable"
+				}
+			}
+		}
+
+		button_tooltip_override = { title = "[GenericAction.GetName]" }
+		scripted_action_tooltip = {
+			click_type = left
+			click_mode = single
+			action_name = "[GenericAction.GetLeftClickKey]"
+			actor = "[SituationView.GetPlayer]"
+			parameter = { parameter_name = "recipient" parameter_value = "[SituationView.GetActiveSituation.GetSituation]" }
+		}
+		scripted_action_tooltip = {
+			click_type = left
+			click_mode = confirm
+			action_name = "[GenericAction.GetLeftClickAndHoldKey]"
+			actor = "[SituationView.GetPlayer]"
+			parameter = { parameter_name = "recipient" parameter_value = "[SituationView.GetActiveSituation.GetSituation]" }
+		}
+		tooltipwidget = {
+			ContextualTooltipType = {
+				blockoverride "title_text" { text = "[GenericAction.GetNameWithNoTooltip]" }
+				blockoverride "concept_link" { text = "[situation|e]" }
+				blockoverride "title_icon" {
+					icon = { using = tooltip_title_icon_size visible = "[GenericAction.HasIcon]" texture = "[GenericAction.GetIcon]" }
+					icon = { using = tooltip_title_icon_size visible = "[Not(GenericAction.HasIcon)]" texture = "[SituationView.GetActiveSituation.GetIcon]" }
+				}
+				blockoverride "tooltip_content" {
+					using = action_tooltip_inner_content
+					blockoverride "conditions_list" {}
+				}
+			}
+		}
+	}
+
+	type fo_press_action_card = vbox {
+		layoutpolicy_horizontal = expanding
+		background = {
+			texture = "gfx/interface/fo_ui/press/fo_press_card.dds"
+			texture_density = 1
+			spriteType = corneredtiled
+			spriteBorder = { 4 4 }
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			margin = { 10 8 }
+			spacing = 6
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				autoresize = yes
+				align = left|nobaseline
+				fontsize = 15
+				default_format = "#fo_press_headline"
+				block "card_header_text" { text = "[ActionGroup.GetName]" }
+			}
+			icon = {
+				layoutpolicy_horizontal = expanding
+				size = { -1 1 }
+				texture = "gfx/interface/fo_ui/press/fo_press_rule_thin.dds"
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 6
+				ignoreinvisible = yes
+				datamodel = "[ActionGroup.GetActions]"
+				item = { fo_press_action_button = {} }
+			}
+		}
+	}
+}
+
+template situation_outcomes {
+	fo_press_card_expandable = {
+		blockoverride "header_button_onclick" { onclick = "[LateralView.Vars.Toggle('situation_outcomes_section')]" }
+		blockoverride "header_text" {
+			block "situation_panel_outcomes_header_text" {
+				raw_text = "[SituationView.GetActiveSituation.GetName] [Localize('SITUATION_OUTCOMES')]"
+			}
+		}
+		blockoverride "bottom_content_onclick" { visible = "[LateralView.Vars.Exists('situation_outcomes_section')]" }
+		blockoverride "icon_replace_visible_yes" { visible = "[LateralView.Vars.Exists('situation_outcomes_section')]" }
+		blockoverride "icon_replace_visible_not" { visible = "[Not(LateralView.Vars.Exists('situation_outcomes_section'))]" }
+		blockoverride "bottom_content" {
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 6
+				block "situation_panel_outcome_list_datamodel" {
+					datamodel = "[SituationView.GetActiveSituation.GetSituation.GetOutcomes]"
+				}
+				item = {
+					block "situation_panel_outcome_item_content" {
+						fo_press_card_expandable = {
+							blockoverride "header_button_onclick" { onclick = "[LateralView.Vars.Toggle(ScriptedOutcome.GetName)]" }
+							blockoverride "header_text" { text = "[ScriptedOutcome.GetName]" }
+							blockoverride "bottom_content_onclick" { visible = "[LateralView.Vars.Exists(ScriptedOutcome.GetName)]" }
+							blockoverride "icon_replace_visible_yes" { visible = "[LateralView.Vars.Exists(ScriptedOutcome.GetName)]" }
+							blockoverride "icon_replace_visible_not" { visible = "[Not(LateralView.Vars.Exists(ScriptedOutcome.GetName))]" }
+							block "situation_panel_outcome_hint" {}
+							blockoverride "bottom_content" {
+								text_multi = {
+									layoutpolicy_horizontal = expanding
+									visible = "[Not(StringIsEmpty(ScriptedOutcome.GetDesc))]"
+									autoresize = yes
+									max_width = 480
+									fontsize = 13
+									default_format = "#fo_press_white_body"
+									fonttintcolor = { 0.20 0.19 0.17 1.0 }
+									raw_text = "[ScriptedOutcome.GetDesc]"
+								}
+								TooltipRequirementsList = {
+									blockoverride "bg_listbase" {
+										background = {
+											texture = "gfx/interface/fo_ui/press/fo_press_inset.dds"
+											texture_density = 1
+											spriteType = corneredtiled
+											spriteBorder = { 4 4 }
+										}
+									}
+									blockoverride "block_title" {
+										margin = { 12 6 }
+										align = nobaseline
+										visible = "[RequirementsList.GetTitle.IsStringViewNotEmptyOrNull]"
+										default_format = "#fo_press_subhead"
+										text = "[RequirementsList.GetTitle.GetStringView]"
+									}
+									blockoverride "field_text_format" {
+										default_format = "#fo_press_white_body"
+										fonttintcolor = { 0.20 0.19 0.17 1.0 }
+									}
+									textcontext = "[ScriptedOutcome.GetSituationConditions(SituationView.GetActiveSituation.GetSituation.Self)]"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+template situations_actions {
+	vbox = {
+		layoutpolicy_horizontal = expanding
+		spacing = 8
+		visible = "[Not(IsDataModelEmpty(SituationView.GetActionGroups))]"
+		datamodel = "[SituationView.GetActionGroups]"
+		item = { fo_press_action_card = {} }
+	}
+}

@@ -1,0 +1,143 @@
+### Reclamation Day — Mid-Century Broadsheet Fonts (UTF-8 without BOM)
+
+fontfiles = {
+	name = "FoPressDisplay-ExtraBold"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_simp_chinese" "l_korean" "l_japanese" "l_polish" "l_braz_por" "l_turkish" }
+		files = { "fonts/NotoSerifDisplay/NotoSerifDisplay_Condensed-ExtraBold.ttf" "fonts/NotoSerifSC/NotoSerifSC-Bold.otf" "fonts/NotoSerifJP/NotoSerifJP-Bold.otf" "fonts/NotoSerifKR/NotoSerifKR-Bold.otf" }
+	}
+}
+
+fontfiles = {
+	name = "FoPressDisplay-Black"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_simp_chinese" "l_korean" "l_japanese" "l_polish" "l_braz_por" "l_turkish" }
+		files = { "fonts/NotoSerifDisplay/NotoSerifDisplay_Condensed-Black.ttf" "fonts/NotoSerifSC/NotoSerifSC-Black.otf" "fonts/NotoSerifJP/NotoSerifJP-Black.otf" "fonts/NotoSerifKR/NotoSerifKR-Black.otf" }
+	}
+}
+
+fontfiles = {
+	name = "FoPressDisplay-BoldItalic"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_simp_chinese" "l_korean" "l_japanese" "l_polish" "l_braz_por" "l_turkish" }
+		files = { "fonts/NotoSerifDisplay/NotoSerifDisplay_Condensed-BoldItalic.ttf" "fonts/NotoSerifSC/NotoSerifSC-Regular.otf" "fonts/NotoSerifJP/NotoSerifJP-Regular.otf" "fonts/NotoSerifKR/NotoSerifKR-Regular.otf" }
+	}
+}
+
+fontfiles = {
+	name = "FoPressBody-Regular"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_simp_chinese" "l_korean" "l_japanese" "l_polish" "l_braz_por" "l_turkish" }
+		files = { "fonts/NotoSerif/NotoSerif_SemiCondensed-Regular.ttf" "fonts/NotoSansSC/NotoSansSC-Regular.ttf" "fonts/NotoSansJP/NotoSansJP-Regular.ttf" "fonts/NotoSansKR/NotoSansKR-Regular.ttf" }
+	}
+}
+
+fontfiles = {
+	name = "FoPressBody-SemiBold"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_simp_chinese" "l_korean" "l_japanese" "l_polish" "l_braz_por" "l_turkish" }
+		files = { "fonts/NotoSerif/NotoSerif_SemiCondensed-SemiBold.ttf" "fonts/NotoSansSC/NotoSansSC-SemiBold.ttf" "fonts/NotoSansJP/NotoSansJP-SemiBold.ttf" "fonts/NotoSansKR/NotoSansKR-SemiBold.ttf" }
+	}
+}
+
+fontfiles = {
+	name = "FoPressBody-Bold"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_simp_chinese" "l_korean" "l_japanese" "l_polish" "l_braz_por" "l_turkish" }
+		files = { "fonts/NotoSerif/NotoSerif_SemiCondensed-Bold.ttf" "fonts/NotoSansSC/NotoSansSC-Bold.ttf" "fonts/NotoSansJP/NotoSansJP-Bold.ttf" "fonts/NotoSansKR/NotoSansKR-Bold.ttf" }
+	}
+}
+
+fontfiles = {
+	name = "FoPressBody-Italic"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_simp_chinese" "l_korean" "l_japanese" "l_polish" "l_braz_por" "l_turkish" }
+		files = { "fonts/NotoSerif/NotoSerif_SemiCondensed-Italic.ttf" "fonts/NotoSansSC/NotoSansSC-Regular.ttf" "fonts/NotoSansJP/NotoSansJP-Regular.ttf" "fonts/NotoSansKR/NotoSansKR-Regular.ttf" }
+	}
+}
+
+fontfiles = {
+	name = "FoPressBody-BoldItalic"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_simp_chinese" "l_korean" "l_japanese" "l_polish" "l_braz_por" "l_turkish" }
+		files = { "fonts/NotoSerif/NotoSerif_SemiCondensed-BoldItalic.ttf" "fonts/NotoSansSC/NotoSansSC-Bold.ttf" "fonts/NotoSansJP/NotoSansJP-Bold.ttf" "fonts/NotoSansKR/NotoSansKR-Bold.ttf" }
+	}
+}
+
+font = {
+	name = "FoPressDisplayFont"
+
+	fontstyle = {
+		style = regular
+		fontfiles = "FoPressDisplay-ExtraBold"
+	}
+
+	fontstyle = {
+		style = bold
+		fontfiles = "FoPressDisplay-Black"
+	}
+
+	fontstyle = {
+		style = italic
+		fontfiles = "FoPressDisplay-BoldItalic"
+	}
+
+	underlineformats = {
+		default = {
+			thickness = 1
+			offset = 0.12
+		}
+	}
+}
+
+font = {
+	name = "FoPressBodyFont"
+
+	fontstyle = {
+		style = regular
+		fontfiles = "FoPressBody-Regular"
+	}
+
+	fontstyle = {
+		style = semibold
+		fontfiles = "FoPressBody-SemiBold"
+	}
+
+	fontstyle = {
+		style = bold
+		fontfiles = "FoPressBody-Bold"
+	}
+
+	fontstyle = {
+		style = italic
+		fontfiles = "FoPressBody-Italic"
+	}
+
+	fontstyle = {
+		style = bold|italic
+		fontfiles = "FoPressBody-BoldItalic"
+	}
+
+	underlineformats = {
+		default = {
+			thickness = 1
+			offset = 0.12
+		}
+	}
+}

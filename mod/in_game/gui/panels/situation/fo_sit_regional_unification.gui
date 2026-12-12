@@ -1,22 +1,39 @@
 ﻿situation_panel = {
+	blockoverride "situation_panel_image" {
+		fo_press_placeholder_plate = {}
+	}
+
 	blockoverride "situation_panel_main_content" {
-		situation_card_expandable = {
-			blockoverride "header_icon" {
-				icon = {
-					size = { 30 30 }
-					texture = "[SituationView.GetActiveSituation.GetIcon]"
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			background = {
+				texture = "gfx/interface/fo_ui/press/fo_press_card.dds"
+				texture_density = 1
+				spriteType = corneredtiled
+				spriteBorder = { 4 4 }
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 12 10 }
+				spacing = 6
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					fontsize = 16
+					default_format = "#fo_press_headline"
+					text = "fo_sit_regional_unification"
 				}
-			}
-			blockoverride "header_text" {
-				margin_left = 10
-				text = "fo_sit_regional_unification"
-			}
-			blockoverride "bottom_content" {
+				icon = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 1 }
+					texture = "gfx/interface/fo_ui/press/fo_press_rule_thin.dds"
+				}
 				text_multi = {
 					autoresize = yes
 					layoutpolicy_horizontal = expanding
-					max_width = 460
-					margin = { 15 6 }
+					max_width = 500
+					fontsize = 13
+					default_format = "#fo_press_body"
 					text = "fo_sit_regional_unification_desc"
 				}
 			}

@@ -1,0 +1,202 @@
+﻿types FoPressComponents {
+	type fo_press_topbuttons = widget {
+		size = { 100% 34 }
+		allow_outside = yes
+
+		button = {
+			parentanchor = left|vcenter
+			position = { 14 2 }
+			size = { 28 28 }
+			texture = "gfx/interface/fo_ui/press/fo_press_btn_back.dds"
+			texture_density = 1
+			frame_grid = { 4 1 }
+			using = button_common_properties_template
+			enabled = "[LateralView.CanGoBack]"
+			action_tooltip = {
+				click_type = left
+				title = "BACK"
+				enabled = "[LateralView.CanGoBack]"
+				on_action = "[LateralView.GoBack]"
+			}
+			action_tooltip = {
+				visible = "[Not(LateralView.IsFullscreen)]"
+				click_type = right
+				title = "SHOW_HISTORY"
+				on_action = "[LateralView.ToggleSelectLateralViewHistory(PdxGuiWidget.Self)]"
+			}
+			input_action = "[Select_CString(LateralView.IsLeftPanel,'previous_window_left', 'previous_window_right')]"
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+
+		button = {
+			parentanchor = right|vcenter
+			position = { -14 2 }
+			size = { 28 28 }
+			texture = "gfx/interface/fo_ui/press/fo_press_btn_close.dds"
+			texture_density = 1
+			frame_grid = { 4 1 }
+			using = button_common_properties_template
+			action_tooltip = {
+				click_type = left
+				title = "CLOSE"
+				on_action = "[LateralView.Close]"
+			}
+			input_action = "[Select_CString(LateralView.IsLeftPanel,'close_window_left', 'close_window_right')]"
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+	}
+
+	type fo_press_tab_button = button {
+		size = { -1 32 }
+		texture = "gfx/interface/fo_ui/press/fo_press_tab_btn.dds"
+		texture_density = 1
+		spriteType = Corneredstretched
+		spriteborder = { 4 4 }
+		frame_grid = { 4 1 }
+		gfxtype = togglepushbuttongfx
+		effectname = "NoHighlight"
+		upframe = 1
+		uppressedframe = 2
+		uphoverframe = 3
+		downframe = 4
+		downhoverframe = 4
+		downpressedframe = 2
+		disableframe = 1
+
+		buttonText = {
+			textbox = { visible = no }
+		}
+
+		hbox = {
+			margin = { 8 2 }
+			text_single = {
+				using = layoutpolicy_expanding
+				autoresize = no
+				align = center|nobaseline
+				fontsize = 13
+				default_format = "#fo_press_subhead"
+				block "tab_text" { text = "" }
+			}
+		}
+	}
+
+	type fo_press_card_expandable = vbox {
+		layoutpolicy_horizontal = expanding
+		background = {
+			texture = "gfx/interface/fo_ui/press/fo_press_card.dds"
+			texture_density = 1
+			spriteType = corneredtiled
+			spriteBorder = { 4 4 }
+		}
+
+		button = {
+			layoutpolicy_horizontal = expanding
+			size = { -1 34 }
+			block "header_button_onclick" {}
+			hbox = {
+				margin = { 10 0 }
+				spacing = 8
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					autoresize = no
+					size = { -1 28 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 15
+					default_format = "#fo_press_headline"
+					block "header_text" { raw_text = "" }
+				}
+				icon = {
+					size = { 14 14 }
+					texture = "gfx/interface/fo_ui/press/fo_press_chevron_down.dds"
+					block "icon_replace_visible_yes" { visible = no }
+				}
+				icon = {
+					size = { 14 14 }
+					texture = "gfx/interface/fo_ui/press/fo_press_chevron_right.dds"
+					block "icon_replace_visible_not" { visible = yes }
+				}
+			}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			block "bottom_content_onclick" { visible = no }
+			icon = {
+				layoutpolicy_horizontal = expanding
+				size = { -1 1 }
+				texture = "gfx/interface/fo_ui/press/fo_press_rule_thin.dds"
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 10 8 }
+				spacing = 6
+				block "bottom_content" {}
+			}
+		}
+	}
+
+	type fo_press_placeholder_plate = widget {
+		layoutpolicy_horizontal = expanding
+		size = { -1 200 }
+		background = {
+			texture = "gfx/interface/fo_ui/press/fo_press_placeholder_frame.dds"
+			texture_density = 1
+			spriteType = stretched
+		}
+		vbox = {
+			parentanchor = center
+			spacing = 4
+			text_single = {
+				parentanchor = hcenter
+				autoresize = yes
+				fontsize = 12
+				default_format = "#fo_press_subhead"
+				text = "fo_press_photo_plate_caption"
+			}
+			text_single = {
+				parentanchor = hcenter
+				autoresize = yes
+				fontsize = 11
+				default_format = "#fo_press_italic"
+				text = "fo_press_photo_plate_sub"
+			}
+		}
+	}
+}
+
+template fo_press_scrollbar_vertical {
+	scrollbar = {
+		size = { 10 10 }
+		wheelstep = 50
+		direction = vertical
+		track = {
+			button = {
+				gfxtype = buttongfx
+				maximumsize = { 8 -1 }
+				texture = "gfx/interface/fo_ui/press/fo_press_scroll_track.dds"
+				texture_density = 1
+				spriteType = Corneredtiled
+				spriteborder = { 0 4 }
+				effectname = "NoHighlight"
+			}
+		}
+		slider = {
+			button = {
+				gfxtype = framedbuttongfx
+				effectname = "NoHighlight"
+				texture = "gfx/interface/fo_ui/press/fo_press_scroll_thumb.dds"
+				texture_density = 1
+				spriteType = Corneredtiled
+				spriteborder = { 0 4 }
+				framesize = { 8 24 }
+				maximumsize = { 8 -1 }
+				upframe = 1
+				overframe = 2
+				downframe = 2
+			}
+		}
+		dec_button = { button = {} }
+		inc_button = { button = {} }
+	}
+}

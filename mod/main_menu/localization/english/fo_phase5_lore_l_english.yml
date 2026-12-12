@@ -28,7 +28,7 @@
  fo_modus_quote_defcon_high: "There were many safeguards built into Appalachia's silos... yet here we are, warming the tubes. Shall we see how much heat the valleys can bear?"
  fo_modus_quote_defcon_max: "Was that the gentle rock of nuclear ordnance we detected... or your handiwork, member? A few less monsters in the world, we suppose."
  fo_scorched_outcome_age_tt: "Unchecked Scorched infestation slowly calcifies frontier pops and triggers periodic fissure surges."
- fo_scorched_outcome_inoculation_tt: "Once regional inoculation reaches #G 100%#!, the hive-mind loses new hosts and Appalachia enters permanent recovery."
+ fo_scorched_outcome_inoculation_tt: "Once regional inoculation reaches 100%, the hive-mind loses new hosts and Appalachia enters permanent recovery."
  STATIC_MODIFIER_NAME_fo_defcon_4_alert: "DEFCON 4: Bunker Telemetry Stirring"
  STATIC_MODIFIER_DESC_fo_defcon_4_alert: "Elevated Whitespring alert protocols unsettle regional communications and weaken outbreak containment."
  STATIC_MODIFIER_NAME_fo_defcon_3_lockdown: "DEFCON 3: Automated Escalation"

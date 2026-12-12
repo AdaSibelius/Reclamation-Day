@@ -1,0 +1,103 @@
+﻿template vote_countries {
+	vbox = {
+		layoutpolicy_horizontal = expanding
+		margin_bottom = 8
+		background = {
+			texture = "gfx/interface/fo_ui/press/fo_press_card.dds"
+			texture_density = 1
+			spriteType = corneredtiled
+			spriteBorder = { 4 4 }
+		}
+		widget = {
+			layoutpolicy_horizontal = expanding
+			size = { -1 34 }
+			block "situation_header_style" {}
+			text_single = {
+				position = { 10 0 }
+				parentanchor = left|vcenter
+				maximumsize = { 300 32 }
+				default_format = "#fo_press_subhead"
+				block "cardinal_support_text" {}
+			}
+			widget = {
+				size = { 28 28 }
+				parentanchor = right|vcenter
+				position = { -8 0 }
+				block "cardinal_vote_visible" { visible = no }
+				navigational_button_alt = {
+					size = { 28 28 }
+					visible = "[PdxGuiWidget.IsUberButtonVisible]"
+					enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+					block "situation_vote_resolution_actions" {
+						tooltipwidget = { BasicFunctionalTooltip = {} }
+					}
+				}
+			}
+		}
+		icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/press/fo_press_rule_thin.dds" }
+		hbox = {
+			margin = { 10 8 }
+			using = layoutpolicy_expanding
+			scrollarea = {
+				layoutpolicy_horizontal = expanding
+				block "situation_voters_size" { size = { -1 90 } }
+				scrollbarpolicy_horizontal = always_off
+				scrollbar_vertical = { using = fo_press_scrollbar_vertical }
+				scrollwidget = {
+					fixedgridbox = {
+						addrow = 28 addcolumn = 42
+						datamodel_reuse_widgets = yes
+						layoutpolicy_horizontal = expanding
+						flipdirection = yes
+						block "cardinal_vote_maximum_flags" { datamodel_wrap = 12 maxhorizontalslots = 12 }
+						block "cardinals_datamodel" {}
+						item = {
+							widget = {
+								size = { 38 26 }
+								country_flag_small = {
+									blockoverride "tooltip" {
+										block "vote_countries_flag_tooltip" { tooltipwidget = { using = CardinalInSchism_tooltip } }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			block "cardinals_extra_list" {}
+		}
+	}
+}
+
+template vote_countries_list {
+	vbox = {
+		margin = { 10 8 }
+		using = layoutpolicy_expanding
+		scrollarea = {
+			layoutpolicy_horizontal = expanding
+			block "situation_voters_size" { size = { -1 90 } }
+			scrollbarpolicy_horizontal = always_off
+			scrollbar_vertical = { using = fo_press_scrollbar_vertical }
+			scrollwidget = {
+				fixedgridbox = {
+					addrow = 28 addcolumn = 42
+					datamodel_reuse_widgets = yes
+					layoutpolicy_horizontal = expanding
+					flipdirection = yes
+					block "cardinal_vote_maximum_flags" { datamodel_wrap = 12 maxhorizontalslots = 12 }
+					block "cardinals_datamodel" {}
+					item = {
+						widget = {
+							size = { 38 26 }
+							country_flag_small = {
+								blockoverride "tooltip" {
+									block "vote_countries_flag_tooltip" { tooltipwidget = { using = CardinalInSchism_tooltip } }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

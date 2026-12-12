@@ -1,0 +1,185 @@
+﻿types SituationPanel
+{
+	type situation_panel = widget {
+		name = "situation_panel"
+		size = { 100% 100% }
+		alwaystransparent = no
+		filter_mouse = all
+		allow_outside = yes
+		block "snd_panel_default" { using = snd_UI_panel }
+
+		vbox = {
+			using = lateralview_margins
+			widget = {
+				using = layoutpolicy_expanding
+				background = {
+					texture = "gfx/interface/fo_ui/press/fo_press_canvas.dds"
+					texture_density = 1
+					spriteType = corneredtiled
+					spriteBorder = { 6 6 }
+				}
+
+				vbox = {
+					using = layoutpolicy_expanding
+					visible = "[Not(SituationView.GetActiveSituation.HasEnded)]"
+					margin = { 16 10 }
+					spacing = 6
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 3
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							autoresize = yes
+							align = center|nobaseline
+							fontsize = 10
+							default_format = "#fo_press_muted"
+							text = "fo_press_masthead_kicker"
+						}
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							maximumsize = { 440 -1 }
+							parentanchor = hcenter
+							autoresize = yes
+							align = center|nobaseline
+							fontsize = 22
+							default_format = "#fo_press_masthead"
+							text = "[SituationView.GetActiveSituation.GetName]"
+						}
+						icon = {
+							layoutpolicy_horizontal = expanding
+							size = { -1 5 }
+							texture = "gfx/interface/fo_ui/press/fo_press_rule_double.dds"
+						}
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							margin = { 2 0 }
+							spacing = 4
+							text_single = { autoresize = yes fontsize = 11 default_format = "#fo_press_muted" text = "fo_press_dateline_started" }
+							text_single = { autoresize = yes fontsize = 11 default_format = "#fo_press_subhead" text = "[SituationView.GetActiveSituation.GetStartDate]" }
+							expand = {}
+							text_single = { autoresize = yes fontsize = 11 default_format = "#fo_press_muted" text = "fo_press_dateline_edition" }
+							text_single = { autoresize = yes fontsize = 11 default_format = "#fo_press_subhead" raw_text = "[GetCurrentYear]" }
+						}
+						icon = {
+							layoutpolicy_horizontal = expanding
+							size = { -1 1 }
+							texture = "gfx/interface/fo_ui/press/fo_press_rule_thin.dds"
+						}
+					}
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						block "situation_top_subheader_content" {
+							hbox = {
+								layoutpolicy_horizontal = expanding
+								hbox = {
+									block "situation_header_left_size" { maximumsize = { 180 28 } }
+									block "situation_header_left" { visible = no }
+								}
+								expand = {}
+								hbox = {
+									maximumsize = { 140 28 }
+									block "situation_header_center" { visible = no }
+								}
+								expand = {}
+								hbox = {
+									block "situation_header_right_size" { maximumsize = { 180 28 } }
+									block "situation_header_right" { visible = no }
+								}
+							}
+						}
+					}
+
+					widget = {
+						layoutpolicy_horizontal = expanding
+						size = { -1 200 }
+						block "situation_panel_image" {
+							background = {
+								texture = "[GetSituationIllustration(SituationView.GetActiveSituation.GetSituation)]"
+							}
+						}
+					}
+
+					block "situation_tab_buttons" {
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 4
+							fo_press_tab_button = {
+								using = layoutpolicy_expanding
+								block "situation_breakdown_tab_size" {}
+								blockoverride "tab_text" { text = "SITUATION_BREAKDOWN" }
+								down = "[SituationView.Vars.NotExistOrHasValue( 'situation_tab', 'situation_breakdown' )]"
+								action_tooltip = { title = "OPEN_TAB" on_action = "[SituationView.Vars.Set( 'situation_tab', 'situation_breakdown' )]" }
+								tooltipwidget = {
+									ContextualTooltipType = {
+										blockoverride "title_icon_texture" { texture = "[SituationView.GetActiveSituation.GetIcon]" }
+										blockoverride "title_text" { text = "SITUATION_BREAKDOWN" }
+										blockoverride "concept_link" { text = "[situation|e]" }
+										blockoverride "tooltip_content" {
+											TooltipTextBlock = { blockoverride "text" { text = "SITUATION_BREAKDOWN_TT_TEXT" } }
+										}
+									}
+								}
+							}
+							block "situation_extra_tabs_content" {}
+						}
+					}
+
+					vbox = {
+						using = layoutpolicy_expanding
+						visible = "[SituationView.Vars.NotExistOrHasValue( 'situation_tab', 'situation_breakdown' )]"
+						block "situation_subheader_content" {
+							block "situation_subheader_extra" {}
+							block "situation_subheader_right" { visible = no }
+						}
+						block "situation_main_panel_top_margins" {}
+						scrollarea = {
+							using = layoutpolicy_expanding
+							block "situation_panel_main_maximumsize" {}
+							scrollbarpolicy_horizontal = always_off
+							block "situation_panel_autoresize_scroll_area" {
+								autoresizeviewport = yes
+								viewportwidget = { widget { scissor = no } }
+							}
+							scrollbar_vertical = { using = fo_press_scrollbar_vertical }
+							scrollwidget = {
+								vbox = {
+									layoutpolicy_horizontal = expanding
+									spacing = 8
+									block "situation_panel_main_content_margin" { margin = { 0 6 } }
+									margin_right = 12
+									block "situation_panel_main_content_top" { using = situation_outcomes }
+									block "situation_panel_main_content" {}
+									block "situation_panel_main_actions" {
+										vbox = { layoutpolicy_horizontal = expanding using = situations_actions }
+									}
+									block "situation_panel_main_content_bottom" {}
+									expand = {}
+								}
+							}
+						}
+						block "situation_main_content_extra" {}
+					}
+
+					block "situation_extra_tab_panels" {}
+				}
+
+				vbox = {
+					using = layoutpolicy_expanding
+					visible = "[SituationView.GetActiveSituation.HasEnded]"
+					margin = { 24 24 }
+					text_single = {
+						parentanchor = center
+						autoresize = yes
+						fontsize = 18
+						default_format = "#fo_press_masthead"
+						text = "SITUATION_LATERAL_VIEW_SITUATION_ENDED"
+					}
+				}
+			}
+		}
+
+		fo_press_topbuttons = {}
+	}
+}

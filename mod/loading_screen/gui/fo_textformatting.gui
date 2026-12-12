@@ -58,4 +58,74 @@
 		name = fo_phosphor_white
 		format = "font:FoTerminalFont;color:{ 1.0, 1.0, 1.0 };bold"
 	}
+
+	format = {
+		name = fo_press_masthead
+		format = "font:FoPressDisplayFont;color:{ 0.110, 0.106, 0.098 };bold"
+	}
+
+	format = {
+		name = fo_press_headline
+		format = "font:FoPressDisplayFont;color:{ 0.110, 0.106, 0.098 }"
+	}
+
+	format = {
+		name = fo_press_subhead
+		format = "font:FoPressBodyFont;color:{ 0.110, 0.106, 0.098 };bold"
+	}
+
+	format = {
+		name = fo_press_body
+		format = "font:FoPressBodyFont;color:{ 0.110, 0.106, 0.098 }"
+	}
+
+	format = {
+		name = fo_press_muted
+		format = "font:FoPressBodyFont;color:{ 0.290, 0.275, 0.243 }"
+	}
+
+	format = {
+		name = fo_press_italic
+		format = "font:FoPressBodyFont;color:{ 0.290, 0.275, 0.243 };italic"
+	}
+
+	format = {
+		name = fo_press_alert
+		format = "font:FoPressBodyFont;color:{ 0.549, 0.149, 0.149 };bold"
+	}
+
+	format = {
+		name = fo_press_alert_headline
+		format = "font:FoPressDisplayFont;color:{ 0.549, 0.149, 0.149 };bold"
+	}
+
+	format = {
+		name = fo_press_inverted
+		format = "font:FoPressBodyFont;color:{ 0.863, 0.839, 0.784 };bold"
+	}
+
+	format = {
+		name = fo_press_mono
+		format = "font:FoTerminalFont;color:{ 0.110, 0.106, 0.098 };bold"
+	}
+
+	format = {
+		name = fo_press_mono_muted
+		format = "font:FoTerminalFont;color:{ 0.290, 0.275, 0.243 };bold"
+	}
+
+	format = {
+		name = fo_press_mono_alert
+		format = "font:FoTerminalFont;color:{ 0.549, 0.149, 0.149 };bold"
+	}
+
+	format = {
+		name = fo_press_mono_inverted
+		format = "font:FoTerminalFont;color:{ 0.863, 0.839, 0.784 };bold"
+	}
+
+	format = {
+		name = fo_press_white_body
+		format = "font:FoPressBodyFont;color:{ 1.0, 1.0, 1.0 }"
+	}
 }
