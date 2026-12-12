@@ -1,122 +1,157 @@
-﻿template fo_pipboy_left_column {
+﻿﻿template fo_pipboy_left_column {
 	vbox = {
 		layoutpolicy_vertical = expanding
 		size = { 184 -1 }
-		spacing = 6
+		margin = { 8 10 }
+		spacing = 8
 
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			margin = { 8 8 }
-			spacing = 6
+		background = {
+			texture = "gfx/interface/fo_ui/fo_pipboy_panel.dds"
+			texture_density = 1
+			spriteType = corneredtiled
+			spriteBorder = { 16 16 }
+		}
+
+		widget = {
+			size = { 168 34 }
 			background = {
-				texture = "gfx/interface/fo_ui/fo_pipboy_panel.dds"
+				texture = "gfx/interface/fo_ui/fo_pipboy_counter.dds"
 				texture_density = 1
 				spriteType = corneredtiled
-				spriteBorder = { 16 16 }
+				spriteBorder = { 8 8 }
 			}
 
-			widget = {
-				size = { 168 34 }
-				background = {
-					texture = "gfx/interface/fo_ui/fo_pipboy_counter.dds"
-					texture_density = 1
-					spriteType = corneredtiled
-					spriteBorder = { 8 8 }
-				}
-
-				text_single = {
-					size = { 100% 100% }
-					margin_left = 26
-					margin_right = 6
-					align = center|nobaseline
-					elide = right
-					fontsize = 11
-					fontsize_min = 9
-					default_format = "#fo_phosphor"
-					text = "[GetDateStringWithHour]"
-				}
+			text_single = {
+				size = { 100% 100% }
+				margin_left = 26
+				margin_right = 6
+				align = center|nobaseline
+				elide = right
+				fontsize = 11
+				fontsize_min = 9
+				default_format = "#fo_phosphor"
+				text = "[GetDateStringWithHour]"
 			}
+		}
 
-			icon = {
-				size = { 168 58 }
-				texture = "gfx/interface/fo_ui/fo_pipboy_badge.dds"
-			}
+		icon = {
+			size = { 168 126 }
+			texture = "gfx/interface/fo_ui/fo_pipboy_badge.dds"
 		}
 
 		vbox = {
 			layoutpolicy_horizontal = expanding
-			margin = { 8 8 }
+			margin = { 8 6 }
+			spacing = 3
+
 			background = {
-				texture = "gfx/interface/fo_ui/fo_pipboy_panel.dds"
+				texture = "gfx/interface/fo_ui/fo_pipboy_telemetry.dds"
 				texture_density = 1
 				spriteType = corneredtiled
-				spriteBorder = { 16 16 }
+				spriteBorder = { 6 6 }
 			}
 
-			icon = {
-				size = { 168 92 }
-				texture = "gfx/interface/fo_ui/fo_pipboy_tubes.dds"
-			}
-		}
-
-		vbox = {
-			layoutpolicy_horizontal = expanding
-			margin = { 8 8 }
-			background = {
-				texture = "gfx/interface/fo_ui/fo_pipboy_panel.dds"
-				texture_density = 1
-				spriteType = corneredtiled
-				spriteBorder = { 16 16 }
-			}
-
-			hbox = {
+			text_single = {
 				layoutpolicy_horizontal = expanding
-				spacing = 10
+				autoresize = yes
+				align = left|nobaseline
+				fontsize = 11
+				default_format = "#fo_phosphor"
+				raw_text = "DISPATCH // ACTIVE"
+			}
 
-				icon = {
-					size = { 14 136 }
-					texture = "gfx/interface/fo_ui/fo_pipboy_hazard_strip.dds"
-				}
+			icon = {
+				size = { 152 2 }
+				texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
+			}
 
-				vbox = {
-					layoutpolicy_horizontal = expanding
-					spacing = 11
-					margin = { 2 6 }
+			text_single = {
+				visible = "[IsPlayerValid]"
+				layoutpolicy_horizontal = expanding
+				autoresize = yes
+				align = left|nobaseline
+				fontsize = 11
+				default_format = "#fo_phosphor_muted"
+				raw_text = "TAG: [Player.GetTag]"
+			}
 
-					hbox = {
-						spacing = 8
-						icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
-						text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "STATUS" }
-						expand = {}
-					}
-					hbox = {
-						spacing = 8
-						icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
-						text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "MAPS" }
-						expand = {}
-					}
-					hbox = {
-						spacing = 8
-						icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_lit.dds" }
-						text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor" raw_text = "DATA" }
-						expand = {}
-					}
-					hbox = {
-						spacing = 8
-						icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
-						text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "ARCHIVES" }
-						expand = {}
-					}
-					hbox = {
-						spacing = 8
-						icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
-						text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "CLOSE" }
-						expand = {}
-					}
-				}
+			text_single = {
+				visible = "[IsPlayerValid]"
+				layoutpolicy_horizontal = expanding
+				size = { 152 16 }
+				align = left|nobaseline
+				elide = right
+				fontsize = 11
+				fontsize_min = 9
+				default_format = "#fo_phosphor"
+				text = "[Player.GetNameWithNoTooltip]"
+			}
+
+			text_single = {
+				visible = "[IsPlayerValid]"
+				layoutpolicy_horizontal = expanding
+				size = { 152 16 }
+				align = left|nobaseline
+				elide = right
+				fontsize = 11
+				fontsize_min = 9
+				default_format = "#fo_phosphor_muted"
+				raw_text = "HQ: [Player.GetCapital.GetNameWithNoTooltip]"
 			}
 		}
 
 		expand = {}
+
+		icon = {
+			size = { 168 2 }
+			texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 10
+
+			icon = {
+				size = { 14 136 }
+				texture = "gfx/interface/fo_ui/fo_pipboy_hazard_strip.dds"
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 11
+				margin = { 2 6 }
+
+				hbox = {
+					spacing = 8
+					icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "STATUS" }
+					expand = {}
+				}
+				hbox = {
+					spacing = 8
+					icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "MAPS" }
+					expand = {}
+				}
+				hbox = {
+					spacing = 8
+					icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_lit.dds" }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor" raw_text = "DATA" }
+					expand = {}
+				}
+				hbox = {
+					spacing = 8
+					icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "ARCHIVES" }
+					expand = {}
+				}
+				hbox = {
+					spacing = 8
+					icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/fo_pipboy_led_red.dds" }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_muted" raw_text = "CLOSE" }
+					expand = {}
+				}
+			}
+		}
 	}
 }

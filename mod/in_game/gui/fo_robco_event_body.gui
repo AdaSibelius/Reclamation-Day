@@ -7,18 +7,6 @@
 		using = fo_pipboy_left_column
 
 		vbox = {
-			layoutpolicy_vertical = expanding
-			margin_top = 278
-
-			icon = {
-				size = { 14 76 }
-				texture = "gfx/interface/fo_ui/fo_pipboy_wires.dds"
-			}
-
-			expand = {}
-		}
-
-		vbox = {
 			layoutpolicy_horizontal = expanding
 			margin = { 24 22 }
 			spacing = 8

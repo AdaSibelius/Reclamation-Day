@@ -1,20 +1,11 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { encodeDdsBgra } from './lib/image-codec.ts';
+import { cropAndResizeRgba, decodePng, encodeDdsBgra } from './lib/image-codec.ts';
 
 const OUT_DIR = path.resolve(process.cwd(), 'mod/in_game/gfx/interface/fo_ui');
-
-const FONT_5X7: Record<string, number[]> = {
-  P: [0x1e, 0x11, 0x11, 0x1e, 0x10, 0x10, 0x10],
-  I: [0x0e, 0x04, 0x04, 0x04, 0x04, 0x04, 0x0e],
-  '-': [0x00, 0x00, 0x00, 0x1f, 0x00, 0x00, 0x00],
-  B: [0x1e, 0x11, 0x11, 0x1e, 0x11, 0x11, 0x1e],
-  O: [0x0e, 0x11, 0x11, 0x11, 0x11, 0x11, 0x0e],
-  Y: [0x11, 0x11, 0x0a, 0x04, 0x04, 0x04, 0x04],
-  ' ': [0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00],
-  '2': [0x0e, 0x11, 0x01, 0x06, 0x08, 0x10, 0x1f],
-  '0': [0x0e, 0x13, 0x15, 0x15, 0x19, 0x11, 0x0e],
-};
+const BADGE_SRC =
+  '/Users/emmett/.gemini/antigravity/brain/465b100d-64f8-46e9-8182-0abc95421aea/.user_uploaded/media_1797039323522_e1bd79df.jpg';
 
 function setPx(buf: Uint8Array, w: number, x: number, y: number, r: number, g: number, b: number, a = 255): void {
   if (x < 0 || y < 0 || x >= w) return;
@@ -24,26 +15,6 @@ function setPx(buf: Uint8Array, w: number, x: number, y: number, r: number, g: n
   buf[p + 1] = g;
   buf[p + 2] = b;
   buf[p + 3] = a;
-}
-
-function drawText(buf: Uint8Array, w: number, text: string, startX: number, startY: number, scale: number, col: [number, number, number]): void {
-  let cx = startX;
-  for (const ch of text) {
-    const rows = FONT_5X7[ch] ?? FONT_5X7[' ']!;
-    for (let r = 0; r < 7; r++) {
-      const mask = rows[r] ?? 0;
-      for (let c = 0; c < 5; c++) {
-        if ((mask >> (4 - c)) & 1) {
-          for (let sy = 0; sy < scale; sy++) {
-            for (let sx = 0; sx < scale; sx++) {
-              setPx(buf, w, cx + c * scale + sx, startY + r * scale + sy, col[0], col[1], col[2]);
-            }
-          }
-        }
-      }
-    }
-    cx += (ch === ' ' ? 4 : 6) * scale;
-  }
 }
 
 function makeFlatBevelBox(
@@ -108,76 +79,8 @@ function makeCounterBar(w: number, h: number): Uint8Array {
   return rgba;
 }
 
-function makeBadge(w: number, h: number): Uint8Array {
-  const rgba = makeFlatBevelBox(w, h, 4, [20, 24, 20], [74, 84, 72], [24, 29, 24], [28, 33, 28], [28, 33, 28]);
-  // Clean flat Future Boy portrait emblem (x=9..53, y=7..50)
-  for (let y = 7; y <= 50; y++) {
-    for (let x = 9; x <= 53; x++) {
-      if (x === 9 || x === 53 || y === 7 || y === 50) setPx(rgba, w, x, y, 20, 24, 20);
-      else setPx(rgba, w, x, y, 38, 46, 38);
-    }
-  }
-  // Collar shoulders
-  for (let y = 37; y <= 49; y++) {
-    const span = Math.min(18, 10 + (y - 37));
-    for (let x = 31 - span; x <= 31 + span; x++) {
-      setPx(rgba, w, x, y, y <= 39 ? 217 : 43, y <= 39 ? 168 : 70, y <= 39 ? 78 : 102);
-    }
-  }
-  // Head oval & hair wave
-  for (let y = 13; y <= 38; y++) {
-    for (let x = 20; x <= 42; x++) {
-      const d = Math.hypot((x - 31) / 10.5, (y - 26) / 12);
-      if (d <= 1.0) {
-        if (d > 0.86) setPx(rgba, w, x, y, 20, 24, 20);
-        else if (y < 21 || (y < 24 && x < 26)) setPx(rgba, w, x, y, 217, 168, 78);
-        else setPx(rgba, w, x, y, 230, 194, 156);
-      }
-    }
-  }
-  // Crisp eyes & smile
-  setPx(rgba, w, 27, 25, 20, 24, 20);
-  setPx(rgba, w, 35, 25, 20, 24, 20);
-  for (let x = 27; x <= 35; x++) setPx(rgba, w, x, x === 27 || x === 35 ? 31 : 32, 20, 24, 20);
-
-  drawText(rgba, w, 'PIP-BOY', 62, 13, 2, [197, 209, 195]);
-  for (let x = 62; x <= 156; x++) setPx(rgba, w, x, 31, 217, 138, 43);
-  drawText(rgba, w, '2000', 84, 36, 2, [217, 138, 43]);
-  return rgba;
-}
-
-function makeVacuumTubes(w: number, h: number): Uint8Array {
-  const rgba = makeFlatBevelBox(w, h, 4, [17, 21, 18], [24, 29, 24], [74, 84, 72], [28, 33, 28], [17, 21, 18]);
-  // Two flat-shaded warm amber vacuum tube silhouettes
-  for (const cx of [54, 114]) {
-    for (let y = 16; y <= 66; y++) {
-      const topR = y < 32 ? Math.sqrt(Math.max(0, 16 * 16 - (32 - y) * (32 - y))) : 16;
-      const hw = Math.round(topR);
-      for (let x = cx - hw; x <= cx + hw; x++) {
-        if (Math.abs(x - cx) >= hw - 1 || (y < 32 && Math.hypot(x - cx, 32 - y) > 14.5)) {
-          setPx(rgba, w, x, y, 118, 72, 20);
-        } else if (Math.abs(x - cx) <= 2 && y >= 26 && y <= 58) {
-          setPx(rgba, w, x, y, 245, 198, 110);
-        } else {
-          setPx(rgba, w, x, y, 217, 138, 43);
-        }
-      }
-    }
-    for (let y = 67; y <= 78; y++) {
-      for (let x = cx - 17; x <= cx + 17; x++) {
-        setPx(rgba, w, x, y, x < cx - 15 || x > cx + 15 || y > 76 ? 24 : 74, x < cx - 15 || x > cx + 15 || y > 76 ? 29 : 84, x < cx - 15 || x > cx + 15 || y > 76 ? 24 : 72);
-      }
-    }
-  }
-  // Clean 1px diagonal diamond wire-mesh overlay
-  for (let y = 6; y < h - 6; y++) {
-    for (let x = 6; x < w - 6; x++) {
-      if ((x + y) % 14 === 0 || (x - y + 256) % 14 === 0) {
-        setPx(rgba, w, x, y, 40, 49, 40, 210);
-      }
-    }
-  }
-  return rgba;
+function makeTelemetryWell(w: number, h: number): Uint8Array {
+  return makeFlatBevelBox(w, h, 4, [20, 24, 20], [24, 29, 24], [74, 84, 72], [28, 33, 28], [5, 12, 7]);
 }
 
 function writeDds(name: string, w: number, h: number, rgba: Uint8Array): void {
@@ -187,13 +90,29 @@ function writeDds(name: string, w: number, h: number, rgba: Uint8Array): void {
   console.log(`[build-pipboy-ui] Wrote ${name} (${w}x${h}, ${dds.length} bytes)`);
 }
 
+function writeAttachedBadgeDds(): void {
+  if (!fs.existsSync(BADGE_SRC)) {
+    throw new Error(`Missing attached Pip-Boy 2000 badge image: ${BADGE_SRC}`);
+  }
+  const tmpPng = '/tmp/fo_pipboy_badge_tmp.png';
+  try {
+    execFileSync('sips', ['-s', 'format', 'png', BADGE_SRC, '--out', tmpPng], { stdio: 'pipe' });
+    const src = decodePng(tmpPng);
+    // Exact 4:3 (336x252) 2x scale for crisp 168x126 display without stretching or clipping.
+    const rgba = cropAndResizeRgba(src, 0, 0, src.width, src.height, 336, 252);
+    writeDds('fo_pipboy_badge.dds', 336, 252, rgba);
+  } finally {
+    if (fs.existsSync(tmpPng)) fs.unlinkSync(tmpPng);
+  }
+}
+
 function main(): void {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   writeDds('fo_pipboy_crt_frame.dds', 600, 480, makeCrtFrame(600, 480));
   writeDds('fo_pipboy_panel.dds', 184, 160, makeFlatBevelBox(184, 160, 4, [20, 24, 20], [74, 84, 72], [24, 29, 24], [51, 59, 50], [36, 43, 36]));
   writeDds('fo_pipboy_counter.dds', 168, 34, makeCounterBar(168, 34));
-  writeDds('fo_pipboy_badge.dds', 168, 58, makeBadge(168, 58));
-  writeDds('fo_pipboy_tubes.dds', 168, 92, makeVacuumTubes(168, 92));
+  writeDds('fo_pipboy_telemetry.dds', 168, 96, makeTelemetryWell(168, 96));
+  writeAttachedBadgeDds();
 }
 
 main();
