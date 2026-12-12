@@ -1,11 +1,4 @@
-﻿template fo_robco_rule {
-	icon = {
-		size = { 560 2 }
-		texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
-	}
-}
-
-template event_option_entry_button_normal {
+﻿template event_option_entry_button_normal {
 	enabled = "[EventWindow.GetLockableInfo.IsUnlocked]"
 	tooltipwidget = {
 		FoQuestOptionTooltip = {}

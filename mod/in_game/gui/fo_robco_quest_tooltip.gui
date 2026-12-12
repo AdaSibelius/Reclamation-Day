@@ -27,9 +27,9 @@
 					layoutpolicy_horizontal = expanding
 					autoresize = yes
 					align = left|nobaseline
-					fontsize = 11
+					fontsize = 12
 					default_format = "#fo_phosphor_muted"
-					raw_text = "▪ DIRECTIVE // EVENT OUTCOME"
+					raw_text = "QUEST UPDATE"
 				}
 
 				text_multi = {
@@ -62,34 +62,44 @@
 				blockoverride "block_scrollarea" {
 					maximumsize = { -1 520 }
 				}
-				blockoverride "conditionlist_item_setup" {
-					text_single = {
-						raw_text = "▪ "
-						fontsize = 12
-						default_format = "#fo_phosphor"
-						autoresize = yes
-						align = nobaseline
-					}
-				}
-				blockoverride "field_left" {
-					text_single = {
-						raw_text = "▪ "
-						fontsize = 12
-						default_format = "#fo_phosphor"
-						autoresize = yes
-						align = nobaseline
-					}
-				}
 				blockoverride "field_text_format" {
 					font = FoTerminalFont
 					fontsize = 13
+					default_format = "#fo_phosphor"
 				}
 				textcontext = "[EventOption.GetTooltip]"
 			}
 
-			TooltipUIActionBlock = {
+			vbox = {
 				visible = "[ExtraTooltipInfo.HasUIAction]"
-				datacontext = "[ExtraTooltipInfo.GetUIAction]"
+				layoutpolicy_horizontal = expanding
+				spacing = 6
+
+				icon = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 2 }
+					texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
+				}
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 8
+					margin = { 2 2 }
+
+					icon = {
+						size = { 18 22 }
+						texture = "gfx/interface/fo_ui/fo_mouse_left_click.dds"
+					}
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						align = left|nobaseline
+						fontsize = 13
+						default_format = "#fo_phosphor"
+						text = "SELECT_EVENT_TT"
+					}
+				}
 			}
 		}
 	}
@@ -110,20 +120,35 @@
 			set_parent_size_to_minimum = yes
 			minimumsize = { 280 -1 }
 			margin = { 14 12 }
-			spacing = 6
+			spacing = 8
 
 			text_single = {
 				layoutpolicy_horizontal = expanding
 				autoresize = yes
 				align = left|nobaseline
-				fontsize = 11
+				fontsize = 12
 				default_format = "#fo_phosphor_muted"
-				raw_text = "▪ DIRECTIVE // TERMINAL ACTION"
+				raw_text = "QUEST UPDATE"
 			}
 
-			TooltipUIActionBlock = {
+			hbox = {
 				visible = "[ExtraTooltipInfo.HasUIAction]"
-				datacontext = "[ExtraTooltipInfo.GetUIAction]"
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+
+				icon = {
+					size = { 18 22 }
+					texture = "gfx/interface/fo_ui/fo_mouse_left_click.dds"
+				}
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					align = left|nobaseline
+					fontsize = 13
+					default_format = "#fo_phosphor"
+					text = "SELECT_EVENT_TT"
+				}
 			}
 		}
 	}

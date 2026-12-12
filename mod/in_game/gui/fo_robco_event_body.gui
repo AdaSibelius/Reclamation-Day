@@ -2,15 +2,34 @@
 	vbox = {
 		set_parent_size_to_minimum = yes
 		layoutpolicy_horizontal = expanding
-		margin = { 24 22 }
+		margin_left = 64
+		margin_right = 64
+		margin_top = 60
+		margin_bottom = 62
 		spacing = 8
 		using = snd_UI_eventGeneric
 
 		background = {
-			texture = "gfx/interface/fo_ui/fo_robco_terminal_inner.dds"
+			texture = "gfx/interface/fo_ui/fo_pipboy2000_chassis.dds"
 			texture_density = 1
-			spriteType = corneredstretched
-			spriteBorder = { 28 28 }
+			spriteType = corneredtiled
+			spriteBorder = { 58 58 }
+		}
+
+		icon = {
+			ignore_layout = yes
+			parentanchor = top|hcenter
+			position = { 0 7 }
+			size = { 380 42 }
+			texture = "gfx/interface/fo_ui/fo_pipboy2000_top_module.dds"
+		}
+
+		icon = {
+			ignore_layout = yes
+			parentanchor = bottom|right
+			position = { -58 -6 }
+			size = { 236 40 }
+			texture = "gfx/interface/fo_ui/fo_pipboy2000_controls.dds"
 		}
 
 		vbox = {
@@ -35,7 +54,10 @@
 			}
 		}
 
-		using = fo_robco_rule
+		icon = {
+			size = { 560 2 }
+			texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
+		}
 
 		hbox = {
 			layoutpolicy_horizontal = expanding
@@ -64,7 +86,10 @@
 			}
 		}
 
-		using = fo_robco_rule
+		icon = {
+			size = { 560 2 }
+			texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
+		}
 
 		widget = {
 			size = { 560 228 }
@@ -175,7 +200,10 @@
 			}
 		}
 
-		using = fo_robco_rule
+		icon = {
+			size = { 560 2 }
+			texture = "gfx/interface/fo_ui/fo_robco_rule.dds"
+		}
 
 		vbox = {
 			visible = "[EventWindow.ShouldShowScrollBar]"
