@@ -1,5 +1,8 @@
 ﻿situation_panel = {
-	blockoverride "situation_panel_image" { fo_press_placeholder_plate = {} }
+	blockoverride "situation_panel_image_size" { size = { -1 222 } }
+	blockoverride "situation_panel_image" {
+		widget = { size = { 100% 100% } background = { texture = "gfx/interface/fo_ui/press/fo_press_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } vbox = { margin = { 2 2 } icon = { using = layoutpolicy_expanding texture = "gfx/interface/fo_ui/press/fo_press_scorched_map.dds" } } }
+	}
 
 	blockoverride "situation_top_subheader_content" {
 		vbox = {

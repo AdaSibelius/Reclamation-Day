@@ -243,6 +243,8 @@ function main(): void {
   writeDds('fo_press_chevron_down.dds', 16, 16, makeChevron('down'));
   writeDds('fo_press_defcon_active.dds', 64, 24, makeBuf(64, 24, C.ink));
   writeDds('fo_press_defcon_alert.dds', 64, 24, makeBuf(64, 24, C.red));
+  writeDds('fo_press_tooltip_bg.dds', 64, 64, makeFramedPlate(64, 64, [28, 27, 25, 248], 1, C.card, 3, C.slate));
+  writeDds('fo_press_tooltip_rule.dds', 256, 1, makeBuf(256, 1, C.slate));
 }
 
 main();

@@ -1,0 +1,96 @@
+﻿types FoPressTooltips {
+	type FoPressOrderTooltip = tooltip_widget {
+		alwaystransparent = no
+		filter_mouse = all
+		using = snd_UI_tooltip_handling
+
+		background = {
+			texture = "gfx/interface/fo_ui/press/fo_press_tooltip_bg.dds"
+			texture_density = 1
+			spriteType = corneredtiled
+			spriteBorder = { 8 8 }
+		}
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			layoutpolicy_horizontal = shrinking
+			layoutpolicy_vertical = shrinking
+			minimumsize = { 360 -1 }
+			margin = { 12 10 }
+			spacing = 8
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 4
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 8
+					text_single = {
+						autoresize = yes
+						align = left|nobaseline
+						fontsize = 11
+						default_format = "#fo_press_mono_inverted"
+						text = "fo_press_order_tooltip_kicker"
+					}
+					expand = {}
+					text_single = {
+						autoresize = yes
+						align = right|nobaseline
+						fontsize = 11
+						text = "[situation|e]"
+					}
+				}
+
+				icon = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 1 }
+					texture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds"
+				}
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 8
+					icon = {
+						size = { 26 26 }
+						visible = "[GenericAction.HasIcon]"
+						texture = "[GenericAction.GetIcon]"
+					}
+					icon = {
+						size = { 26 26 }
+						visible = "[Not(GenericAction.HasIcon)]"
+						texture = "[SituationView.GetActiveSituation.GetIcon]"
+					}
+					text_multi = {
+						layoutpolicy_horizontal = expanding
+						maximumsize = { 360 -1 }
+						autoresize = yes
+						align = left|nobaseline
+						fontsize = 15
+						default_format = "#fo_press_mono_inverted"
+						text = "[GenericAction.GetNameWithNoTooltip]"
+					}
+				}
+
+				TooltipLockProgress = {}
+
+				icon = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 1 }
+					texture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds"
+				}
+			}
+
+			TooltipContentSection = {
+				spacing = 8
+				using = action_tooltip_inner_content
+				blockoverride "conditions_list" {}
+
+				TooltipUIActionBlock = {
+					visible = "[ExtraTooltipInfo.HasUIAction]"
+					datacontext = "[ExtraTooltipInfo.GetUIAction]"
+				}
+			}
+		}
+	}
+}

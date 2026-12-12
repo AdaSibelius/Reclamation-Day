@@ -96,7 +96,7 @@
 					widget = {
 						layoutpolicy_horizontal = expanding
 						layoutpolicy_vertical = fixed
-						size = { -1 176 }
+						block "situation_panel_image_size" { size = { -1 176 } }
 						block "situation_panel_image" {
 							background = {
 								texture = "[GetSituationIllustration(SituationView.GetActiveSituation.GetSituation)]"

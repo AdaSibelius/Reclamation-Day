@@ -103,7 +103,7 @@
 					align = left|nobaseline
 					elide = right
 					fontsize = 15
-					default_format = "#fo_press_headline"
+					default_format = "#fo_press_subhead"
 					block "header_text" { raw_text = "" }
 				}
 				icon = {

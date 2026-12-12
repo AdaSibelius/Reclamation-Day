@@ -88,18 +88,7 @@
 			parameter = { parameter_name = "recipient" parameter_value = "[SituationView.GetActiveSituation.GetSituation]" }
 		}
 		tooltipwidget = {
-			ContextualTooltipType = {
-				blockoverride "title_text" { text = "[GenericAction.GetNameWithNoTooltip]" }
-				blockoverride "concept_link" { text = "[situation|e]" }
-				blockoverride "title_icon" {
-					icon = { using = tooltip_title_icon_size visible = "[GenericAction.HasIcon]" texture = "[GenericAction.GetIcon]" }
-					icon = { using = tooltip_title_icon_size visible = "[Not(GenericAction.HasIcon)]" texture = "[SituationView.GetActiveSituation.GetIcon]" }
-				}
-				blockoverride "tooltip_content" {
-					using = action_tooltip_inner_content
-					blockoverride "conditions_list" {}
-				}
-			}
+			FoPressOrderTooltip = {}
 		}
 	}
 
