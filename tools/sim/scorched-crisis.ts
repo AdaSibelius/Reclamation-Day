@@ -9,15 +9,30 @@ interface ScorchedParams {
   evt2InocA: number;
   evt3DefA: number;
   fundInoc: number;
+  fundGold: number;
   fundFreq: number;
   fortInoc: number;
   fortDef: number;
+  fortGold: number;
+  fortDefThresh: number;
   fortFreq: number;
   shareInoc: number;
   shareFreq: number;
   modusDef: number;
   modusInoc: number;
+  modusGold: number;
   modusFreq: number;
+  war1Thresh: number;
+  war1Inoc: number;
+  war1Def: number;
+  war2Thresh: number;
+  war2Inoc: number;
+  war2Def: number;
+  plagueInoc: number;
+  plagueDef: number;
+  plagueDefCap: number;
+  peaceDefCool: number;
+  peaceNeedsPlagueFree: boolean;
 }
 
 interface TagState {
@@ -55,6 +70,7 @@ function matchInt(text: string, re: RegExp, fallback: number, label: string): nu
 function loadLiveParams(): ScorchedParams {
   const evts = readModFile('mod/in_game/events/fo_scorched_events.txt');
   const acts = readModFile('mod/in_game/common/generic_actions/fo_scorched_actions.txt');
+  const effs = readModFile('mod/in_game/common/scripted_effects/fo_scorched_effects.txt');
   const b1 = evts.slice(evts.indexOf('fo_scorched.1 ='), evts.indexOf('fo_scorched.2 ='));
   const b2 = evts.slice(evts.indexOf('fo_scorched.2 ='), evts.indexOf('fo_scorched.3 ='));
   const b3 = evts.slice(evts.indexOf('fo_scorched.3 ='), evts.indexOf('fo_scorched.4 ='));
@@ -62,22 +78,44 @@ function loadLiveParams(): ScorchedParams {
   const aFort = acts.slice(acts.indexOf('fo_action_fortify_fissures ='), acts.indexOf('fo_action_share_field_data ='));
   const aShare = acts.slice(acts.indexOf('fo_action_share_field_data ='), acts.indexOf('fo_action_modus_telemetry_deal ='));
   const aModus = acts.slice(acts.indexOf('fo_action_modus_telemetry_deal ='));
+  const eWar1Start = effs.indexOf('limit = { var:fo_appalachian_wars');
+  const eWar2Idx = effs.indexOf('limit = { var:fo_appalachian_wars >=', eWar1Start + 35);
+  const eWar1 = effs.slice(eWar1Start, eWar2Idx);
+  const eWar2 = effs.slice(eWar2Idx, effs.indexOf('disease_is_active = disease:fo_scorched_plague'));
+  const ePlague = effs.slice(effs.indexOf('disease_is_active = disease:fo_scorched_plague'), effs.indexOf('has_country_modifier = fo_inoculation_campaign'));
+  const ePeace = effs.slice(effs.indexOf('has_country_modifier = fo_medical_telemetry_shared'), effs.indexOf('clamp_variable'));
+  const capM = /var:fo_inoculation_progress < (\d+)/.exec(ePlague);
   return {
     evt1InocA: matchInt(b1, /fo_inoculation_progress add = (\d+)/, 1, 'evt1InocA'),
     evt1DefB: matchInt(b1, /fo_modus_defcon subtract = (\d+)/, 1, 'evt1DefB'),
     evt1DefC: matchInt(b1, /fo_modus_defcon add = (\d+)/, 2, 'evt1DefC'),
     evt2InocA: matchInt(b2, /fo_inoculation_progress add = (\d+)/, 3, 'evt2InocA'),
     evt3DefA: matchInt(b3, /fo_modus_defcon add = (\d+)/, 3, 'evt3DefA'),
-    fundInoc: matchInt(aFund, /fo_inoculation_progress add = (\d+)/, 3, 'fundInoc'),
+    fundInoc: matchInt(aFund, /fo_inoculation_progress add = (\d+)/, 6, 'fundInoc'),
+    fundGold: matchInt(aFund, /gold >= (\d+)/, 40, 'fundGold'),
     fundFreq: matchInt(aFund, /ai_tick_frequency = (\d+)/, 24, 'fundFreq'),
     fortInoc: matchInt(aFort, /fo_inoculation_progress add = (\d+)/, 1, 'fortInoc'),
-    fortDef: matchInt(aFort, /fo_modus_defcon subtract = (\d+)/, 4, 'fortDef'),
+    fortDef: matchInt(aFort, /fo_modus_defcon subtract = (\d+)/, 9, 'fortDef'),
+    fortGold: matchInt(aFort, /gold >= (\d+)/, 35, 'fortGold'),
+    fortDefThresh: matchInt(aFort, /var:fo_modus_defcon >= (\d+)/, 45, 'fortDefThresh'),
     fortFreq: matchInt(aFort, /ai_tick_frequency = (\d+)/, 24, 'fortFreq'),
     shareInoc: matchInt(aShare, /fo_inoculation_progress add = (\d+)/, 2, 'shareInoc'),
     shareFreq: matchInt(aShare, /ai_tick_frequency = (\d+)/, 36, 'shareFreq'),
-    modusDef: matchInt(aModus, /fo_modus_defcon add = (\d+)/, 4, 'modusDef'),
+    modusDef: matchInt(aModus, /fo_modus_defcon add = (\d+)/, 6, 'modusDef'),
     modusInoc: matchInt(aModus, /fo_inoculation_progress subtract = (\d+)/, 1, 'modusInoc'),
+    modusGold: matchInt(aModus, /gold >= (\d+)/, 40, 'modusGold'),
     modusFreq: matchInt(aModus, /ai_tick_frequency = (\d+)/, 36, 'modusFreq'),
+    war1Thresh: matchInt(eWar1, /var:fo_appalachian_wars >= (\d+)/, 2, 'war1Thresh'),
+    war1Inoc: /fo_inoculation_progress subtract = (\d+)/.exec(eWar1)?.[1] ? Number.parseInt(/fo_inoculation_progress subtract = (\d+)/.exec(eWar1)![1]!, 10) : 0,
+    war1Def: matchInt(eWar1, /fo_modus_defcon add = (\d+)/, 1, 'war1Def'),
+    war2Thresh: matchInt(eWar2, /var:fo_appalachian_wars >= (\d+)/, 4, 'war2Thresh'),
+    war2Inoc: /fo_inoculation_progress subtract = (\d+)/.exec(eWar2)?.[1] ? Number.parseInt(/fo_inoculation_progress subtract = (\d+)/.exec(eWar2)![1]!, 10) : 0,
+    war2Def: matchInt(eWar2, /fo_modus_defcon add = (\d+)/, 1, 'war2Def'),
+    plagueInoc: matchInt(ePlague, /fo_inoculation_progress subtract = (\d+)/, 1, 'plagueInoc'),
+    plagueDef: matchInt(ePlague, /fo_modus_defcon add = (\d+)/, 1, 'plagueDef'),
+    plagueDefCap: capM?.[1] ? Number.parseInt(capM[1], 10) : 100,
+    peaceDefCool: matchInt(ePeace, /fo_modus_defcon subtract = (\d+)/, 1, 'peaceDefCool'),
+    peaceNeedsPlagueFree: ePeace.includes('NOT = { disease_is_active = disease:fo_scorched_plague }'),
   };
 }
 
@@ -97,7 +135,7 @@ export function createScorchedCrisisScenario(): BalanceScenario {
     describeParams: () => [
       `Events (8 WV tags): \`fo_scorched.1\` (+${p.evt1InocA} inoc / -${p.evt1DefB}..+${p.evt1DefC} defcon), \`.2\` (+${p.evt2InocA} inoc max), \`.3\` (+${p.evt3DefA} defcon max)`,
       `Actions (12 regional tags, 5y cd): \`fund_inoculation\` (+${p.fundInoc} inoc, freq=${p.fundFreq}m), \`fortify_fissures\` (+${p.fortInoc} inoc / -${p.fortDef} defcon, freq=${p.fortFreq}m), \`share_field_data\` (+${p.shareInoc} inoc, freq=${p.shareFreq}m), \`modus_deal\` (+${p.modusDef} defcon / -${p.modusInoc} inoc, freq=${p.modusFreq}m)`,
-      'Monthly pulse: war1 (-2/+3), war2+ (-2/+3), plague (-1/+1), campaign (+1 inoc), peaceful shared (+1 inoc), peaceful plague-free (-1 defcon)',
+      `Monthly pulse: war>=${p.war1Thresh} (-${p.war1Inoc}/+${p.war1Def}), war>=${p.war2Thresh} (-${p.war2Inoc}/+${p.war2Def}), plague (-${p.plagueInoc}/+${p.plagueDef} if inoc<${p.plagueDefCap}), campaign (+1 inoc), peaceful shared (+1 inoc), peace (-${p.peaceDefCool} defcon)`,
     ],
     runCampaign(seed: number, regime: RegimeName, maxMonths: number): RunResult {
       const rng = makeRng(seed);
@@ -142,11 +180,11 @@ export function createScorchedCrisisScenario(): BalanceScenario {
           if (t.isWv && t.inocUntil > m) hasCamp = true;
           if (t.isWv && t.shareUntil > m) hasShare = true;
         }
-        if (wvWars > 0) { inoc -= 2; defcon += 3; if (wvWars >= 2) { inoc -= 2; defcon += 3; } }
-        if (plagueLeft > 0) { inoc -= 1; defcon += 1; plagueLeft--; }
+        if (wvWars >= p.war1Thresh) { inoc -= p.war1Inoc; defcon += p.war1Def; if (wvWars >= p.war2Thresh) { inoc -= p.war2Inoc; defcon += p.war2Def; } }
+        if (plagueLeft > 0) { inoc -= p.plagueInoc; if (inoc < p.plagueDefCap) defcon += p.plagueDef; plagueLeft--; }
         if (hasCamp) inoc += 1;
         if (wvWars <= 0 && hasShare) inoc += 1;
-        if (wvWars <= 0 && plagueLeft <= 0) defcon -= 1;
+        if (wvWars <= 0 && (!p.peaceNeedsPlagueFree || plagueLeft <= 0)) defcon -= p.peaceDefCool;
         inoc = clamp(inoc);
         defcon = clamp(defcon);
         if (defcon > peakDefcon) peakDefcon = defcon;
@@ -175,13 +213,13 @@ export function createScorchedCrisisScenario(): BalanceScenario {
           }
           if (m >= t.nextFund) {
             t.nextFund += p.fundFreq;
-            if (t.cdFund <= m && t.inocUntil <= m && t.gold >= 60) {
+            if (t.cdFund <= m && t.inocUntil <= m && t.gold >= p.fundGold) {
               t.gold -= 35; t.cdFund = m + 60; t.inocUntil = m + 36; inoc = clamp(inoc + p.fundInoc); inc('fund');
             }
           }
           if (m >= t.nextFort) {
             t.nextFort += p.fortFreq;
-            if (t.cdFort <= m && t.fortUntil <= m && t.gold >= 45 && defcon >= 35) {
+            if (t.cdFort <= m && t.fortUntil <= m && t.gold >= p.fortGold && defcon >= p.fortDefThresh) {
               t.gold -= 20; t.cdFort = m + 60; t.fortUntil = m + 36; inoc = clamp(inoc + p.fortInoc); defcon = clamp(defcon - p.fortDef); inc('fortify');
             }
           }
@@ -193,7 +231,7 @@ export function createScorchedCrisisScenario(): BalanceScenario {
           }
           if (m >= t.nextModus) {
             t.nextModus += p.modusFreq;
-            if (t.cdModus <= m && t.modusUntil <= m && t.gold >= 15 && t.atWar) {
+            if (t.cdModus <= m && t.modusUntil <= m && t.gold >= 15 && (t.atWar || t.gold >= p.modusGold)) {
               t.gold -= 15; t.cdModus = m + 60; t.modusUntil = m + 60; defcon = clamp(defcon + p.modusDef); inoc = clamp(inoc - p.modusInoc); inc('modus');
             }
           }
