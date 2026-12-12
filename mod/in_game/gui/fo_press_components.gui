@@ -25,7 +25,7 @@
 				on_action = "[LateralView.ToggleSelectLateralViewHistory(PdxGuiWidget.Self)]"
 			}
 			input_action = "[Select_CString(LateralView.IsLeftPanel,'previous_window_left', 'previous_window_right')]"
-			tooltipwidget = { BasicFunctionalTooltip = {} }
+			tooltipwidget = { FoPressSimpleTooltip = { blockoverride "tooltip_title_block" {} blockoverride "tooltip_desc_block" {} } }
 		}
 
 		button = {
@@ -42,7 +42,7 @@
 				on_action = "[LateralView.Close]"
 			}
 			input_action = "[Select_CString(LateralView.IsLeftPanel,'close_window_left', 'close_window_right')]"
-			tooltipwidget = { BasicFunctionalTooltip = {} }
+			tooltipwidget = { FoPressSimpleTooltip = { blockoverride "tooltip_title_block" {} blockoverride "tooltip_desc_block" {} } }
 		}
 	}
 

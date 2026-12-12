@@ -45,7 +45,7 @@
 			}
 		}
 		situation:fo_sit_scorched_crisis ?= {
-			change_variable = { name = fo_inoculation_progress add = 4 }
+			change_variable = { name = fo_inoculation_progress add = 10 }
 			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
 		}
 	}
@@ -102,8 +102,8 @@ fo_action_fortify_fissures = {
 			}
 		}
 		situation:fo_sit_scorched_crisis ?= {
-			change_variable = { name = fo_inoculation_progress add = 2 }
-			change_variable = { name = fo_modus_defcon subtract = 5 }
+			change_variable = { name = fo_inoculation_progress add = 4 }
+			change_variable = { name = fo_modus_defcon subtract = 12 }
 			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
 			clamp_variable = { name = fo_modus_defcon min = 0 max = 100 }
 		}
@@ -131,7 +131,7 @@ fo_action_share_field_data = {
 	allow = {
 		scope:actor ?= {
 			at_war = no
-			NOT = { has_country_modifier = fo_inoculation_campaign }
+			NOT = { has_country_modifier = fo_medical_telemetry_shared }
 		}
 	}
 
@@ -154,13 +154,13 @@ fo_action_share_field_data = {
 	effect = {
 		scope:actor ?= {
 			add_country_modifier = {
-				modifier = fo_inoculation_campaign
-				years = 2
+				modifier = fo_medical_telemetry_shared
+				years = 3
 				mode = add_and_extend
 			}
 		}
 		situation:fo_sit_scorched_crisis ?= {
-			change_variable = { name = fo_inoculation_progress add = 2 }
+			change_variable = { name = fo_inoculation_progress add = 6 }
 			clamp_variable = { name = fo_inoculation_progress min = 0 max = 100 }
 		}
 	}

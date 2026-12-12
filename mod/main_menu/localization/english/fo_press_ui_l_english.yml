@@ -35,3 +35,5 @@
  fo_press_order_tooltip_ref: "SITUATION ORDER"
  fo_press_tooltip_effects_hdr: "EFFECTS"
  fo_press_tooltip_reqs_hdr: "CONDITIONS NOT MET"
+ fo_press_simple_tooltip_kicker: "PRESS DISPATCH // UI"
+ fo_press_escalation_tab_tt: "Inspect Whitespring DEFCON escalation tiers, monthly drift, and intercepted Enclave telemetry."

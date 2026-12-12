@@ -69,6 +69,7 @@
 			blockoverride "tab_text" { text = "fo_modus_tab_title" }
 			action_tooltip = { title = "OPEN_TAB" on_action = "[SituationView.Vars.Set( 'situation_tab', 'fo_modus_terminal' )]" }
 			down = "[SituationView.Vars.HasValue( 'situation_tab', 'fo_modus_terminal' )]"
+			tooltipwidget = { FoPressSimpleTooltip = { blockoverride "tooltip_title" { text = "fo_modus_tab_title" } blockoverride "tooltip_desc" { text = "fo_press_escalation_tab_tt" } } }
 		}
 	}
 

@@ -7,6 +7,14 @@ fo_inoculation_campaign = {
 	global_population_growth = 0.001
 }
 
+fo_medical_telemetry_shared = {
+	game_data = {
+		category = country
+	}
+	global_disease_resistance = 0.15
+	research_speed_modifier = 0.05
+}
+
 fo_fissure_perimeter = {
 	game_data = {
 		category = country

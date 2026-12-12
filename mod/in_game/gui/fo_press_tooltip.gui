@@ -199,4 +199,47 @@
 			}
 		}
 	}
+
+	type FoPressSimpleTooltip = tooltip_widget {
+		alwaystransparent = no
+		filter_mouse = all
+		using = snd_UI_tooltip_handling
+
+		background = { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_bg.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 8 8 } }
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+			layoutpolicy_horizontal = shrinking
+			layoutpolicy_vertical = shrinking
+			minimumsize = { 240 -1 }
+			margin = { 12 10 }
+			spacing = 6
+
+			text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_press_tooltip_muted" text = "fo_press_simple_tooltip_kicker" }
+			block "tooltip_title_block" {
+				text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 14 default_format = "#fo_press_mono_inverted" block "tooltip_title" { text = "" } }
+			}
+			block "tooltip_desc_block" {
+				icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds" }
+				text_multi = { layoutpolicy_horizontal = expanding max_width = 320 autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_press_tooltip_body" block "tooltip_desc" { text = "" } }
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				visible = "[ExtraTooltipInfo.HasUIAction]"
+				datacontext = "[ExtraTooltipInfo.GetUIAction]"
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					visible = "[Or(UIAction.IsLeftClickVisible, UIAction.IsLeftClickAndConfirmVisible)]"
+					spacing = 4
+					icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds" }
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 8
+						icon = { size = { 18 22 } texture = "gfx/interface/icons/ui_controls/left_click.dds" }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_press_mono_inverted" text = "[UIAction.GetLeftClickName][Select_CString(And(Not(StringIsEmpty(UIAction.GetLeftClickName)), Not(StringIsEmpty(UIAction.GetLeftClickAndConfirmName))), Localize('NEWLINE_BREAK'), '')][UIAction.GetLeftClickAndConfirmName]" }
+					}
+				}
+			}
+		}
+	}
 }

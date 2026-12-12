@@ -116,13 +116,9 @@
 								down = "[SituationView.Vars.NotExistOrHasValue( 'situation_tab', 'situation_breakdown' )]"
 								action_tooltip = { title = "OPEN_TAB" on_action = "[SituationView.Vars.Set( 'situation_tab', 'situation_breakdown' )]" }
 								tooltipwidget = {
-									ContextualTooltipType = {
-										blockoverride "title_icon_texture" { texture = "[SituationView.GetActiveSituation.GetIcon]" }
-										blockoverride "title_text" { text = "SITUATION_BREAKDOWN" }
-										blockoverride "concept_link" { text = "[situation|e]" }
-										blockoverride "tooltip_content" {
-											TooltipTextBlock = { blockoverride "text" { text = "SITUATION_BREAKDOWN_TT_TEXT" } }
-										}
+									FoPressSimpleTooltip = {
+										blockoverride "tooltip_title" { text = "SITUATION_BREAKDOWN" }
+										blockoverride "tooltip_desc" { text = "SITUATION_BREAKDOWN_TT_TEXT" }
 									}
 								}
 							}
