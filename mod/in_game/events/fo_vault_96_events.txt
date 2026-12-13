@@ -1,0 +1,107 @@
+﻿namespace = fo_vault
+
+# Vault 96 — "An Ark for the Atomic Age": Bay Doors Unsealed (entry)
+# No trigger block on purpose so `event fo_vault.3` always fires from the console.
+fo_vault.3 = {
+	type = country_event
+	title = fo_vault.3.title
+	desc = fo_vault.3.desc
+	outcome = neutral
+
+	immediate = {
+		set_variable = { name = fo_event_location value = location:weotowe }
+		remove_variable ?= fo_v96_bay_86
+	}
+
+	option = {
+		name = fo_vault.3.a
+		trigger_event_non_silently = fo_vault.4
+	}
+
+	option = {
+		name = fo_vault.3.b
+		set_variable = fo_v96_bay_86
+		trigger_event_non_silently = fo_vault.4
+	}
+
+	option = {
+		name = fo_vault.3.c
+		add_country_modifier = { modifier = fo_vault_96_sealed years = 20 mode = add_and_extend }
+	}
+}
+
+# Vault 96 — Quota Ledger (folded hub; branch chosen by fo_v96_bay_86)
+fo_vault.4 = {
+	type = country_event
+	title = fo_vault.4.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_variable = fo_v96_bay_86 }
+				desc = fo_vault.4.desc_bay
+			}
+			desc = fo_vault.4.desc_bank
+		}
+	}
+	outcome = neutral
+
+	immediate = {
+		set_variable = { name = fo_event_location value = location:weotowe }
+	}
+
+	# Gene-bank branch (also the fallback when fired directly from the console)
+	option = {
+		name = fo_vault.4.a
+		trigger = { NOT = { has_variable = fo_v96_bay_86 } }
+		add_country_modifier = { modifier = fo_vault_96_gene_bank years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = fo_vault.4.b
+		trigger = { NOT = { has_variable = fo_v96_bay_86 } }
+		add_country_modifier = { modifier = fo_vault_96_genome_trade years = 20 mode = add_and_extend }
+	}
+
+	# Bay 86 branch
+	option = {
+		name = fo_vault.4.c
+		trigger = { has_variable = fo_v96_bay_86 }
+		trigger_event_non_silently = fo_vault.5
+	}
+
+	option = {
+		name = fo_vault.4.d
+		trigger = { has_variable = fo_v96_bay_86 }
+		remove_variable = fo_v96_bay_86
+		add_country_modifier = { modifier = fo_vault_96_purged years = 20 mode = add_and_extend }
+	}
+}
+
+# Vault 96 — Specimen X-001 (finale, Bay 86 branch only)
+fo_vault.5 = {
+	type = country_event
+	title = fo_vault.5.title
+	desc = fo_vault.5.desc
+	outcome = neutral
+
+	immediate = {
+		set_variable = { name = fo_event_location value = location:weotowe }
+		remove_variable ?= fo_v96_bay_86
+	}
+
+	option = {
+		name = fo_vault.5.a
+		add_country_modifier = { modifier = fo_vault_96_shifting_research years = 20 mode = add_and_extend }
+		add_country_modifier = { modifier = fo_vault_96_shifting_instability years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = fo_vault.5.b
+		add_country_modifier = { modifier = fo_vault_96_fev_pact years = 20 mode = add_and_extend }
+	}
+
+	option = {
+		name = fo_vault.5.c
+		add_country_modifier = { modifier = fo_vault_96_cryo_custody years = 20 mode = add_and_extend }
+	}
+}

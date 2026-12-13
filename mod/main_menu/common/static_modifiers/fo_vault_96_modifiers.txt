@@ -1,0 +1,65 @@
+﻿# Reclamation Day — Vault 96 (Ark / Gene Bank / Specimen X-001) Outcome Modifiers
+fo_vault_96_sealed = {
+	game_data = {
+		category = country
+	}
+	global_monthly_literacy = 0.005
+	stability_investment = 0.05
+}
+
+fo_vault_96_gene_bank = {
+	game_data = {
+		category = country
+	}
+	global_population_growth = 0.002
+	global_disease_resistance = -0.05
+}
+
+fo_vault_96_genome_trade = {
+	game_data = {
+		category = country
+	}
+	monthly_prestige = 0.1
+	diplomatic_reputation = 1
+}
+
+fo_vault_96_purged = {
+	game_data = {
+		category = country
+	}
+	stability_investment = 0.1
+	research_speed_modifier = -0.05
+}
+
+fo_vault_96_shifting_research = {
+	game_data = {
+		category = country
+	}
+	global_max_literacy = 5
+	research_speed_modifier = 0.1
+}
+
+fo_vault_96_shifting_instability = {
+	game_data = {
+		category = country
+	}
+	global_manpower_modifier = -0.05
+	discipline = -0.05
+}
+
+fo_vault_96_fev_pact = {
+	game_data = {
+		category = country
+	}
+	diplomatic_reputation = 2
+	global_manpower_modifier = 0.1
+	stability_investment = -0.1
+}
+
+fo_vault_96_cryo_custody = {
+	game_data = {
+		category = country
+	}
+	global_monthly_literacy = 0.01
+	global_disease_resistance = 0.05
+}

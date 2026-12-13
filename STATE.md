@@ -14,7 +14,8 @@
   1. Re-test `event dynastic.17` (1 portrait) and `event dynastic.5` (2 portraits) in CrossOver EU5 `1.4.10`: confirm grounded stationary head + `0.5px` torso breath, `92×108` inset clearing the bottom border, flush-bottom jacket sleeves with zero floating gap, `#B8FFCE` `FoTerminalFont` character names, and clean `gui.log`.
   2. Test Situations UI (`fo_sit_scorched_crisis` + `fo_sit_enclave_awakening`) in CrossOver EU5 `1.4.10`: confirm `#D6D0C2`/`#DCD6C8` newsprint + `#1C1B19` dark-ink legibility across masthead, Outcomes (`TooltipRequirementsList`), Inoculation bar, tear-out action buttons (rest/hover-invert/disabled), native 5-level DEFCON chart, `INTERCEPTED WHITESPRING DISPATCH` teletype boxes, zero dark-UI leakage on Diplomacy/Government/Disasters, and clean `gui.log`.
   3. Re-test Slocum's Joe Guest Check Outliner 92-entry overhaul (`outliner.gui` + `outliner_entries.gui` + `fo_slocum_*.gui`) in CrossOver EU5 `1.4.10`: confirm `WARS (N)` / `WAR (N)` header above war rows, zero portraits/flags/icons across Markets (`Charleston (1st)`), Cabinet (`Empty Cabinet Slot`), Wars, Armies, Constructions, Sieges, and Pinned items, uniform regular `13px` `#1C1B19` sans-serif typography, widened `102px` value column (`-107.92 + 1.00` unclipped), flat charcoal/red progress bars, and clean `gui.log`.
-  4. Confirm **Tier 3 Approval** before promoting Tier 4 (Continental North America Societies of Pops expansion, Enclave/Master Situations, or broader RobCo UI skinning).
+  4. Live-test Vault 96 chain (`event fo_vault.3` → `.4` → `.5`) in CrossOver EU5 `1.4.10`; trigger tile `weotowe` is a placeholder (see `fo_vault_on_actions.txt`), `fo_event_location` var format and `has_variable`/`remove_variable ?=` syntax unverified in-engine; placeholder loc text pending Tier 3 prose.
+  5. Confirm **Tier 3 Approval** before promoting Tier 4 (Continental North America Societies of Pops expansion, Enclave/Master Situations, or broader RobCo UI skinning).
 - **Verified Environment Paths**:
   - **EU5 Install (CrossOver)**: `/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/Program Files (x86)/Steam/steamapps/common/Europa Universalis V/game`
   - **EU5 User / Logs / Mods**: `/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/users/crossover/Documents/Paradox Interactive/Europa Universalis V/`
@@ -31,10 +32,10 @@
 
 ## 4. Deterministic Workspace Snapshot
 <!-- SYNC_SNAPSHOT_START -->
-- **Last Sync**: 2026-12-12T18:42:55.886Z (branch: `main`)
-- **Mod Script Files (`.txt`)**: 70
-- **Localization Files (`.yml`)**: 16
-- **Cached Lore Entries (`docs/lore/*.md`)**: 15
+- **Last Sync**: 2026-12-13T22:47:39.800Z (branch: `agy/vault-96-chain`)
+- **Mod Script Files (`.txt`)**: 72
+- **Localization Files (`.yml`)**: 17
+- **Cached Lore Entries (`docs/lore/*.md`)**: 16
 - **Tooling Scripts (`.ts`)**: 26
 - **Error Log Audit**: Present (`tests/artifacts/errorlog-audit.md`)
 <!-- SYNC_SNAPSHOT_END -->

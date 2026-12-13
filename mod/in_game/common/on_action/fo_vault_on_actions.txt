@@ -24,5 +24,17 @@ on_location_changed_owner = {
 				trigger_event_non_silently = fo_vault.2
 			}
 		}
+		# Vault 96 (Savage Divide ark); location is a placeholder tile, retarget here only
+		if = {
+			limit = {
+				this = location:weotowe
+				exists = scope:winner
+				NOT = { has_global_variable = fo_vault_96_discovered }
+			}
+			set_global_variable = fo_vault_96_discovered
+			scope:winner = {
+				trigger_event_non_silently = fo_vault.3
+			}
+		}
 	}
 }

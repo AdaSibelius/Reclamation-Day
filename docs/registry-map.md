@@ -38,14 +38,14 @@
 
 ## 3. Modifiers & Scripted Effects (`fo_*`)
 - `fo_boot_modifiers.txt`: `fo_reclamation_day_boot`
-- `fo_vault_modifiers.txt`: `fo_vault_tech_cache`, `fo_vault_trade_accord`, `fo_vault_quarantine`, `fo_vault_94_geck_ruins` (`20969` `cumberland_mountains_7`)
+- `fo_vault_modifiers.txt`: `fo_vault_tech_cache`, `fo_vault_trade_accord`, `fo_vault_quarantine`, `fo_vault_94_geck_ruins` (`20969` `cumberland_mountains_7`); `fo_vault_96_modifiers.txt`: `fo_vault_96_sealed`, `fo_vault_96_gene_bank`, `fo_vault_96_genome_trade`, `fo_vault_96_purged`, `fo_vault_96_shifting_research`, `fo_vault_96_shifting_instability`, `fo_vault_96_fev_pact`, `fo_vault_96_cryo_custody`
 - `fo_scorched_modifiers.txt`: `fo_inoculation_campaign`, `fo_medical_telemetry_shared`, `fo_fissure_perimeter`, `fo_modus_enclave_buff`, `fo_appalachia_inoculated`, `fo_defcon_4_alert`, `fo_defcon_3_lockdown`, `fo_defcon_2_priming`, `fo_defcon_1_clearance`, `fo_nuclear_blast_zone`, `fo_modus_silo_victor`, `fo_scorched_earth_aftermath`
 - `fo_scorched_effects.txt`: `fo_apply_scorched_defcon_effects`, `fo_scorched_crisis_monthly_pulse`
 - `fo_portrait_effects.txt`: `fo_assign_portrait_dna` (`fo_hair_variant`, `fo_face_variant`, `fo_accessory_variant`)
 - `fo_phase5b_modifiers.txt`: `fo_ultracite_salvage_surge`, `fo_skyline_storm_grid`, `fo_rust_arena_fervor`, `fo_highway_bounty_accord`, `fo_pitt_foundry_output`, `fo_boardwalk_spectacle`
 
 ## 4. Events, Situations, IOs, Movements, Disasters & Actions
-- **Events**: `fo_boot.1` (`fo_boot_events.txt`), `fo_vault.1`–`fo_vault.2` (`fo_vault_events.txt`), `fo_scorched.1`–`.5` (`fo_scorched_events.txt`), `fo_skyline.1`–`.3` (`fo_skyline_events.txt`), `fo_burning.1`–`.3` (`fo_burning_events.txt`), `fo_pitt.1`–`.3` (`fo_pitt_events.txt`), `fo_atlantic.1`–`.3` (`fo_atlantic_events.txt`), `fo_movement_evt.1`–`.2` (`fo_movement_events.txt`)
+- **Events**: `fo_boot.1` (`fo_boot_events.txt`), `fo_vault.1`–`fo_vault.2` (`fo_vault_events.txt`), `fo_vault.3`–`.5` (`fo_vault_96_events.txt`; Vault 96 chain, global var `fo_vault_96_discovered`, country var `fo_v96_bay_86`), `fo_scorched.1`–`.5` (`fo_scorched_events.txt`), `fo_skyline.1`–`.3` (`fo_skyline_events.txt`), `fo_burning.1`–`.3` (`fo_burning_events.txt`), `fo_pitt.1`–`.3` (`fo_pitt_events.txt`), `fo_atlantic.1`–`.3` (`fo_atlantic_events.txt`), `fo_movement_evt.1`–`.2` (`fo_movement_events.txt`)
 - **On-Actions**: `fo_vault_on_actions.txt`, `fo_regional_on_actions.txt` (`yearly_country_pulse`), `fo_portrait_dna_on_actions.txt` (`on_game_start`, `on_character_birth`, `on_character_created`)
 - **IOs (`fo_ios.txt`)**: `fo_io_appalachian_coalition`, `fo_io_brotherhood_chapters`
 - **Situations (`fo_situations.txt`)**: `fo_sit_scorched_crisis`, `fo_sit_enclave_awakening`, `fo_sit_regional_unification`

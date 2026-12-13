@@ -52,6 +52,7 @@ Generated deterministically via [build-custom-art.ts](file:///Users/emmett/Deskt
 ## 3. Live Smoke Testing, Log Paths & Git Binary Pushes
 - **Console Smoke-Test Event IDs**:
   - `event fo_scorched.1`–`.5` — Fallout event framing, custom panoramic art, `#B8FFCE` concept tints, and `QUEST UPDATE` tooltips.
+  - `event fo_vault.3` — Vault 96 chain entry (no `trigger` block, console-safe); `.3`b sets `fo_v96_bay_86` and leads to `.4` → `.5`. Fired directly, `.4` falls back to the gene-bank branch.
   - `event dynastic.17` — Single ruler dossier portrait + `#fo_phosphor_white` / `#fo_phosphor_role_base` nameplate check.
   - `event dynastic.5` — Dual portrait framing (`ruler` + spawned female `young_female`), exercising `on_character_created` portrait DNA + female `bob` layering.
 - **CrossOver EU5 `1.4.10` Log Audit**:
