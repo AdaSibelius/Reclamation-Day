@@ -20,6 +20,7 @@
    - Any new Fallout event expecting guaranteed regional telemetry should set `fo_event_location` on the country scope in `immediate = { ... }`.
 4. **Additive `on_action` Merging**:
    - Never register a duplicate top-level `effect = { ... }` on shared vanilla pulses (`on_game_start`, `on_character_birth`, `on_character_created`, `yearly_country_pulse`). Always append a child `on_actions = { fo_... }` hook (pattern in [fo_portrait_dna_on_actions.txt](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/common/on_action/fo_portrait_dna_on_actions.txt)).
+   - **Square brackets in loc text**: `[...]` in any `.yml` value is parsed as a data-system call (e.g. `[PLACEHOLDER]` logs `Could not find data system function` + `Data error in loc string`). Use `(...)` for literal marker text.
 5. **Dual-Parser UTF-8 BOM Rules**:
    - **Single leading BOM (`0xEF 0xBB 0xBF`) REQUIRED**: `mod/**/*.gui`, `mod/in_game/**/*.txt`, `mod/main_menu/common/**/*.txt`, and all `*.yml`. (A duplicate BOM `efbbbfefbbbf` breaks GUI parsing and fails `npm run check:boundaries`.)
    - **NO BOM ALLOWED**: `mod/main_menu/setup/2102/*.txt` (`pdx_persistent_reader`) and `mod/loading_screen/fonts/*.font`.
