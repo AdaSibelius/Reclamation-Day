@@ -11,6 +11,8 @@ Before planning, editing, or generating any file in this repository, read:
 4. [`docs/DESIGN_INTENT.md`](./docs/DESIGN_INTENT.md) — Creative pillars, locked start date, map scope, and tone rules.
 5. [`docs/registry-map.md`](./docs/registry-map.md) — Canonical anti-duplication index of all `fo_*` IDs, tags, UI assets, and tools.
 
+> **Co-Agent Note**: This repository is also worked on by Claude Code (`CLAUDE.md`). Follow `AGENTS.md` §14 (own `agy/<topic>` branch/worktree, update `STATE.md` and the registry at the end of every unit of work, never touch uncommitted changes you did not make).
+
 ## 2. Task-Specific AI References (Load When Relevant)
 - **CRT Screen, Palette & Typography**: [`docs/UI_THEME_CRT.md`](./docs/UI_THEME_CRT.md) — `#050C07`/`#18FF62`/`#B8FFCE` tokens, `FoTerminalFont` (`no BOM`), `fonttintcolor` concept rules, and reusable CRT widgets.
 - **Diegetic Pip-Boy 2000 Chassis**: [`docs/UI_THEME_PIPBOY.md`](./docs/UI_THEME_PIPBOY.md) — Flat olive-slate 9-slice framing, 3-drum ivory date counter, telemetry well, and LED mode controls.

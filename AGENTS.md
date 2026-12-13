@@ -101,3 +101,13 @@ All faction territory, tag color, pop, building, and tile-name changes MUST flow
    - Run `npm run sim:balance` and inspect [`tests/artifacts/balance-sim.md`](./tests/artifacts/balance-sim.md) for health warnings.
    - Update the matching scenario module under `tools/sim/` (or register a new `BalanceScenario` + `mod/in_game/common/tests/fo_*_tests.txt` suite when introducing a new active Situation).
    - Run `npm run check:telemetry -- --file "<log>"` alongside `npm run check:errorlog` whenever reviewing a live EU5 `observe` run.
+
+---
+
+## 14. Multi-Agent Coordination (Antigravity + Claude Code)
+This repo is worked on by more than one AI agent. These rules apply equally to all of them:
+1. **Isolation**: When another agent may be active, work on your own branch (`agy/<topic>` for Antigravity, `claude/<topic>` for Claude Code), preferably in a dedicated `git worktree` (e.g. `git worktree add ../EU5-Fallout-claude -b claude/<topic>`). Never edit the same working tree concurrently. Merge into `main` fast-forward only, then prune (see §8).
+2. **Shared Log**: At the end of every unit of work, update [`STATE.md`](./STATE.md) (and [`docs/registry-map.md`](./docs/registry-map.md) for any new `fo_*` ID or tag) so the other agent sees what changed.
+3. **Agent-Specific Wording**: `BypassSandbox: true` is an Antigravity flag. Agents without a sandbox flag (Claude Code) simply run those commands directly. All other rules, including the §6 escalation message and the §3 end-of-turn gate, bind every agent identically.
+4. **Pre-Flight Collision Check**: Before editing, run `git status` and `git branch --show-current`. If there are uncommitted changes you did not make, stop and ask the user rather than committing or discarding them.
+5. **No History Rewrites**: Force-pushes and `git reset --hard` are reserved for the user (Claude Code denies them in `.claude/settings.json`).

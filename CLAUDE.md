@@ -52,7 +52,7 @@ Load task-specific references when relevant:
 - Where `AGENTS.md` or `GEMINI.md` specifies `BypassSandbox: true` (an Antigravity flag) for local Ollama (`localhost:11434`), `npm run map:preview`, or `git push`, run those commands directly with local network/credential access enabled.
 - The "Flash-to-Reasoning" escalation rule applies to Claude Code too: on a repeated `npm run verify` failure, halt and print `[ESCALATION REQUIRED]: Agent looping on <issue>.`
 - Update `STATE.md` (and `docs/registry-map.md` for new IDs) at the end of your work so Antigravity sees what changed.
-- When working concurrently with Antigravity, operate in a dedicated Git branch/worktree so neither agent overwrites the other's working tree.
+- When working concurrently with Antigravity, operate in a dedicated Git branch/worktree so neither agent overwrites the other's working tree. Use `claude/<topic>` branches (e.g. `git worktree add ../EU5-Fallout-claude -b claude/<topic>`). Full rules: `AGENTS.md` §14.
 
 ---
 
