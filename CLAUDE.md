@@ -6,6 +6,17 @@
 
 ---
 
+## 0. Auto-Loaded Governance (imports)
+@AGENTS.md
+@ARCHITECTURE.md
+@STATE.md
+@docs/DESIGN_INTENT.md
+@docs/registry-map.md
+
+> Enforcement: `.claude/settings.json` pre-allows the standard tooling and runs `.claude/hooks/stop-verify.sh` as a `Stop` hook (blocks finishing a turn while `npm run verify` fails). Keep it in sync with `GEMINI.md` §3.
+
+---
+
 ## 1. Mandatory Session Startup
 Before planning, editing, or generating any file, read:
 1. `AGENTS.md` — Non-negotiable engineering rulebook, Pre-Flight checklist, namespacing, and local Ollama routing.
@@ -39,6 +50,8 @@ Load task-specific references when relevant:
 
 ## 3. Claude Code Execution Notes
 - Where `AGENTS.md` or `GEMINI.md` specifies `BypassSandbox: true` (an Antigravity flag) for local Ollama (`localhost:11434`), `npm run map:preview`, or `git push`, run those commands directly with local network/credential access enabled.
+- The "Flash-to-Reasoning" escalation rule applies to Claude Code too: on a repeated `npm run verify` failure, halt and print `[ESCALATION REQUIRED]: Agent looping on <issue>.`
+- Update `STATE.md` (and `docs/registry-map.md` for new IDs) at the end of your work so Antigravity sees what changed.
 - When working concurrently with Antigravity, operate in a dedicated Git branch/worktree so neither agent overwrites the other's working tree.
 
 ---

@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run verify)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run check:*)",
+      "Bash(npm run sync:state*)",
+      "Bash(npm run sim:balance)",
+      "Bash(npm run build:map)",
+      "Bash(npm run map:preview)",
+      "Bash(npm run hermes:*)",
+      "Bash(npm run generate:content*)",
+      "Bash(npm run fetch:lore*)",
+      "Bash(curl http://localhost:11434/*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git push origin*)",
+      "Bash(git branch*)",
+      "Bash(git merge --ff-only*)",
+      "Bash(wc -l*)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop-verify.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
