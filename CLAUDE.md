@@ -53,6 +53,7 @@ Load task-specific references when relevant:
 - The "Flash-to-Reasoning" escalation rule applies to Claude Code too: on a repeated `npm run verify` failure, halt and print `[ESCALATION REQUIRED]: Agent looping on <issue>.`
 - Update `STATE.md` (and `docs/registry-map.md` for new IDs) at the end of your work so Antigravity sees what changed.
 - When working concurrently with Antigravity, operate in a dedicated Git branch/worktree so neither agent overwrites the other's working tree. Use `claude/<topic>` branches (e.g. `git worktree add ../EU5-Fallout-claude -b claude/<topic>`). Full rules: `AGENTS.md` §14.
+- Vanilla EU5 game files and live logs (`error.log`, `gui.log`, `game.log`) ARE on this machine at the exact CrossOver paths listed in `STATE.md` §2. Always run commands accessing those paths with `BypassSandbox: true` and wrap the paths in double quotes (they contain spaces and parentheses). Never assume the install is missing without checking those exact paths first.
 
 ---
 
