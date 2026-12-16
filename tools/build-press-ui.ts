@@ -3,33 +3,24 @@ import path from 'node:path';
 import { encodeDdsBgra } from './lib/image-codec.ts';
 
 const OUT_DIR = path.resolve(process.cwd(), 'mod/in_game/gfx/interface/fo_ui/press');
+const LOADING_PRESS_DIR = path.resolve(process.cwd(), 'mod/loading_screen/gfx/interface/fo_ui/press');
 type Rgba = readonly [number, number, number, number];
 
 const C = {
-  canvas: [214, 208, 194, 255] as Rgba,
-  card: [220, 214, 200, 255] as Rgba,
-  track: [200, 193, 178, 255] as Rgba,
-  inset: [206, 199, 184, 255] as Rgba,
-  tabPress: [184, 176, 160, 255] as Rgba,
-  hatch: [179, 172, 157, 255] as Rgba,
-  diag: [189, 181, 165, 255] as Rgba,
-  ink: [28, 27, 25, 255] as Rgba,
-  press: [46, 44, 40, 255] as Rgba,
-  muted: [74, 70, 62, 255] as Rgba,
-  slate: [110, 104, 92, 255] as Rgba,
-  hair: [133, 126, 113, 255] as Rgba,
-  red: [140, 38, 38, 255] as Rgba,
-  clear: [0, 0, 0, 0] as Rgba,
+  canvas: [214, 208, 194, 255] as Rgba, card: [220, 214, 200, 255] as Rgba,
+  track: [200, 193, 178, 255] as Rgba, inset: [206, 199, 184, 255] as Rgba,
+  tabPress: [184, 176, 160, 255] as Rgba, hatch: [179, 172, 157, 255] as Rgba,
+  diag: [189, 181, 165, 255] as Rgba, ink: [28, 27, 25, 255] as Rgba,
+  press: [46, 44, 40, 255] as Rgba, muted: [74, 70, 62, 255] as Rgba,
+  slate: [110, 104, 92, 255] as Rgba, hair: [133, 126, 113, 255] as Rgba,
+  red: [140, 38, 38, 255] as Rgba, clear: [0, 0, 0, 0] as Rgba,
 };
 
 function makeBuf(w: number, h: number, fill: Rgba = C.clear): Uint8Array {
   const buf = new Uint8Array(w * h * 4);
   for (let i = 0; i < w * h; i++) {
     const p = i * 4;
-    buf[p] = fill[0];
-    buf[p + 1] = fill[1];
-    buf[p + 2] = fill[2];
-    buf[p + 3] = fill[3];
+    [buf[p], buf[p + 1], buf[p + 2], buf[p + 3]] = fill;
   }
   return buf;
 }
@@ -37,10 +28,7 @@ function makeBuf(w: number, h: number, fill: Rgba = C.clear): Uint8Array {
 function px(buf: Uint8Array, w: number, h: number, x: number, y: number, c: Rgba): void {
   if (x < 0 || y < 0 || x >= w || y >= h) return;
   const p = (y * w + x) * 4;
-  buf[p] = c[0];
-  buf[p + 1] = c[1];
-  buf[p + 2] = c[2];
-  buf[p + 3] = c[3];
+  [buf[p], buf[p + 1], buf[p + 2], buf[p + 3]] = c;
 }
 
 function rect(buf: Uint8Array, w: number, h: number, x0: number, y0: number, rw: number, rh: number, c: Rgba): void {
@@ -188,14 +176,15 @@ function makeChevron(dir: 'right' | 'down'): Uint8Array {
   return buf;
 }
 
-function writeDds(name: string, w: number, h: number, rgba: Uint8Array): void {
+function writeDds(name: string, w: number, h: number, rgba: Uint8Array, dir: string = OUT_DIR): void {
   const dds = encodeDdsBgra(w, h, rgba);
-  fs.writeFileSync(path.join(OUT_DIR, name), dds);
+  fs.writeFileSync(path.join(dir, name), dds);
   console.log(`[build-press-ui] Wrote ${name} (${w}x${h})`);
 }
 
 function main(): void {
   fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.mkdirSync(LOADING_PRESS_DIR, { recursive: true });
   writeDds('fo_press_canvas.dds', 64, 64, makeFramedPlate(64, 64, C.canvas, 2, C.ink, 3, C.ink));
   writeDds('fo_press_card.dds', 64, 64, makeFramedPlate(64, 64, C.card, 1, C.ink));
   writeDds('fo_press_dispatch_box.dds', 64, 64, makeFramedPlate(64, 64, C.card, 2, C.ink, 4, C.ink));
@@ -239,12 +228,15 @@ function main(): void {
   writeDds('fo_press_chevron_down.dds', 16, 16, makeChevron('down'));
   writeDds('fo_press_defcon_active.dds', 64, 24, makeBuf(64, 24, C.ink));
   writeDds('fo_press_defcon_alert.dds', 64, 24, makeBuf(64, 24, C.red));
-  writeDds('fo_press_tooltip_bg.dds', 64, 64, makeFramedPlate(64, 64, [28, 27, 25, 248], 1, C.card, 3, C.slate));
-  writeDds('fo_press_tooltip_rule.dds', 256, 1, makeBuf(256, 1, C.slate));
-  writeDds('fo_press_tooltip_inset.dds', 64, 64, makeFramedPlate(64, 64, [38, 36, 33, 255], 1, C.slate));
   const hdr = makeBuf(64, 24, [48, 46, 42, 255]);
   rect(hdr, 64, 24, 0, 23, 64, 1, C.slate);
-  writeDds('fo_press_tooltip_hdr.dds', 64, 24, hdr);
+  writeDds('fo_press_tooltip_bg.dds', 64, 64, makeFramedPlate(64, 64, [28, 27, 25, 248], 1, C.card, 3, C.slate), LOADING_PRESS_DIR);
+  writeDds('fo_press_tooltip_rule.dds', 256, 1, makeBuf(256, 1, C.slate), LOADING_PRESS_DIR);
+  writeDds('fo_press_tooltip_inset.dds', 64, 64, makeFramedPlate(64, 64, [38, 36, 33, 255], 1, C.slate), LOADING_PRESS_DIR);
+  writeDds('fo_press_tooltip_hdr.dds', 64, 24, hdr, LOADING_PRESS_DIR);
+  writeDds('fo_press_tooltip_locked.dds', 64, 64, makeFramedPlate(64, 64, C.clear, 2, C.card), LOADING_PRESS_DIR);
+  writeDds('fo_press_tooltip_stripe.dds', 64, 24, makeBuf(64, 24, [52, 49, 45, 115]), LOADING_PRESS_DIR);
+  writeDds('fo_press_tooltip_lockbar.dds', 64, 4, makeBuf(64, 4, C.card), LOADING_PRESS_DIR);
 }
 
 main();

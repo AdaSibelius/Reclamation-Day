@@ -1,0 +1,156 @@
+﻿### Reclamation Day — Global Tooltip Lists, Section Bars & Sans-Serif Table Override
+@fo_tt_inner_margin = 10
+@fo_tt_inner_wide = 400
+
+template tooltip_text_block_template {
+	using = text_multi_template
+	layoutpolicy_horizontal = expanding
+	autoresize = yes
+	fontsize = 13
+	default_format = "#fo_tooltip_sans_body"
+	block "tooltip_minimumsize" { minimumsize = { @fo_tt_inner_wide -1 } }
+	block "tooltip_text_color" { fonttintcolor = "[ExtraTooltipInfo.GetTintColor]" }
+}
+
+template tooltip_rowlist_content {
+	block "rowlist_datamodel" {
+		datamodel = "[RowList.GetRows]"
+		ignoreinvisible = yes
+	}
+
+	item = {
+		TooltipTableField = {
+			blockoverride "field_content" {
+				block "rowlist_content" {
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						margin = { 0 5 }
+						using = text_multi_template
+						fontsize = 13
+						default_format = "#fo_tooltip_sans_body"
+						align = nobaseline
+						elide = right
+
+						block "rowlist_item" {
+							text = "[CPdxStringView.GetStringView]"
+							block "field_text_format" {}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+types FoGlobalTooltipLists
+{
+	type TooltipListBase = vbox {
+		layoutpolicy_horizontal = expanding
+		block "tooltip_minimumsize" { minimumsize = { @fo_tt_inner_wide -1 } }
+		ignoreinvisible = yes
+		allow_outside = yes
+		margin = { 1 1 }
+
+		block "bg_listbase" { background = { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } }
+		TooltipTableHeader = { blockoverride "tableheader_text" { block "block_title" { visible = no } } }
+	}
+
+	type TooltipTableHeader = hbox {
+		layoutpolicy_horizontal = expanding
+		block "table_header_background" { background = { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 2 2 } } }
+		textbox = {
+			using = tooltip_text_block_template
+			fontsize = 12
+			default_format = "#fo_press_tooltip_muted"
+			align = nobaseline
+			margin = { @fo_tt_inner_margin 5 }
+			block "tableheader_text" {}
+		}
+		block "table_header_extra" {}
+	}
+
+	type TooltipTableColumn = vbox {
+		layoutpolicy_horizontal = expanding
+		block "column_datamodel" {}
+		TooltipTableField = {
+			block "column_title" { visible = no }
+			blockoverride "field_background" { background = { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 2 2 } } }
+			blockoverride "field_content" {
+				block "column_title_left" {}
+				text_single = { fontsize = 12 default_format = "#fo_press_tooltip_muted" block "column_title_text" {} }
+				block "column_title_right" {}
+			}
+		}
+
+		item = {
+			TooltipTableField = {
+				blockoverride "field_content" {
+					block "table_field_margin" { margin = { 10 0 } }
+					spacing = 5
+					block "field_left" {}
+					block "tooltip_table_text_single" {
+						text_single = {
+							fontsize = 13
+							default_format = "#fo_tooltip_sans_body"
+							block "field_text_visibility" {}
+							block "field_text" {}
+						}
+					}
+					block "field_right" {}
+				}
+			}
+		}
+	}
+
+	type TooltipRowList = TooltipListBase {
+		ontextcontextchanged = "[SetRowListFromTextContext(PdxGuiWidget.AccessSelf)]"
+
+		blockoverride "block_title" { block "block_title" { visible = "[RowList.GetTitle.IsStringViewNotEmptyOrNull]" text = "[RowList.GetTitle.GetStringView]" } }
+		TooltipRowListContent = { block "rowlist_datamodel_has_items" { visible = "[DataModelHasItems(RowList.GetRows)]" } layoutpolicy_horizontal = expanding }
+		TooltipListEmptyContent = { block "rowlist_datamodel_is_empty" { visible = "[IsDataModelEmpty(RowList.GetRows)]" } }
+		TooltipTableHeader = {
+			block "rowlist_footer_visibility" {}
+			block "table_header_background" { background = { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 2 2 } } }
+			blockoverride "tableheader_text" { visible = no }
+		}
+	}
+
+	type TooltipScrolledRowList = TooltipListBase {
+		ontextcontextchanged = "[SetRowListFromTextContext(PdxGuiWidget.AccessSelf)]"
+		blockoverride "block_title" { block "block_title" { visible = "[RowList.GetTitle.IsStringViewNotEmptyOrNull]" text = "[RowList.GetTitle.GetStringView]" } }
+		TooltipScrolledRowListContent = { block "rowlist_datamodel_has_items" { visible = "[DataModelHasItems(RowList.GetRows)]" } layoutpolicy_horizontal = expanding }
+		TooltipListEmptyContent = { block "rowlist_datamodel_is_empty" { visible = "[IsDataModelEmpty(RowList.GetRows)]" } }
+		TooltipTableHeader = {
+			block "rowlist_footer_visibility" {}
+			block "table_header_background" { background = { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 2 2 } } }
+			blockoverride "tableheader_text" { visible = no }
+		}
+	}
+
+	type TooltipRequirementsList = TooltipListBase {
+		block "set_textcontext" { ontextcontextchanged = "[SetRequirementsListFromTextContextWithTitle(PdxGuiWidget.AccessSelf)]" }
+		blockoverride "bg_listbase" { background = { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } }
+		blockoverride "block_title" {
+			block "block_title" {
+				margin = { 20 7 } minimumsize = { -1 -1 } maximumsize = { -1 -1 } align = nobaseline
+				visible = "[RequirementsList.GetTitle.IsStringViewNotEmptyOrNull]" text = "[RequirementsList.GetTitle.GetStringView]"
+			}
+		}
+		TooltipRequirementsListContent = { visible = "[DataModelHasItems(RequirementsList.GetLines)]" layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred }
+		TooltipListEmptyContent = { block "requirementslist_datamodel_is_empty" { visible = "[IsDataModelEmpty(RequirementsList.GetLines)]" } }
+	}
+
+	type TooltipScrolledRequirementsList = TooltipListBase {
+		block "set_textcontext" { ontextcontextchanged = "[SetRequirementsListFromTextContext(PdxGuiWidget.AccessSelf)]" }
+		blockoverride "bg_listbase" { background = { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } }
+		blockoverride "block_title" {
+			block "block_title" {
+				margin = { 20 7 } minimumsize = { -1 -1 } maximumsize = { -1 -1 } align = nobaseline
+				visible = "[RequirementsList.GetTitle.IsStringViewNotEmptyOrNull]" text = "[RequirementsList.GetTitle.GetStringView]"
+			}
+		}
+		TooltipScrolledRequirementsListContent = { visible = "[DataModelHasItems(RequirementsList.GetLines)]" layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred }
+		TooltipListEmptyContent = { block "requirementslist_datamodel_is_empty" { visible = "[IsDataModelEmpty(RequirementsList.GetLines)]" } }
+	}
+}

@@ -183,4 +183,19 @@
 		name = fo_slocum_mono_red
 		format = "font:FoTerminalFont;color:{ 0.549, 0.149, 0.149 };bold"
 	}
+
+	format = {
+		name = fo_tooltip_sans_body
+		format = "font:FoSlocumSansFont;color:{ 0.863, 0.839, 0.784 }"
+	}
+
+	format = {
+		name = fo_tooltip_sans_muted
+		format = "font:FoSlocumSansFont;color:{ 0.660, 0.635, 0.580 }"
+	}
+
+	format = {
+		name = fo_tooltip_sans_bold
+		format = "font:FoSlocumSansFont;color:{ 0.890, 0.867, 0.816 };bold"
+	}
 }

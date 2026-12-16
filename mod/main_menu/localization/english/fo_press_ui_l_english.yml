@@ -37,3 +37,6 @@
  fo_press_tooltip_reqs_hdr: "CONDITIONS NOT MET"
  fo_press_simple_tooltip_kicker: "PRESS DISPATCH // UI"
  fo_press_escalation_tab_tt: "Inspect Whitespring DEFCON escalation tiers, monthly drift, and intercepted Enclave telemetry."
+ fo_tooltip_kicker_brief: "FIELD BRIEF // TELETYPE"
+ fo_tooltip_kicker_concept: "ARCHIVE INDEX // REFERENCE"
+ fo_tooltip_kicker_locked: "LOCKED"

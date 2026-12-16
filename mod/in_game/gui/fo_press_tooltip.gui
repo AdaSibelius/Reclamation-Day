@@ -67,7 +67,7 @@
 						max_width = 410
 						align = left|nobaseline
 						fontsize = 13
-						default_format = "#fo_press_tooltip_body"
+						default_format = "#fo_tooltip_sans_body"
 						text = "[UIAction.GetDescription]"
 					}
 				}
@@ -108,7 +108,7 @@
 								max_width = 390
 								align = left|nobaseline
 								fontsize = 12
-								default_format = "#fo_press_tooltip_body"
+								default_format = "#fo_tooltip_sans_body"
 								text = "[ConditionLine.GetText]"
 							}
 						}
@@ -151,7 +151,7 @@
 								max_width = 390
 								align = left|nobaseline
 								fontsize = 12
-								default_format = "#fo_press_tooltip_body"
+								default_format = "#fo_tooltip_sans_body"
 								text = "[ConditionLine.GetText]"
 							}
 						}
@@ -190,7 +190,7 @@
 								autoresize = yes
 								align = left|nobaseline
 								fontsize = 12
-								default_format = "#fo_press_tooltip_body"
+								default_format = "#fo_tooltip_sans_body"
 								text = "[UIAction.GetLeftClickCost][UIAction.GetLeftClickAndConfirmCost]"
 							}
 						}
@@ -221,7 +221,7 @@
 			}
 			block "tooltip_desc_block" {
 				icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds" }
-				text_multi = { layoutpolicy_horizontal = expanding max_width = 320 autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_press_tooltip_body" block "tooltip_desc" { text = "" } }
+				text_multi = { layoutpolicy_horizontal = expanding max_width = 320 autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_tooltip_sans_body" block "tooltip_desc" { text = "" } }
 			}
 			vbox = {
 				layoutpolicy_horizontal = expanding

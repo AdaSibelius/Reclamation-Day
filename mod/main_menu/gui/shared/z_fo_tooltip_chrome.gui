@@ -1,0 +1,233 @@
+﻿### Reclamation Day — Global Tooltip Shell, Diegetic Headers & Lockbar Override
+@fo_tt_title_wide = 420
+@fo_tt_inner_margin = 10
+
+template bg_contextual_tooltip {
+	background = {
+		texture = "gfx/interface/fo_ui/press/fo_press_tooltip_bg.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 8 8 }
+		block "bg_tooltip_alpha" { alpha = 1.0 }
+		block "tooltip_bg_color" { tintcolor = "[ExtraTooltipInfo.GetTintColor]" }
+	}
+}
+
+template bg_concept_tooltip {
+	background = {
+		texture = "gfx/interface/fo_ui/press/fo_press_tooltip_bg.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 8 8 }
+		block "bg_tooltip_alpha" { alpha = 1.0 }
+		block "tooltip_bg_color" { tintcolor = "[ExtraTooltipInfo.GetTintColor]" }
+	}
+}
+
+template bg_tooltip_frame {
+	size = { 100% 100% }
+	background = {
+		block "tooltip_locked_visible" { visible = "[PdxGuiWidget.IsTooltipLocked]" }
+		texture = "gfx/interface/fo_ui/press/fo_press_tooltip_locked.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 8 8 }
+		block "tooltip_bg_color" { tintcolor = "[ExtraTooltipInfo.GetTintColor]" }
+	}
+}
+
+template bg_contextual_tooltip_header {}
+
+template bg_concept_tooltip_header {}
+
+template bg_contextual_hotkey {
+	background = {
+		texture = "gfx/interface/fo_ui/press/fo_press_tooltip_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } margin = { 4 2 }
+		block "tooltip_bg_color" { tintcolor = "[ExtraTooltipInfo.GetTintColor]" }
+	}
+}
+
+template bg_concept_hotkey {
+	background = {
+		texture = "gfx/interface/fo_ui/press/fo_press_tooltip_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } margin = { 4 2 }
+		block "tooltip_bg_color" { tintcolor = "[ExtraTooltipInfo.GetTintColor]" }
+	}
+}
+
+template tooltip_table_field_texture { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_stripe.dds" texture_density = 1 spriteType = stretched }
+
+template click_modifier_bg_texture { texture = "gfx/interface/fo_ui/press/fo_press_tooltip_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 2 2 } }
+
+types FoGlobalTooltipChrome
+{
+	type ContextualTooltipHeader = hbox {
+		block "tooltip_layout_policy" {
+			layoutpolicy_horizontal = expanding
+		}
+		block "tooltip_title_size" {
+			minimumsize = { @fo_tt_title_wide -1 }
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			margin = { 12 8 }
+			margin_bottom = 4
+			spacing = 4
+			ignoreinvisible = yes
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+				text_single = { autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_press_tooltip_muted" text = "fo_tooltip_kicker_brief" }
+				expand = {}
+				text_single = { visible = "[PdxGuiWidget.IsTooltipLocked]" autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_press_mono_inverted" text = "fo_tooltip_kicker_locked" }
+			}
+
+			icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds" }
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				ignoreinvisible = yes
+				spacing = 8
+
+				block "title_icon" {
+					ContextualTooltipDefaultIcon = {}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					ignoreinvisible = yes
+					spacing = 1
+
+					block "title_obj" {
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							autoresize = no
+							size = { -1 22 }
+							fontsize = 15
+							fontsize_min = 12
+							align = left|nobaseline
+							default_format = "#fo_press_mono_inverted"
+							block "title_text" {
+								visible = "[PdxGuiWidget.HasTooltipMetaTitle]"
+								text = "[PdxGuiWidget.GetTooltipMetaTitle]"
+							}
+							block "tooltip_text_color" { fonttintcolor = "[ExtraTooltipInfo.GetTintColor]" }
+							alwaystransparent = yes
+						}
+					}
+
+					block "concept_link_obj" {
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							size = { -1 16 }
+							autoresize = no
+							fontsize = 11
+							align = left|nobaseline
+							default_format = "#fo_press_tooltip_muted"
+							block "concept_link_font_size" {}
+							block "concept_link" {
+								visible = "[PdxGuiWidget.HasTooltipMetaGameConcept]"
+								text = "[PdxGuiWidget.GetTooltipMetaGameConcept]"
+							}
+							block "tooltip_text_color" { fonttintcolor = "[ExtraTooltipInfo.GetTintColor]" }
+							alwaystransparent = yes
+						}
+					}
+				}
+
+				block "title_button" {}
+			}
+		}
+	}
+
+	type ConceptTooltipHeader = hbox {
+		layoutpolicy_horizontal = expanding
+		block "tooltip_title_size" {
+			minimumsize = { @fo_tt_title_wide -1 }
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			margin = { 12 8 }
+			margin_bottom = 4
+			spacing = 4
+			ignoreinvisible = yes
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+				text_single = { autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_press_tooltip_muted" text = "fo_tooltip_kicker_concept" }
+				expand = {}
+				text_single = { visible = "[PdxGuiWidget.IsTooltipLocked]" autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_press_mono_inverted" text = "fo_tooltip_kicker_locked" }
+			}
+
+			icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds" }
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				ignoreinvisible = yes
+				spacing = 8
+
+				block "title_icon" {
+					ConceptTooltipDefaultIcon = {}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					ignoreinvisible = yes
+					spacing = 1
+
+					block "title_obj" {
+						text_multi = {
+							layoutpolicy_horizontal = expanding
+							autoresize = yes
+							max_width = 360
+							fontsize = 15
+							align = left|nobaseline
+							default_format = "#fo_press_mono_inverted"
+							block "title_text" {
+								visible = "[PdxGuiWidget.HasTooltipMetaTitle]"
+								text = "[PdxGuiWidget.GetTooltipMetaTitle]"
+							}
+							block "tooltip_text_color" { fonttintcolor = "[ExtraTooltipInfo.GetTintColor]" }
+							alwaystransparent = yes
+						}
+					}
+
+					block "concept_link_obj" {
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							size = { -1 16 }
+							autoresize = no
+							fontsize = 11
+							align = left|nobaseline
+							default_format = "#fo_press_tooltip_muted"
+							block "concept_link" {
+								visible = "[PdxGuiWidget.HasTooltipMetaGameConcept]"
+								text = "[PdxGuiWidget.GetTooltipMetaGameConcept]"
+							}
+							block "tooltip_text_color" { fonttintcolor = "[ExtraTooltipInfo.GetTintColor]" }
+							alwaystransparent = yes
+						}
+					}
+				}
+
+				block "title_button" {}
+			}
+		}
+	}
+
+	type TooltipLockProgress = widget {
+		layoutpolicy_horizontal = expanding
+		size = { -1 3 }
+		block "tooltiplockprogress_setup" {}
+		icon = { size = { 100% 1 } parentanchor = bottom texture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds" }
+		progressbar = {
+			name = "tooltip_lock_progress_bar"
+			visible = "[And(UsesTimerLocking, Not(PdxGuiWidget.IsTooltipLocked))]"
+			size = { 100% 100% }
+			min = 0
+			max = 1
+			block "tooltip_tintcolor" { tintcolor = "[ExtraTooltipInfo.GetTintColor]" }
+			noprogresstexture = "gfx/interface/fo_ui/press/fo_press_tooltip_rule.dds"
+			progresstexture = "gfx/interface/fo_ui/press/fo_press_tooltip_lockbar.dds"
+			texture_density = 1
+			spriteType = stretched
+			state = { name = _show alpha = 1 }
+			state = { name = _hide bezier = { 0.25 0.1 0.25 1 } duration = 0.05 alpha = 0 }
+		}
+		icon = { visible = "[PdxGuiWidget.IsTooltipLocked]" size = { 100% 2 } parentanchor = bottom texture = "gfx/interface/fo_ui/press/fo_press_tooltip_lockbar.dds" tintcolor = "[ExtraTooltipInfo.GetTintColor]" }
+	}
+}

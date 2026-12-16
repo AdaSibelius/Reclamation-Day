@@ -6,22 +6,18 @@ const TARGET_LINES = 250;
 const MAX_LINES = 300;
 const STRUCTURAL_KEYS = new Set(['namespace', 'replace_path', 'supported_version', 'name', 'version', 'tags']);
 const DOCUMENTED_OVERRIDE_FILES = new Set([
-  'mod/main_menu/common/bookmarks/00_bookmarks.txt',
-  'mod/main_menu/common/scenarios/00_scenarios.txt',
+  'mod/main_menu/common/bookmarks/00_bookmarks.txt', 'mod/main_menu/common/scenarios/00_scenarios.txt',
   'mod/main_menu/localization/english/replace/fo_appalachia_locations_l_english.yml',
   'mod/main_menu/localization/english/replace/fo_estates_l_english.yml',
-  'mod/in_game/common/customizable_localization/country_name_construction.txt',
-  'mod/in_game/gui/z_fo_country_dossier.gui',
-  'mod/in_game/gui/eventwindow.gui',
-  'mod/in_game/gui/fo_robco_event_body.gui',
-  'mod/in_game/gui/fo_robco_event_options.gui',
-  'mod/in_game/gui/fo_event_compat_types.gui',
-  'mod/in_game/gui/panels/situation/common.gui',
-  'mod/in_game/gui/outliner.gui',
-  'mod/in_game/gui/outliner_entries.gui',
-  'mod/loading_screen/gui/fo_textformatting.gui',
   'mod/main_menu/localization/english/replace/fo_government_and_reclamation_l_english.yml',
   'mod/main_menu/localization/english/replace/fo_outliner_categories_l_english.yml',
+  'mod/in_game/common/customizable_localization/country_name_construction.txt',
+  'mod/in_game/gui/z_fo_country_dossier.gui', 'mod/in_game/gui/eventwindow.gui',
+  'mod/in_game/gui/fo_robco_event_body.gui', 'mod/in_game/gui/fo_robco_event_options.gui',
+  'mod/in_game/gui/fo_event_compat_types.gui', 'mod/in_game/gui/panels/situation/common.gui',
+  'mod/in_game/gui/outliner.gui', 'mod/in_game/gui/outliner_entries.gui',
+  'mod/loading_screen/gui/fo_textformatting.gui', 'mod/loading_screen/gui/z_fo_tooltip_base.gui',
+  'mod/main_menu/gui/shared/z_fo_tooltip_chrome.gui', 'mod/main_menu/gui/shared/z_fo_tooltip_lists.gui',
 ]);
 
 function hasUtf8Bom(buf: Buffer): boolean {
