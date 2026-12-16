@@ -39,7 +39,7 @@
 				hbox = {
 					using = outliner_entry_margin spacing = 6
 					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Country.GetLongNameWithNoTooltip]" }
-					OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline text = "[Country.GetDiplomacy.GetOpinionOf(GetPlayer)|+=]" }
+					OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline text = "[Country.GetDiplomacy.GetOpinionOf(GetPlayer)|+]" }
 				}
 			}
 		}
@@ -49,7 +49,7 @@
 				hbox = {
 					using = outliner_entry_margin spacing = 4
 					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Country.GetTag]" }
-					OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 text = "[Country.GetDiplomacy.GetOpinionOf(GetPlayer)|+=]" }
+					OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 text = "[Country.GetDiplomacy.GetOpinionOf(GetPlayer)|+]" }
 				}
 			}
 		}
@@ -147,7 +147,7 @@
 				hbox = {
 					datacontext = "[TradeOrder.GetMarket]" using = outliner_entry_margin spacing = 6
 					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Market.GetShortNameWithNoTooltip]" }
-					OutlinerTextBase = { visible = "[GreaterThan_int32(TradeOrderItem.GetTradeCount, '(int32)0')]" minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[TradeOrderItem.GetTradeCount] ([TradeOrderItem.GetProfitPerCapacity|+=2])" }
+					OutlinerTextBase = { visible = "[GreaterThan_int32(TradeOrderItem.GetTradeCount, '(int32)0')]" minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[TradeOrderItem.GetTradeCount] ([TradeOrderItem.GetProfitPerCapacity|+2])" }
 					OutlinerTextBase = { visible = "[Not(GreaterThan_int32(TradeOrderItem.GetTradeCount, '(int32)0'))]" minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "0 (0.00)" }
 				}
 			}
@@ -171,7 +171,7 @@
 				hbox = {
 					using = outliner_entry_margin spacing = 6
 					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Goods.GetNameWithNoTooltip]" }
-					OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[GoodsMarketEntry.GetPrice|1] ([Subtract_CFixedPoint(Market.GetSupply(GoodsMarketEntry.GetGoods), Market.GetDemand(GoodsMarketEntry.GetGoods))|+=2])" }
+					OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[GoodsMarketEntry.GetPrice|1] ([Subtract_CFixedPoint(Market.GetSupply(GoodsMarketEntry.GetGoods), Market.GetDemand(GoodsMarketEntry.GetGoods))|+2])" }
 				}
 			}
 		}

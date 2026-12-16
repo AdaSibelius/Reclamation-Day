@@ -13,7 +13,7 @@
 							visible = "[GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0')]"
 							datacontext = "[Market.GetMerchant(Player.Self)]" datacontext = "[Player]"
 							tooltipwidget = { using = market_hub_trade_tooltip }
-							OutlinerTextBase = { layoutpolicy_horizontal = expanding autoresize = no elide = right align = right|nobaseline raw_text = "[Merchant.GetProjectedTradeIncome|~+=]" }
+							OutlinerTextBase = { layoutpolicy_horizontal = expanding autoresize = no elide = right align = right|nobaseline raw_text = "[Merchant.GetProjectedTradeIncome|~+]" }
 						}
 					}
 				}
@@ -154,7 +154,7 @@
 				hbox = {
 					using = outliner_entry_margin spacing = 6
 					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Privateer.GetArea.GetNameWithNoTooltip]" }
-					OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Privateer.GetIncome|2+=]" }
+					OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Privateer.GetIncome|2+]" }
 				}
 			}
 		}
@@ -164,7 +164,7 @@
 				hbox = {
 					using = outliner_entry_margin spacing = 4
 					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[Privateer.GetArea.GetNameWithNoTooltip]" }
-					OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 raw_text = "[Privateer.GetIncome|2+=]" }
+					OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 raw_text = "[Privateer.GetIncome|2+]" }
 				}
 			}
 		}

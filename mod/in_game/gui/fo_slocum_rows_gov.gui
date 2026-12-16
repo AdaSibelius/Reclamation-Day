@@ -57,7 +57,7 @@ template "diplomacy_expanded_small_content" {
 			OutlinerTextBase = { visible = "[OutlinerDiplomacyEntry.GetTargetCountry.IsValid]" autoresize = yes align = left|nobaseline fontsize = 12 text = "[OutlinerDiplomacyEntry.GetTargetCountry.GetTag]" }
 			expand = {}
 			OutlinerTextBase = { visible = "[And(Not(StringIsEmpty(OutlinerDiplomacyEntry.GetStatus)), EqualTo_CFixedPoint(OutlinerDiplomacyEntry.GetModifier, '(CFixedPoint)0'))]" using = layoutpolicy_expanding autoresize = no align = right|nobaseline fontsize = 12 text = "[OutlinerDiplomacyEntry.GetStatus]" }
-			OutlinerTextBase = { visible = "[Not(EqualTo_CFixedPoint(OutlinerDiplomacyEntry.GetModifier, '(CFixedPoint)0'))]" minimumsize = { 35 10 } maximumsize = { 35 30 } autoresize = yes align = right|nobaseline fontsize = 12 block "diplomacy_small_modifier_text" { text = "[OutlinerDiplomacyEntry.GetModifier|+=1]" } }
+			OutlinerTextBase = { visible = "[Not(EqualTo_CFixedPoint(OutlinerDiplomacyEntry.GetModifier, '(CFixedPoint)0'))]" minimumsize = { 35 10 } maximumsize = { 35 30 } autoresize = yes align = right|nobaseline fontsize = 12 block "diplomacy_small_modifier_text" { text = "[OutlinerDiplomacyEntry.GetModifier|+1]" } }
 		}
 	}
 }
@@ -131,7 +131,7 @@ types FoSlocumRowsGov {
 	}
 
 	type fo_slocum_cabinet_societal = fo_slocum_cabinet_action_base {
-		blockoverride "cabinet_entry_title_text" { OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Cabinet.GetSocietalValue]" } }
+		blockoverride "cabinet_entry_title_text" { OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline datacontext = "[Cabinet.GetSocietalValue]" text = "change_societal_values_action_title" } }
 		blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetSocietalValueCurrentNumber]" }
 
 	}

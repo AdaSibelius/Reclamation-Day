@@ -45,7 +45,7 @@
 							icon = { parentanchor = center size = { 10 10 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_right.dds" visible = "[OutlinerWarEntry.IsClosed]" }
 							icon = { parentanchor = center size = { 10 10 } texture = "gfx/interface/fo_ui/slocum/fo_slocum_chevron_down.dds" visible = "[OutlinerWarEntry.IsOpened]" }
 						}
-						OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline text = "[War.GetWarScore|+=0%/]" }
+						OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline text = "[War.GetWarScore|+0%/]" }
 					}
 				}
 			}
@@ -55,7 +55,7 @@
 					hbox = {
 						using = outliner_entry_margin spacing = 4
 						OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline fontsize = 12 text = "[WarsOverviewWar.GetMainEnemy.GetTag]" }
-						OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 text = "[War.GetWarScore|+=0%/]" }
+						OutlinerTextBase = { autoresize = yes align = right|nobaseline fontsize = 12 text = "[War.GetWarScore|+0%/]" }
 					}
 				}
 			}
@@ -219,14 +219,14 @@
 				hbox = {
 					using = outliner_entry_margin spacing = 6
 					OutlinerTextBase = { using = layoutpolicy_expanding autoresize = no elide = right align = left|nobaseline text = "[Rebel.GetNameWithNoTooltip]" }
-					OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Rebel.GetProgress|-V%2] ([Rebel.GetLastMonthsProgress|-=%2])" }
+					OutlinerTextBase = { minimumsize = { 122 -1 } maximumsize = { 122 -1 } autoresize = no elide = right align = right|nobaseline raw_text = "[Rebel.GetProgress|-V%2] ([Rebel.GetLastMonthsProgress|%2])" }
 				}
 			}
 		}
 		blockoverride "expanded_small_content" {
 			OutlinerButtonBase = {
 				size = { 100% 100% }
-				OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin autoresize = no align = right|nobaseline fontsize = 12 text = "[Rebel.GetProgress|-V%2] ([Rebel.GetLastMonthsProgress|-=%2])" }
+				OutlinerTextBase = { size = { 100% 100% } using = outliner_entry_margin autoresize = no align = right|nobaseline fontsize = 12 text = "[Rebel.GetProgress|-V%2] ([Rebel.GetLastMonthsProgress|%2])" }
 			}
 		}
 		blockoverride "icon_content" { OutlinerIconBg = { icon = { parentanchor = center size = { 65% 65% } texture = "[GetRebelsIcon(Rebel.Self)]" } } }

@@ -46,7 +46,7 @@ fo_slocum_cabinet_action_base = { name = "reduce_inflation_cabinet_entry" blocko
 fo_slocum_cabinet_action_base = { name = "alleviate_concerns_cabinet_entry" }
 fo_slocum_cabinet_societal = { name = "change_societal_values_cabinet_entry" }
 fo_slocum_cabinet_action_base = { name = "expel_people_cabinet_entry" }
-fo_slocum_cabinet_action_base = { name = "counter_espionage_action_cabinet_entry" blockoverride "cab_prog_text" { text = "[Cabinet.GetActionProgressWordier]" } }
+fo_slocum_cabinet_action_base = { name = "counter_espionage_action_cabinet_entry" blockoverride "cab_prog_text" { text = "[Cabinet.GetActionProgress]" } }
 fo_slocum_cabinet_action_base = { name = "diplomatic_endeavors_cabinet_entry" }
 fo_slocum_cabinet_action_base = { name = "promote_culture_cabinet_entry" blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillPositiveOnlyEffect])" } }
 fo_slocum_cabinet_action_base = { name = "recovery_effort_cabinet_entry" }
@@ -55,7 +55,7 @@ fo_slocum_cabinet_action_prog = { name = "pru_deal_with_robber_barons_cabinet_en
 fo_slocum_cabinet_action_base = { name = "pacify_population_cabinet_entry" }
 fo_slocum_cabinet_action_base = { name = "promote_religion_cabinet_entry" blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillPositiveOnlyEffect])" } }
 fo_slocum_cabinet_action_base = { name = "stabilize_country_cabinet_entry" blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillOnlyEffect])" } }
-fo_slocum_cabinet_action_base = { name = "strengthen_government_cabinet_entry" blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetGovernmentPowerMonthlyModifier|+=2])" } }
+fo_slocum_cabinet_action_base = { name = "strengthen_government_cabinet_entry" blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetGovernmentPowerMonthlyModifier|+2])" } }
 fo_slocum_cabinet_action_prog = { name = "integrate_area_cabinet_entry" }
 fo_slocum_cabinet_action_prog = { name = "assimilate_area_cabinet_entry" blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillPositiveOnlyEffect])" } }
 fo_slocum_cabinet_action_base = { name = "reduce_war_exhaustion_cabinet_entry" blockoverride "cab_prog_text" { raw_text = "[Cabinet.GetActionProgress] ([Cabinet.GetEffectiveSkillOnlyEffect])" } }
