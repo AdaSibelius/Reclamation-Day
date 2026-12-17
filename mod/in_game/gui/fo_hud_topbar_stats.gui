@@ -57,13 +57,7 @@ template fo_hud_topbar_stats_row {
 					default_format = "#fo_ink_crimson_mono" text = "[Country.GetFixedPointCurrencyValue('gold')|0]"
 				}
 			}
-			blockoverride "ivory_delta" {
-				text_single = {
-					autoresize = yes fontsize = 10 align = center|nobaseline parentanchor = hcenter
-					text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('gold')]"
-					using = Font_Type_Standard
-				}
-			}
+			blockoverride "ivory_delta" { expand = {} text_single = { autoresize = yes fontsize = 10 align = center|nobaseline text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('gold')]" using = Font_Type_Standard } expand = {} }
 		}
 
 		# 3. STABILITY (Ivory Aperture)
@@ -88,9 +82,7 @@ template fo_hud_topbar_stats_row {
 					default_format = "#fo_ink_crimson_mono" text = "[Country.GetFixedPointCurrencyValue('stability')|0]"
 				}
 			}
-			blockoverride "ivory_delta" {
-				text_single = { autoresize = yes fontsize = 10 align = center|nobaseline parentanchor = hcenter text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('stability')]" }
-			}
+			blockoverride "ivory_delta" { expand = {} text_single = { autoresize = yes fontsize = 10 align = center|nobaseline text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('stability')]" } expand = {} }
 		}
 
 		# 4. POPULATION
@@ -125,9 +117,7 @@ template fo_hud_topbar_stats_row {
 					default_format = "#fo_drum_black" text = "[Country.GetFixedPointCurrencyValue('legitimacy')|0]"
 				}
 			}
-			blockoverride "ivory_delta" {
-				text_single = { autoresize = yes fontsize = 10 align = center|nobaseline parentanchor = hcenter text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('legitimacy')]" }
-			}
+			blockoverride "ivory_delta" { expand = {} text_single = { autoresize = yes fontsize = 10 align = center|nobaseline text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('legitimacy')]" } expand = {} }
 		}
 
 		# 6. PRESTIGE
@@ -216,9 +206,7 @@ template fo_hud_topbar_stats_row {
 					default_format = "#fo_drum_black" text = "[Country.GetFixedPointCurrencyValue('manpower')|0]"
 				}
 			}
-			blockoverride "ivory_delta" {
-				text_single = { autoresize = yes fontsize = 10 align = center|nobaseline parentanchor = hcenter text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('manpower')]" }
-			}
+			blockoverride "ivory_delta" { expand = {} text_single = { autoresize = yes fontsize = 10 align = center|nobaseline text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('manpower')]" } expand = {} }
 		}
 
 		# 11. SAILORS (coastal only)

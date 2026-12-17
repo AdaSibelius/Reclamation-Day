@@ -15,7 +15,6 @@ fo_adv_salvage_logistics = {
 fo_adv_water_purification = {
 	age = fo_age_1_scavengers
 	icon = abacus_advance
-	depth = 1
 	research_cost = 2.0
 	requires = fo_adv_salvage_logistics
 	global_build_buildings_efficiency = 0.05
@@ -25,12 +24,36 @@ fo_adv_water_purification = {
 fo_adv_prewar_schematics = {
 	age = fo_age_1_scavengers
 	icon = abacus_advance
-	depth = 1
 	research_cost = 2.0
 	requires = fo_adv_salvage_logistics
 	global_max_literacy = 5
 	global_monthly_literacy = 0.01
 	starting_technology_level = 3
+}
+
+# Researchable Age of Scavengers advances (unowned at 2102 start for all tech levels)
+fo_adv_wasteland_scouting = {
+	age = fo_age_1_scavengers
+	icon = abacus_advance
+	depth = 0
+	research_cost = 1.0
+	global_monthly_literacy = 0.01
+}
+
+fo_adv_salvage_standards = {
+	age = fo_age_1_scavengers
+	icon = abacus_advance
+	research_cost = 1.5
+	requires = fo_adv_salvage_logistics
+	global_build_buildings_efficiency = 0.05
+}
+
+fo_adv_settlement_charters = {
+	age = fo_age_1_scavengers
+	icon = abacus_advance
+	research_cost = 1.5
+	requires = fo_adv_wasteland_scouting
+	global_max_literacy = 2.5
 }
 
 # Age of Reclamation (2202+)
@@ -45,7 +68,6 @@ fo_adv_regional_caravans = {
 fo_adv_industrial_workshops = {
 	age = fo_age_2_reclamation
 	icon = abacus_advance
-	depth = 1
 	research_cost = 3.0
 	requires = fo_adv_regional_caravans
 	global_build_buildings_efficiency = 0.1
@@ -54,7 +76,6 @@ fo_adv_industrial_workshops = {
 fo_adv_power_armor_maintenance = {
 	age = fo_age_2_reclamation
 	icon = abacus_advance
-	depth = 2
 	research_cost = 3.5
 	requires = fo_adv_industrial_workshops
 	global_max_literacy = 5
@@ -73,7 +94,6 @@ fo_adv_constitutional_reconstruction = {
 fo_adv_geck_terraforming = {
 	age = fo_age_3_reconstruction
 	icon = abacus_advance
-	depth = 1
 	research_cost = 4.5
 	requires = fo_adv_constitutional_reconstruction
 	global_build_buildings_efficiency = 0.15
@@ -82,7 +102,6 @@ fo_adv_geck_terraforming = {
 fo_adv_fusion_grid = {
 	age = fo_age_3_reconstruction
 	icon = abacus_advance
-	depth = 2
 	research_cost = 5.0
 	requires = fo_adv_geck_terraforming
 	global_max_literacy = 10

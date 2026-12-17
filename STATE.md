@@ -33,7 +33,7 @@
 
 ## 4. Deterministic Workspace Snapshot
 <!-- SYNC_SNAPSHOT_START -->
-- **Last Sync**: 2026-12-17T23:00:21.847Z (branch: `agy/ui-persistent-hud`)
+- **Last Sync**: 2026-12-17T23:14:59.317Z (branch: `agy/ui-persistent-hud`)
 - **Mod Script Files (`.txt`)**: 72
 - **Localization Files (`.yml`)**: 19
 - **Cached Lore Entries (`docs/lore/*.md`)**: 16
