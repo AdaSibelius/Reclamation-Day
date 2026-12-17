@@ -1,0 +1,82 @@
+﻿# Targeted override of `topbar` from vanilla `in_game/gui/hud_topbar.gui`.
+# Leaves vanilla `speed_bar`, `gamespeed_*`, and `pausebutton_texture_overlay` untouched for `timeline.gui` and `ui_library.gui`.
+
+types FoHudTopbarOverride {
+	type topbar = widget {
+		name = "HUD TopBar"
+		datacontext = "[InGameTopbar.GetPlayer]"
+		visible = "[And(Not(TutorialHasVar('intro_hide_ui_3')), Not(IsLobbyOpen))]"
+		parentanchor = top
+		alwaystransparent = no
+		filter_mouse = all
+		layer = bottom
+
+		hbox = {
+			widget = {
+				name = "Top Bar Section 1"
+				max_update_rate = 4
+				using = left_topbar_section_size
+				layoutpolicy_vertical = expanding
+				background = {
+					texture = "gfx/interface/fo_ui/hud/fo_hud_console_bar.dds"
+					texture_density = 1
+					spriteType = corneredtiled
+					spriteBorder = { 6 6 }
+				}
+				using = fo_hud_estates_strip
+			}
+
+			scrollarea = {
+				name = "Top Bar Section 2"
+				max_update_rate = 4
+				using = layoutpolicy_expanding
+				scrollbarpolicy_horizontal = as_needed
+				scrollbaralign_horizontal = bottom
+				scrollbarpolicy_vertical = always_off
+				background = {
+					texture = "gfx/interface/fo_ui/hud/fo_hud_console_bar.dds"
+					texture_density = 1
+					spriteType = corneredtiled
+					spriteBorder = { 6 6 }
+				}
+
+				scrollbar_horizontal = {
+					scrollbar = {
+						wheelstep = 60
+						direction = horizontal
+						track = { button = {} }
+						slider = { button = {} }
+						dec_button = { button = {} }
+						inc_button = { button = {} }
+					}
+				}
+
+				scrollwidget = {
+					using = fo_hud_topbar_stats_row
+				}
+			}
+
+			widget = {
+				name = "Top Bar Section 3"
+				layoutpolicy_vertical = expanding
+				using = right_topbar_section_size
+				using = fo_hud_speed_bar
+			}
+		}
+
+		hbox = {
+			visible = "[IsObservingWithoutSelectedCountry]"
+			spacing = 10
+			expand = {}
+			text_single = {
+				autoresize = yes
+				text = "[GetDateStringWithHour]"
+				fontsize = 14
+				align = center|nobaseline
+				default_format = "#fo_ink_hud_ivory_mono"
+				tooltip_enabled = "[GameIsMultiplayer]"
+			}
+			expand = {}
+		}
+	}
+}

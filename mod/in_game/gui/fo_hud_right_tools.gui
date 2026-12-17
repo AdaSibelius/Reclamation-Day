@@ -1,0 +1,215 @@
+﻿# Poseidon Energy / General Atomics Console — Right Utility Bar (8 Live EU5 1.4.10 Tabs + Age)
+
+types FoHudRightTools {
+	type fo_hud_right_bar = widget {
+		alwaystransparent = no
+		allow_outside = yes
+		using = panel_bar_size
+
+		vbox = {
+			allow_outside = yes
+			background = {
+				texture = "gfx/interface/fo_ui/hud/fo_hud_bezel_plate.dds"
+				texture_density = 1
+				spriteType = corneredtiled
+				spriteBorder = { 6 6 }
+			}
+
+			# Age Readout + Timeline Switch
+			widget = {
+				allow_outside = yes
+				using = layoutpolicy_expanding
+
+				hbox = {
+					margin = { 10 4 }
+					spacing = 8
+					datacontext = "[GetCurrentAge]"
+
+					widget = {
+						size = { 36 36 }
+						background = {
+							texture = "gfx/interface/fo_ui/hud/fo_hud_well.dds"
+							texture_density = 1
+							spriteType = corneredtiled
+							spriteBorder = { 4 4 }
+						}
+						piechart = {
+							parentanchor = center
+							size = { 32 32 }
+							using = piechart_angles
+							pieslice_no_highlight = {
+								texture = "gfx/interface/pie_charts/pie_chart_blue_progress.dds"
+								value = "[GetCurrentAgePercentage]"
+								color = { 0.85 0.54 0.17 1 }
+							}
+							pieslice_no_highlight = {
+								texture = "gfx/interface/pie_charts/pie_chart_blue_progress.dds"
+								value = "[Subtract_float('(float)1.0', GetCurrentAgePercentage)]"
+								color = { 0.10 0.11 0.11 0.7 }
+							}
+						}
+						button = {
+							parentanchor = center
+							size = { 26 26 }
+							texture = "[GetAgeIcon(Age.Self)]"
+							action_tooltip = { title = "TAB_TOOLTIP_ADVANCES_LEFT_CLICK" on_action = "[OpenLateralViewWithParams('advances', 'subtab = ages')]" }
+							tooltipwidget = { using = Age_tooltip }
+						}
+					}
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						text = "[Age.GetNameWithNoTooltip]"
+						fontsize = 15
+						align = left|nobaseline
+						autoresize = no
+						default_format = "#fo_ink_hud_ivory_mono"
+						tooltipwidget = { using = Age_tooltip }
+					}
+
+					button_timeline = {
+						using = timeline_button_actions
+						size = { 74 30 }
+					}
+				}
+			}
+
+			# 8 Right Utility Switches
+			widget = {
+				visible = "[Not(TutorialHasVar('intro_hide_ui_6'))]"
+				layoutpolicy_horizontal = expanding
+				size = { -1 34 }
+
+				hbox = {
+					using = layoutpolicy_expanding
+					margin = { 2 0 }
+					spacing = 1
+
+					fo_hud_nav_tab = { # 1. Ledger
+						down = "[IsLateralGroupOpened('ledger_group')]"
+						action_tooltip = { title = "OPEN_LEDGER" on_action = "[ToggleLateralGroup('ledger_group')]" }
+						tooltipwidget = {
+							ConceptTooltipType = {
+								blockoverride "title_text" { text = "TAB_TOOLTIP_LEDGER_TT_TITLE" }
+								blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/flat_icons/tabicons/info_flat_icon.dds" } }
+								blockoverride "tooltip_content" { TooltipTextBlock = { blockoverride "text" { text = "TAB_TOOLTIP_LEDGER_TT_TEXT" } } }
+							}
+						}
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/info_flat_icon.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[IsLateralGroupOpened('ledger_group')]" }
+					}
+					fo_hud_nav_tab = { # 2. Find Location
+						input_action = "find_province"
+						down = "[IsLateralViewOpened('find_location')]"
+						action_tooltip = { title = "OPEN_FINDER" on_action = "[ToggleLateralView('find_location')]" }
+						tooltipwidget = {
+							SimpleConceptTooltipType = {
+								textcontext = "TAB_TOOLTIP_FIND_LOCATION"
+								blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/flat_icons/tabicons/find_location_flat_icon.dds" } }
+							}
+						}
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/find_location_flat_icon.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[IsLateralViewOpened('find_location')]" }
+					}
+					fo_hud_nav_tab = { # 3. Europedia
+						down = "[IsLateralViewOpened('encyclopedia')]"
+						action_tooltip = { title = "OPEN_EUROPEDIA" on_action = "[ToggleLateralView('encyclopedia')]" }
+						tooltipwidget = {
+							SimpleConceptTooltipType = {
+								textcontext = "TAB_TOOLTIP_EUROPEDIA"
+								blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/flat_icons/tabicons/europedia_flat_icon.dds" } }
+							}
+						}
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/europedia_flat_icon.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[IsLateralViewOpened('encyclopedia')]" }
+					}
+					fo_hud_nav_tab = { # 4. Automation
+						name = "button_automation"
+						visible = "[IsPlayerValid]"
+						down = "[IsLateralViewOpened('automation')]"
+						action_tooltip = { title = "OPEN_AUTOMATION" on_action = "[ToggleLateralView('automation')]" }
+						tooltipwidget = {
+							SimpleConceptTooltipType = {
+								textcontext = "TAB_TOOLTIP_AUTOMATION"
+								blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/buttons/checkbox_auto_right.dds" } }
+							}
+						}
+						blockoverride "tab_icon" { texture = "gfx/interface/buttons/checkbox_auto.dds" frame_grid = { 2 1 } frame = 2 }
+						blockoverride "tab_lamp_visible" { visible = "[IsLateralViewOpened('automation')]" }
+					}
+					fo_hud_nav_tab = { # 5. Hints
+						name = "button_hints"
+						visible = "[IsPlayerValid]"
+						down = "[IsLateralViewOpened('hints')]"
+						action_tooltip = { title = "OPEN_HINTS" on_action = "[ToggleLateralView('hints')]" }
+						tooltipwidget = {
+							SimpleConceptTooltipType = {
+								textcontext = "TAB_TOOLTIP_HINTS"
+								blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/flat_icons/tabicons/hints.dds" } }
+							}
+						}
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/hints.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[IsLateralViewOpened('hints')]" }
+					}
+					fo_hud_nav_tab = { # 6. Agenda
+						name = "agenda_button"
+						visible = "[Not(IsObserving)]"
+						down = "[IsGameViewOpen('agenda')]"
+						action_tooltip = { click_type = left title = "OUTLINER_AGENDA_OPEN" on_action = "[ToggleGameView('agenda')]" }
+						tooltipwidget = {
+							SimpleConceptTooltipType = {
+								textcontext = "AGENDA_BUTTON_TOOLTIP"
+								blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/flat_icons/tabicons/agenda.dds" } }
+							}
+						}
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/agenda.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[IsGameViewOpen('agenda')]" }
+					}
+					fo_hud_nav_tab = { # 7. Music Player
+						name = "music_player_button"
+						down = "[IsLateralViewOpened('music_player')]"
+						action_tooltip = { title = "OPEN_MUSIC_PLAYER" on_action = "[ToggleLateralView('music_player')]" }
+						action_tooltip = { click_type = right title = "MUSIC_PLAYER_NEXT_TRACK" on_action = "[TriggerMusicPlayerNext]" }
+						tooltipwidget = {
+							ContextualTooltipType = {
+								blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/flat_icons/tabicons/music.dds" } }
+								blockoverride "title_text" { text = "MUSIC_PLAYER_HEADER" default_format = "#T" }
+								blockoverride "title_button" {
+									hint_button = {
+										visible = "[IsMusicPlayerPaused]"
+										blockoverride "hint_button_texture" { texture = "gfx/interface/icons/messages_settings/play.dds" }
+										action_tooltip = { title = "MUSIC_PLAYER_PLAY" on_action = "[ToggleMusicPlayerPaused]" }
+									}
+									hint_button = {
+										visible = "[Not(IsMusicPlayerPaused)]"
+										blockoverride "hint_button_texture" { texture = "gfx/interface/icons/messages_settings/pause.dds" }
+										action_tooltip = { title = "MUSIC_PLAYER_PAUSE" on_action = "[ToggleMusicPlayerPaused]" }
+									}
+									hint_button = {
+										blockoverride "hint_button_texture" { texture = "gfx/interface/icons/messages_settings/next.dds" }
+										action_tooltip = { title = "MUSIC_PLAYER_NEXT_TRACK" on_action = "[UnPauseMusicPlayer]" on_action = "[TriggerMusicPlayerNext]" }
+									}
+								}
+								blockoverride "tooltip_content" {}
+							}
+						}
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/music.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[IsLateralViewOpened('music_player')]" }
+					}
+					fo_hud_nav_tab = { # 8. Menu
+						name = "menu_game"
+						enabled = "[CanShowPauseMenu]"
+						action_tooltip = { enabled = "[CanShowPauseMenu]" title = "OPEN_MENU" on_action = "[OnPauseMenu]" }
+						tooltipwidget = {
+							SimpleConceptTooltipType = {
+								textcontext = "TAB_TOOLTIP_MENU"
+								blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/flat_icons/tabicons/settings_flat_icon.dds" } }
+							}
+						}
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/settings_flat_icon.dds" }
+					}
+				}
+			}
+		}
+	}
+}

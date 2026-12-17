@@ -1,0 +1,214 @@
+﻿# Poseidon Energy / General Atomics Console — Left Navigation Bar (9 Live EU5 1.4.10 Tabs)
+
+types FoHudLeftNav {
+	type fo_hud_nav_tab = button {
+		using = layoutpolicy_expanding
+		size = { -1 34 }
+		texture = "gfx/interface/fo_ui/hud/fo_hud_nav_btn.dds"
+		texture_density = 1
+		spriteType = corneredtiled
+		spriteBorder = { 4 4 }
+		frame_grid = { 4 1 }
+		gfxtype = togglepushbuttongfx
+		upframe = 1
+		uphoverframe = 2
+		uppressedframe = 3
+		downframe = 4
+		downhoverframe = 4
+		downpressedframe = 3
+		disableframe = 1
+		onmousehierarchyenter = "[ResetHighlightedTab]"
+
+		block "tab_config" {}
+
+		icon = {
+			block "tab_icon_visible" {}
+			parentanchor = center
+			size = { 22 22 }
+			alwaystransparent = yes
+			block "tab_icon" {}
+			texture_density = 2
+		}
+
+		icon = {
+			block "tab_lamp_visible" { visible = no }
+			parentanchor = top|hcenter
+			position = { 0 2 }
+			size = { 6 6 }
+			alwaystransparent = yes
+			texture = "gfx/interface/fo_ui/hud/fo_hud_lamp_amber.dds"
+			texture_density = 1
+		}
+	}
+
+	type fo_hud_left_bar = widget {
+		alwaystransparent = no
+		allow_outside = yes
+		using = panel_bar_size
+
+		vbox = {
+			allow_outside = yes
+			background = {
+				texture = "gfx/interface/fo_ui/hud/fo_hud_bezel_plate.dds"
+				texture_density = 1
+				spriteType = corneredtiled
+				spriteBorder = { 6 6 }
+			}
+
+			# Streamlined Country Nameplate (strips redundant medieval corner flourishes)
+			widget = {
+				allow_outside = yes
+				using = layoutpolicy_expanding
+
+				hbox = {
+					visible = "[Not(IsObservingWithoutSelectedCountry)]"
+					margin_left = 148
+					margin_right = 10
+					spacing = 8
+
+					hbox = {
+						spacing = 4
+						datamodel = "[DataModelFirst(GetPlayer.GetDiplomacy.GetInternationalOrganizations, GetRelationsUILimit)]"
+						visible = "[DataModelHasItems(GetPlayer.GetDiplomacy.GetInternationalOrganizations)]"
+						item = { using = io_leader_button }
+					}
+
+					text_multi = {
+						visible = "[IsPlayerValid]"
+						name = "country_name"
+						layoutpolicy_horizontal = expanding
+						maximumsize = { 340 46 }
+						autoresize = yes
+						text = "[InGameTopbar.GetPlayer.GetLongNameWithNoTooltip]"
+						fontsize = 18
+						default_format = "#fo_ink_hud_ivory"
+						align = left|nobaseline
+						datacontext = "[InGameTopbar.GetPlayer]"
+						tooltipwidget = { using = CountryTooltip }
+					}
+
+					button = {
+						visible = "[And(IsObserving, Not(IsObservingWithoutSelectedCountry))]"
+						size = { 32 32 }
+						texture = "gfx/interface/fo_ui/hud/fo_hud_brass_btn.dds"
+						texture_density = 1
+						frame_grid = { 4 1 }
+						using = button_common_properties_template
+						action_tooltip = { title = "CLICK_STOP_OBSERVING" on_action = "[StopObservingCountry]" }
+						tooltipwidget = { BasicFunctionalTooltip = {} }
+						icon = { parentanchor = center size = { 20 20 } texture = "gfx/interface/icons/messages_settings/map.dds" }
+					}
+				}
+			}
+
+			# 9 Left Navigation Pushbuttons
+			widget = {
+				name = "tabs_buttons"
+				visible = "[Not(TutorialHasVar('intro_hide_ui_4'))]"
+				layoutpolicy_horizontal = expanding
+				size = { -1 34 }
+
+				hbox = {
+					using = layoutpolicy_expanding
+					margin = { 2 0 }
+					spacing = 1
+
+					fo_hud_nav_tab = { # 1. Government
+						down = "[IsLateralGroupOpened('government_group')]"
+						input_action = "top_left_1"
+						tooltipwidget = { using = TabGovermentTooltip }
+						action_tooltip = { title = "TAB_TOOLTIP_GOVERNMENT_LEFT_CLICK" on_action = "[ToggleLateralGroup('government_group')]" }
+						widget = { visible = "[Not(IsLateralGroupOpened('government_group'))]" size = { 100% 100% } name = government_tab_button }
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/government.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[Or(IsLateralGroupOpened('government_group'), IsLateralGroupHighlighted('government_group'))]" }
+					}
+					fo_hud_nav_tab = { # 2. Economy
+						down = "[IsLateralGroupOpened('economy_group')]"
+						input_action = "top_left_2"
+						tooltipwidget = { using = TabEconomyTooltip }
+						action_tooltip = { title = "TAB_TOOLTIP_ECONOMY_LEFT_CLICK" on_action = "[ToggleLateralGroup('economy_group')]" }
+						widget = { visible = "[Not(IsLateralGroupOpened('economy_group'))]" size = { 100% 100% } name = economy_tab_button }
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/economy.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[Or(IsLateralGroupOpened('economy_group'), IsLateralGroupHighlighted('economy_group'))]" }
+					}
+					fo_hud_nav_tab = { # 3. Production
+						down = "[IsLateralGroupOpened('production_group')]"
+						input_action = "top_left_3"
+						tooltipwidget = { using = TabProductionTooltip }
+						action_tooltip = {
+							title = "TAB_TOOLTIP_PRODUCTION_LEFT_CLICK"
+							on_action = "[ToggleLateralGroup('production_group')]"
+							on_action = "[SetNonForeignUIFocusMarket]"
+						}
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/production.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[Or(IsLateralGroupOpened('production_group'), IsLateralGroupHighlighted('production_group'))]" }
+					}
+					fo_hud_nav_tab = { # 4. Society
+						down = "[IsLateralGroupOpened('society_group')]"
+						input_action = "top_left_4"
+						tooltipwidget = { using = TabSocietyTooltip }
+						action_tooltip = { title = "TAB_TOOLTIP_SOCIETY_LEFT_CLICK" on_action = "[ToggleLateralGroup('society_group')]" }
+						widget = { visible = "[Not(IsLateralGroupOpened('society_group'))]" size = { 100% 100% } name = society_tab_button }
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/demography.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[Or(IsLateralGroupOpened('society_group'), IsLateralGroupHighlighted('society_group'))]" }
+					}
+					fo_hud_nav_tab = { # 5. Diplomacy
+						down = "[IsLateralGroupOpened('diplomacy_group')]"
+						input_action = "top_left_5"
+						tooltipwidget = { using = TabDiplomacyTooltip }
+						action_tooltip = { click_type = left title = "TAB_TOOLTIP_DIPLOMACY_LEFT_CLICK" on_action = "[ToggleLateralGroupWithSpecificView('diplomacy_group', 'diplomacy')]" }
+						action_tooltip = { click_type = right title = "AUTOMATED_SYSTEM_DIPLOMACY_CLICK" on_action = "[OpenLateralView('diplomacy_macrobuilder')]" }
+						widget = { visible = "[Not(IsLateralGroupOpened('diplomacy_group'))]" size = { 100% 100% } name = diplomacy_tab_button }
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/diplomacy.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[Or(IsLateralGroupOpened('diplomacy_group'), IsLateralGroupHighlighted('diplomacy_group'))]" }
+					}
+					fo_hud_nav_tab = { # 6. Military
+						down = "[IsLateralGroupOpened('military_group')]"
+						input_action = "top_left_6"
+						tooltipwidget = { using = TabMilitaryTooltip }
+						action_tooltip = { title = "TAB_TOOLTIP_MILITARY_LEFT_CLICK" on_action = "[ToggleLateralGroup('military_group')]" }
+						widget = { visible = "[Not(IsLateralGroupOpened('military_group'))]" size = { 100% 100% } name = military_tab_button }
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/military.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[Or(IsLateralGroupOpened('military_group'), IsLateralGroupHighlighted('military_group'))]" }
+					}
+					fo_hud_nav_tab = { # 7. Geography / Geopolitics
+						down = "[IsLateralGroupOpened('geography_group')]"
+						input_action = "top_left_7"
+						tooltipwidget = { using = TabGeopoliticsTooltip }
+						action_tooltip = { title = "TAB_TOOLTIP_GEOPOLTICS_LEFT_CLICK" on_action = "[ToggleLateralGroup('geography_group')]" }
+						widget = { visible = "[Not(IsLateralGroupOpened('geography_group'))]" size = { 100% 100% } name = geopolitics_tab_button }
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/geography_flat_icon.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[Or(IsLateralGroupOpened('geography_group'), IsLateralGroupHighlighted('geography_group'))]" }
+					}
+					fo_hud_nav_tab = { # 8. Advances
+						down = "[IsLateralGroupOpened('advances_group')]"
+						input_action = "top_left_8"
+						tooltipwidget = { using = TabAdvancesTooltip }
+						action_tooltip = { click_type = left title = "TAB_TOOLTIP_ADVANCES_LEFT_CLICK" on_action = "[ToggleLateralGroup('advances_group')]" }
+						action_tooltip = { click_type = right title = "fo_hud_advances_tree_tt" on_action = "[ToggleLateralGroup('technology_group')]" }
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/advances.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[Or(IsLateralGroupOpened('advances_group'), IsLateralGroupHighlighted('advances_group'))]" }
+					}
+					fo_hud_nav_tab = { # 9. Decisions / Content
+						down = "[IsLateralGroupOpened('content_group')]"
+						input_action = "top_left_9"
+						onclick = "[ToggleLateralGroup('content_group')]"
+						tooltipwidget = { using = TabContentTooltip }
+						widget = { visible = "[Not(IsLateralGroupOpened('content_group'))]" size = { 100% 100% } name = content_tab_button }
+						blockoverride "tab_icon" { texture = "gfx/interface/icons/flat_icons/tabicons/content_icon.dds" }
+						blockoverride "tab_lamp_visible" { visible = "[Or(IsLateralGroupOpened('content_group'), IsLateralGroupHighlighted('content_group'))]" }
+					}
+				}
+			}
+		}
+
+		hbox = {
+			visible = "[IsObservingWithoutSelectedCountry]"
+			spacing = 8
+			expand = {}
+			icon = { size = { 28 28 } texture = "gfx/interface/icons/messages_settings/map.dds" }
+			text_single = { text = "OBSERVER_MODE" autoresize = yes fontsize = 16 default_format = "#fo_ink_hud_ivory_mono" }
+			expand = {}
+		}
+	}
+}

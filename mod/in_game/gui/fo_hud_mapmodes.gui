@@ -1,0 +1,38 @@
+﻿# Poseidon Energy / General Atomics Console — Bottom Mapmode Radio Deck Helpers
+
+template fo_hud_mapmode_deck_bg {
+	background = {
+		texture = "gfx/interface/fo_ui/hud/fo_hud_bezel_plate.dds"
+		texture_density = 1
+		spriteType = corneredtiled
+		spriteBorder = { 6 6 }
+	}
+}
+
+template fo_hud_mapmode_key_style {
+	texture = "gfx/interface/fo_ui/hud/fo_hud_mapmode_btn.dds"
+	texture_density = 1
+	spriteType = corneredtiled
+	spriteBorder = { 5 5 }
+	frame_grid = { 4 1 }
+	gfxtype = togglepushbuttongfx
+	upframe = 1
+	uphoverframe = 2
+	uppressedframe = 3
+	downframe = 4
+	downhoverframe = 4
+	downpressedframe = 3
+	disableframe = 1
+}
+
+template fo_hud_mapmode_active_lamp {
+	icon = {
+		visible = "[MapMode.IsSet]"
+		parentanchor = top|right
+		position = { -3 3 }
+		size = { 7 7 }
+		alwaystransparent = yes
+		texture = "gfx/interface/fo_ui/hud/fo_hud_lamp_amber.dds"
+		texture_density = 1
+	}
+}

@@ -1,0 +1,128 @@
+﻿# Targeted override of `left_panel` from vanilla `in_game/gui/panels/left_panel/left_panel.gui`.
+# Preserves `left_panel_bar`, `stat_player`, `player_stat_bg`, and `character_frame_medium` (styled by `z_fo_character_frames.gui`).
+
+types FoHudLeftPanelOverride {
+	type left_panel = widget {
+		allow_outside = yes
+		layer = bottom
+
+		# Closed panel
+		widget = {
+			visible = "[Not(TutorialHasVar('intro_hide_ui_2'))]"
+			allow_outside = yes
+			name = "intro_highlight_1"
+
+			vbox = {
+				visible = "[Not(And(LeftView.IsSideAttached, Not(IsLateralViewFullScreen)))]"
+				allow_outside = yes
+				using = layoutpolicy_expanding
+				using = left_panel_maxmin_width
+				set_parent_size_to_minimum = yes
+
+				fo_hud_left_bar = { layoutpolicy_horizontal = expanding }
+			}
+		}
+
+		# Opened panel
+		vbox = {
+			visible = "[And(LeftView.IsSideAttached, Not(IsLateralViewFullScreen))]"
+			allow_outside = yes
+			alwaystransparent = no
+			using = layoutpolicy_expanding
+			using = left_panel_maxmin_width
+			using = panels_margin_bottom
+			using = snd_UI_lateralview
+
+			vbox = {
+				using = layoutpolicy_expanding
+				using = bg_lateralview
+
+				fo_hud_left_bar = { layoutpolicy_horizontal = expanding }
+
+				widget = {
+					using = layoutpolicy_expanding
+					allow_outside = yes
+				}
+			}
+		}
+
+		# Compact Flag Mount
+		widget = {
+			position = { 76 -26 }
+			size = { 66 44 }
+			allow_outside = yes
+
+			background = {
+				texture = "gfx/interface/fo_ui/hud/fo_hud_well.dds"
+				texture_density = 1
+				spriteType = corneredtiled
+				spriteBorder = { 4 4 }
+			}
+
+			flag_3d_animated = {
+				visible = "[And(IsPlayerValid, Not(TutorialHasVar('intro_hide_ui_2')))]"
+				size = { 60 40 }
+				parentanchor = center
+				datacontext = "[InGameTopbar.GetPlayer]"
+				blockoverride "click_properties" {
+					on_input_action_shortcut = "[PanToCountry(Country.Self)]"
+					input_action = "go_to_capital"
+				}
+				blockoverride "click_action" {
+					title = "OPEN_COUNTRY_PANEL"
+					on_action = "[ShowForeignCountry(Country.Self)]"
+				}
+			}
+		}
+
+		# Top-Left Ruler Portrait (reuses z_fo_character_frames.gui CRT aperture + sibling 2D overlay)
+		widget = {
+			visible = "[And(IsPlayerValid, Not(TutorialHasVar('intro_hide_ui_2')))]"
+			position = { 4 -34 }
+			size = { 72 86 }
+			allow_outside = yes
+
+			background = {
+				texture = "gfx/interface/fo_ui/hud/fo_hud_bezel_plate.dds"
+				texture_density = 1
+				spriteType = corneredtiled
+				spriteBorder = { 5 5 }
+			}
+
+			character_frame_medium = {
+				parentanchor = center
+				datacontext = "[InGameTopbar.GetPlayer.GetGovernment.GetRulerOrRegent]"
+				blockoverride "character_frame_size" { size = { 66 80 } }
+				blockoverride "portrait_position" { position = { 0 -2 } }
+				blockoverride "portrait_size" { size = { 92% 94% } }
+				blockoverride "character_portrait_visible" { visible = no }
+				blockoverride "character_portrait_ani_visible" { visible = yes }
+				blockoverride "character_portrait_ani_size" { size = { 60 76 } }
+
+				widget = {
+					parentanchor = bottom|left
+					visible = "[GetPlayer.GetGovernment.HasActiveRegent]"
+					size = { 24 24 }
+					allow_outside = yes
+					datacontext = "[GetPlayer.GetGovernment]"
+
+					button = {
+						size = { 22 22 }
+						enabled = "[Player.CanExtendRegency]"
+						texture = "gfx/interface/icons/character_roles/regent.dds"
+						texture_density = 2
+						tooltipwidget = { using = CurrentRegencyTooltip }
+						action_tooltip = {
+							click_type = left
+							click_mode = confirm
+							conditions = "[MakeItFailIf(Not(Player.CanExtendRegency), Player.GetExtendRegencyInfo)]"
+							title = "[Select_CString(Player.CanExtendRegency, Player.GetExtendRegencyInfo, Localize('CANNOT_EXTEND_REGENCY'))]"
+							on_action = "[ExtendRegency(Player.Self)]"
+							enabled = "[Player.CanExtendRegency]"
+						}
+					}
+				}
+			}
+		}
+	}
+}

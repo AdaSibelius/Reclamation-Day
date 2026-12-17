@@ -1,0 +1,249 @@
+﻿# Poseidon Energy / General Atomics Console — Top Bar 12 Stat Meters
+
+template fo_hud_topbar_stats_row {
+	hbox = {
+		visible = "[IsPlayerValid]"
+		margin = { 4 0 }
+		spacing = 3
+
+		# 1. ESTATES POWER
+		fo_hud_stat_well = {
+			blockoverride "stat_button" {
+				action_tooltip = { click_type = left title = "AUTOMATED_SYSTEM_ESTATES_CLICK" on_action = "[OpenLateralViewWithParams('government', 'tabcontent = estates')]" }
+				tooltipwidget = { using = CountryEstatesPowerTooltip }
+			}
+			blockoverride "stat_icon" {
+				widget = {
+					size = { 26 26 }
+					piechart = {
+						size = { 100% 100% }
+						datamodel = "[InGameTopbar.GetEstates]"
+						item = {
+							pieslice_no_highlight = {
+								texture = "gfx/interface/pie_charts/pie_chart_white.dds"
+								value = "[EstatesItem.GetEstate.GetRelativePower]"
+								color = "[EstatesItem.GetEstate.GetType.GetMapColor]"
+							}
+						}
+					}
+					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/icons/flat_icons/estates/estates.dds" }
+				}
+			}
+		}
+
+		# 2. GOLD / CAPS (Ivory Aperture + Dark Delta)
+		fo_hud_ivory_stat = {
+			name = "stat_gold"
+			blockoverride "ivory_size" { size = { 54 17 } }
+			blockoverride "stat_button" {
+				action_tooltip = { click_type = left title = "GOTO_BALANCE" on_action = "[OpenLateralView('economy')]" }
+				action_tooltip = {
+					click_type = right title = "TAB_TOOLTIP_PRODUCTION_LEFT_CLICK"
+					on_action = "[SetUIFocusMarket(Player.GetCapital.GetMarket)]"
+					on_action = "[OpenLateralView('production')]"
+				}
+				tooltipwidget = { using = GoldResourceTooltip blockoverride "content_datacontext" { datacontext = "[GetEconomyView]" } }
+			}
+			blockoverride "stat_icon" { icon = { size = { 22 22 } texture = "gfx/interface/icons/resources/gold.dds" texture_density = 2 } }
+			blockoverride "ivory_value" {
+				text_single = {
+					parentanchor = center align = center|nobaseline autoresize = yes fontsize = 12
+					visible = "[Not(LessThan_CFixedPoint(Country.GetFixedPointCurrencyValue('gold'), '(CFixedPoint)0'))]"
+					default_format = "#fo_drum_black" text = "[Country.GetFixedPointCurrencyValue('gold')|0]"
+				}
+				text_single = {
+					parentanchor = center align = center|nobaseline autoresize = yes fontsize = 12
+					visible = "[LessThan_CFixedPoint(Country.GetFixedPointCurrencyValue('gold'), '(CFixedPoint)0')]"
+					default_format = "#fo_ink_crimson_mono" text = "[Country.GetFixedPointCurrencyValue('gold')|0]"
+				}
+			}
+			blockoverride "ivory_delta" {
+				text_single = {
+					autoresize = yes fontsize = 10 align = center|nobaseline parentanchor = hcenter
+					text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('gold')]"
+					using = Font_Type_Standard
+				}
+			}
+		}
+
+		# 3. STABILITY (Ivory Aperture)
+		fo_hud_ivory_stat = {
+			name = "stat_stability"
+			blockoverride "ivory_size" { size = { 42 17 } }
+			blockoverride "stat_button" {
+				action_tooltip = { click_type = left title = "GOTO_BALANCE" on_action = "[OpenLateralView('economy')]" }
+				action_tooltip = { click_type = right title = "AUTOMATED_SYSTEM_CABINETMEMBERS_CLICK" on_action = "[OpenLateralViewWithParams('government', 'tabcontent = cabinet')]" }
+				tooltipwidget = { using = StabilityResourceTooltip blockoverride "content_datacontext" { datacontext = "[Country.GetEconomy]" } }
+			}
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/stability.dds" texture_density = 2 } }
+			blockoverride "ivory_value" {
+				text_single = {
+					parentanchor = center align = center|nobaseline autoresize = yes fontsize = 12
+					visible = "[Not(LessThan_CFixedPoint(Country.GetFixedPointCurrencyValue('stability'), '(CFixedPoint)0'))]"
+					default_format = "#fo_drum_black" text = "[Country.GetFixedPointCurrencyValue('stability')|0]"
+				}
+				text_single = {
+					parentanchor = center align = center|nobaseline autoresize = yes fontsize = 12
+					visible = "[LessThan_CFixedPoint(Country.GetFixedPointCurrencyValue('stability'), '(CFixedPoint)0')]"
+					default_format = "#fo_ink_crimson_mono" text = "[Country.GetFixedPointCurrencyValue('stability')|0]"
+				}
+			}
+			blockoverride "ivory_delta" {
+				text_single = { autoresize = yes fontsize = 10 align = center|nobaseline parentanchor = hcenter text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('stability')]" }
+			}
+		}
+
+		# 4. POPULATION
+		fo_hud_stat_well = {
+			name = "stat_population"
+			blockoverride "stat_button" {
+				action_tooltip = { click_type = left title = "GOTO_POPS" on_action = "[OpenLateralView('country_people')]" }
+				tooltip = "[Country.GetTotalPopulation]" tagtooltip_enabled = yes
+			}
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/location_icons/population.dds" texture_density = 2 } }
+			blockoverride "stat_body" {
+				vbox = {
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_hud_ivory_mono" text = "[Country.GetTotalPopulationNoLink]" }
+					text_single = { autoresize = yes fontsize = 10 text = "[Country.GetLastMonthsPopulationText]" }
+				}
+			}
+		}
+
+		# 5. LEGITIMACY (Ivory Aperture)
+		fo_hud_ivory_stat = {
+			name = "stat_legitimacy"
+			blockoverride "ivory_size" { size = { 42 17 } }
+			blockoverride "stat_button" {
+				action_tooltip = { click_type = left title = "GOTO_BALANCE" on_action = "[OpenLateralView('economy')]" }
+				action_tooltip = { click_type = right title = "AUTOMATED_SYSTEM_CABINETMEMBERS_CLICK" on_action = "[OpenLateralViewWithParams('government', 'tabcontent = cabinet')]" }
+				tooltipwidget = { using = LegitimacyResourceTooltip blockoverride "content_datacontext" { datacontext = "[Country.GetEconomy]" } }
+			}
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "[GetLegitimacyIcon(Country.GetGovernment.GetGovernmentType)]" texture_density = 2 } }
+			blockoverride "ivory_value" {
+				text_single = {
+					parentanchor = center align = center|nobaseline autoresize = yes fontsize = 12
+					default_format = "#fo_drum_black" text = "[Country.GetFixedPointCurrencyValue('legitimacy')|0]"
+				}
+			}
+			blockoverride "ivory_delta" {
+				text_single = { autoresize = yes fontsize = 10 align = center|nobaseline parentanchor = hcenter text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('legitimacy')]" }
+			}
+		}
+
+		# 6. PRESTIGE
+		fo_hud_stat_well = {
+			name = "stat_prestige"
+			blockoverride "stat_button" {
+				action_tooltip = { click_type = left title = "GOTO_BALANCE" on_action = "[OpenLateralView('economy')]" }
+				action_tooltip = { click_type = right title = "CULTURE_LATERAL_VIEW_WORKS_OF_ART" on_action = "[OpenLateralViewWithParams('country_culture', 'subtab = works_of_art')]" }
+				tooltipwidget = { using = PrestigeResourceTooltip blockoverride "content_datacontext" { datacontext = "[Country.GetEconomy]" } }
+			}
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/prestige.dds" texture_density = 2 } }
+			blockoverride "stat_body" {
+				vbox = {
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_hud_ivory_mono" text = "[Country.GetCurrencyValue('prestige')]" }
+					text_single = { autoresize = yes fontsize = 10 text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('prestige')]" }
+				}
+			}
+		}
+
+		# 7. POLITICAL INFLUENCE
+		fo_hud_stat_well = {
+			name = "stat_political_influence"
+			blockoverride "stat_button" {
+				action_tooltip = { click_type = left title = "GOTO_GOVERNMENT" on_action = "[OpenLateralView('government')]" }
+				tooltipwidget = { using = PoliticalInfluenceResourceTooltip blockoverride "content_datacontext" { datacontext = "[Country.GetEconomy]" } }
+			}
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/political_influence.dds" texture_density = 2 } }
+			blockoverride "stat_body" {
+				vbox = {
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_hud_ivory_mono" text = "[Country.GetCurrencyValue('political_influence')]" }
+					text_single = { autoresize = yes fontsize = 10 text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('political_influence')]" }
+				}
+			}
+		}
+
+		# 8. DIPLOMATS
+		fo_hud_stat_well = {
+			name = "stat_diplo"
+			blockoverride "stat_button" {
+				action_tooltip = { click_type = left title = "GOTO_BALANCE" on_action = "[OpenLateralView('economy')]" }
+				action_tooltip = { click_type = right title = "AUTOMATED_SYSTEM_DIPLOMACY_CLICK" on_action = "[OpenLateralView('diplomacy_macrobuilder')]" }
+				tooltipwidget = { using = DiplomatResourceTooltip }
+			}
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/diplo_actions.dds" texture_density = 2 } }
+			blockoverride "stat_body" {
+				vbox = {
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_hud_ivory_mono" text = "[Player.GetDiplomacy.GetNumOfDiplomats|2]" }
+					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_hud_amber_mono" text = "[Country.GetModifierValueNoFormat('monthly_diplomats')]" }
+				}
+			}
+		}
+
+		# 9. WAR EXHAUSTION
+		fo_hud_stat_well = {
+			name = "stat_exhaustion"
+			blockoverride "stat_button" {
+				action_tooltip = { click_type = left title = "AUTOMATED_SYSTEM_CABINETMEMBERS_CLICK" on_action = "[OpenLateralViewWithParams('government', 'tabcontent = cabinet')]" }
+				tooltipwidget = { using = WarExhaustionTooltip }
+			}
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/war_exhaustion.dds" texture_density = 2 } }
+			blockoverride "stat_body" {
+				vbox = {
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_hud_ivory_mono" text = "[Country.GetFixedPointCurrencyValue('war_exhaustion')|1]" }
+					text_single = { autoresize = yes fontsize = 10 text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('war_exhaustion')]" }
+				}
+			}
+		}
+
+		# 10. MANPOWER (Ivory Aperture)
+		fo_hud_ivory_stat = {
+			name = "stat_manpower"
+			blockoverride "ivory_size" { size = { 54 17 } }
+			blockoverride "stat_button" {
+				action_tooltip = {
+					click_type = left title = "SHOW_RECRUITMENT_BUILDINGS"
+					on_action = "[OpenLateralViewWithFilter('production', 'local_manpower')]"
+					on_action = "[OpenLateralViewWithParams('production', 'display = lists')]"
+				}
+				action_tooltip = { click_type = right title = "RECRUIT_ARMIES" on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = recruiting | unit_type = army')]" }
+				tooltipwidget = { using = ManpowerResourceTooltip }
+			}
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/manpower.dds" texture_density = 2 } }
+			blockoverride "ivory_value" {
+				text_single = {
+					parentanchor = center align = center|nobaseline autoresize = yes fontsize = 12
+					default_format = "#fo_drum_black" text = "[Country.GetFixedPointCurrencyValue('manpower')|0]"
+				}
+			}
+			blockoverride "ivory_delta" {
+				text_single = { autoresize = yes fontsize = 10 align = center|nobaseline parentanchor = hcenter text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('manpower')]" }
+			}
+		}
+
+		# 11. SAILORS (coastal only)
+		fo_hud_stat_well = {
+			name = "stat_sailors"
+			visible = "[GreaterThan_CFixedPoint(Player.GetTotalCoastalPopulation, '(CFixedPoint)0')]"
+			blockoverride "stat_button" {
+				action_tooltip = {
+					click_type = left title = "SHOW_RECRUITMENT_BUILDINGS"
+					on_action = "[OpenLateralViewWithFilter('production', 'local_sailors')]"
+					on_action = "[OpenLateralViewWithParams('production', 'display = lists')]"
+				}
+				action_tooltip = { click_type = right title = "RECRUIT_NAVIES" on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = recruiting | unit_type = navy')]" }
+				tooltipwidget = { using = SailorsResourceTooltip }
+			}
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/sailors.dds" texture_density = 2 } }
+			blockoverride "stat_body" {
+				vbox = {
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_hud_ivory_mono" text = "[Country.GetCurrencyValue('sailors')]" }
+					text_single = { autoresize = yes fontsize = 10 text = "[InGameTopbar.GetPlayerCurrencyChangeFormatted('sailors')]" }
+				}
+			}
+		}
+
+		# 12. ADVANCES / RESEARCH BUTTON
+		fo_hud_advances_btn = {}
+	}
+}

@@ -18,7 +18,7 @@ const DOCUMENTED_OVERRIDE_FILES = new Set([
   'mod/in_game/gui/outliner.gui', 'mod/in_game/gui/outliner_entries.gui',
   'mod/loading_screen/gui/fo_textformatting.gui', 'mod/loading_screen/gui/z_fo_tooltip_base.gui',
   'mod/main_menu/gui/shared/z_fo_tooltip_chrome.gui', 'mod/main_menu/gui/shared/z_fo_tooltip_lists.gui',
-  'mod/in_game/gui/z_fo_character_frames.gui', 'mod/in_game/gui/economy_lateralview.gui', 'mod/in_game/gui/credit.gui',
+  'mod/in_game/gui/z_fo_character_frames.gui', 'mod/in_game/gui/economy_lateralview.gui', 'mod/in_game/gui/credit.gui', 'mod/in_game/gui/z_fo_hud_topbar.gui', 'mod/in_game/gui/z_fo_hud_left.gui', 'mod/in_game/gui/z_fo_hud_right.gui', 'mod/in_game/gui/z_fo_hud_bot.gui',
 ]);
 
 function hasUtf8Bom(buf: Buffer): boolean {

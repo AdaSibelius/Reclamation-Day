@@ -1,0 +1,214 @@
+﻿# Poseidon Energy / General Atomics Console — Speed Controls & 3-Drum Ivory Date Readout
+
+types FoHudSpeedClock {
+	type fo_hud_speed_pip = widget {
+		size = { 19 26 }
+		button = {
+			name = "speed_change_disabled" size = { 100% 100% } enabled = "[CanChangeGameSpeed]"
+			block "pip_off_visible" { visible = no }
+			texture = "gfx/interface/fo_ui/hud/fo_hud_speed_pip.dds" texture_density = 1 frame_grid = { 3 1 } frame = 1
+			block "pip_onclick" {} tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+		button = {
+			name = "speed_change_play" size = { 100% 100% } enabled = "[CanChangeGameSpeed]"
+			block "pip_play_visible" { visible = no }
+			texture = "gfx/interface/fo_ui/hud/fo_hud_speed_pip.dds" texture_density = 1 frame_grid = { 3 1 } frame = 2
+			block "pip_onclick" {} tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+		button = {
+			name = "speed_change_paused" size = { 100% 100% } enabled = "[CanChangeGameSpeed]"
+			block "pip_pause_visible" { visible = no }
+			texture = "gfx/interface/fo_ui/hud/fo_hud_speed_pip.dds" texture_density = 1 frame_grid = { 3 1 } frame = 3
+			block "pip_onclick" {} tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+	}
+}
+
+template fo_hud_speed_bar {
+	hbox = {
+		using = layoutpolicy_expanding
+		background = {
+			texture = "gfx/interface/fo_ui/hud/fo_hud_console_bar.dds"
+			texture_density = 1
+			spriteType = corneredtiled
+			spriteBorder = { 6 6 }
+		}
+
+		hbox = {
+			name = "date_section"
+			using = layoutpolicy_expanding
+			righttoleft = yes
+			margin_right = 6
+			margin_left = 6
+			spacing = 4
+
+			# 5 SPEED PIPS (right-to-left container holds left-to-right hbox)
+			hbox = {
+				spacing = 1
+				fo_hud_speed_pip = {
+					blockoverride "pip_off_visible" { visible = "[Not(IsGameSpeedEqualOrGreaterThan('(int32)1'))]" }
+					blockoverride "pip_play_visible" { visible = "[And(Not(IsGamePaused), IsGameSpeedEqualOrGreaterThan('(int32)1'))]" }
+					blockoverride "pip_pause_visible" { visible = "[And(IsGamePaused, IsGameSpeedEqualOrGreaterThan('(int32)1'))]" }
+					blockoverride "pip_onclick" { action_tooltip = { title = "[GetGameSpeedTooltip]" on_action = "[OnSetGameSpeed('(int32)1')]" } }
+				}
+				fo_hud_speed_pip = {
+					blockoverride "pip_off_visible" { visible = "[Not(IsGameSpeedEqualOrGreaterThan('(int32)2'))]" }
+					blockoverride "pip_play_visible" { visible = "[And(Not(IsGamePaused), IsGameSpeedEqualOrGreaterThan('(int32)2'))]" }
+					blockoverride "pip_pause_visible" { visible = "[And(IsGamePaused, IsGameSpeedEqualOrGreaterThan('(int32)2'))]" }
+					blockoverride "pip_onclick" { action_tooltip = { title = "[GetGameSpeedTooltip]" on_action = "[OnSetGameSpeed('(int32)2')]" } }
+				}
+				fo_hud_speed_pip = {
+					blockoverride "pip_off_visible" { visible = "[Not(IsGameSpeedEqualOrGreaterThan('(int32)3'))]" }
+					blockoverride "pip_play_visible" { visible = "[And(Not(IsGamePaused), IsGameSpeedEqualOrGreaterThan('(int32)3'))]" }
+					blockoverride "pip_pause_visible" { visible = "[And(IsGamePaused, IsGameSpeedEqualOrGreaterThan('(int32)3'))]" }
+					blockoverride "pip_onclick" { action_tooltip = { title = "[GetGameSpeedTooltip]" on_action = "[OnSetGameSpeed('(int32)3')]" } }
+				}
+				fo_hud_speed_pip = {
+					blockoverride "pip_off_visible" { visible = "[Not(IsGameSpeedEqualOrGreaterThan('(int32)4'))]" }
+					blockoverride "pip_play_visible" { visible = "[And(Not(IsGamePaused), IsGameSpeedEqualOrGreaterThan('(int32)4'))]" }
+					blockoverride "pip_pause_visible" { visible = "[And(IsGamePaused, IsGameSpeedEqualOrGreaterThan('(int32)4'))]" }
+					blockoverride "pip_onclick" { action_tooltip = { title = "[GetGameSpeedTooltip]" on_action = "[OnSetGameSpeed('(int32)4')]" } }
+				}
+				fo_hud_speed_pip = {
+					blockoverride "pip_off_visible" { visible = "[Not(IsGameSpeedEqualOrGreaterThan('(int32)5'))]" }
+					blockoverride "pip_play_visible" { visible = "[And(Not(IsGamePaused), IsGameSpeedEqualOrGreaterThan('(int32)5'))]" }
+					blockoverride "pip_pause_visible" { visible = "[And(IsGamePaused, IsGameSpeedEqualOrGreaterThan('(int32)5'))]" }
+					blockoverride "pip_onclick" { action_tooltip = { title = "[GetGameSpeedTooltip]" on_action = "[OnSetGameSpeed('(int32)5')]" } }
+				}
+			}
+
+			# PLAY / SEMIPAUSE / PAUSE BRASS SWITCH
+			widget = {
+				size = { 34 30 }
+
+				button = {
+					name = "play_game"
+					size = { 34 30 }
+					visible = "[IsGameUserPaused]"
+					enabled = "[CanUnpause]"
+					texture = "gfx/interface/fo_ui/hud/fo_hud_brass_btn.dds"
+					texture_density = 1
+					spriteType = corneredtiled
+					spriteBorder = { 6 6 }
+					frame_grid = { 4 1 }
+					using = button_common_properties_template
+					action_tooltip = { title = "[GetResumeTooltip]" on_action = "[OnPause]" }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					icon = {
+						parentanchor = center
+						size = { 18 18 }
+						texture = "gfx/interface/buttons/flats/square_button_play.dds"
+					}
+				}
+
+				button = {
+					name = "semipause_game"
+					size = { 34 30 }
+					visible = "[And(Not(IsGameUserPaused), IsGameSystemPaused)]"
+					enabled = "[CanPause]"
+					texture = "gfx/interface/fo_ui/hud/fo_hud_brass_btn.dds"
+					texture_density = 1
+					spriteType = corneredtiled
+					spriteBorder = { 6 6 }
+					frame_grid = { 4 1 }
+					using = button_common_properties_template
+					action_tooltip = { title = "[GetKeepGamePausedTooltip]" on_action = "[OnPause]" }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					icon = {
+						parentanchor = center
+						size = { 18 18 }
+						texture = "gfx/interface/buttons/flats/square_button_semipause.dds"
+					}
+				}
+
+				button = {
+					name = "pause_game"
+					size = { 34 30 }
+					visible = "[And(Not(IsGameUserPaused), Not(IsGameSystemPaused))]"
+					enabled = "[CanPause]"
+					texture = "gfx/interface/fo_ui/hud/fo_hud_brass_btn.dds"
+					texture_density = 1
+					spriteType = corneredtiled
+					spriteBorder = { 6 6 }
+					frame_grid = { 4 1 }
+					using = button_common_properties_template
+					action_tooltip = { title = "[GetPauseTooltip]" on_action = "[OnPause]" }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					icon = {
+						parentanchor = center
+						size = { 18 18 }
+						texture = "gfx/interface/buttons/flats/square_button_pause.dds"
+					}
+				}
+			}
+
+			# STATUS LAMP (amber running, red paused)
+			icon = {
+				visible = "[Not(IsGamePaused)]"
+				size = { 10 10 }
+				texture = "gfx/interface/fo_ui/hud/fo_hud_lamp_amber.dds"
+				texture_density = 1
+			}
+			icon = {
+				visible = "[IsGamePaused]"
+				size = { 10 10 }
+				texture = "gfx/interface/fo_ui/hud/fo_hud_lamp_red.dds"
+				texture_density = 1
+			}
+
+			# 3-DRUM IVORY ODOMETER DATE COUNTER
+			widget = {
+				visible = "[IsPlayerValid]"
+				size = { 152 30 }
+				background = {
+					texture = "gfx/interface/fo_ui/hud/fo_hud_date_drums.dds"
+					texture_density = 1
+				}
+				tooltip_enabled = "[GameIsMultiplayer]"
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_icon" {
+							icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/players.dds" }
+						}
+						blockoverride "title_text" { text = "PLAYERS_SYNC_TT_TITLE" }
+						blockoverride "tooltip_content" {
+							TooltipScrolledStringPairList = {
+								blockoverride "block_scrollarea" { maximumsize = { -1 700 } }
+								textcontext = "[GetMultiplayerSyncInfo]"
+							}
+						}
+					}
+				}
+
+				widget = { position = { 4 3 } size = { 40 24 } text_single = { parentanchor = center align = center|nobaseline autoresize = yes fontsize = 13 default_format = "#fo_drum_black" text = "[Player.Custom('fo_pipboy_day')]" } }
+				widget = { position = { 48 3 } size = { 46 24 } text_single = { parentanchor = center align = center|nobaseline autoresize = yes fontsize = 13 default_format = "#fo_drum_black" text = "[Player.Custom('fo_pipboy_month_short')]" } }
+				widget = { position = { 98 3 } size = { 50 24 } text_single = { parentanchor = center align = center|nobaseline autoresize = yes fontsize = 13 default_format = "#fo_drum_black" text = "[GetCurrentYear]" } }
+			}
+
+			# OBSERVER FALLBACK DATE
+			text_single = {
+				name = "date_text"
+				visible = "[Not(IsPlayerValid)]"
+				layoutpolicy_horizontal = expanding
+				autoresize = no
+				align = center|nobaseline
+				fontsize = 12
+				default_format = "#fo_ink_hud_ivory_mono"
+				text = "[GetDateStringWithHour]"
+			}
+
+			expand = {}
+		}
+
+		button = {
+			on_input_action_shortcut = "[OnIncreaseGameSpeed]"
+			input_action = "increase_speed"
+			tooltip_enabled = no
+		}
+		button = {
+			on_input_action_shortcut = "[OnDecreaseGameSpeed]"
+			input_action = "decrease_speed"
+			tooltip_enabled = no
+		}
+	}
+}

@@ -1,0 +1,221 @@
+﻿# Poseidon Energy / General Atomics Console — Top Bar Meter Primitives, Estates & Research
+
+types FoHudTopbarPrimitives {
+	type fo_hud_stat_well = hbox {
+		layoutpolicy_vertical = fixed
+		size = { -1 32 }
+		margin = { 4 2 }
+		spacing = 3
+
+		background = {
+			texture = "gfx/interface/fo_ui/hud/fo_hud_well.dds"
+			texture_density = 1
+			spriteType = corneredtiled
+			spriteBorder = { 5 5 }
+		}
+
+		button = {
+			ignore_layout = yes
+			size = { 100% 100% }
+			block "stat_button" { tooltip_enabled = no }
+		}
+
+		block "stat_icon" {}
+		block "stat_body" {}
+	}
+
+	type fo_hud_ivory_stat = hbox {
+		layoutpolicy_vertical = fixed
+		size = { -1 34 }
+		margin = { 3 1 }
+		spacing = 3
+
+		background = {
+			texture = "gfx/interface/fo_ui/hud/fo_hud_well.dds"
+			texture_density = 1
+			spriteType = corneredtiled
+			spriteBorder = { 5 5 }
+		}
+
+		button = {
+			ignore_layout = yes
+			size = { 100% 100% }
+			block "stat_button" { tooltip_enabled = no }
+		}
+
+		block "stat_icon" {}
+
+		vbox = {
+			spacing = 0
+			widget = {
+				block "ivory_size" { size = { 52 17 } }
+				background = {
+					texture = "gfx/interface/fo_ui/hud/fo_hud_ivory_meter.dds"
+					texture_density = 1
+					spriteType = corneredtiled
+					spriteBorder = { 4 4 }
+				}
+				block "ivory_value" {}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				block "ivory_delta" {}
+			}
+		}
+	}
+
+	type fo_hud_advances_btn = widget {
+		visible = "[IsPlayerValid]"
+		size = { 34 34 }
+		allow_outside = yes
+
+		background = {
+			texture = "gfx/interface/fo_ui/hud/fo_hud_well.dds"
+			texture_density = 1
+			spriteType = corneredtiled
+			spriteBorder = { 4 4 }
+		}
+
+		piechart = {
+			parentanchor = center
+			size = { 30 30 }
+			using = piechart_angles
+
+			pieslice_no_highlight = {
+				texture = "gfx/interface/pie_charts/pie_chart_blue_progress.dds"
+				value = "[Player.GetCurrentResearch.GetProgress]"
+				color = { 0.85 0.54 0.17 1 }
+			}
+			pieslice_no_highlight = {
+				texture = "gfx/interface/pie_charts/pie_chart_blue_progress.dds"
+				value = "[Subtract_float('(float)1.0', Player.GetCurrentResearch.GetProgress)]"
+				color = { 0.10 0.11 0.11 0.7 }
+			}
+		}
+
+		button = {
+			parentanchor = center
+			size = { 28 28 }
+			action_tooltip = {
+				click_type = left
+				title = "fo_hud_advances_queue_tt"
+				on_action = "[OpenLateralViewWithParams('advances', 'subtab = research')]"
+			}
+			action_tooltip = {
+				click_type = right
+				title = "fo_hud_advances_tree_tt"
+				on_action = "[ToggleLateralGroup('technology_group')]"
+			}
+			action_tooltip = {
+				click_modifier = shift
+				click_type = left
+				visible = "[Not(Player.GetCurrentResearch.IsActive)]"
+				title = "ALERT_ADVANCES_HINT"
+				click_modifier_description = "OPEN_HINT_TEXT"
+				on_action = "[OpenLateralViewWithParams('advances', 'subtab = research')]"
+				on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_can_do_more_research')]"
+				on_action = "[PdxGuiTriggerAllAnimations('reset_carousel')]"
+			}
+			tooltipwidget = { using = current_research_tooltip }
+
+			icon = {
+				visible = "[Not(Player.GetCurrentResearch.IsActive)]"
+				parentanchor = center
+				size = { 22 22 }
+				texture = "gfx/interface/advance/_no_research.dds"
+				modify_texture = {
+					texture = "gfx/interface/colors/clergy.dds"
+					alpha = "[GetHighlightAnim('5.0, 0.0, 0.2')]"
+				}
+			}
+
+			icon = {
+				visible = "[And(Player.GetCurrentResearch.IsActive, Not(Player.GetCurrentResearch.GetAdvance.GetDefinition.HasSubunitUnlocks))]"
+				parentanchor = center
+				size = { 22 22 }
+				texture = "[GetAdvanceIcon(Player.GetCurrentResearch.GetAdvance.GetDefinition)]"
+			}
+
+			icon = {
+				visible = "[And3(Player.GetCurrentResearch.IsActive, Player.GetCurrentResearch.GetAdvance.GetDefinition.HasSubunitUnlocks, Not(Player.GetCurrentResearch.GetAdvance.GetDefinition.HasNavyUnlocks))]"
+				parentanchor = center
+				size = { 24 20 }
+				texture = "[GetSubunitTypeIllustration(Player.GetCurrentResearch.GetAdvance.GetDefinition.GetFirstSubunitUnlock, Player.GetCulture)]"
+				texture_density = 2
+				frame_grid = { 2 1 }
+				frame = 1
+			}
+
+			icon = {
+				visible = "[And3(Player.GetCurrentResearch.IsActive, Player.GetCurrentResearch.GetAdvance.GetDefinition.HasSubunitUnlocks, Player.GetCurrentResearch.GetAdvance.GetDefinition.HasNavyUnlocks)]"
+				parentanchor = center
+				size = { 20 24 }
+				texture = "[GetSubunitTypeIllustration(Player.GetCurrentResearch.GetAdvance.GetDefinition.GetFirstSubunitUnlock, Player.GetCulture)]"
+				texture_density = 2
+				frame_grid = { 3 1 }
+				frame = 2
+			}
+		}
+
+		icon = {
+			visible = "[Not(Player.GetCurrentResearch.IsActive)]"
+			parentanchor = top|right
+			position = { 2 -2 }
+			size = { 8 8 }
+			texture = "gfx/interface/fo_ui/hud/fo_hud_lamp_red.dds"
+			texture_density = 1
+		}
+	}
+}
+
+template fo_hud_estates_strip {
+	hbox = {
+		margin_left = 150
+		margin_right = 4
+		spacing = 2
+		visible = "[Country.Exists]"
+		datamodel = "[DataModelFirst(InGameTopbar.GetEstates, '(int32)7')]"
+		item = {
+			fo_hud_stat_well = {
+				visible = "[Not(ObjectsEqual(Country.GetGovernment.GetEstateFromKey('crown_estate').GetType, EstatesItem.GetEstate.GetType))]"
+				datacontext = "[EstatesItem.GetEstate]"
+				layoutpolicy_horizontal = expanding
+
+				blockoverride "stat_button" {
+					action_tooltip = { click_type = left title = "ADD_NEW_PRIVILEGE" on_action = "[EstatesItem.AddNewPrivilege]" }
+					action_tooltip = { click_type = right title = "ESTATE_ACTIONS_MENU_T" on_action = "[EstatesItem.OpenActionsWindow]" }
+					tooltipwidget = {
+						using = Estate_tooltip
+						blockoverride "extra_estates_info" {
+							TooltipStringPairList = { datacontext = "[StringToStringPairList(Estate.GetSatisfactionTooltip)]" }
+						}
+					}
+				}
+				blockoverride "stat_icon" {
+					icon = {
+						size = { 22 22 }
+						texture = "[GetEstateIcon(EstatesItem.GetEstate.GetType)]"
+					}
+				}
+				blockoverride "stat_body" {
+					vbox = {
+						text_single = {
+							autoresize = yes
+							fontsize = 11
+							align = left|nobaseline
+							default_format = "#fo_ink_hud_ivory_mono"
+							text = "[EstatesItem.GetEstate.GetSatisfaction|0%]"
+						}
+						text_single = {
+							autoresize = yes
+							fontsize = 10
+							align = left|nobaseline
+							default_format = "#fo_ink_hud_amber_mono"
+							text = "[EstatesItem.GetEstate.GetMonthlySatisfactionChange|+=%2]"
+						}
+					}
+				}
+			}
+		}
+	}
+}

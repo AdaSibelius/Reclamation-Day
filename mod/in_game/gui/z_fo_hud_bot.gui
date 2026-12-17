@@ -1,0 +1,207 @@
+﻿# Targeted override of bottom mapmode deck visuals from vanilla `in_game/gui/hud_bot.gui`.
+# Leaves `mapmodes_window`, `mapmode_tooltip_button`, `button_icon_map_square`, `mapmode_slot_tooltip`,
+# `left_decoration_icon`, `right_decoration_icon`, `bg_mapmenu_tab`, `mapmode_slot_pick_menu`,
+# `mapmode_slot_edit_menu`, `mapmarkers_settings_window`, `mapmodes_color_ledger`, and `mapmode_color` untouched.
+
+template bg_mapmode_category {
+	background = {
+		texture = "gfx/interface/fo_ui/hud/fo_hud_well.dds"
+		texture_density = 1
+		spriteType = corneredtiled
+		spriteBorder = { 5 5 }
+		margin = { 4 4 }
+	}
+	block "card_color" {}
+	block "card_margin" {}
+	block "card_texture_extra" {}
+}
+
+template bg_mapmode_menu {
+	using = fo_hud_mapmode_deck_bg
+}
+
+types FoHudBotOverride {
+	type mapmode_category_button = button {
+		using = fo_hud_mapmode_key_style
+		modify_texture = {
+			block "base_color" {}
+			blend_mode = overlay
+			alpha = 0.25
+		}
+		tooltipwidget = { LeftClickButtonTooltip = { blockoverride "onclick_text" { text = "OPEN_ADVANCES_TREE" } } }
+	}
+
+	type button_mapmode = button {
+		size = { 40 40 }
+		down = "[MapMode.IsSet]"
+		using = fo_hud_mapmode_key_style
+
+		block "button_mapmode_actions" { using = button_mapmode_actions }
+		tooltipmeta = { texture = "[MapMode.GetIcon]" }
+
+		icon = {
+			size = { 30 30 }
+			parentanchor = center
+			texture = "[MapMode.GetIcon]"
+			alwaystransparent = yes
+		}
+
+		using = fo_hud_mapmode_active_lamp
+	}
+
+	type button_mapmode_category = hbox {
+		layoutpolicy_horizontal = expanding
+		margin_right = 6
+		spacing = 8
+
+		block "button_mapmode_category_setup" {}
+
+		widget = {
+			size = { 100% 100% }
+			ignore_layout = yes
+
+			button = {
+				size = { 100% 88% }
+				parentanchor = center
+				down = "[MapMode.IsSet]"
+				using = fo_hud_mapmode_key_style
+				using = button_mapmode_actions
+				block "button_mapmode_actions_extra" {
+					action_tooltip = {
+						click_type = right
+						on_action = "[PdxGuiWidget.ToggleContextMenu]"
+						title = "MAPMODE_SLOT_MENU"
+					}
+					contextmenu_widget = { using = mapmode_slot_pick_menu }
+				}
+			}
+		}
+
+		widget = {
+			size = { 36 36 }
+			background = {
+				texture = "gfx/interface/fo_ui/hud/fo_hud_well.dds"
+				texture_density = 1
+				spriteType = corneredtiled
+				spriteBorder = { 4 4 }
+			}
+			icon = {
+				size = { 26 26 }
+				parentanchor = center
+				texture = "[MapMode.GetIcon]"
+				alwaystransparent = yes
+			}
+			using = fo_hud_mapmode_active_lamp
+		}
+
+		text_single = {
+			autoresize = yes
+			minimumsize = { 80 -1 }
+			fontsize = 13
+			default_format = "#fo_ink_hud_ivory"
+			text = "[MapMode.GetName]"
+		}
+
+		expand = {}
+		block "button_mapmode_right" {}
+	}
+
+	type mapmode_current_button = widget {
+		visible_at_creation = no
+		visible = "[Not(IsDefaultMapModeSet)]"
+		datacontext = "[GetActiveMapMode]"
+
+		button = {
+			size = { 100% 100% }
+			using = fo_hud_mapmode_key_style
+
+			action_tooltip = {
+				click_type = right
+				click_mode = single
+				enabled = "[MapMode.IsSet]"
+				title = "MAPMODE_SELECT_DEFAULT"
+				on_action = "[SetDefaultMapMode]"
+			}
+			action_tooltip = {
+				visible = "[And(HasMapColorLedger, Not(MapModeSelectorVars.Exists('color_ledger')))]"
+				click_type = left
+				title = "OPEN_MAP_COLOR_LEDGER"
+				on_action = "[MapModeSelectorVars.Toggle('color_ledger')]"
+				on_action = "[MapModeSelectorVars.Clear('color_ledger_bottom')]"
+				on_action = "[GetMapColorLedgerSearchBar.ClearTextFilter(PdxGuiWidget.AccessParent.AccessParent.FindChild('searchbar_editbox'))]"
+			}
+			action_tooltip = {
+				visible = "[And(HasMapColorLedger, MapModeSelectorVars.Exists('color_ledger'))]"
+				click_type = left
+				title = "CLOSE_MAP_COLOR_LEDGER"
+				on_action = "[MapModeSelectorVars.Toggle('color_ledger')]"
+				on_action = "[MapModeSelectorVars.Clear('color_ledger_bottom')]"
+				on_action = "[GetMapColorLedgerSearchBar.ClearTextFilter(PdxGuiWidget.AccessParent.AccessParent.FindChild('searchbar_editbox'))]"
+			}
+			tooltipwidget = {
+				SimpleContextualTooltipType = {
+					blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[MapMode.GetIcon]" } }
+					lowpriotextcontext = "[MapMode.GetTooltip]"
+				}
+			}
+		}
+
+		hbox = {
+			margin = { 4 4 }
+			spacing = 8
+			visible = "[And(Not(TutorialHasVar('intro_hide_ui_1')), Not(IsDefaultMapModeSet))]"
+			datacontext = "[GetActiveMapMode]"
+			set_parent_size_to_minimum = yes
+
+			icon = { size = { 28 28 } texture = "[MapMode.GetIcon]" }
+			text_single = {
+				margin = { 8 0 }
+				minimumsize = { 130 0 }
+				autoresize = yes
+				default_format = "#fo_ink_hud_amber_mono"
+				fontsize = 14
+				text = "[MapMode.GetName]"
+				align = center
+			}
+			icon = { visible = "[Not(MapMode.IsSet)]" size = { 18 18 } texture = "gfx/interface/icons/map_subdivisons/locked.dds" }
+			icon = { visible = "[And(HasMapColorLedger, Not(MapModeSelectorVars.Exists('action')))]" size = { 18 18 } texture = "gfx/interface/icons/flat_icons/tabicons/color_ledger.dds" }
+		}
+	}
+
+	type mapmodes_collapsed_window = widget {
+		onmousehierarchyenter = "[MapModeSelectorVars.Set('hover', 'yes')]"
+		onmousehierarchyleave = "[ClearMapModeSelectorVarsInSeconds('(float)0.4')]"
+		alwaystransparent = no
+		visible_at_creation = no
+		visible = "[And(Not(IsPauseMenuShown), Not(Or3(MapModeSelectorVars.Exists('hover'), MapModeSelectorVars.Exists('action'), IsMapModeMenuPinned)))]"
+		parentanchor = hcenter|bottom
+
+		hbox = {
+			set_parent_size_to_minimum = yes
+			using = fo_hud_mapmode_deck_bg
+			margin = { 10 4 }
+			spacing = 6
+
+			icon = { size = { 8 8 } texture = "gfx/interface/fo_ui/hud/fo_hud_lamp_amber.dds" texture_density = 1 }
+
+			button = {
+				size = { 34 30 }
+				using = fo_hud_mapmode_key_style
+				onmousehierarchyenter = "[MapModeSelectorVars.Set('hover', 'yes')]"
+				onclick = "[MapModeSelectorVars.Clear('tab')]"
+				tooltip_enabled = no
+				on_input_action_shortcut = "[MapModeSelectorVars.Toggle('action')]"
+				on_input_action_shortcut = "[MapModeSelectorVars.SetOrToggle('tab', 'search')]"
+				input_action = "mapmode_menu"
+
+				icon = {
+					size = { 22 22 }
+					parentanchor = center
+					texture = "gfx/interface/icons/flat_icons/tabicons/mapmodes.dds"
+				}
+			}
+
+			icon = { size = { 8 8 } texture = "gfx/interface/fo_ui/hud/fo_hud_lamp_amber.dds" texture_density = 1 }
+		}
+	}
+}
