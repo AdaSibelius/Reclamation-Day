@@ -125,7 +125,7 @@ template fo_2d_hair_front_and_headgear {
 }
 
 types FoRobcoPortrait2D {
-	type fo_robco_2d_portrait = widget {
+	type fo_robco_2d_portrait_ani = widget {
 		size = { 96 112 }
 		scissor = yes
 		alwaystransparent = yes
@@ -169,6 +169,15 @@ types FoRobcoPortrait2D {
 				using = fo_2d_hair_front_and_headgear
 			}
 		}
+	}
+
+	type fo_robco_2d_portrait = widget {
+		size = { 96 112 }
+		scissor = yes
+		alwaystransparent = yes
+		block "fo_2d_portrait_visible" { visible = "[Character.IsValid]" }
+
+		fo_robco_2d_portrait_ani = { size = { 100% 100% } }
 
 		button = {
 			size = { 100% 100% }
@@ -201,7 +210,7 @@ types FoRobcoPortrait2D {
 		scissor = yes
 		alwaystransparent = yes
 		visible = "[Character.IsValid]"
-		alpha = "[Select_float(Character.IsAlive, '(float)1.0', '(float)0.72')]"
+		alpha = "[Select_float(Or(Not(Character.IsValid), Character.IsAlive), '(float)1.0', '(float)0.72')]"
 
 		widget = { size = { 100% 100% } alwaystransparent = yes using = fo_2d_clothes_layers }
 		widget = {

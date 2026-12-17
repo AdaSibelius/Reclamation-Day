@@ -22,8 +22,13 @@
    - Never register a duplicate top-level `effect = { ... }` on shared vanilla pulses (`on_game_start`, `on_character_birth`, `on_character_created`, `yearly_country_pulse`). Always append a child `on_actions = { fo_... }` hook (pattern in [fo_portrait_dna_on_actions.txt](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/common/on_action/fo_portrait_dna_on_actions.txt)).
    - **Square brackets in loc text**: `[...]` in any `.yml` value is parsed as a data-system call (e.g. `[PLACEHOLDER]` logs `Could not find data system function` + `Data error in loc string`). Use `(...)` for literal marker text.
 5. **Dual-Parser UTF-8 BOM Rules**:
-   - **Single leading BOM (`0xEF 0xBB 0xBF`) REQUIRED**: `mod/**/*.gui`, `mod/in_game/**/*.txt`, `mod/main_menu/common/**/*.txt`, and all `*.yml`. (A duplicate BOM `efbbbfefbbbf` breaks GUI parsing and fails `npm run check:boundaries`.)
+   - **Single leading BOM (`0xEF 0xBB 0xBF`) REQUIRED**: `mod/**/*.gui`, `mod/in_game/**/*.txt`, `mod/main_menu/common/**/*.txt`, and all `*.yml`. (A duplicate BOM `efbbbfefbbbf` breaks GUI parsing and fails `npm run check:boundaries`; note that `write_file` does not reliably prepend a BOM on newly created `.gui` files—verify `efbbbf` before `npm run verify`.)
    - **NO BOM ALLOWED**: `mod/main_menu/setup/2102/*.txt` (`pdx_persistent_reader`) and `mod/loading_screen/fonts/*.font`.
+6. **Never Mutate `portraitbuttongfx` (`shared/portraits.gui`) Globally**:
+   - Replacing `shared/portraits.gui` without `portrait_texture` hangs EU5 at 94%, invoking nested wrapper types from `portrait_*_button` hangs `--guivalidation` at 96–98%, and stacking multiple `.dds` `icon`s directly inside `portraitbuttongfx` triggers a `C0000005` crash in `FrontendInterfaceIdler` at 99%.
+   - Always leave vanilla `shared/portraits.gui` untouched and render 2D layered portraits as an `alwaystransparent = yes` **sibling `widget`** above the vanilla portrait button inside the enclosing frame/view (see [z_fo_character_frames.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/gui/z_fo_character_frames.gui) and [PORTRAIT_PIPELINE.md](file:///Users/emmett/Desktop/EU5%20Fallout/tools/PORTRAIT_PIPELINE.md)).
+7. **Context-Menu Widget Recursion & Static/Animated Split**:
+   - `CharacterContextMenu` renders `character_frame_small`. Never embed an internal `button` with `contextmenu_widget = { CharacterContextMenu = {} }` inside any shared portrait widget (even with `visible = no`, Jomini still expands it). Use pure visual `fo_robco_2d_portrait_ani` (hero/HUD) and `fo_robco_2d_portrait_static` (lists/small frames, zero animation loops), keeping `fo_robco_2d_portrait` strictly for standalone Event dossiers.
 
 ---
 
@@ -56,9 +61,10 @@ Generated deterministically via [build-custom-art.ts](file:///Users/emmett/Deskt
   - `event fo_vault.3` — Vault 96 chain entry (no `trigger` block, console-safe); `.3`b sets `fo_v96_bay_86` and leads to `.4` → `.5`. Fired directly, `.4` falls back to the gene-bank branch.
   - `event dynastic.17` — Single ruler dossier portrait + `#fo_phosphor_white` / `#fo_phosphor_role_base` nameplate check.
   - `event dynastic.5` — Dual portrait framing (`ruler` + spawned female `young_female`), exercising `on_character_created` portrait DNA + female `bob` layering.
-- **CrossOver EU5 `1.4.10` Log Audit**:
+- **CrossOver EU5 `1.4.10` Log & Crash Forensics**:
   - `error.log`: `/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/users/crossover/Documents/Paradox Interactive/Europa Universalis V/logs/error.log`
-  - `gui.log`: same folder (`gui.log`) — check for `Missing file`, `Failed parsing localized text`, and `not a valid widget`.
+  - `gui.log`: same folder (`gui.log`) — check for `Missing file`, `Failed parsing localized text`, `not a valid widget`, and `[pdx_gui_validation.cpp:40]`. If `gui.log` truncates mid-line (~12 KB) after `overrides previous definition` and `error.log` stalls at `Key: ranching`, EU5's `--guivalidation` thread is deadlocked.
+  - `crashes/`: same parent folder (`crashes/<latest>/exception.txt` + `meta.yml`) — reveals exact `Idler_1`, launch arguments, and faulting address to separate GUI-induced CTDs from unrelated CrossOver/DX12 crashes.
   - CLI summarizer (`BypassSandbox: true`):
     `npm run check:errorlog -- --file "/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/users/crossover/Documents/Paradox Interactive/Europa Universalis V/logs/error.log"`
 - **Observer Mode & Balance Telemetry**:

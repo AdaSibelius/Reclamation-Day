@@ -20,7 +20,6 @@
 			portrait_standard_head_framed_button = {
 				block "character_portrait_visible" { visible = yes }
 				size = { 100% 100% }
-				blockoverride "fo_wrapper_bg_visible" { visible = no }
 			}
 
 			portrait_standard_head_ani_button = {
@@ -28,7 +27,27 @@
 				parentanchor = bottom|hcenter
 				position = { 0 0 }
 				block "character_portrait_ani_size" { size = { 100% 100% } }
-				blockoverride "fo_wrapper_bg_visible" { visible = no }
+			}
+		}
+
+		widget = {
+			size = { 100% 100% }
+			scissor = yes
+			alwaystransparent = yes
+			visible = "[Character.IsValid]"
+
+			icon = {
+				size = { 100% 100% }
+				alwaystransparent = yes
+				texture = "gfx/interface/fo_ui/fo_robco_crt_aperture_bg.dds"
+				texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 }
+			}
+
+			block "fo_frame_2d_rig" {
+				fo_robco_2d_portrait_ani = {
+					parentanchor = bottom|hcenter
+					size = { 100% 98% }
+				}
 			}
 		}
 	}
@@ -138,7 +157,12 @@ types FoCharacterFrames {
 	type character_frame_small = widget {
 		block "character_frame_size" { size = { 64 76 } }
 		using = fo_character_crt_core
-		blockoverride "fo_head_ani_wrapper" { fo_robco_portrait_tall = {} }
+		blockoverride "fo_frame_2d_rig" {
+			fo_robco_2d_portrait_static = {
+				parentanchor = bottom|hcenter
+				size = { 100% 98% }
+			}
+		}
 
 		block "character_ribbon" {}
 		using = fo_character_frame_ribbons

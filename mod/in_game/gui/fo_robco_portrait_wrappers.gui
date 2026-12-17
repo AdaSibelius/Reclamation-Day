@@ -20,11 +20,10 @@ template fo_robco_wrapper_rig_static {
 }
 
 template fo_robco_wrapper_rig_ani {
-	fo_robco_2d_portrait = {
+	fo_robco_2d_portrait_ani = {
 		parentanchor = bottom|hcenter
 		block "fo_wrapper_inner_pos" { position = { 0 0 } }
 		block "fo_wrapper_inner_size" { size = { 100% 100% } }
-		blockoverride "fo_2d_internal_button" { visible = no }
 	}
 }
 

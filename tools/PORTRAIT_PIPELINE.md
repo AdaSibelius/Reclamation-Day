@@ -47,50 +47,33 @@ Useful per-cell flags: `split_hair` (emits `<name>_front.dds` + `<name>_back.dds
 
 ---
 
-## Part B — EU5 `1.4.10` Non-Event Portrait Audit Notes (Stage 2 Global Rollout)
+## Part B — EU5 `1.4.10` Non-Event Portrait Architecture (Stage 2 Live-Verified)
 
-> Audited directly against vanilla EU5 `1.4.10` (`game/in_game/gui/`). **Do not** override these templates globally until Stage 2 UI skinning begins.
+> Audited and live-verified against CrossOver EU5 `1.4.10` (`game/in_game/gui/`).
 
-### 1. Shared Portrait Types to Override (`game/in_game/gui/shared/portraits.gui`)
-Vanilla `portraits.gui` funnels almost all in-game character rendering (outside event windows) through **10 `button` types** built on `portrait_torso_button_template` / `portrait_corner_button_template`:
+### 1. Verified Sibling-Overlay Architecture (Do NOT Override `shared/portraits.gui`)
+- **Critical Engine Rule**: **Never** override `in_game/gui/shared/portraits.gui` or inject custom children into `portrait_*_button` (`gfxtype = portraitbuttongfx`):
+  - Replacing `shared/portraits.gui` without `portrait_texture` hangs New Game at **94%**.
+  - Calling nested wrapper types (`fo_robco_portrait_wrappers.gui`) from `z_fo_portraits.gui` hangs `--guivalidation` (`pdx_gui_validation.cpp`) at **96–98%**.
+  - Even stacking 4 plain `.dds` `icon`s directly inside `portraitbuttongfx` passes `--guivalidation` but triggers a native `C0000005` (`EXCEPTION_ACCESS_VIOLATION`) in `FrontendInterfaceIdler` at **99%**.
+- **Proven Pattern (Live-Verified)**: Leave vanilla `shared/portraits.gui` **100% untouched**, and layer our pure visual `alwaystransparent = yes` 2D Vault-Tec portrait (opaque `#050C07` `fo_robco_crt_aperture_bg.dds` well + stacked clothes/hair/head/headgear `.dds` layers) as a **sibling `widget`** right above the untouched vanilla `portrait_*_button` inside the enclosing frame or view:
+  - Mouse clicks, right-clicks, hover highlights, tooltips, and context menus pass straight through `alwaystransparent = yes` to the untouched vanilla button underneath.
+  - **Recursion Guard**: Never embed an internal `button` with `CharacterContextMenu` or `Character_tooltip` inside shared portrait rigs (because `CharacterContextMenu` renders `character_frame_small`, causing infinite expansion even when `visible = no`). Use pure visual `fo_robco_2d_portrait_ani` (hero/HUD slots) and `fo_robco_2d_portrait_static` (list/small/cached slots) from [fo_robco_portrait_2d.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/gui/fo_robco_portrait_2d.gui); reserve `fo_robco_2d_portrait` (with its internal button) strictly for standalone Stage 1 Event dossiers ([fo_robco_character_dossier.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/gui/fo_robco_character_dossier.gui)).
 
-| Type in `portraits.gui` | Call Sites | Vanilla Size | Aspect | Notes for `256×300` (`0.853:1`) 2D Replacement |
-| :--- | :---: | :---: | :---: | :--- |
-| `portrait_standard_head_button` | 29 | `50×95` | `0.53` | Tall crop (`portrait_mask.dds`); wrap `fo_robco_2d_portrait` centered with `scissor = yes` or match card width `80×95`. |
-| `portrait_standard_head_cached_button` | 13 | `50×95` | `0.53` | Scrollable lists / outliner; must drop 3D cache assumption (`gfxtype = portraitbuttongfx` invalid for 2D `widget`). |
-| `portrait_standard_head_framed_button` | 10 | `60×65` | `0.92` | Used inside `character_frame_medium`/`big`/`small` + vanilla `eventwindow.gui`; nearly `1:1`—fit `height` & center `fo_robco_2d_portrait` or `size = { 100% 100% }` with `scissor = yes`. |
-| `portrait_standard_head_framed_cached_button` | — | `60×65` | `0.92` | Same layout as `_framed_button`; list-cached variant. |
-| `portrait_standard_head_ani_button` | 8 | `50×95` | `0.53` | Animated 3D camera (`left_panel.gui` top-left ruler uses `blockoverride "character_portrait_ani_size" { size = { 65 98 } }`). |
-| `portrait_control_group_button` | — | `50×90` | `0.56` | Uses `portrait_corner_button_template` with `mirror = horizontal` and circular `circle_mask.dds`. |
-| `portrait_standard_full_body_center_button` | 13 | `276×418` | `0.66` | Character sheet (`character_lateralview.gui:1491` overrides to `250×220` = `1.14:1` wide!), council/court headers. Needs bust-scaled centering or taller full-body sprite set later. |
-| `portrait_standard_full_body_center_hre_button` | 4 | `276×418` | `0.66` | HRE / IO leader dialogs (unused in Fallout IOs unless mapped). |
-| `portrait_standard_full_body_left_button` | 4 | `276×418` | `0.66` | Dual-character panels; check `mirror`/facing if reused. |
-| `portrait_standard_full_body_right_button` | 3 | `276×418` | `0.66` | Dual-character panels (`camera_torso_right`). |
+### 2. Active Stage 2 Coverage & Remaining Standalone Slots
+- **Covered Automatically via [z_fo_character_frames.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/gui/z_fo_character_frames.gui)** (overrides only `character_frame_{big,medium,small}` without copying `shared/cards.gui`):
+  - `character_frame_big` (`216×256`, `0.84:1`) & `character_frame_medium` (`108×128`, `0.84:1`, incl. `left_panel.gui` top-left HUD ruler): animated `fo_robco_2d_portrait_ani` (subtle torso breath + irregular blink + full layers).
+  - `character_frame_small` (`64×76`, `0.84:1`, incl. Cabinet lists, Dynasty/Character lists, Consort/Character tooltips, event feed notifications, Context menus): static `fo_robco_2d_portrait_static` (full 12-layer variety + deceased `alpha = 0.72`, **zero** animation loops).
+  - `allow_outside = yes` is preserved on all three frames so `character_ribbon_1..3`, estate/religious badges, and `left_panel.gui` regency overlays render unclipped.
+- **Remaining Standalone Full-Body Hero Slots (Not Inside `character_frame_*`)**:
+  - `character_lateralview.gui:1487` (`portrait_standard_full_body_center_button`, overridden to `250×220` = `1.14:1`) and the Country/Foreign Ruler overview header (`foreign_country_lateralview.gui`) instantiate `portrait_standard_full_body_center_button` directly rather than via `character_frame_*`. Wire these in follow-up view skins using the exact same sibling-overlay pattern (reusing `fo_robco_portrait_wide_ani` from [fo_robco_portrait_wrappers.gui](file:///Users/emmett/Desktop/EU5%20Fallout/mod/in_game/gui/fo_robco_portrait_wrappers.gui) as a sibling `widget`, never inside `portraitbuttongfx`).
 
-### 2. Primary Wrapper Cards & HUD Containers
-- **`game/in_game/gui/shared/cards.gui`**:
-  - `character_frame_big` (`216×256`, `0.84:1` — nearly exact match for `256×300`!)
-  - `character_frame_medium` (`108×128`, `0.84:1` — wraps `portrait_standard_head_framed_button` at `85%×85%` (`~92×109`) + optional `portrait_standard_head_ani_button` inside a `scissor = yes` slot; `left_panel.gui:763` overrides to `80×98` and toggles `character_portrait_visible = no` / `character_portrait_ani_visible = yes`).
-  - `character_frame_small` (`64×76`, `0.84:1`; `character_lateralview.gui:617, 683, 912, 1034` overrides to `39×46` inside `{ 44 55 }` for spouses/children/parents).
-  - `character_frame_medium_with_labels`, `character_frame_medium_with_labels_and_abilities`, `character_context_card`: wrap `character_frame_medium` with role ribbons (`character_ribbon_1..3`), age/name, and cabinet/commander badges.
-- **Aspect & `scissor` Strategy**: Because our `256×300` bust (`0.853:1`) aligns almost identically (`0.84:1`) with `character_frame_big` / `medium` / `small`, keep `scissor = yes` on every wrapper viewport and constrain wide `250×220` (`character_lateralview.gui`) or very narrow `50×95` slots so heads (`y = 64..195`) stay centered rather than stretching pixel coordinates.
-
-### 3. Mandatory Invisible Button Shell Contract
-Notice vanilla `portraits.gui` defines `type portrait_*_button = button { using = ... }`. If Stage 2 overrides these types globally, replace `gfxtype = portraitbuttongfx` + `shaderfile = "gfx/FX/jomini/gui_portrait.shader"` with our layered 2D `widget` inside a `button` (or `widget` overlaid by an invisible `button`) **preserving every block & action**:
-- `block "character_tooltip"` -> `tooltip_enabled = "[Character.IsValid]"`, `tooltipwidget = { using = Character_tooltip }`
-- `block "character_contextmenu"` -> `contextmenu_enabled = "[And(Character.IsValid, And(Not(IsLobbyOpen), IsPlayerValid))]"`, `contextmenu_widget = { CharacterContextMenu = {} }`
-- `block "portrait_click"` + `block "click_action"` -> left single-click `on_action = "[ShowCharacter(Character.Self)]"` (`visible = "[And(Not(IsLobbyOpen), IsPlayerValid)]"`), `ondoubleclick = "[PanToCharacter(Character.Self)]"`
-- `block "rightclick"` + `block "rightclick_action"` -> right single-click `cursor = "character_menu"`, `on_action = "[PdxGuiWidget.ToggleContextMenu]"`
-- `block "hover"` -> `onmousehierarchyenter = "[PdxGuiWidget.SetHighlightCharacter(Character.Self)]"`
-- Supporting vanilla `block "character_portrait_visible"` / `block "character_portrait_ani_visible"` / `block "portrait_size"` overrides lets `left_panel.gui` and `cards.gui` toggle without script errors!
-
-### 4. Direct Bypasses, Engine Quirks & Edge Cases
-- **Files Bypassing `portraits.gui` (`portrait_texture =` Hardcoded)**:
+### 3. Direct Bypasses, Engine Quirks & Edge Cases
+- **Files Bypassing `character_frame_*` (`portrait_texture =` Hardcoded)**:
   1. `messages.gui:2064` (`[Character.GetAnimatedPortrait('full_torso', 'camera_torso_right', ...)]`)
   2. `end_game_view.gui:1034` (`[Character.GetAnimatedPortrait('full_torso', 'camera_torso_right', ...)]`)
   3. `multiplayer_lobby.gui:1327, 1354` — uses **`PortraitAssetItem.GetPreviewPortrait(...)`** (no `Character` datacontext! Do NOT assume `[Character.Self]` exists if touching MP lobby character preview!).
-- **State & Visual Quirks to Handle**:
-  - **Deceased (`Not(Character.IsAlive)`)**: `portraits.gui:65, 136` applies `grayscale`; `cards.gui` also multiplies `character_frame_*` border by `color_black_texture` at `alpha = 0.3` and sets `enabled = "[Character.IsAlive]"`. In 2D, use `visible = "[Character.IsAlive]"` for breathing/blinking and `visible = "[Not(Character.IsAlive)]"` (`alpha = 0.72`) static rig.
-  - **Regency Overlay**: `left_panel.gui:815` renders a separate regent icon/frame (`[GetPlayer.GetGovernment.HasActiveRegent]`) at `parentanchor = bottom|left` overlapping the ruler frame (`allow_outside = yes` on `character_frame_medium`).
-  - **Role Ribbons (`cards.gui:876–915`)**: `character_ribbon_1..3` draws colored bottom/corner ribbons for `Character.IsRuler`, `Character.IsRegent`, `Character.IsHeadOfCabinet`, `Character.HasNavy`, `Character.HasArmy`, `Character.HoldsCabinetPosition`, `Character.HasRebel`, and `Character.IsCivilWarRuler`. Keep `allow_outside = yes` on frames wrapping 2D portraits so ribbons and estate badges aren't clipped by portrait `scissor = yes`.
-  - **Mid-Campaign / Temporary Scope Safety**: Always pair `Character.MakeScope.GetVariable('fo_*').IsSet` with `.GetValue` comparisons, and provide deterministic non-variable fallbacks (`Character.HasArmy`, `Character.IsFemale`, `Character.GetAge`, culture/tag) so characters spawned before `on_game_start` (or created outside `create_character`) render cleanly with zero `error.log` warnings.
+- **State & Visual Quirks**:
+  - **Deceased (`Not(Character.IsAlive)`)**: `z_fo_character_frames.gui` darkens the CRT bezel (`color_black_texture`, `alpha = 0.35`); `fo_robco_2d_portrait_ani` switches to a stationary `alpha = 0.72` branch, and `fo_robco_2d_portrait_static` uses `Select_float(Or(Not(Character.IsValid), Character.IsAlive), '(float)1.0', '(float)0.72')`.
+  - **Regency Overlay & Role Ribbons**: `left_panel.gui:815` overlays a regent badge and `cards.gui:876–915` draws `character_ribbon_1..3` (ruler/regent/cabinet/army/navy/rebel). Keep `allow_outside = yes` on frames wrapping 2D portraits so badges aren't clipped by portrait `scissor = yes`.
+  - **Mid-Campaign / Temporary Scope Safety**: Always pair `Character.MakeScope.GetVariable('fo_*').IsSet` with `.GetValue` comparisons, and provide deterministic non-variable fallbacks (`Character.HasArmy`, `Character.IsFemale`, `Character.GetAge`, culture/tag) so characters spawned before `on_game_start` render cleanly with zero `error.log` warnings.
