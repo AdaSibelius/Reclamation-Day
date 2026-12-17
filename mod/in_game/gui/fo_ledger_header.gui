@@ -1,4 +1,18 @@
-﻿types fo_ledger_header_types {
+﻿template fo_ledger_auto_tab_actions {
+	action_tooltip = { click_type = left title = "OPEN_TAB" block "on_action_left" {} }
+	action_tooltip = {
+		click_type = right title = "[AutomatedSystemsItem.GetActionTooltipName]"
+		using = snd_UI_checkbutton_automation visible = "[Not(AutomatedSystemsItem.IsEnabled)]"
+		on_action = "[AutomatedSystemsItem.Toggle]" on_action = "[PlayAudioEffect('UI_action_automate_enable')]"
+	}
+	action_tooltip = {
+		click_type = right title = "[AutomatedSystemsItem.GetActionTooltipName]"
+		using = snd_UI_checkbutton_automation visible = "[AutomatedSystemsItem.IsEnabled]"
+		on_action = "[AutomatedSystemsItem.Toggle]" on_action = "[PlayAudioEffect('UI_action_automate_disable')]"
+	}
+}
+
+types fo_ledger_header_types {
 	type fo_ledger_masthead = vbox {
 		layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
 		text_single = {
@@ -28,7 +42,7 @@
 			widget = { visible = "[Not(IsLateralViewOpened('economy'))]" size = { 100% 100% } name = "tab_balance" }
 			down = "[IsLateralViewOpened('economy')]"
 			datacontext = "[GetAutomatedSystemItem('finances')]"
-			using = automated_tab
+			using = fo_ledger_auto_tab_actions
 			blockoverride "on_action_left" { on_action = "[OpenLateralView('economy')]" }
 			blockoverride "fo_paper_tab_text" { text = "BALANCE_TEXT" }
 		}
@@ -37,7 +51,7 @@
 			widget = { visible = "[Not(IsLateralViewOpened('credit'))]" size = { 100% 100% } name = "tab_credit" }
 			down = "[IsLateralViewOpened('credit')]"
 			datacontext = "[GetAutomatedSystemItem('credit')]"
-			using = automated_tab
+			using = fo_ledger_auto_tab_actions
 			blockoverride "on_action_left" { on_action = "[OpenLateralView('credit')]" }
 			blockoverride "fo_paper_tab_text" { text = "lateralview_credit_entry_name" }
 		}
@@ -54,7 +68,7 @@
 			tooltipwidget = { using = SubTabTariffsTooltip }
 			widget = { visible = "[Not(IsLateralViewOpened('trade_policies'))]" size = { 100% 100% } name = "tab_trade_policies" }
 			down = "[IsLateralViewOpened('trade_policies')]"
-			using = automated_tab
+			using = fo_ledger_auto_tab_actions
 			blockoverride "on_action_left" {
 				click_mode = single enabled = "[Player.HasOwnedMarket]"
 				conditions = "[MakeItFailIfLoc(Not(Player.HasOwnedMarket), 'TRADE_POLICIES_TAB_REQUIRES_MARKET')]"
@@ -133,12 +147,12 @@
 				text_single = {
 					visible = "[EqualTo_CFixedPoint(Player.GetEconomy.GetTotalDebt, '(CFixedPoint)0')]"
 					layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 12 elide = right
-					default_format = "#fo_ink_mono_muted" raw_text = "0 / [Player.GetModifierValueNoFormat('bank_interest')]"
+					default_format = "#fo_ink_mono_muted" raw_text = "0 / [Player.GetModifier('bank_interest')|2%]"
 				}
 				text_single = {
 					visible = "[Not(EqualTo_CFixedPoint(Player.GetEconomy.GetTotalDebt, '(CFixedPoint)0'))]"
 					layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 12 elide = right
-					default_format = "#fo_ink_crimson_mono" raw_text = "[Player.GetEconomy.GetTotalDebt|0] / [Player.GetModifierValueNoFormat('bank_interest')]"
+					default_format = "#fo_ink_crimson_mono" raw_text = "[Player.GetEconomy.GetTotalDebt|0] / [Player.GetModifier('bank_interest')|2%]"
 				}
 			}
 		}
@@ -161,6 +175,7 @@
 		fo_ledger_kpi_cell = {
 			name = "tax_base" datacontext = "[Player]" tooltipwidget = { using = TaxBaseTooltip }
 			blockoverride "kpi_label" { text = "game_concept_tax_base" fontsize = 9 }
+			blockoverride "kpi_format" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } }
 			blockoverride "kpi_value" { text = "[Player.GetTotalTaxBase]" fontsize = 11 }
 		}
 		button = {
@@ -174,13 +189,14 @@
 			fo_ledger_kpi_cell = {
 				size = { 100% 100% }
 				blockoverride "kpi_label" { text = "game_concept_tax_base_ratio" fontsize = 9 default_format = "#fo_ink_vault_blue_mono" }
-				blockoverride "kpi_value" { text = "[Player.GetTaxBaseWealthRatioColored]" fontsize = 11 }
+				blockoverride "kpi_format" { default_format = "#fo_ink_vault_blue_mono" }
+				blockoverride "kpi_value" { raw_text = "[Player.GetTaxBaseWealthRatio|2%]" fontsize = 11 }
 			}
 		}
 		fo_ledger_kpi_cell = {
 			datacontext = "[Player]" tooltipwidget = { using = TaxEfficiencyTooltip }
 			blockoverride "kpi_label" { text = "game_concept_tax_efficiency" fontsize = 9 }
-			blockoverride "kpi_value" { text = "[Player.GetModifierValueNoFormat('tax_income_efficiency')]" fontsize = 11 }
+			blockoverride "kpi_value" { raw_text = "[Player.GetModifier('tax_income_efficiency')|2%]" fontsize = 11 }
 		}
 	}
 

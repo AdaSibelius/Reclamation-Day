@@ -95,7 +95,7 @@
 		fo_paper_table_header = {
 			tooltipwidget = { fo_ledger_info_tooltip = { name = "BALANCE_EXPENSE_TOOLTIP" blockoverride "tt_icon" { texture = "[GetConceptTexture('expenses')]" } blockoverride "tt_title" { text = "EXPENSE_TOOLTIP_T" } blockoverride "concept_link" { text = "[expense|e]" } blockoverride "tt_text" { textcontext = "[EconomyView.GetAllExpenseInfo]" } } }
 			blockoverride "fo_paper_hdr_label_format" { default_format = "#fo_ink_crimson_mono" fontsize = 11 }
-			blockoverride "fo_paper_hdr_label" { text = "EXPENSE_TITLE" }
+			blockoverride "fo_paper_hdr_label" { text = "fo_ledger_expense_hdr" }
 			blockoverride "fo_paper_hdr_col2_visible" { visible = yes }
 			blockoverride "fo_paper_hdr_col2_size" { size = { 180 24 } }
 			blockoverride "fo_paper_hdr_col2_text" { text = "fo_ledger_col_status" }

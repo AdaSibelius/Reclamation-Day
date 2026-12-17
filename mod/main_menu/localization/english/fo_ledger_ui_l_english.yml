@@ -14,3 +14,5 @@
  fo_ledger_col_cost: "RATE / MO"
  fo_ledger_show_unused: "Show Inactive"
  fo_ledger_btn_chart: "CHART"
+ fo_ledger_income_hdr: "INCOME: [EconomyView.GetAllIncome|2]"
+ fo_ledger_expense_hdr: "EXPENSES: [EconomyView.GetAllExpense|2]"

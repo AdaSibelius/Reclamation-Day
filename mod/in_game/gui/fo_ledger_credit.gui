@@ -75,10 +75,10 @@ types fo_ledger_credit_types {
 			icon = { size = { 1 72 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 			vbox = {
 				layoutpolicy_horizontal = expanding spacing = 3
-				fo_ledger_credit_stat = { datacontext = "[Player]" tooltipwidget = { using = BankInterest_tooltip } blockoverride "stat_label" { text = "MODIFIER_TYPE_NAME_bank_interest" } blockoverride "stat_val" { text = "[Player.GetModifierValueNoFormat('bank_interest')]" } }
-				fo_ledger_credit_stat = { blockoverride "stat_label" { text = "BONDS_HEADER_SLOTS_LABEL" } blockoverride "stat_val" { raw_text = "[Player.GetNumBonds] / [Player.GetDoubleModifierValue('max_bonds', 'max_bonds_modifier')|0]" } }
-				fo_ledger_credit_stat = { datacontext = "[Player]" tooltipwidget = { using = BondInterest_tooltip } blockoverride "stat_label" { text = "BONDS_HEADER_INTEREST_LABEL" } blockoverride "stat_val" { raw_text = "[Player.GetModifierValueNoFormat('bond_interest')|%]" } }
-				fo_ledger_credit_stat = { blockoverride "stat_label" { text = "BONDS_HEADER_SIZE_LABEL" } blockoverride "stat_val" { text = "[Player.GetBondSizeText]" } }
+				fo_ledger_credit_stat = { datacontext = "[Player]" tooltipwidget = { using = BankInterest_tooltip } blockoverride "stat_label" { text = "MODIFIER_TYPE_NAME_bank_interest" } blockoverride "stat_val" { raw_text = "[Player.GetModifier('bank_interest')|2%]" } }
+				fo_ledger_credit_stat = { blockoverride "stat_label" { text = "BONDS_HEADER_SLOTS_LABEL" } blockoverride "stat_val" { raw_text = "[Player.GetNumBonds] / [Multiply_CFixedPoint(Player.GetModifier('max_bonds'), Add_CFixedPoint('(CFixedPoint)1', Player.GetModifier('max_bonds_modifier')))|0]" } }
+				fo_ledger_credit_stat = { datacontext = "[Player]" tooltipwidget = { using = BondInterest_tooltip } blockoverride "stat_label" { text = "BONDS_HEADER_INTEREST_LABEL" } blockoverride "stat_val" { raw_text = "[Player.GetModifier('bond_interest')|2%]" } }
+				fo_ledger_credit_stat = { blockoverride "stat_label" { text = "BONDS_HEADER_SIZE_LABEL" } blockoverride "stat_val" { raw_text = "[Player.GetBondSize|2]" } }
 			}
 		}
 
@@ -132,6 +132,7 @@ types fo_ledger_credit_types {
 					using = repay_all_possible_loans_action_provider
 					blockoverride "fo_paper_action_text" { text = "REPAY_THIS_LOAN" fontsize = 11 }
 					blockoverride "fo_paper_action_right_visible" { visible = yes }
+					blockoverride "fo_paper_action_right_format" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } }
 					blockoverride "fo_paper_action_right_text" { text = "[GetRepayAllPossibleLoansCostForPlayer]" }
 					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "REPAY_ALL_POSSIBLE_LOANS_TITLE" } blockoverride "tooltip_content" { TooltipTextBlock = { blockoverride "text" { text = "[GetRepayAllPossibleLoansDescriptionForPlayer]" } } } } } }
 				}
@@ -140,6 +141,7 @@ types fo_ledger_credit_types {
 					using = repay_all_loans_action_provider
 					blockoverride "fo_paper_action_text" { text = "REPAY_ALL_LOANS_BT" fontsize = 11 }
 					blockoverride "fo_paper_action_right_visible" { visible = yes }
+					blockoverride "fo_paper_action_right_format" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } }
 					blockoverride "fo_paper_action_right_text" { text = "[GetRepayAllLoansCostForPlayer]" }
 					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "REPAY_ALL_LOANS" } blockoverride "concept_link_obj" {} blockoverride "tooltip_content" { TooltipTextBlock = { visible = "[Not(StringIsEmpty(GetRepayAllLoansDescriptionForPlayer))]" blockoverride "text" { text = "[GetRepayAllLoansDescriptionForPlayer]" } } } } } }
 				}
@@ -147,11 +149,11 @@ types fo_ledger_credit_types {
 					size = { -1 30 } using = declare_bankruptcy_action_provider
 					blockoverride "fo_paper_action_format" { default_format = "#fo_ink_crimson" }
 					blockoverride "fo_paper_action_text" { text = "DECLARE_BANKRUPTCY" fontsize = 11 }
-					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "DECLARE_BANKRUPTCY" } blockoverride "title_icon_texture" { texture = "gfx/interface/icons/flat_icons/military/bankruptcy.dds" } blockoverride "tooltip_content" { TooltipBlockList = { visible = "[Not(StringIsEmpty(CreditLateralView.GetDeclareBankruptcyDescription))]" textcontext = "[CreditLateralView.GetDeclareBankruptcyDescription]" } TooltipScrolledRequirementsList = { blockoverride "block_scrollarea" { maximumsize = { -1 300 } } blockoverride "block_title" { text = "game_concept_conditions" } visible = "[DataModelHasItems(RequirementsList.GetLines)]" textcontext = "[CreditLateralView.GetDeclareBankruptcyConditions]" } } } } }
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "DECLARE_BANKRUPTCY" } blockoverride "title_icon_texture" { texture = "gfx/interface/icons/flat_icons/military/bankruptcy.dds" } blockoverride "tooltip_content" { TooltipBlockList = { visible = "[Not(StringIsEmpty(CreditLateralView.GetDeclareBankruptcyDescription))]" textcontext = "[CreditLateralView.GetDeclareBankruptcyDescription]" } TooltipScrolledRequirementsList = { blockoverride "block_scrollarea" { maximumsize = { -1 300 } } blockoverride "block_title" { text = "game_concept_conditions" } visible = "[Not(StringIsEmpty(CreditLateralView.GetDeclareBankruptcyConditions))]" textcontext = "[CreditLateralView.GetDeclareBankruptcyConditions]" } } } } }
 				}
 			}
 			fo_ledger_credit_table_hdr = {}
-			text_single = { visible = "[IsDataModelEmpty(CreditLateralView.GetLoansTaken)]" layoutpolicy_horizontal = expanding margin = { 0 12 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_muted" text = "LOANS_SCROLL_LIST_EMPTY" }
+			text_single = { visible = "[IsDataModelEmpty(CreditLateralView.GetLoansTaken)]" layoutpolicy_horizontal = expanding margin = { 0 12 } align = center|nobaseline fontsize = 12 default_format = "#fo_slocum_ink_white" fonttintcolor = { 0.290 0.275 0.243 1.0 } text = "LOANS_SCROLL_LIST_EMPTY" }
 			vbox = {
 				layoutpolicy_horizontal = expanding spacing = 2
 				datamodel = "[CreditLateralView.GetLoansTaken]"
@@ -188,7 +190,7 @@ types fo_ledger_credit_types {
 				}
 			}
 			fo_ledger_credit_table_hdr = {}
-			text_single = { visible = "[IsDataModelEmpty(CreditLateralView.GetLoansGiven)]" layoutpolicy_horizontal = expanding margin = { 0 12 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_muted" text = "LOANS_SCROLL_LIST_EMPTY" }
+			text_single = { visible = "[IsDataModelEmpty(CreditLateralView.GetLoansGiven)]" layoutpolicy_horizontal = expanding margin = { 0 12 } align = center|nobaseline fontsize = 12 default_format = "#fo_slocum_ink_white" fonttintcolor = { 0.290 0.275 0.243 1.0 } text = "LOANS_SCROLL_LIST_EMPTY" }
 			vbox = {
 				layoutpolicy_horizontal = expanding spacing = 2
 				datamodel = "[CreditLateralView.GetLoansGiven]"
