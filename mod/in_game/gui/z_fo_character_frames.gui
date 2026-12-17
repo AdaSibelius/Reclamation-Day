@@ -1,0 +1,179 @@
+﻿template fo_character_crt_core {
+	allow_outside = yes
+	block "portrait_datacontext" { datacontext = "[Player.GetGovernment.GetRulerOrRegent]" }
+
+	block "character_portrait_bg" {
+		background = {
+			texture = "gfx/interface/fo_ui/fo_robco_crt_aperture_bg.dds"
+			texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 }
+		}
+	}
+
+	widget = {
+		parentanchor = hcenter|bottom
+		block "portrait_position" { position = { 0 -3 } }
+		block "portrait_size" { size = { 94% 94% } }
+		scissor = yes
+		allow_outside = yes
+
+		block "portrait_widget" {
+			portrait_standard_head_framed_button = {
+				block "character_portrait_visible" { visible = yes }
+				size = { 100% 100% }
+				blockoverride "fo_wrapper_bg_visible" { visible = no }
+			}
+
+			portrait_standard_head_ani_button = {
+				block "character_portrait_ani_visible" { visible = no }
+				parentanchor = bottom|hcenter
+				position = { 0 0 }
+				block "character_portrait_ani_size" { size = { 100% 100% } }
+				blockoverride "fo_wrapper_bg_visible" { visible = no }
+			}
+		}
+	}
+
+	icon = {
+		visible = no
+		size = { 1 1 }
+		ignore_layout = yes
+		block "character_frame_enable" { enabled = "[Character.IsAlive]" }
+		block "character_frame_texture" {}
+		block "character_frame_texture_color" {}
+	}
+
+	icon = {
+		size = { 100% 100% }
+		ignore_layout = yes
+		alwaystransparent = yes
+		texture = "gfx/interface/fo_ui/fo_robco_crt_aperture_bezel.dds"
+		texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 }
+		modify_texture = {
+			visible = "[And(Character.IsValid, Not(Character.IsAlive))]"
+			using = color_black_texture blend_mode = multiply alpha = 0.35
+		}
+	}
+}
+
+template fo_character_frame_ribbons {
+	character_ribbon_1 = {
+		visible = "[Character.HasRebel]"
+		blockoverride "stretchable" {}
+		blockoverride "ribbon color" { modify_texture = { using = color_black_texture blend_mode = overlay } }
+	}
+	character_ribbon_3 = {
+		visible = "[And(Character.IsCivilWarRuler, Not(Character.HasRebel))]"
+		blockoverride "stretchable" {}
+		blockoverride "ribbon color" { modify_texture = { using = color_black_texture blend_mode = overlay } }
+	}
+	character_ribbon_3 = {
+		block "character_small_ribbon_visible" { visible = "[And3(Character.IsRuler, Not(Character.HasRebel), Not(Character.IsCivilWarRuler))]" }
+		blockoverride "stretchable" {}
+		blockoverride "ribbon color" { modify_texture = { visible = "[And3(Character.IsRuler, Not(Character.HasRebel), Not(Character.IsCivilWarRuler))]" using = color_crown_texture blend_mode = overlay } }
+	}
+	character_ribbon_1 = {
+		visible = "[And3(Character.IsRegent, Not(Character.IsRuler), Not(Character.HasRebel))]"
+		blockoverride "stretchable" {}
+		blockoverride "ribbon color" { modify_texture = { using = color_crown_texture blend_mode = overlay } }
+	}
+	character_ribbon_3 = {
+		visible = "[And4(Character.IsHeadOfCabinet, Not(Character.IsRuler), Not(Character.HasRebel), Not(Character.IsCivilWarRuler))]"
+		blockoverride "stretchable" {}
+		blockoverride "ribbon color" { modify_texture = { using = color_mid_yellow_texture blend_mode = overlay } }
+	}
+	character_ribbon_1 = {
+		visible = "[And5(Character.HasNavy, Not(Character.IsRuler), Not(Character.IsHeadOfCabinet), Not(Character.HasRebel), Not(Character.IsCivilWarRuler))]"
+		blockoverride "stretchable" {}
+		blockoverride "ribbon color" { modify_texture = { using = color_mid_blue_texture blend_mode = overlay } }
+	}
+	character_ribbon_1 = {
+		visible = "[And6(Character.HasArmy, Not(Character.IsRuler), Not(Character.IsHeadOfCabinet), Not(Character.HasNavy), Not(Character.HasRebel), Not(Character.IsCivilWarRuler))]"
+		blockoverride "stretchable" {}
+	}
+	character_ribbon_1 = {
+		visible = "[And7(Character.HoldsCabinetPosition, Not(Character.IsRuler), Not(Character.IsHeadOfCabinet), Not(Character.HasArmy), Not(Character.HasNavy), Not(Character.HasRebel), Not(Character.IsCivilWarRuler))]"
+		blockoverride "stretchable" {}
+		blockoverride "ribbon color" { modify_texture = { using = color_mid_yellow_texture blend_mode = overlay } }
+	}
+}
+
+types FoCharacterFrames {
+	type character_frame_big = widget {
+		block "character_frame_size" { size = { 216 256 } }
+		using = fo_character_crt_core
+		block "character_ribbon" {}
+	}
+
+	type character_frame_medium = widget {
+		block "character_frame_size" { size = { 108 128 } }
+		using = fo_character_crt_core
+		blockoverride "character_small_ribbon_visible" { visible = no }
+
+		block "character_ribbon" {}
+		using = fo_character_frame_ribbons
+
+		icon = {
+			block "religious_order_icon_medium" {}
+			visible = "[Character.IsReligiousOrderMember]"
+			parentanchor = top|right
+			widgetanchor = top|right
+			allow_outside = yes
+			block "character_frame_religious_order_medium_size" { position = { 9 -4 } size = { 30 30 } }
+			datacontext = "[Character.GetReligiousOrderRef]"
+			texture = "[GetReligiousOrderIcon(ReligiousOrder.Self)]"
+			tooltipwidget = { using = ReligiousOrder_tooltip }
+		}
+
+		widget = {
+			visible = no size = { 1 1 } ignore_layout = yes
+			block "estate_icon" {}
+			block "character_frame_estate_visible" {}
+			block "character_frame_estate_size" {}
+		}
+
+		block "dynasty_shield" {}
+		block "lowborn_coat_of_arms" {}
+	}
+
+	type character_frame_small = widget {
+		block "character_frame_size" { size = { 64 76 } }
+		using = fo_character_crt_core
+
+		block "character_ribbon" {}
+		using = fo_character_frame_ribbons
+
+		block "dynasty_shield" {
+			dynasty_shield_small_plus = {
+				block "character_frame_dynasty_visible" { visible = "[Character.HasDynasty]" }
+				datacontext = "[Character.GetDynasty]"
+				block "character_frame_flag_size" { position = { -9 2 } }
+				parentanchor = bottom
+				tooltipwidget = { using = Dynasty_tooltip }
+				blockoverride "dynasty_click" { onclick = "[ShowCharacterInDynasty(Character.Self)]" }
+			}
+		}
+
+		icon = {
+			block "estate_icon" {}
+			block "character_frame_estate_visible" { visible = "[Character.IsValid]" }
+			parentanchor = bottom|right
+			block "character_frame_estate_size" { position = { 9 4 } size = { 30 30 } }
+			texture = "[GetEstateIcon(Character.GetEstateType)]"
+			datacontext = "[Character.GetCourtCountry.GetGovernment.GetEstate(Character.GetEstateType)]"
+			datacontext = "[Character.GetCourtCountry]"
+			tooltipwidget = { using = Estate_tooltip }
+		}
+
+		icon = {
+			block "religious_order_icon" {}
+			block "character_frame_religious_order_visible" { visible = "[Character.IsReligiousOrderMember]" }
+			parentanchor = top|left
+			widgetanchor = top|left
+			allow_outside = yes
+			block "character_frame_religious_order_size" { position = { -9 -4 } size = { 30 30 } }
+			datacontext = "[Character.GetReligiousOrderRef]"
+			texture = "[GetReligiousOrderIcon(ReligiousOrder.Self)]"
+			tooltipwidget = { using = ReligiousOrder_tooltip }
+		}
+	}
+}

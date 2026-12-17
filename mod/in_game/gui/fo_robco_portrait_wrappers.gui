@@ -1,0 +1,91 @@
+﻿template fo_robco_wrapper_crt_well {
+	icon = {
+		size = { 100% 100% }
+		ignore_layout = yes
+		alwaystransparent = yes
+		block "fo_wrapper_bg_visible" { visible = "[Character.IsValid]" }
+		texture = "gfx/interface/fo_ui/fo_robco_crt_aperture_bg.dds"
+		texture_density = 1
+		spriteType = corneredtiled
+		spriteBorder = { 6 6 }
+	}
+}
+
+template fo_robco_wrapper_portrait_rig {
+	widget = {
+		size = { 100% 100% }
+		alwaystransparent = yes
+		visible = "[And(Character.IsValid, Character.IsAlive)]"
+
+		fo_robco_2d_portrait = {
+			parentanchor = bottom|hcenter
+			block "fo_wrapper_inner_pos" { position = { 0 0 } }
+			block "fo_wrapper_inner_size" { size = { 100% 100% } }
+			blockoverride "fo_2d_internal_button" { visible = no }
+		}
+	}
+
+	widget = {
+		size = { 100% 100% }
+		alwaystransparent = yes
+		alpha = 0.72
+		visible = "[And(Character.IsValid, Not(Character.IsAlive))]"
+
+		fo_robco_2d_portrait = {
+			parentanchor = bottom|hcenter
+			block "fo_wrapper_inner_pos" { position = { 0 0 } }
+			block "fo_wrapper_inner_size" { size = { 100% 100% } }
+			blockoverride "fo_2d_internal_button" { visible = no }
+		}
+	}
+}
+
+types fo_robco_portrait_wrapper_types {
+	type fo_robco_portrait_tall = widget {
+		size = { 100% 100% }
+		scissor = yes
+		alwaystransparent = yes
+		using = fo_robco_wrapper_crt_well
+
+		using = fo_robco_wrapper_portrait_rig
+		blockoverride "fo_wrapper_inner_size" {
+			block "fo_tall_inner_size" { size = { 130% 96% } }
+		}
+	}
+
+	type fo_robco_portrait_frame = widget {
+		size = { 100% 100% }
+		scissor = yes
+		alwaystransparent = yes
+		using = fo_robco_wrapper_crt_well
+
+		using = fo_robco_wrapper_portrait_rig
+		blockoverride "fo_wrapper_inner_size" {
+			block "fo_frame_inner_size" { size = { 100% 98% } }
+		}
+	}
+
+	type fo_robco_portrait_wide = widget {
+		size = { 100% 100% }
+		scissor = yes
+		alwaystransparent = yes
+		using = fo_robco_wrapper_crt_well
+
+		using = fo_robco_wrapper_portrait_rig
+		blockoverride "fo_wrapper_inner_pos" { position = { 0 -3 } }
+		blockoverride "fo_wrapper_inner_size" {
+			block "fo_wide_inner_size" { size = { 75% 96% } }
+		}
+
+		icon = {
+			size = { 100% 100% }
+			ignore_layout = yes
+			alwaystransparent = yes
+			block "fo_wrapper_bezel_visible" { visible = "[Character.IsValid]" }
+			texture = "gfx/interface/fo_ui/fo_robco_crt_aperture_bezel.dds"
+			texture_density = 1
+			spriteType = corneredtiled
+			spriteBorder = { 6 6 }
+		}
+	}
+}

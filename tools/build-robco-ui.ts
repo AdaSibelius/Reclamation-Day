@@ -159,6 +159,19 @@ function makeScrollThumb(w: number, h: number): Uint8Array {
   return rgba;
 }
 
+function makeCrtAperture(w: number, h: number, hollow: boolean): Uint8Array {
+  const rgba = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const d = Math.min(x, w - 1 - x, y, h - 1 - y);
+      if (d < 2) setPx(rgba, w, x, y, 20, 24, 20, 255);
+      else if (d === 2) setPx(rgba, w, x, y, 17, 138, 56, 255);
+      else if (!hollow) setPx(rgba, w, x, y, 5, 12, 7, 255);
+    }
+  }
+  return rgba;
+}
+
 function makeHistoryPip(w: number, h: number): Uint8Array {
   const rgba = new Uint8Array(w * h * 4);
   for (let y = 0; y < h; y++) {
@@ -186,6 +199,8 @@ function main(): void {
   writeDds('fo_mouse_left_click.dds', 22, 26, makePhosphorMouseIcon(22, 26));
   writeDds('fo_robco_portrait_frame.dds', 104, 120, makePortraitFrame(104, 120));
   writeDds('fo_robco_portrait_tint.dds', 64, 64, makePortraitTint(64, 64));
+  writeDds('fo_robco_crt_aperture_bg.dds', 64, 64, makeCrtAperture(64, 64, false));
+  writeDds('fo_robco_crt_aperture_bezel.dds', 64, 64, makeCrtAperture(64, 64, true));
   writeDds('fo_robco_nameplate.dds', 180, 36, makeNameplate(180, 36));
   writeDds('fo_robco_scroll_track.dds', 8, 32, makeScrollTrack(8, 32));
   writeDds('fo_robco_scroll_thumb.dds', 16, 24, makeScrollThumb(16, 24));

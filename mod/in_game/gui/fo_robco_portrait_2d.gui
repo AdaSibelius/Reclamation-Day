@@ -128,14 +128,18 @@ types FoRobcoPortrait2D {
 	type fo_robco_2d_portrait = widget {
 		size = { 96 112 }
 		scissor = yes
+		alwaystransparent = yes
+		block "fo_2d_portrait_visible" { visible = "[Character.IsValid]" }
 
 		widget = {
 			size = { 100% 100% }
-			visible = "[Character.IsAlive]"
+			alwaystransparent = yes
+			visible = "[And(Character.IsValid, Character.IsAlive)]"
 
 			widget = {
 				size = { 100% 102% }
 				parentanchor = top|hcenter
+				alwaystransparent = yes
 				using = fo_2d_clothes_layers
 				state = { name = breath_in trigger_on_create = yes position = { 0 -0.5 } duration = 2.25 bezier = { 0.42 0.0 0.58 1.0 } next = breath_out }
 				state = { name = breath_out position = { 0 0 } duration = 2.25 bezier = { 0.42 0.0 0.58 1.0 } next = breath_in }
@@ -143,6 +147,7 @@ types FoRobcoPortrait2D {
 
 			widget = {
 				size = { 100% 100% }
+				alwaystransparent = yes
 				using = fo_2d_hair_back_layer
 				using = fo_2d_head_layers
 				using = fo_2d_blink_layers
@@ -152,11 +157,13 @@ types FoRobcoPortrait2D {
 
 		widget = {
 			size = { 100% 100% }
+			alwaystransparent = yes
 			alpha = 0.72
-			visible = "[Not(Character.IsAlive)]"
-			widget = { size = { 100% 100% } using = fo_2d_clothes_layers }
+			visible = "[And(Character.IsValid, Not(Character.IsAlive))]"
+			widget = { size = { 100% 100% } alwaystransparent = yes using = fo_2d_clothes_layers }
 			widget = {
 				size = { 100% 100% }
+				alwaystransparent = yes
 				using = fo_2d_hair_back_layer
 				using = fo_2d_head_layers
 				using = fo_2d_hair_front_and_headgear
@@ -165,6 +172,7 @@ types FoRobcoPortrait2D {
 
 		button = {
 			size = { 100% 100% }
+			block "fo_2d_internal_button" { visible = yes }
 			tooltip_enabled = "[Character.IsValid]"
 			tooltipwidget = { using = Character_tooltip }
 			contextmenu_enabled = "[And(Character.IsValid, And(Not(IsLobbyOpen), IsPlayerValid))]"
