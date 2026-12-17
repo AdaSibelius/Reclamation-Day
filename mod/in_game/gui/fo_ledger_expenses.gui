@@ -1,0 +1,185 @@
+﻿types fo_ledger_expense_types {
+	type fo_ledger_maint_row = vbox {
+		layoutpolicy_horizontal = expanding margin = { 8 4 } spacing = 2
+		enabled = "[MaintenanceSetting.IsEnabled]"
+		background = { texture = "gfx/interface/fo_ui/ledger/fo_ledger_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			tooltipwidget = { using = ExpenseSettingTooltip }
+			icon = { size = { 20 20 } texture = "[MaintenanceSetting.GetIcon]" texture_density = 2 }
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[MaintenanceSetting.GetNameWithNoTooltip]" }
+			fo_paper_num_cell = {
+				blockoverride "fo_paper_num_size" { size = { 90 20 } }
+				blockoverride "fo_paper_num_format" { default_format = "#fo_ink_crimson_mono" }
+				blockoverride "fo_paper_num_text" { raw_text = "[MaintenanceSetting.GetExpense|2]" }
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			tooltipwidget = {
+				ContextualTooltipType = {
+					blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[MaintenanceSetting.GetIcon]" } }
+					blockoverride "title_text" { text = "[MaintenanceSetting.GetNameWithNoTooltip]" }
+					blockoverride "concept_link" { text = "[maintenance|E]" }
+					blockoverride "tooltip_content" {
+						TooltipTextBlock = { blockoverride "text" { text = "EXPENSE_MAINT_TT_TEXT_LONG_ALT" } }
+						TooltipStringPairList = { textcontext = "MAINTENANCE_INVESTMENT_MIN_MAX" }
+					}
+				}
+			}
+
+			fo_ledger_slider = {
+				size = { 160 12 } value = "[MaintenanceSetting.GetDefault]" min = 0 max = 1
+				mincap = "[MaintenanceSetting.GetMin]" maxcap = "[MaintenanceSetting.GetMax]"
+				onvaluechanged = "[MaintenanceSetting.OnChanged]" onchangefinish = "[MaintenanceSetting.Post]"
+				enabled = "[And(MaintenanceSetting.IsEnabled, Not(IsPlayerAIEnabled('finances')))]"
+				alpha = "[TransparentIfFalse(Not(IsPlayerAIEnabled('finances')))]"
+				blockoverride "economy_slider_inc_button_config" { enabled = "[MaintenanceSetting.IsIncEnabled]" }
+				blockoverride "economy_slider_dec_button_config" { enabled = "[MaintenanceSetting.IsDecEnabled]" }
+			}
+
+			fo_paper_checkbox = {
+				visible = "[MaintenanceSetting.IsArmy]" enabled = "[Not(IsPlayerAIEnabled('finances'))]"
+				down = "[Player.AutoRaiseMaintenanceAtWar('army')]"
+				action_tooltip = { title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('army'), 'TOGGLE_AUTO_ARMY_MAINTENANCE_TOOLTIP_ON_TT', 'TOGGLE_AUTO_ARMY_MAINTENANCE_TOOLTIP_OFF_TT' )]" on_action = "[ToggleAutoMaintenance('army')]" }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+			fo_paper_checkbox = {
+				visible = "[MaintenanceSetting.IsNavy]" enabled = "[Not(IsPlayerAIEnabled('finances'))]"
+				down = "[Player.AutoRaiseMaintenanceAtWar('navy')]"
+				action_tooltip = { title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('navy'), 'TOGGLE_AUTO_NAVY_MAINTENANCE_TOOLTIP_ON_TT', 'TOGGLE_AUTO_NAVY_MAINTENANCE_TOOLTIP_OFF_TT' )]" on_action = "[ToggleAutoMaintenance('navy')]" }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+			fo_paper_checkbox = {
+				visible = "[MaintenanceSetting.IsFort]" enabled = "[Not(IsPlayerAIEnabled('finances'))]"
+				down = "[Player.AutoRaiseMaintenanceAtWar('fort')]"
+				action_tooltip = { title = "[SelectLocalization( Player.AutoRaiseMaintenanceAtWar('fort'), 'TOGGLE_AUTO_FORT_MAINTENANCE_TOOLTIP_IS_ON', 'TOGGLE_AUTO_FORT_MAINTENANCE_TOOLTIP_IS_OFF' )]" on_action = "[ToggleAutoMaintenance('fort')]" }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+
+			expand = {}
+
+			hbox = {
+				visible = "[Not(StringIsEmpty(MaintenanceSetting.GetExpenseBenefit))]" spacing = 3
+				tooltipwidget = {
+					ContextualTooltipType = {
+						blockoverride "title_text" { text = "[MaintenanceSetting.GetNameWithNoTooltip]" }
+						blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[MaintenanceSetting.GetIcon]" } }
+						blockoverride "concept_link" { text = "[MaintenanceSetting.GetName]" }
+						blockoverride "tooltip_content" { TooltipStringPairList = { textcontext = "[MaintenanceSetting.GetExpenseBenefitTooltip]" } }
+					}
+				}
+				text_single = {
+					visible = "[Not(GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)1'))]"
+					autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted"
+					text = "[MaintenanceSetting.GetExpenseBenefit]"
+				}
+				text_single = {
+					visible = "[GreaterThan_CFixedPoint(MaintenanceSetting.GetExpenseBenefitAmount, '(CFixedPoint)1')]"
+					autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_vault_blue_mono"
+					raw_text = "x[MaintenanceSetting.GetExpenseBenefitAmount]"
+				}
+			}
+		}
+	}
+
+	type fo_ledger_expense_row_static = fo_ledger_row_static {
+		blockoverride "row_val_format" { default_format = "#fo_ink_crimson_mono" }
+	}
+
+	type fo_ledger_expense_section = vbox {
+		name = "expenses" layoutpolicy_horizontal = expanding spacing = 2
+
+		fo_paper_table_header = {
+			tooltipwidget = { fo_ledger_info_tooltip = { name = "BALANCE_EXPENSE_TOOLTIP" blockoverride "tt_icon" { texture = "[GetConceptTexture('expenses')]" } blockoverride "tt_title" { text = "EXPENSE_TOOLTIP_T" } blockoverride "concept_link" { text = "[expense|e]" } blockoverride "tt_text" { textcontext = "[EconomyView.GetAllExpenseInfo]" } } }
+			blockoverride "fo_paper_hdr_label_format" { default_format = "#fo_ink_crimson_mono" fontsize = 11 }
+			blockoverride "fo_paper_hdr_label" { text = "EXPENSE_TITLE" }
+			blockoverride "fo_paper_hdr_col2_visible" { visible = yes }
+			blockoverride "fo_paper_hdr_col2_size" { size = { 180 24 } }
+			blockoverride "fo_paper_hdr_col2_text" { text = "fo_ledger_col_status" }
+			blockoverride "fo_paper_hdr_col1_size" { size = { 90 24 } }
+			blockoverride "fo_paper_hdr_col1_text" { text = "fo_ledger_col_net" }
+		}
+
+		# Primary maintenance sliders (Army, Navy, Fort, Court)
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 2
+			datamodel = "[EconomyView.GetMaintenanceSettings]"
+			item = {
+				fo_ledger_maint_row = {
+					visible = "[And3( MaintenanceSetting.ShowSlider, Or(MaintenanceSetting.IsVisible, EconomyView.UnusedMaintenanceSettingsVisible), Or4(MaintenanceSetting.IsArmy, MaintenanceSetting.IsNavy, MaintenanceSetting.IsFort, MaintenanceSetting.IsCourt))]"
+				}
+			}
+		}
+
+		# Stability investment
+		vbox = {
+			layoutpolicy_horizontal = expanding margin = { 8 4 } spacing = 2
+			visible = "[EconomyView.CanDoStabilityInvestment]"
+			background = { texture = "gfx/interface/fo_ui/ledger/fo_ledger_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 6
+				tooltipwidget = { using = StabilityExpenseSettingParentTooltip blockoverride "content_datacontext" { datacontext = "[Player.GetEconomy]" } }
+				icon = { size = { 20 20 } texture = "gfx/interface/icons/flat_icons/balance/cost_of_stability.dds" texture_density = 2 }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "EXPENSE_STABILITY" }
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 90 20 } } blockoverride "fo_paper_num_format" { default_format = "#fo_ink_crimson_mono" } blockoverride "fo_paper_num_text" { raw_text = "[EconomyView.GetStabilityInvestmentExpense|2]" } }
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 6
+				tooltipwidget = { using = StabilityExpenseSettingParentTooltip blockoverride "content_datacontext" { datacontext = "[Player.GetEconomy]" } }
+				fo_ledger_slider = {
+					size = { 160 12 } min = 0 max = 1 value = "[EconomyView.GetDefaultStabilityInvestment]"
+					onvaluechanged = "[EconomyView.OnChangedStabilityInvestment]" onchangefinish = "[EconomyView.PostStability]"
+					enabled = "[Not(IsPlayerAIEnabled('finances'))]"
+					blockoverride "economy_slider_dec_button_config" { enabled = "[EconomyView.IsStabilityDecEnabled]" }
+					blockoverride "economy_slider_inc_button_config" { enabled = "[EconomyView.IsStabilityIncEnabled]" }
+				}
+				expand = {}
+				text_single = {
+					autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted"
+					raw_text = "[EconomyView.GetStabilityChange|2]"
+					tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "MODIFIER_TYPE_NAME_stability_investment" } blockoverride "title_icon" { icon = { using = tooltip_title_icon_size using = icon_stability } } blockoverride "concept_link" { text = [stability|E] } blockoverride "tooltip_content" { TooltipStringPairList = { textcontext = "[EconomyView.GetStabilityInvestmentTooltip]" } } } }
+				}
+			}
+		}
+
+		# Remaining maintenance sliders
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 2
+			datamodel = "[EconomyView.GetMaintenanceSettings]"
+			item = {
+				fo_ledger_maint_row = {
+					visible = "[And3( MaintenanceSetting.ShowSlider, Or(MaintenanceSetting.IsVisible, EconomyView.UnusedMaintenanceSettingsVisible), Not(Or4(MaintenanceSetting.IsArmy, MaintenanceSetting.IsNavy, MaintenanceSetting.IsFort, MaintenanceSetting.IsCourt)))]"
+				}
+			}
+		}
+
+		# Non-slider maintenance rows
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 1
+			datamodel = "[EconomyView.GetMaintenanceSettings]"
+			item = {
+				fo_ledger_expense_row_static = {
+					visible = "[And( Not(MaintenanceSetting.ShowSlider), Or(MaintenanceSetting.IsVisible, EconomyView.UnusedMaintenanceSettingsVisible))]"
+					enabled = "[MaintenanceSetting.IsEnabled]"
+					tooltipwidget = { using = ExpenseSettingTooltip }
+					blockoverride "row_icon" { texture = "[MaintenanceSetting.GetIcon]" }
+					blockoverride "row_label" { text = "[MaintenanceSetting.GetNameWithNoTooltip]" }
+					blockoverride "row_val" { raw_text = "[MaintenanceSetting.GetExpense|2]" }
+				}
+			}
+		}
+
+		# Static expense lines
+		fo_ledger_expense_row_static = { visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetExpense('interest'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/balance/interest.dds" } blockoverride "row_label" { text = "INTEREST_EXPENSE" } blockoverride "row_val" { raw_text = "[EconomyView.GetExpense('interest')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/balance/interest.dds" } blockoverride "tt_title" { text = "INTEREST_COST_HEADER" } blockoverride "concept_link" { text = [interest|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetExpenseInfo('interest')]" } } } }
+		fo_ledger_expense_row_static = { blockoverride "fo_ledger_stripe_vis" { visible = yes } visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetExpense('trade'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/balance/trade.dds" } blockoverride "row_label" { text = "TRADE_EXPENSE" } blockoverride "row_val" { raw_text = "[EconomyView.GetExpense('trade')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/balance/trade.dds" } blockoverride "tt_title" { text = "game_concept_trade_expense" } blockoverride "concept_link" { text = [trade_expense|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetExpenseInfo('trade')]" } blockoverride "tt_extra" { TooltipScrolledStringPairList = { blockoverride "block_scrollarea" { maximumsize = { -1 300 } } blockoverride "block_title" { text = "TRADE_CONNECTIONS_TITLE" } lowpriotextcontext = "[Player.GetTradeConnectionsTooltip]" } } } } }
+		fo_ledger_expense_row_static = { visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetExpense('tariff'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "[GetConceptTexture('subvention')]" } blockoverride "row_label" { text = "TARIFF_EXPENSE" } blockoverride "row_val" { raw_text = "[EconomyView.GetExpense('tariff')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "[GetConceptTexture('subvention')]" } blockoverride "tt_title" { text = "game_concept_subvention" } blockoverride "concept_link" { text = [subvention|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetExpenseInfo('tariff')]" } } } }
+		fo_ledger_expense_row_static = { blockoverride "fo_ledger_stripe_vis" { visible = yes } visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetExpense('diplomacy'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/balance/diplomacy.dds" } blockoverride "row_label" { text = "DIPLOMACY_EXPENSE" } blockoverride "row_val" { raw_text = "[EconomyView.GetExpense('diplomacy')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/balance/diplomacy.dds" } blockoverride "tt_title" { text = "DIPLOMATIC_EXPENSES_H" } blockoverride "concept_link" { text = [diplomatic_expense_s|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetExpenseInfo('diplomacy')]" } } } }
+		fo_ledger_expense_row_static = { visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetExpense('mercenary'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/balance/mercenary.dds" } blockoverride "row_label" { text = "MERCENARY_EXPENSE" } blockoverride "row_val" { raw_text = "[EconomyView.GetExpense('mercenary')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/balance/mercenary.dds" } blockoverride "tt_title" { text = "MERCENARY_EXPENSES_H" } blockoverride "concept_link" { text = [mercenary_expense|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetExpenseInfo('mercenary')]" } } } }
+		fo_ledger_expense_row_static = { blockoverride "fo_ledger_stripe_vis" { visible = yes } visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetExpense('subsidize'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/building_subsidize.dds" } blockoverride "row_label" { text = "SUBSIDIZE_EXPENSE" } blockoverride "row_val" { raw_text = "[EconomyView.GetExpense('subsidize')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/building_subsidize.dds" } blockoverride "tt_title" { text = "SUBSIDIZE_EXPENSES_H" } blockoverride "concept_link" { text = [subsidy_expense|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetExpenseInfo('subsidize')]" } } } }
+		fo_ledger_expense_row_static = { visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetExpense('privateer'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/geopolitics/privateer.dds" } blockoverride "row_label" { text = "PRIVATEER_EXPENSE" } blockoverride "row_val" { raw_text = "[EconomyView.GetExpense('privateer')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/geopolitics/privateer.dds" } blockoverride "tt_title" { text = "PRIVATEER_EXPENSES_H" } blockoverride "concept_link" { text = [privateer_maintenance|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetExpenseInfo('privateer')]" } } } }
+		fo_ledger_expense_row_static = { blockoverride "fo_ledger_stripe_vis" { visible = yes } visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetExpense('other'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/balance/other_expenses.dds" } blockoverride "row_label" { text = "OTHER_EXPENSE" } blockoverride "row_val" { raw_text = "[EconomyView.GetExpense('other')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/balance/other_expenses.dds" } blockoverride "tt_title" { text = "OTHER_EXPENSE" } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetExpenseInfo('other')]" } } } }
+	}
+}

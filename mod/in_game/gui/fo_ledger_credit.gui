@@ -1,0 +1,210 @@
+﻿template fo_ledger_loan_row_content {
+	tooltipwidget = { using = loan_tooltip }
+	hbox = {
+		layoutpolicy_horizontal = expanding margin = { 8 4 } spacing = 6
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			tooltip_enabled = "[And(Not(LoanEntry.IsBond), Not(LoanEntry.GetLoan.IsEstatesLoan))]"
+			block "loan_country_ctx" { datacontext = "[LoanEntry.GetLoan.GetLender]" }
+			tooltipwidget = { using = CountryTooltip }
+			widget = {
+				size = { 24 18 }
+				icon = { visible = "[LoanEntry.IsBond]" size = { 18 18 } parentanchor = center texture = "gfx/interface/icons/flat_icons/debt.dds" tooltip = "LOAN_TYPE_BOND_LABEL" }
+				icon = { visible = "[LoanEntry.GetLoan.IsEstatesLoan]" size = { 18 18 } parentanchor = center texture = "[GetConceptTexture('estates')]" }
+				country_flag_very_small = {
+					visible = "[And(Not(LoanEntry.IsBond), Not(LoanEntry.GetLoan.IsEstatesLoan))]"
+					block "loan_flag_ctx" { datacontext = "[LoanEntry.GetLoan.GetLender]" }
+				}
+			}
+			text_single = {
+				layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12
+				default_format = "#fo_ink_charcoal"
+				block "loan_counterparty" { text = "[LoanEntry.GetShortNameAsBorrowerWithNoFlagWithNoTooltip]" }
+			}
+		}
+		text_single = {
+			size = { 46 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted"
+			visible = "[Not(LoanEntry.IsBond)]" raw_text = "[LoanEntry.GetLoan.GetMonthsLeft]m"
+		}
+		widget = { size = { 46 20 } visible = "[LoanEntry.IsBond]" }
+		text_single = {
+			size = { 76 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono"
+			raw_text = "[LoanEntry.GetLoan.GetDebt|2]"
+		}
+		text_single = {
+			size = { 96 20 } autoresize = no align = right|nobaseline fontsize = 11
+			block "loan_cost_fmt" { default_format = "#fo_ink_crimson_mono" }
+			block "loan_cost_val" { raw_text = "[LoanEntry.GetLoan.GetInterest|%] ([LoanEntry.GetLoan.GetMonthlyCost|2])" }
+		}
+	}
+}
+
+types fo_ledger_credit_types {
+	type fo_ledger_credit_stat = hbox {
+		layoutpolicy_horizontal = expanding spacing = 4
+		text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_muted" block "stat_label" {} }
+		text_single = { autoresize = yes align = right|nobaseline fontsize = 11 block "stat_fmt" { default_format = "#fo_ink_mono" } block "stat_val" {} }
+	}
+
+	type fo_ledger_credit_table_hdr = fo_paper_table_header {
+		blockoverride "fo_paper_hdr_label" { text = "fo_ledger_col_counterparty" }
+		blockoverride "fo_paper_hdr_extra_cols" {
+			fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 46 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" blockoverride "fo_paper_num_text" { text = "fo_ledger_col_term" } }
+		}
+		blockoverride "fo_paper_hdr_col2_visible" { visible = yes }
+		blockoverride "fo_paper_hdr_col2_size" { size = { 76 24 } }
+		blockoverride "fo_paper_hdr_col2_text" { text = "fo_ledger_col_principal" }
+		blockoverride "fo_paper_hdr_col1_size" { size = { 96 24 } }
+		blockoverride "fo_paper_hdr_col1_text" { text = "fo_ledger_col_cost" }
+	}
+
+	type fo_ledger_credit_body = vbox {
+		layoutpolicy_horizontal = expanding spacing = 8
+
+		# Creditworthiness & debt/bond breakdown card
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 10 8 } spacing = 12
+			background = { texture = "gfx/interface/fo_ui/ledger/fo_ledger_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 3
+				fo_ledger_credit_stat = { datacontext = "[Player]" tooltipwidget = { using = CreditworthinessTooltip } blockoverride "stat_label" { text = "creditworthiness" } blockoverride "stat_fmt" { default_format = "#fo_ink_vault_blue_mono" } blockoverride "stat_val" { raw_text = "[Multiply_CFixedPoint(Player.GetCreditworthiness, '(CFixedPoint)100')|0]" } }
+				fo_ledger_credit_stat = { tooltip = "[Player.GetEconomy.GetEstateDebtImpactDesc]" tagtooltip_enabled = yes blockoverride "stat_label" { text = "DEBT_BREAKDOWN_ESTATES_LABEL" } blockoverride "stat_val" { raw_text = "[Player.GetEconomy.GetEstateDebt|2]" } }
+				fo_ledger_credit_stat = { tooltip = "[Player.GetEconomy.GetForeignDebtImpactDesc]" tagtooltip_enabled = yes blockoverride "stat_label" { text = "DEBT_BREAKDOWN_FOREIGN_LABEL" } blockoverride "stat_val" { raw_text = "[Player.GetEconomy.GetForeignDebt|2]" } }
+				fo_ledger_credit_stat = { tooltip = "[Player.GetEconomy.GetBondDebtImpactDesc]" tagtooltip_enabled = yes blockoverride "stat_label" { text = "DEBT_BREAKDOWN_BONDS_LABEL" } blockoverride "stat_val" { raw_text = "[Player.GetEconomy.GetBondDebt|2]" } }
+			}
+			icon = { size = { 1 72 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 3
+				fo_ledger_credit_stat = { datacontext = "[Player]" tooltipwidget = { using = BankInterest_tooltip } blockoverride "stat_label" { text = "MODIFIER_TYPE_NAME_bank_interest" } blockoverride "stat_val" { text = "[Player.GetModifierValueNoFormat('bank_interest')]" } }
+				fo_ledger_credit_stat = { blockoverride "stat_label" { text = "BONDS_HEADER_SLOTS_LABEL" } blockoverride "stat_val" { raw_text = "[Player.GetNumBonds] / [Player.GetDoubleModifierValue('max_bonds', 'max_bonds_modifier')|0]" } }
+				fo_ledger_credit_stat = { datacontext = "[Player]" tooltipwidget = { using = BondInterest_tooltip } blockoverride "stat_label" { text = "BONDS_HEADER_INTEREST_LABEL" } blockoverride "stat_val" { raw_text = "[Player.GetModifierValueNoFormat('bond_interest')|%]" } }
+				fo_ledger_credit_stat = { blockoverride "stat_label" { text = "BONDS_HEADER_SIZE_LABEL" } blockoverride "stat_val" { text = "[Player.GetBondSizeText]" } }
+			}
+		}
+
+		# Subtabs
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			fo_ledger_tab_item = {
+				tooltip_enabled = no
+				down = "[CreditLateralView.Vars.HasValue('subtab','loans_taken')]"
+				action_tooltip = { title = "OPEN_TAB" on_action = "[CreditLateralView.Vars.Set('subtab','loans_taken')]" }
+				blockoverride "fo_paper_tab_text" { text = "LOANS_TAKEN_TITLE" }
+			}
+			fo_ledger_tab_item = {
+				tooltip_enabled = no
+				down = "[CreditLateralView.Vars.HasValue('subtab','loans_given')]"
+				action_tooltip = { title = "OPEN_TAB" on_action = "[CreditLateralView.Vars.Set('subtab','loans_given')]" }
+				blockoverride "fo_paper_tab_text" { text = "LOANS_GIVEN_TITLE" }
+			}
+		}
+
+		# Loans Taken
+		vbox = {
+			visible = "[CreditLateralView.Vars.HasValue('subtab','loans_taken')]"
+			layoutpolicy_horizontal = expanding spacing = 6
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				fo_paper_action_btn = {
+					name = "take_estate_loan_button" size = { -1 30 } enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+					blockoverride "fo_paper_action_text" { text = "LOAN_TOOLTIP_SZ" fontsize = 11 }
+					blockoverride "fo_paper_action_right_visible" { visible = yes }
+					blockoverride "fo_paper_action_right_text" { raw_text = "[CreditLateralView.GetNextLoanSize|2]" }
+					scripted_action_tooltip = { click_type = left click_mode = single action_name = "take_estate_loan" actor = "[Player]" }
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "take_estate_loan" } blockoverride "title_icon_texture" { texture = "gfx/interface/icons/flat_icons/balance/estates_loan.dds" } blockoverride "concept_link" { text = "[loan|e]" } blockoverride "tooltip_content" { using = action_tooltip_inner_content } } } }
+				}
+				fo_paper_action_btn = {
+					size = { -1 30 } datacontext = "[Player]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+					blockoverride "fo_paper_action_text" { text = "request_loan" fontsize = 11 }
+					scripted_action_tooltip = { click_type = left click_mode = single action_name = "request_loan" action_direction = "request" actor = "[Player]" }
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "request_loan" } blockoverride "concept_link" { text = "[loan|e]" } blockoverride "tooltip_content" { using = action_tooltip_inner_content } } } }
+				}
+				fo_paper_action_btn = {
+					size = { -1 30 } using = sell_bonds_action_provider
+					blockoverride "fo_paper_action_text" { text = "SELL_BONDS_TITLE" fontsize = 11 }
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "SELL_BONDS_TITLE" } blockoverride "tooltip_content" { TooltipTextBlock = { visible = "[Not(StringIsEmpty(CreditLateralView.GetSellBondsDescription))]" blockoverride "text" { text = "[CreditLateralView.GetSellBondsDescription]" } } } } } }
+				}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				fo_paper_action_btn = {
+					name = "repay_all_possible_loans_button" size = { -1 30 } visible = "[PlayerCanRepayAnyLoan]"
+					using = repay_all_possible_loans_action_provider
+					blockoverride "fo_paper_action_text" { text = "REPAY_THIS_LOAN" fontsize = 11 }
+					blockoverride "fo_paper_action_right_visible" { visible = yes }
+					blockoverride "fo_paper_action_right_text" { text = "[GetRepayAllPossibleLoansCostForPlayer]" }
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "REPAY_ALL_POSSIBLE_LOANS_TITLE" } blockoverride "tooltip_content" { TooltipTextBlock = { blockoverride "text" { text = "[GetRepayAllPossibleLoansDescriptionForPlayer]" } } } } } }
+				}
+				fo_paper_action_btn = {
+					name = "repay_all_loans_button" size = { -1 30 } visible = "[Not(PlayerCanRepayAnyLoan)]"
+					using = repay_all_loans_action_provider
+					blockoverride "fo_paper_action_text" { text = "REPAY_ALL_LOANS_BT" fontsize = 11 }
+					blockoverride "fo_paper_action_right_visible" { visible = yes }
+					blockoverride "fo_paper_action_right_text" { text = "[GetRepayAllLoansCostForPlayer]" }
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "REPAY_ALL_LOANS" } blockoverride "concept_link_obj" {} blockoverride "tooltip_content" { TooltipTextBlock = { visible = "[Not(StringIsEmpty(GetRepayAllLoansDescriptionForPlayer))]" blockoverride "text" { text = "[GetRepayAllLoansDescriptionForPlayer]" } } } } } }
+				}
+				fo_paper_action_btn = {
+					size = { -1 30 } using = declare_bankruptcy_action_provider
+					blockoverride "fo_paper_action_format" { default_format = "#fo_ink_crimson" }
+					blockoverride "fo_paper_action_text" { text = "DECLARE_BANKRUPTCY" fontsize = 11 }
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "DECLARE_BANKRUPTCY" } blockoverride "title_icon_texture" { texture = "gfx/interface/icons/flat_icons/military/bankruptcy.dds" } blockoverride "tooltip_content" { TooltipBlockList = { visible = "[Not(StringIsEmpty(CreditLateralView.GetDeclareBankruptcyDescription))]" textcontext = "[CreditLateralView.GetDeclareBankruptcyDescription]" } TooltipScrolledRequirementsList = { blockoverride "block_scrollarea" { maximumsize = { -1 300 } } blockoverride "block_title" { text = "game_concept_conditions" } visible = "[DataModelHasItems(RequirementsList.GetLines)]" textcontext = "[CreditLateralView.GetDeclareBankruptcyConditions]" } } } } }
+				}
+			}
+			fo_ledger_credit_table_hdr = {}
+			text_single = { visible = "[IsDataModelEmpty(CreditLateralView.GetLoansTaken)]" layoutpolicy_horizontal = expanding margin = { 0 12 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_muted" text = "LOANS_SCROLL_LIST_EMPTY" }
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 2
+				datamodel = "[CreditLateralView.GetLoansTaken]"
+				item = {
+					button = {
+						layoutpolicy_horizontal = expanding size = { -1 34 }
+						datacontext = "[LoanEntry.GetLoan]"
+						texture = "gfx/interface/fo_ui/paper/fo_paper_row_btn.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 6 4 } frame_grid = { 4 1 }
+						using = button_common_properties_template
+						using = loan_entry_card_action_provider
+						using = fo_ledger_loan_row_content
+					}
+				}
+			}
+		}
+
+		# Loans Given
+		vbox = {
+			visible = "[CreditLateralView.Vars.HasValue('subtab','loans_given')]"
+			layoutpolicy_horizontal = expanding spacing = 6
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				fo_paper_action_btn = {
+					size = { -1 30 } datacontext = "[Player]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+					blockoverride "fo_paper_action_text" { text = "take_over_loan" fontsize = 11 }
+					scripted_action_tooltip = { click_type = left click_mode = single action_name = "take_over_loan" action_direction = "offer" actor = "[Player]" }
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "take_over_loan" } blockoverride "concept_link" { text = "[loan|e]" } } } }
+				}
+				fo_paper_action_btn = {
+					size = { -1 30 } datacontext = "[Player]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+					blockoverride "fo_paper_action_text" { text = "OFFER_LOANTITLE" fontsize = 11 }
+					scripted_action_tooltip = { click_type = left click_mode = single action_name = "offerloan" action_direction = "offer" actor = "[Player]" }
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "OFFER_LOANTITLE" } blockoverride "concept_link" { text = "[loan|e]" } blockoverride "tooltip_content" { using = action_tooltip_inner_content } } } }
+				}
+			}
+			fo_ledger_credit_table_hdr = {}
+			text_single = { visible = "[IsDataModelEmpty(CreditLateralView.GetLoansGiven)]" layoutpolicy_horizontal = expanding margin = { 0 12 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_muted" text = "LOANS_SCROLL_LIST_EMPTY" }
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 2
+				datamodel = "[CreditLateralView.GetLoansGiven]"
+				item = {
+					widget = {
+						layoutpolicy_horizontal = expanding size = { -1 34 }
+						datacontext = "[LoanEntry.GetLoan]"
+						background = { texture = "gfx/interface/fo_ui/ledger/fo_ledger_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+						using = fo_ledger_loan_row_content
+						blockoverride "loan_country_ctx" { datacontext = "[LoanEntry.GetLoan.GetBorrower]" }
+						blockoverride "loan_flag_ctx" { datacontext = "[LoanEntry.GetLoan.GetBorrower]" }
+						blockoverride "loan_counterparty" { text = "[LoanEntry.GetLoan.GetBorrower.GetLongNameWithNoTooltip]" }
+						blockoverride "loan_cost_fmt" { default_format = "#fo_ink_sage_mono" }
+					}
+				}
+			}
+		}
+	}
+}

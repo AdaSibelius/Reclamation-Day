@@ -1,0 +1,78 @@
+﻿# Explicit override of vanilla credit.gui (1,658L) -> Vault-Tec Sovereign Credit & Bonds Ledger.
+# Preserves shared vanilla credit action provider templates used by both economy and credit views.
+
+template repay_all_loans_action_provider {
+	enabled = "[IsRepayAllLoansEnabledForPlayer]"
+	action_tooltip = {
+		click_type = left click_mode = confirm enabled = "[IsRepayAllLoansEnabledForPlayer]"
+		title = "REPAY_ALL_LOANS_TITLE" cost = "[GetRepayAllLoansCostForPlayer]"
+		description = "[GetRepayAllLoansDescriptionForPlayer]" conditions = "[GetRepayAllLoansConditionsForPlayer]"
+		on_action_with_params = "[OnRepayAllLoansForPlayer]"
+	}
+}
+
+template declare_bankruptcy_action_provider {
+	enabled = "[CreditLateralView.IsDeclareBankruptcyEnabled]"
+	action_tooltip = {
+		click_type = left click_mode = confirm enabled = "[CreditLateralView.IsDeclareBankruptcyEnabled]"
+		title = "DECLARE_BANKRUPTCY" description = "[CreditLateralView.GetDeclareBankruptcyDescription]"
+		conditions = "[CreditLateralView.GetDeclareBankruptcyConditions]" on_action_with_params = "[CreditLateralView.OnDeclareBankruptcy]"
+	}
+}
+
+template repay_all_possible_loans_action_provider {
+	enabled = "[IsRepayAllPossibleLoansEnabledForPlayer]"
+	action_tooltip = {
+		click_type = left click_mode = confirm enabled = "[IsRepayAllPossibleLoansEnabledForPlayer]"
+		title = "REPAY_ALL_POSSIBLE_LOANS_TITLE" cost = "[GetRepayAllPossibleLoansCostForPlayer]"
+		description = "REPAY_ALL_POSSIBLE_LOANS_DESC" on_action_with_params = "[OnRepayAllPossibleLoansForPlayer]"
+	}
+}
+
+template sell_bonds_action_provider {
+	enabled = "[CreditLateralView.IsSellBondsEnabled]"
+	action_tooltip = {
+		click_type = left click_mode = confirm enabled = "[CreditLateralView.IsSellBondsEnabled]"
+		title = "SELL_BONDS_TITLE" cost = "[CreditLateralView.GetSellBondsCost]"
+		description = "[CreditLateralView.GetSellBondsActionDescription]" conditions = "[CreditLateralView.GetSellBondsConditions]"
+		on_action_with_params = "[CreditLateralView.OnSellBonds]"
+	}
+}
+
+template loan_entry_card_action_provider {
+	enabled = "[LoanEntry.IsEnabled]"
+	action_tooltip = {
+		click_type = left click_mode = confirm visible = "[Not(LoanEntry.IsBond)]" enabled = "[LoanEntry.IsRepayLoanEnabled]"
+		title = "LOAN_BUTTON_TEXT" cost = "[LoanEntry.GetRepayLoanCost]"
+		description = "[LoanEntry.GetRepayLoanDescription]" conditions = "[LoanEntry.GetRepayLoanConditions]"
+		on_action_with_params = "[LoanEntry.OnRepayLoan]"
+	}
+	action_tooltip = {
+		click_type = left click_mode = confirm visible = "[LoanEntry.IsBond]" enabled = "[LoanEntry.IsRedeemBondEnabled]"
+		title = "BOND_BUTTON_TEXT" cost = "[LoanEntry.GetRedeemBondCost]"
+		description = "[LoanEntry.GetRedeemBondDescription]" conditions = "[LoanEntry.GetRedeemBondConditions]"
+		on_action_with_params = "[LoanEntry.OnRedeemBond]"
+	}
+	action_tooltip = {
+		click_type = right click_mode = confirm visible = "[And(Not(LoanEntry.IsBond), Not(LoanEntry.GetLoan.IsEstatesLoan))]" enabled = "[LoanEntry.IsDefaultOnCreditorEnabled]"
+		title = "DEFAULT_ON_CREDITOR_RIGHT_CLICK_TITLE" description = "[LoanEntry.GetDefaultOnCreditorDescription]"
+		conditions = "[LoanEntry.GetDefaultOnCreditorConditions]" on_action_with_params = "[LoanEntry.OnDefaultOnCreditor]"
+	}
+}
+
+fo_paper_lateralview = {
+	name = "credit"
+	blockoverride "snd_panel_identifier" { soundeffect = "UI_panelAux_currentDebt_show" }
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/ledger/fo_ledger_canvas.dds" }
+	blockoverride "fo_paper_masthead" {
+		fo_ledger_masthead = {
+			blockoverride "fo_ledger_kicker" { text = "fo_ledger_kicker_credit" }
+		}
+	}
+	blockoverride "fo_paper_header_well" { fo_ledger_tabs = {} }
+	blockoverride "fo_paper_tabs" { fo_ledger_summary_band = {} }
+	blockoverride "fo_paper_subheader" { fo_ledger_bankruptcy_banner = {} }
+	blockoverride "fo_paper_body_content" { fo_ledger_credit_body = {} }
+	blockoverride "fo_paper_overlays" { using = fo_ledger_automated_credit }
+	blockoverride "fo_paper_topbuttons_extra" { fo_ledger_top_auto_btn = {} }
+}

@@ -1,0 +1,62 @@
+﻿# Explicit override of vanilla economy_lateralview.gui (3,339L) -> Vault-Tec Overseer Accounting Ledger.
+# External vanilla types/templates and hidden taxing_setup/AutomatedSection live in fo_ledger_compat.gui.
+
+fo_paper_lateralview = {
+	name = "economy_lateralview"
+	widgetid = "economy_lateralview"
+
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/ledger/fo_ledger_canvas.dds" }
+	blockoverride "fo_paper_masthead" { fo_ledger_masthead = {} }
+
+	blockoverride "fo_paper_tabs" { fo_ledger_summary_band = {
+		blockoverride "kpi_balance_tooltip" {
+			tooltipwidget = {
+				ContextualTooltipType = {
+					blockoverride "title_icon_texture" { texture = "[GetConceptTexture('balance')]" }
+					blockoverride "title_text" { text = "BALANCE_TOOLTIP_T" }
+					blockoverride "concept_link" { text = [balance|e] }
+					blockoverride "tooltip_content" {
+						TooltipScrolledStringPairList = {
+							blockoverride "block_scrollarea" { maximumsize = { -1 450 } }
+							textcontext = "[EconomyView.GetEstimatedBalanceInfo]"
+						}
+					}
+				}
+			}
+		}
+	} }
+
+	blockoverride "fo_paper_header_well" { fo_ledger_tabs = {} }
+
+	blockoverride "fo_paper_subheader" {
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			fo_ledger_macro_strip = {}
+			fo_ledger_bankruptcy_banner = {}
+		}
+	}
+
+	blockoverride "fo_paper_body_content" {
+		using = fo_ledger_taxing_init
+		fo_ledger_balance_body = {}
+	}
+
+	blockoverride "fo_paper_overlays" {
+		using = fo_ledger_automated_finances
+	}
+
+	blockoverride "fo_paper_topbuttons_extra" {
+		fo_ledger_top_auto_btn = {}
+		button_minimize = {
+			parentanchor = right|top position = { -46 12 } size = { 24 24 }
+			visible = "[Not(LateralView.Vars.Exists('graph_hide'))]"
+			action_tooltip = { title = "HIDE_ECONOMY_CHART" on_action = "[LateralView.Vars.Toggle('graph_hide')]" }
+		}
+		button_minimize = {
+			parentanchor = right|top position = { -46 12 } size = { 24 24 }
+			visible = "[LateralView.Vars.Exists('graph_hide')]"
+			blockoverride "button_texture" { using = max_button_alt_texture }
+			action_tooltip = { title = "SHOW_ECONOMY_CHART" on_action = "[LateralView.Vars.Toggle('graph_hide')]" }
+		}
+	}
+}

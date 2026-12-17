@@ -1,0 +1,222 @@
+﻿types fo_ledger_header_types {
+	type fo_ledger_masthead = vbox {
+		layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
+		text_single = {
+			layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 10
+			default_format = "#fo_ink_vault_blue_mono"
+			block "fo_ledger_kicker" { text = "fo_ledger_kicker" }
+		}
+		text_single = {
+			layoutpolicy_horizontal = expanding margin = { 64 0 } autoresize = yes align = center|nobaseline fontsize = 22
+			default_format = "#fo_ink_display"
+			block "fo_ledger_title" { text = "THE_ECONOMY_OVERVIEW_TITLE" }
+		}
+		icon = { layoutpolicy_horizontal = expanding size = { -1 6 } texture = "gfx/interface/fo_ui/ledger/fo_ledger_header_rule.dds" }
+	}
+
+	type fo_ledger_tab_item = fo_paper_tab_btn {
+		layoutpolicy_horizontal = expanding size = { -1 28 }
+		blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/ledger/fo_ledger_tab_btn.dds" }
+		blockoverride "fo_paper_tab_format" { default_format = "#fo_ink_vault_blue_mono" fontsize = 10 }
+	}
+
+	type fo_ledger_tabs = hbox {
+		layoutpolicy_horizontal = expanding layoutpolicy_vertical = fixed spacing = 3
+
+		fo_ledger_tab_item = {
+			tooltipwidget = { using = SubTabBalanceTooltip }
+			widget = { visible = "[Not(IsLateralViewOpened('economy'))]" size = { 100% 100% } name = "tab_balance" }
+			down = "[IsLateralViewOpened('economy')]"
+			datacontext = "[GetAutomatedSystemItem('finances')]"
+			using = automated_tab
+			blockoverride "on_action_left" { on_action = "[OpenLateralView('economy')]" }
+			blockoverride "fo_paper_tab_text" { text = "BALANCE_TEXT" }
+		}
+		fo_ledger_tab_item = {
+			tooltipwidget = { using = SubTabCreditTooltip }
+			widget = { visible = "[Not(IsLateralViewOpened('credit'))]" size = { 100% 100% } name = "tab_credit" }
+			down = "[IsLateralViewOpened('credit')]"
+			datacontext = "[GetAutomatedSystemItem('credit')]"
+			using = automated_tab
+			blockoverride "on_action_left" { on_action = "[OpenLateralView('credit')]" }
+			blockoverride "fo_paper_tab_text" { text = "lateralview_credit_entry_name" }
+		}
+		fo_ledger_tab_item = {
+			tooltipwidget = { using = SubTabMarketsTooltip }
+			widget = { visible = "[Not(And(IsLateralViewOpened('trade'), LateralView.Vars.NotExistOrHasValue('subtab', 'markets')))]" size = { 100% 100% } name = "tab_markets" }
+			down = "[And(IsLateralViewOpened('trade'), LateralView.Vars.NotExistOrHasValue('subtab', 'markets'))]"
+			blockoverride "fo_paper_tab_text" { text = "SUBTAB_TRADE_MARKETS" }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[OpenLateralViewWithParams('trade', 'subtab = markets')]" }
+		}
+		fo_ledger_tab_item = {
+			enabled = "[Player.HasOwnedMarket]"
+			datacontext = "[GetAutomatedSystemItem('TradePolicies')]"
+			tooltipwidget = { using = SubTabTariffsTooltip }
+			widget = { visible = "[Not(IsLateralViewOpened('trade_policies'))]" size = { 100% 100% } name = "tab_trade_policies" }
+			down = "[IsLateralViewOpened('trade_policies')]"
+			using = automated_tab
+			blockoverride "on_action_left" {
+				click_mode = single enabled = "[Player.HasOwnedMarket]"
+				conditions = "[MakeItFailIfLoc(Not(Player.HasOwnedMarket), 'TRADE_POLICIES_TAB_REQUIRES_MARKET')]"
+				on_action = "[OpenLateralView('trade_policies')]"
+			}
+			blockoverride "fo_paper_tab_text" { text = "lateralview_trade_policies_name" }
+		}
+		fo_ledger_tab_item = {
+			tooltipwidget = { using = SubTabTradingTooltip }
+			down = "[And(IsLateralViewOpened('trade'), LateralView.Vars.HasValue('subtab', 'trades'))]"
+			blockoverride "fo_paper_tab_text" { text = "TRADE_TAB" }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[OpenLateralViewWithParams('trade', 'subtab = trades')]" }
+		}
+	}
+
+	type fo_ledger_kpi_cell = vbox {
+		layoutpolicy_horizontal = expanding spacing = 1
+		text_single = {
+			layoutpolicy_horizontal = expanding autoresize = no size = { -1 13 } align = center|nobaseline fontsize = 10 elide = right
+			default_format = "#fo_ink_mono_muted"
+			block "kpi_label" { raw_text = "" }
+		}
+		block "kpi_value_slot" {
+			text_single = {
+				layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 13 elide = right
+				block "kpi_format" { default_format = "#fo_ink_mono" }
+				block "kpi_value" { raw_text = "" }
+			}
+		}
+	}
+
+	type fo_ledger_summary_band = hbox {
+		layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 6
+		background = { texture = "gfx/interface/fo_ui/ledger/fo_ledger_well.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		fo_ledger_kpi_cell = {
+			blockoverride "kpi_label" { text = "fo_ledger_kpi_balance" }
+			blockoverride "kpi_value_slot" {
+				text_single = {
+					visible = "[GreaterThan_CFixedPoint(GetPlayer.GetCurrencyBalance('gold'), '(CFixedPoint)0')]"
+					layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 13
+					default_format = "#fo_ink_sage_mono" raw_text = "+[GetPlayer.GetCurrencyBalance('gold')|2]"
+				}
+				text_single = {
+					visible = "[EqualTo_CFixedPoint(GetPlayer.GetCurrencyBalance('gold'), '(CFixedPoint)0')]"
+					layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 13
+					default_format = "#fo_ink_mono" raw_text = "0.00"
+				}
+				text_single = {
+					visible = "[LessThan_CFixedPoint(GetPlayer.GetCurrencyBalance('gold'), '(CFixedPoint)0')]"
+					layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 13
+					default_format = "#fo_ink_crimson_mono" raw_text = "[GetPlayer.GetCurrencyBalance('gold')|2]"
+				}
+			}
+			block "kpi_balance_tooltip" {}
+		}
+		icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		fo_ledger_kpi_cell = {
+			blockoverride "kpi_label" { text = "fo_ledger_kpi_treasury" }
+			blockoverride "kpi_format" { default_format = "#fo_ink_brass_mono" }
+			blockoverride "kpi_value" { raw_text = "[Player.GetFixedPointCurrencyValue('gold')|2]" }
+		}
+		icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		fo_ledger_kpi_cell = {
+			datacontext = "[GetPlayer]"
+			tooltipwidget = { using = InflationTooltip }
+			blockoverride "kpi_label" { text = "fo_ledger_kpi_inflation" }
+			blockoverride "kpi_value" { raw_text = "[GetPlayer.GetFixedPointCurrencyValue('inflation')|2%]" }
+		}
+		icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		fo_ledger_kpi_cell = {
+			datacontext = "[Player]"
+			tooltipwidget = { using = BankInterest_tooltip }
+			blockoverride "kpi_label" { text = "fo_ledger_kpi_debt" }
+			blockoverride "kpi_value_slot" {
+				text_single = {
+					visible = "[EqualTo_CFixedPoint(Player.GetEconomy.GetTotalDebt, '(CFixedPoint)0')]"
+					layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 12 elide = right
+					default_format = "#fo_ink_mono_muted" raw_text = "0 / [Player.GetModifierValueNoFormat('bank_interest')]"
+				}
+				text_single = {
+					visible = "[Not(EqualTo_CFixedPoint(Player.GetEconomy.GetTotalDebt, '(CFixedPoint)0'))]"
+					layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 12 elide = right
+					default_format = "#fo_ink_crimson_mono" raw_text = "[Player.GetEconomy.GetTotalDebt|0] / [Player.GetModifierValueNoFormat('bank_interest')]"
+				}
+			}
+		}
+	}
+
+	type fo_ledger_macro_strip = hbox {
+		layoutpolicy_horizontal = expanding margin = { 6 4 } spacing = 4
+		background = { texture = "gfx/interface/fo_ui/ledger/fo_ledger_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		fo_ledger_kpi_cell = {
+			datacontext = "[Player]" tooltipwidget = { using = EconomicalBaseTooltip }
+			blockoverride "kpi_label" { text = "game_concept_economical_base" fontsize = 9 }
+			blockoverride "kpi_value" { raw_text = "[Player.GetEconomicalBase|2]" fontsize = 11 }
+		}
+		fo_ledger_kpi_cell = {
+			datacontext = "[Player]" tooltipwidget = { using = TotalWealthTooltip }
+			blockoverride "kpi_label" { text = "game_concept_wealth" fontsize = 9 }
+			blockoverride "kpi_value" { raw_text = "[Player.GetTotalWealth|2]" fontsize = 11 }
+		}
+		fo_ledger_kpi_cell = {
+			name = "tax_base" datacontext = "[Player]" tooltipwidget = { using = TaxBaseTooltip }
+			blockoverride "kpi_label" { text = "game_concept_tax_base" fontsize = 9 }
+			blockoverride "kpi_value" { text = "[Player.GetTotalTaxBase]" fontsize = 11 }
+		}
+		button = {
+			layoutpolicy_horizontal = expanding size = { -1 30 }
+			datacontext = "[Player]" tooltipwidget = { using = TaxBaseWealthRatioTooltip }
+			action_tooltip = {
+				click_type = left click_mode = single title = "TAX_BASE_WEALTH_RATIO_BUILD_CONTROL"
+				on_action = "[ShowProductionViewWithFilterAndNoMarket('local_max_control', '(bool)yes')]"
+				on_action = "[ShowProductionViewWithFilter('global_max_control', '(bool)no')]"
+			}
+			fo_ledger_kpi_cell = {
+				size = { 100% 100% }
+				blockoverride "kpi_label" { text = "game_concept_tax_base_ratio" fontsize = 9 default_format = "#fo_ink_vault_blue_mono" }
+				blockoverride "kpi_value" { text = "[Player.GetTaxBaseWealthRatioColored]" fontsize = 11 }
+			}
+		}
+		fo_ledger_kpi_cell = {
+			datacontext = "[Player]" tooltipwidget = { using = TaxEfficiencyTooltip }
+			blockoverride "kpi_label" { text = "game_concept_tax_efficiency" fontsize = 9 }
+			blockoverride "kpi_value" { text = "[Player.GetModifierValueNoFormat('tax_income_efficiency')]" fontsize = 11 }
+		}
+	}
+
+	type fo_ledger_bankruptcy_banner = hbox {
+		layoutpolicy_horizontal = expanding size = { -1 30 } margin = { 10 2 } spacing = 8
+		visible = "[GetPlayer.GetEconomy.IsDuringBankruptcy]"
+		background = { texture = "gfx/interface/fo_ui/ledger/fo_ledger_bankrupt_bg.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		tooltipwidget = {
+			ContextualTooltipType = {
+				blockoverride "title_text" { text = "IN_BANKRUPTCY" }
+				blockoverride "title_icon_texture" { texture = "[GetConceptTexture('bankrupt')]" }
+				blockoverride "concept_link" { text = [bankrupt|e] }
+				blockoverride "tooltip_content" {
+					datacontext = "[GetPlayer]"
+					TooltipStringPairList = { blockoverride "block_title" { text = "BANKRUPTCY_UNTIL" } textcontext = "[ShowModifierEffect('is_bankrupt')]" }
+				}
+			}
+		}
+		expand = {}
+		text_single = { autoresize = yes align = center|nobaseline fontsize = 13 default_format = "#fo_ink_crimson_mono" text = "IN_BANKRUPTCY" }
+		expand = {}
+	}
+
+	type fo_ledger_slider = ranged_slider {
+		direction = horizontal allow_outside = yes step = 0.01 wheelstep = 0.01
+		track = { button = { parentanchor = vcenter enabled = no texture = "gfx/interface/fo_ui/ledger/fo_ledger_slider_track.dds" texture_density = 1 spriteType = Corneredstretched spriteborder = { 2 2 } effectname = "NoHighlight" } }
+		track_range = { button = { parentanchor = vcenter texture = "gfx/interface/fo_ui/ledger/fo_ledger_slider_range.dds" texture_density = 1 spriteType = Corneredstretched spriteborder = { 2 2 } effectname = "NoHighlight" } }
+		track_highlight = { button = { parentanchor = vcenter texture = "gfx/interface/fo_ui/ledger/fo_ledger_slider_fill.dds" texture_density = 1 spriteType = Corneredstretched spriteborder = { 2 2 } effectname = "NoHighlight" } }
+		slider = { button = { size = { 12 18 } parentanchor = vcenter texture = "gfx/interface/fo_ui/ledger/fo_ledger_slider_thumb.dds" texture_density = 1 effectname = "NoHighlight" } }
+		dec_button = { using = economy_slider_dec_button }
+		inc_button = { using = economy_slider_inc_button }
+	}
+
+	type fo_ledger_top_auto_btn = button_automation_shortcut {
+		parentanchor = left|top position = { 46 12 } size = { 24 24 }
+		action_tooltip = { title = "OPEN_AUTOMATION_PANEL_FILTER" on_action = "[OpenLateralViewWithFilter('automation', 'automation_filter_economy')]" }
+		tooltipwidget = { BasicFunctionalTooltip = {} }
+	}
+}

@@ -1,0 +1,236 @@
+﻿types fo_ledger_balance_types {
+	type fo_ledger_info_tooltip = ContextualTooltipType {
+		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size block "tt_icon" {} } }
+		blockoverride "title_text" { block "tt_title" {} }
+		blockoverride "tooltip_content" {
+			TooltipScrolledStringPairList = {
+				blockoverride "block_scrollarea" { maximumsize = { -1 360 } }
+				block "tt_text" {}
+			}
+			block "tt_extra" {}
+		}
+	}
+
+	type fo_ledger_row_static = fo_paper_row {
+		blockoverride "fo_paper_row_size" { size = { -1 28 } }
+		blockoverride "fo_paper_row_tick_color" { tintcolor = { 0.173 0.322 0.471 1.0 } }
+		background = {
+			texture = "gfx/interface/fo_ui/ledger/fo_ledger_stripe.dds" texture_density = 1 spriteType = stretched
+			block "fo_ledger_stripe_vis" { visible = no }
+		}
+		blockoverride "fo_paper_row_left" {
+			icon = { size = { 20 20 } texture_density = 2 block "row_icon" {} }
+		}
+		blockoverride "fo_paper_row_label_format" { default_format = "#fo_ink_charcoal" fontsize = 12 }
+		blockoverride "fo_paper_row_label" { block "row_label" {} }
+		blockoverride "fo_paper_row_col1_size" { size = { 90 24 } }
+		blockoverride "fo_paper_row_col1_format" { block "row_val_format" { default_format = "#fo_ink_sage_mono" } fontsize = 12 }
+		blockoverride "fo_paper_row_col1_text" { block "row_val" {} }
+	}
+
+	type fo_ledger_action_strip = hbox {
+		name = "balance_subheader" layoutpolicy_horizontal = expanding spacing = 6
+
+		fo_paper_action_btn = {
+			name = "take_estate_loan_button" size = { -1 30 } enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+			blockoverride "fo_paper_action_text" { text = "LOAN_TOOLTIP_SZ" fontsize = 11 }
+			blockoverride "fo_paper_action_right_visible" { visible = yes }
+			blockoverride "fo_paper_action_right_text" { raw_text = "[EconomyView.GetNextLoanSize|2]" }
+			scripted_action_tooltip = { click_type = left click_mode = single action_name = "take_estate_loan" actor = "[Player]" }
+			blockoverride "fo_paper_action_tooltip" {
+				tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "take_estate_loan" } blockoverride "title_icon_texture" { texture = "gfx/interface/icons/flat_icons/balance/estates_loan.dds" } blockoverride "concept_link" { text = "[loan|e]" } blockoverride "tooltip_content" { using = action_tooltip_inner_content } } }
+			}
+		}
+		fo_paper_action_btn = {
+			name = "repay_all_possible_loans_button" size = { -1 30 } visible = "[PlayerCanRepayAnyLoan]"
+			using = repay_all_possible_loans_action_provider
+			blockoverride "fo_paper_action_text" { text = "REPAY_THIS_LOAN" fontsize = 11 }
+			blockoverride "fo_paper_action_right_visible" { visible = yes }
+			blockoverride "fo_paper_action_right_text" { text = "[GetRepayAllPossibleLoansCostForPlayer]" }
+			blockoverride "fo_paper_action_tooltip" {
+				tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "REPAY_ALL_POSSIBLE_LOANS_TITLE" } blockoverride "title_icon_texture" { texture = "[GetConceptTexture('debt')]" } blockoverride "tooltip_content" { TooltipTextBlock = { blockoverride "text" { text = "[GetRepayAllPossibleLoansDescriptionForPlayer]" } } } } }
+			}
+		}
+		fo_paper_action_btn = {
+			name = "repay_all_loans_button" size = { -1 30 } visible = "[Not(PlayerCanRepayAnyLoan)]"
+			using = repay_all_loans_action_provider
+			blockoverride "fo_paper_action_text" { text = "REPAY_ALL_LOANS_BT" fontsize = 11 }
+			blockoverride "fo_paper_action_right_visible" { visible = yes }
+			blockoverride "fo_paper_action_right_text" { text = "[GetRepayAllLoansCostForPlayer]" }
+			blockoverride "fo_paper_action_tooltip" {
+				tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "REPAY_ALL_LOANS" } blockoverride "title_icon_texture" { texture = "[GetConceptTexture('debt')]" } blockoverride "concept_link_obj" {} blockoverride "tooltip_content" { TooltipTextBlock = { visible = "[Not(StringIsEmpty(GetRepayAllLoansDescriptionForPlayer))]" blockoverride "text" { text = "[GetRepayAllLoansDescriptionForPlayer]" } } } } }
+			}
+		}
+		hbox = {
+			spacing = 4
+			fo_paper_checkbox = {
+				down = "[EconomyView.UnusedMaintenanceSettingsVisible]"
+				onclick = "[EconomyView.ToggleUnusedMaintenanceSettings]"
+				tooltipwidget = { SimpleContextualTooltipType = { blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/resources/gold.dds" } } blockoverride "concept_link" { text = "[balance|e]" } lowpriotextcontext = "[SelectLocalization( EconomyView.UnusedMaintenanceSettingsVisible, 'UNUSED_MAINTENANCE_SETTINGS_TOGGLE_IS_ON', 'UNUSED_MAINTENANCE_SETTINGS_TOGGLE_IS_OFF' )]" } }
+			}
+			text_single = { autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" text = "fo_ledger_show_unused" }
+		}
+	}
+
+	type fo_ledger_chart = economy_plotline {
+		visible = "[Not(LateralView.Vars.Exists('graph_hide'))]"
+		blockoverride "size" { layoutpolicy_horizontal = expanding size = { -1 140 } }
+		blockoverride "background" {
+			background = { texture = "gfx/interface/fo_ui/ledger/fo_ledger_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		}
+		blockoverride "graph_fade_background" {}
+		blockoverride "line_width" { width = 2 }
+		blockoverride "line_color" { color = { 0.173 0.322 0.471 1.0 } }
+		blockoverride "line_plotpoints" { plotpoints = "[EconomyView.GetRecentIncome]" }
+		blockoverride "tooltip" {
+			using = tooltip_se
+			tooltipwidget = { BasicFunctionalTooltip = { alwaystransparent = yes blockoverride "tooltip_content" { TooltipBlockList = { textcontext = "[EconomyView.GetDataPointValue(PlotLine.GetSnappedIndexNearMouse)]" } } blockoverride "tooltip_minimumsize" { minimumsize = { -1 -1 } } } }
+		}
+		blockoverride "maxvalue" { position = { 0 0 } align = right|nobaseline default_format = "#fo_ink_mono_muted" raw_text = "[EconomyView.GetHistoricalMaxAmount|2]" }
+		blockoverride "minvalue" { position = { 0 0 } align = right|nobaseline default_format = "#fo_ink_mono_muted" raw_text = "0" }
+		blockoverride "datamodel" { size = { 99% 78% } }
+		blockoverride "startdate" { text = "[EconomyView.GetGraphStartDate]" default_format = "#fo_ink_mono_muted" }
+		blockoverride "enddate" { text = "[EconomyView.GetGraphEndDate]" default_format = "#fo_ink_mono_muted" }
+		blockoverride "multiitem" {}
+		blockoverride "extra_plotlines" {
+			plotline = {
+				size = { 100% 100% } using = plot_line width = 2 color = { 0.549 0.149 0.149 1.0 }
+				plotpoints = "[EconomyView.GetRecentExpense]"
+				using = tooltip_se
+				tooltipwidget = { BasicFunctionalTooltip = { alwaystransparent = yes blockoverride "tooltip_content" { TooltipBlockList = { textcontext = "[EconomyView.GetDataPointValue(PlotLine.GetSnappedIndexNearMouse)]" } } blockoverride "tooltip_minimumsize" { minimumsize = { -1 -1 } } } }
+			}
+		}
+	}
+
+	type fo_ledger_income_section = vbox {
+		name = "income" layoutpolicy_horizontal = expanding spacing = 2
+
+		fo_paper_table_header = {
+			tooltipwidget = { fo_ledger_info_tooltip = { name = "BALANCE_INCOME_TOOLTIP" blockoverride "tt_icon" { texture = "[GetConceptTexture('income')]" } blockoverride "tt_title" { text = "INCOME_TOOLTIP_T" } blockoverride "concept_link" { text = "[income|e]" } blockoverride "tt_text" { textcontext = "[EconomyView.GetAllIncomeInfo]" } } }
+			blockoverride "fo_paper_hdr_label_format" { default_format = "#fo_ink_vault_blue_mono" fontsize = 11 }
+			blockoverride "fo_paper_hdr_label" { text = "INCOME_TITLE" }
+			blockoverride "fo_paper_hdr_col2_visible" { visible = yes }
+			blockoverride "fo_paper_hdr_col2_size" { size = { 180 24 } }
+			blockoverride "fo_paper_hdr_col2_text" { text = "fo_ledger_col_control" }
+			blockoverride "fo_paper_hdr_col1_size" { size = { 90 24 } }
+			blockoverride "fo_paper_hdr_col1_text" { text = "fo_ledger_col_net" }
+		}
+
+		# Minting
+		vbox = {
+			name = "mint_slider" layoutpolicy_horizontal = expanding margin = { 8 4 } spacing = 2
+			visible = "[EconomyView.HasTaxes]"
+			background = { texture = "gfx/interface/fo_ui/ledger/fo_ledger_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 6
+				tooltipwidget = { using = MintingMaitenanceTooltip }
+				icon = { size = { 20 20 } texture = "gfx/interface/icons/flat_icons/balance/minting_coins.dds" texture_density = 2 }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "INCOME_MINTING" }
+				text_single = { datacontext = "[GetPlayer]" tooltipwidget = { using = InflationTooltip } autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[GetPlayer.GetFixedPointCurrencyValue('inflation')|2%] ([EconomyView.GetInflationChange|2%])" }
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 90 20 } } blockoverride "fo_paper_num_format" { default_format = "#fo_ink_sage_mono" } blockoverride "fo_paper_num_text" { raw_text = "[EconomyView.GetCoinMintingIncome|2]" } }
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 6
+				tooltipwidget = { using = MintingMaitenanceTooltip }
+				fo_ledger_slider = {
+					size = { 160 12 } min = 0 max = 1 value = "[EconomyView.GetDefaultCoinMinting]"
+					onvaluechanged = "[EconomyView.OnChangedCoinMinting]" onchangefinish = "[EconomyView.PostTaxes]"
+					enabled = "[Not(Player.AutoCoinMinting)]" alpha = "[TransparentIfFalse(Not(Player.AutoCoinMinting))]"
+					blockoverride "economy_slider_inc_button_config" { enabled = "[EconomyView.IsCoinMintingIncEnabled]" }
+					blockoverride "economy_slider_dec_button_config" { enabled = "[EconomyView.IsCoinMintingDecEnabled]" }
+				}
+				fo_paper_checkbox = {
+					enabled = "[Not(IsPlayerAIEnabled('finances'))]" down = "[Player.AutoCoinMinting]"
+					action_tooltip = { title = "[SelectLocalization( Player.AutoCoinMinting, 'AUTOMATION_MINTING_ZERO_OFF_TT', 'AUTOMATION_MINTING_ZERO_ON_TT' )]" on_action = "[ToggleAutoMinting]" }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+				}
+				expand = {}
+			}
+		}
+
+		# Estate Taxes
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 2
+			datamodel = "[EconomyView.GetTaxRateSettings]"
+			item = {
+				vbox = {
+					layoutpolicy_horizontal = expanding margin = { 8 4 } spacing = 2
+					visible = "[TaxRateSetting.ShouldShow]"
+					background = { texture = "gfx/interface/fo_ui/ledger/fo_ledger_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+					widget = { ignore_layout = yes size = { 100% 100% } name = "tax_slider" visible = "[Not(TaxRateSetting.IsUsingAutoTaxRate)]" }
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 6
+						tooltipwidget = { using = EstateIncomeBreakdownTooltip }
+						icon = { size = { 22 22 } texture = "[GetEstateIcon(TaxRateSetting.GetEstate.GetType)]" texture_density = 2 datacontext = "[TaxRateSetting.GetEstate]" tooltipwidget = { using = Estate_tooltip } }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[TaxRateSetting.GetName]" }
+						fo_paper_num_cell = { visible = "[TaxRateSetting.GetEstate.CanCollectTaxes]" blockoverride "fo_paper_num_size" { size = { 90 20 } } blockoverride "fo_paper_num_format" { default_format = "#fo_ink_sage_mono" } blockoverride "fo_paper_num_text" { raw_text = "[TaxRateSetting.GetIncome|2]" } }
+						icon = { size = { 18 18 } using = warning_icon_texture visible = "[Not(TaxRateSetting.GetEstate.CanCollectTaxes)]" }
+					}
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 6
+						fo_ledger_slider = {
+							size = { 160 12 } value = "[TaxRateSetting.GetDefault]" min = 0 max = 1 mincap = "[TaxRateSetting.GetMin]" maxcap = "[TaxRateSetting.GetMax]"
+							onvaluechanged = "[TaxRateSetting.OnTaxChanged]" onchangefinish = "[TaxRateSetting.Post]"
+							enabled = "[And(TaxRateSetting.IsTaxRateSliderEnabled, Or(TaxRateSetting.IsTaxRateSettingIncEnabled, TaxRateSetting.IsTaxRateSettingDecEnabled))]"
+							alpha = "[TransparentIfFalse(Not(IsPlayerAIEnabled('finances')))]"
+							blockoverride "economy_slider_inc_button_config" { enabled = "[TaxRateSetting.IsTaxRateSettingIncEnabled]" }
+							blockoverride "economy_slider_dec_button_config" { enabled = "[TaxRateSetting.IsTaxRateSettingDecEnabled]" }
+							tooltipwidget = { using = EstateIncomeBreakdownTooltip }
+						}
+						fo_paper_checkbox = {
+							enabled = "[Not(IsPlayerAIEnabled('finances'))]" down = "[TaxRateSetting.IsUsingAutoTaxRate]" onclick = "[TaxRateSetting.ToggleAutoTaxRate]"
+							widget = { size = { 100% 100% } name = "tax_automation" visible = "[Not(TaxRateSetting.IsUsingAutoTaxRate)]" }
+							tooltipwidget = { LeftClickButtonTooltip = { blockoverride "onclick_text" { text = "[SelectLocalization( TaxRateSetting.IsUsingAutoTaxRate, 'DEACTIVATE_AUTO_TAX_RATE', 'ACTIVATE_AUTO_TAX_RATE' )]" } } }
+						}
+						expand = {}
+						hbox = {
+							datacontext = "[TaxRateSetting.GetEstate]" spacing = 4 tooltipwidget = { using = estate_satisfaction_tooltip }
+							text_single = { visible = "[And(TaxRateSetting.HasImpact, Not(GreaterThanOrEqualTo_CFixedPoint(Estate.GetSatisfaction,'(CFixedPoint)0.5')))]" autoresize = yes fontsize = 10 default_format = "#fo_ink_crimson_mono" raw_text = "[Estate.GetSatisfaction|0%]" }
+							text_single = { visible = "[And(TaxRateSetting.HasImpact, GreaterThanOrEqualTo_CFixedPoint(Estate.GetSatisfaction,'(CFixedPoint)0.5'))]" autoresize = yes fontsize = 10 default_format = "#fo_ink_sage_mono" raw_text = "[Estate.GetSatisfaction|0%]" }
+							hbox = {
+								visible = "[And(Not(TaxRateSetting.IsTaxRateSliderEnabled), Or(Not(TaxRateSetting.IsTaxRateSettingIncEnabled), Not(TaxRateSetting.IsTaxRateSettingDecEnabled)))]"
+								spacing = 2
+								button_square_minus = {
+									size = { 15 15 } enabled = "[TaxRateSetting.IsSatisfactionTargetDecEnabled]" tooltipwidget = { BasicFunctionalTooltip = {} }
+									action_tooltip = { click_type = left click_mode = single click_modifier = default enabled = yes title = "SATISFACTION_TARGET_MINUS_1" on_action = "[GetScriptedGui('subtract_one_percent').Execute(GuiScope.SetRoot(TaxRateSetting.GetEstate.GetCountry.MakeScope).AddScope('estate_type', TaxRateSetting.GetEstate.GetType.MakeScope).End)]" }
+									action_tooltip = { click_type = left click_mode = single click_modifier = ctrl enabled = yes title = "SATISFACTION_TARGET_MINUS_5" on_action = "[GetScriptedGui('subtract_five_percent').Execute(GuiScope.SetRoot(TaxRateSetting.GetEstate.GetCountry.MakeScope).AddScope('estate_type', TaxRateSetting.GetEstate.GetType.MakeScope).End)]" }
+									action_tooltip = { click_type = left click_mode = single click_modifier = alt enabled = yes title = "SATISFACTION_TARGET_MINUS_10" on_action = "[GetScriptedGui('subtract_ten_percent').Execute(GuiScope.SetRoot(TaxRateSetting.GetEstate.GetCountry.MakeScope).AddScope('estate_type', TaxRateSetting.GetEstate.GetType.MakeScope).End)]" }
+									action_tooltip = { click_type = left click_mode = single click_modifier = shift enabled = yes title = "SATISFACTION_TARGET_SET_ZERO" on_action = "[GetScriptedGui('set_to_zero_percent').Execute(GuiScope.SetRoot(TaxRateSetting.GetEstate.GetCountry.MakeScope).AddScope('estate_type', TaxRateSetting.GetEstate.GetType.MakeScope).End)]" }
+								}
+								text_single = { size = { 28 16 } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono" raw_text = "[GuiScope.AddScope('estate_type', TaxRateSetting.GetEstate.GetType.MakeScope).AddScope('country', TaxRateSetting.GetEstate.GetCountry.MakeScope).ScriptValue('current_target_satisfaction')|%0]" }
+								button_square_plus = {
+									size = { 15 15 } enabled = "[TaxRateSetting.IsSatisfactionTargetIncEnabled]" tooltipwidget = { BasicFunctionalTooltip = {} }
+									action_tooltip = { click_type = left click_mode = single click_modifier = default enabled = yes title = "SATISFACTION_TARGET_PLUS_1" on_action = "[GetScriptedGui('add_one_percent').Execute(GuiScope.SetRoot(TaxRateSetting.GetEstate.GetCountry.MakeScope).AddScope('estate_type', TaxRateSetting.GetEstate.GetType.MakeScope).End)]" }
+									action_tooltip = { click_type = left click_mode = single click_modifier = ctrl enabled = yes title = "SATISFACTION_TARGET_PLUS_5" on_action = "[GetScriptedGui('add_five_percent').Execute(GuiScope.SetRoot(TaxRateSetting.GetEstate.GetCountry.MakeScope).AddScope('estate_type', TaxRateSetting.GetEstate.GetType.MakeScope).End)]" }
+									action_tooltip = { click_type = left click_mode = single click_modifier = alt enabled = yes title = "SATISFACTION_TARGET_PLUS_10" on_action = "[GetScriptedGui('add_ten_percent').Execute(GuiScope.SetRoot(TaxRateSetting.GetEstate.GetCountry.MakeScope).AddScope('estate_type', TaxRateSetting.GetEstate.GetType.MakeScope).End)]" }
+									action_tooltip = { click_type = left click_mode = single click_modifier = shift enabled = yes title = "SATISFACTION_TARGET_SET_HUNDRED" on_action = "[GetScriptedGui('set_to_one_hundred_percent').Execute(GuiScope.SetRoot(TaxRateSetting.GetEstate.GetCountry.MakeScope).AddScope('estate_type', TaxRateSetting.GetEstate.GetType.MakeScope).End)]" }
+								}
+							}
+							text_single = { visible = "[And(TaxRateSetting.HasImpact, Or(TaxRateSetting.IsTaxRateSliderEnabled, And(TaxRateSetting.IsTaxRateSettingIncEnabled, TaxRateSetting.IsTaxRateSettingDecEnabled)))]" autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[TaxRateSetting.GetImpact]" }
+						}
+					}
+				}
+			}
+		}
+
+		fo_ledger_row_static = { visible = "[Not(EconomyView.HasTaxes)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/balance/efficiency.dds" } blockoverride "row_label" { text = "[EconomyView.GetNoTaxInfo]" } blockoverride "row_val" { raw_text = "" } }
+		fo_ledger_row_static = { visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetIncome('interest'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/balance/interest.dds" } blockoverride "row_label" { text = "INTEREST_INCOME" } blockoverride "row_val" { raw_text = "[EconomyView.GetIncome('interest')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/balance/interest.dds" } blockoverride "tt_title" { text = "INTEREST_INC_HEADER" } blockoverride "concept_link" { text = [interest|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetIncomeInfo('interest')]" } } } }
+		fo_ledger_row_static = { blockoverride "fo_ledger_stripe_vis" { visible = yes } visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetIncome('trade'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/balance/trade.dds" } blockoverride "row_label" { text = "TRADE_INCOME" } blockoverride "row_val" { raw_text = "[EconomyView.GetIncome('trade')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/balance/trade.dds" } blockoverride "tt_title" { text = "game_concept_trade_income" } blockoverride "concept_link" { text = [trade_income|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetIncomeInfo('trade')]" } blockoverride "tt_extra" { TooltipScrolledStringPairList = { blockoverride "block_scrollarea" { maximumsize = { -1 300 } } blockoverride "block_title" { text = "TRADE_CONNECTIONS_TITLE" } lowpriotextcontext = "[Player.GetTradeConnectionsTooltip]" } } } } }
+		fo_ledger_row_static = { visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetIncome('tariff'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "[GetConceptTexture('tariffs')]" } blockoverride "row_label" { text = "TARIFF_INCOME" } blockoverride "row_val" { raw_text = "[EconomyView.GetIncome('tariff')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "[GetConceptTexture('tariffs')]" } blockoverride "tt_title" { text = "game_concept_tariffs" } blockoverride "concept_link" { text = [tariffs|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetIncomeInfo('tariff')]" } } } }
+		fo_ledger_row_static = { blockoverride "fo_ledger_stripe_vis" { visible = yes } visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetIncome('food'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/balance/food.dds" } blockoverride "row_label" { text = "FOOD_INCOME" } blockoverride "row_val" { raw_text = "[EconomyView.GetIncome('food')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/balance/food.dds" } blockoverride "tt_title" { text = "game_concept_food" } blockoverride "concept_link" { text = [food|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetIncomeInfo('food')]" } } } }
+		fo_ledger_row_static = { visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetIncome('diplomacy'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/balance/diplomacy.dds" } blockoverride "row_label" { text = "DIPLOMACY_INCOME" } blockoverride "row_val" { raw_text = "[EconomyView.GetIncome('diplomacy')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/balance/diplomacy.dds" } blockoverride "tt_title" { text = "DIPLOMACY_INCOME_H" } blockoverride "concept_link" { text = [diplomatic_income_s|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetIncomeInfo('diplomacy')]" } } } }
+		fo_ledger_row_static = { blockoverride "fo_ledger_stripe_vis" { visible = yes } visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetIncome('io_payments'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/international_organizations/payments.dds" } blockoverride "row_label" { text = "IO_PAYMENTS_ECONOMY_ITEM_NAME" } blockoverride "row_val" { raw_text = "[EconomyView.GetIncome('io_payments')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/international_organizations/payments.dds" } blockoverride "tt_title" { text = "IO_PAYMENTS_ECONOMY" } blockoverride "concept_link" { text = [payments|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetIncomeInfo('io_payments')]" } } } }
+		fo_ledger_row_static = { visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetIncome('mercenary'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/balance/mercenary.dds" } blockoverride "row_label" { text = "MERCENARY_INCOME" } blockoverride "row_val" { raw_text = "[EconomyView.GetIncome('mercenary')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/balance/mercenary.dds" } blockoverride "tt_title" { text = "game_concept_mercenary_income" } blockoverride "concept_link" { text = [mercenary|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetIncomeInfo('mercenary')]" } } } }
+		fo_ledger_row_static = { blockoverride "fo_ledger_stripe_vis" { visible = yes } visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetIncome('privateer'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/geopolitics/privateer.dds" } blockoverride "row_label" { text = "PRIVATEER_INCOME" } blockoverride "row_val" { raw_text = "[EconomyView.GetIncome('privateer')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/balance/mercenary.dds" } blockoverride "tt_title" { text = "PRIVATEER_INCOME" } blockoverride "concept_link" { text = [privateer|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetIncomeInfo('privateer')]" } } } }
+		fo_ledger_row_static = { visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetIncome('foreign'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/balance/buildings_abroad.dds" } blockoverride "row_label" { text = "FOREIGN_GOLD_BUILDINGS" } blockoverride "row_val" { raw_text = "[EconomyView.GetIncome('foreign')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/balance/buildings_abroad.dds" } blockoverride "tt_title" { text = "FOREIGN_GOLD_BUILDINGS_T" } blockoverride "concept_link" { text = [foreign_buildings|E] } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetIncomeInfo('foreign')]" } } } }
+		fo_ledger_row_static = { blockoverride "fo_ledger_stripe_vis" { visible = yes } visible = "[Or(Not(EqualTo_CFixedPoint(EconomyView.GetIncome('other'), '(CFixedPoint)0')), EconomyView.UnusedMaintenanceSettingsVisible)]" blockoverride "row_icon" { texture = "gfx/interface/icons/flat_icons/balance/other_incomes.dds" } blockoverride "row_label" { text = "OTHER_INCOME" } blockoverride "row_val" { raw_text = "[EconomyView.GetIncome('other')|2]" } tooltipwidget = { fo_ledger_info_tooltip = { blockoverride "tt_icon" { texture = "gfx/interface/icons/flat_icons/balance/other_incomes.dds" } blockoverride "tt_title" { text = "OTHER_INCOME" } blockoverride "tt_text" { lowpriotextcontext = "[EconomyView.GetIncomeInfo('other')]" } } } }
+	}
+
+	type fo_ledger_balance_body = vbox {
+		name = "income_and_expenses" layoutpolicy_horizontal = expanding spacing = 8
+		fo_ledger_action_strip = {}
+		fo_ledger_chart = {}
+		fo_ledger_income_section = {}
+		fo_ledger_expense_section = {}
+	}
+}
