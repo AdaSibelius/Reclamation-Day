@@ -1,0 +1,143 @@
+﻿types fo_paper_table_types {
+	type fo_paper_num_cell = text_single {
+		autoresize = no
+		block "fo_paper_num_size" { size = { 76 24 } }
+		align = right|nobaseline
+		elide = right
+		fontsize = 12
+		block "fo_paper_num_format" { default_format = "#fo_ink_mono" }
+		block "fo_paper_num_text" { raw_text = "" }
+	}
+
+	type fo_paper_table_header = widget {
+		layoutpolicy_horizontal = expanding
+		block "fo_paper_table_header_size" { size = { -1 28 } }
+
+		background = {
+			texture = "gfx/interface/fo_ui/paper/fo_paper_table_hdr.dds"
+			texture_density = 1
+			spriteType = corneredtiled
+			spriteBorder = { 4 4 }
+		}
+
+		hbox = {
+			size = { 100% 100% }
+			margin = { 10 0 }
+			spacing = 6
+			block "fo_paper_hdr_left" {}
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				autoresize = no
+				size = { -1 24 }
+				align = left|nobaseline
+				elide = right
+				fontsize = 11
+				block "fo_paper_hdr_label_format" { default_format = "#fo_ink_mono_muted" }
+				block "fo_paper_hdr_label" { raw_text = "" }
+			}
+
+			block "fo_paper_hdr_extra_cols" {}
+
+			fo_paper_num_cell = {
+				block "fo_paper_hdr_col2_visible" { visible = no }
+				block "fo_paper_hdr_col2_size" { size = { 76 24 } }
+				fontsize = 11
+				default_format = "#fo_ink_mono_muted"
+				block "fo_paper_hdr_col2_text" { raw_text = "" }
+			}
+
+			fo_paper_num_cell = {
+				block "fo_paper_hdr_col1_visible" {}
+				block "fo_paper_hdr_col1_size" { size = { 84 24 } }
+				fontsize = 11
+				default_format = "#fo_ink_mono_muted"
+				block "fo_paper_hdr_col1_text" { raw_text = "" }
+			}
+		}
+	}
+
+	type fo_paper_row = widget {
+		layoutpolicy_horizontal = expanding
+		block "fo_paper_row_size" { size = { -1 30 } }
+
+		background = {
+			texture = "gfx/interface/fo_ui/paper/fo_paper_row_stripe.dds"
+			texture_density = 1
+			spriteType = stretched
+			block "fo_paper_row_stripe_visible" {
+				visible = "[And(GreaterThan_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)0'), IsOdd_int32(PdxGuiWidget.GetIndexInDataModel))]"
+			}
+		}
+
+		button = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fo_ui/paper/fo_paper_row_btn.dds"
+			texture_density = 1
+			spriteType = corneredstretched
+			spriteborder = { 6 4 }
+			frame_grid = { 4 1 }
+			using = button_common_properties_template
+			block "fo_paper_row_button_setup" {}
+
+			state = { name = _mouse_enter on_start = "[PdxGuiWidget.TriggerAllChildrenAnimation('row_hover')]" }
+			state = { name = _mouse_leave on_start = "[PdxGuiWidget.TriggerAllChildrenAnimation('row_unhover')]" }
+
+			icon = {
+				ignore_layout = yes
+				alwaystransparent = yes
+				parentanchor = left|vcenter
+				size = { 2 28 }
+				texture = "gfx/interface/fo_ui/paper/fo_paper_hover_tick.dds"
+				block "fo_paper_row_tick_color" { tintcolor = { 0.549 0.149 0.149 1.0 } }
+				alpha = 0
+				state = { name = row_hover duration = 0.02 alpha = 1 }
+				state = { name = row_unhover duration = 0.02 alpha = 0 }
+			}
+
+			hbox = {
+				size = { 100% 100% }
+				margin = { 10 0 }
+				spacing = 6
+				block "fo_paper_row_left" {}
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					autoresize = no
+					size = { -1 26 }
+					align = left|nobaseline
+					elide = right
+					fontsize = 13
+					block "fo_paper_row_label_format" { default_format = "#fo_ink_charcoal" }
+					block "fo_paper_row_label" { raw_text = "" }
+				}
+
+				block "fo_paper_row_extra_cols" {}
+
+				fo_paper_num_cell = {
+					block "fo_paper_row_col2_visible" { visible = no }
+					block "fo_paper_row_col2_size" { size = { 76 24 } }
+					block "fo_paper_row_col2_format" { default_format = "#fo_ink_mono_muted" }
+					block "fo_paper_row_col2_text" { raw_text = "" }
+				}
+
+				icon = {
+					size = { 1 20 }
+					texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds"
+					block "fo_paper_row_divider_visible" { visible = no }
+				}
+
+				fo_paper_num_cell = {
+					block "fo_paper_row_col1_visible" {}
+					block "fo_paper_row_col1_size" { size = { 84 24 } }
+					block "fo_paper_row_col1_format" { default_format = "#fo_ink_mono" }
+					block "fo_paper_row_col1_text" { raw_text = "" }
+				}
+			}
+		}
+	}
+
+	type fo_paper_row_alt = fo_paper_row {
+		blockoverride "fo_paper_row_stripe_visible" { visible = yes }
+	}
+}

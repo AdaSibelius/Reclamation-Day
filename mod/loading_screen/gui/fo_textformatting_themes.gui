@@ -1,0 +1,161 @@
+﻿textformatting = {
+	format = {
+		name = fo_ink_charcoal
+		format = "font:FoSlocumSansFont;color:{ 0.110, 0.106, 0.098 }"
+	}
+
+	format = {
+		name = fo_ink_charcoal_bold
+		format = "font:FoSlocumSansFont;color:{ 0.110, 0.106, 0.098 };bold"
+	}
+
+	format = {
+		name = fo_ink_muted
+		format = "font:FoSlocumSansFont;color:{ 0.290, 0.275, 0.243 }"
+	}
+
+	format = {
+		name = fo_ink_inverted
+		format = "font:FoSlocumSansFont;color:{ 0.918, 0.890, 0.824 };bold"
+	}
+
+	format = {
+		name = fo_ink_display
+		format = "font:FoPressDisplayFont;color:{ 0.110, 0.106, 0.098 };bold"
+	}
+
+	format = {
+		name = fo_ink_mono
+		format = "font:FoTerminalFont;color:{ 0.110, 0.106, 0.098 };bold"
+	}
+
+	format = {
+		name = fo_ink_mono_muted
+		format = "font:FoTerminalFont;color:{ 0.290, 0.275, 0.243 };bold"
+	}
+
+	format = {
+		name = fo_ink_mono_inverted
+		format = "font:FoTerminalFont;color:{ 0.918, 0.890, 0.824 };bold"
+	}
+
+	format = {
+		name = fo_ink_vault_blue
+		format = "font:FoSlocumSansFont;color:{ 0.118, 0.302, 0.482 };bold"
+	}
+
+	format = {
+		name = fo_ink_vault_blue_mono
+		format = "font:FoTerminalFont;color:{ 0.118, 0.302, 0.482 };bold"
+	}
+
+	format = {
+		name = fo_ink_brass
+		format = "font:FoSlocumSansFont;color:{ 0.478, 0.353, 0.118 };bold"
+	}
+
+	format = {
+		name = fo_ink_brass_mono
+		format = "font:FoTerminalFont;color:{ 0.478, 0.353, 0.118 };bold"
+	}
+
+	format = {
+		name = fo_ink_rust
+		format = "font:FoSlocumSansFont;color:{ 0.549, 0.231, 0.118 };bold"
+	}
+
+	format = {
+		name = fo_ink_rust_mono
+		format = "font:FoTerminalFont;color:{ 0.549, 0.231, 0.118 };bold"
+	}
+
+	format = {
+		name = fo_ink_blueline
+		format = "font:FoSlocumSansFont;color:{ 0.137, 0.361, 0.549 };bold"
+	}
+
+	format = {
+		name = fo_ink_blueline_mono
+		format = "font:FoTerminalFont;color:{ 0.137, 0.361, 0.549 };bold"
+	}
+
+	format = {
+		name = fo_ink_westtek
+		format = "font:FoSlocumSansFont;color:{ 0.106, 0.369, 0.290 };bold"
+	}
+
+	format = {
+		name = fo_ink_westtek_mono
+		format = "font:FoTerminalFont;color:{ 0.106, 0.369, 0.290 };bold"
+	}
+
+	format = {
+		name = fo_ink_army
+		format = "font:FoSlocumSansFont;color:{ 0.239, 0.310, 0.157 };bold"
+	}
+
+	format = {
+		name = fo_ink_army_mono
+		format = "font:FoTerminalFont;color:{ 0.239, 0.310, 0.157 };bold"
+	}
+
+	format = {
+		name = fo_ink_navy
+		format = "font:FoSlocumSansFont;color:{ 0.102, 0.180, 0.298 };bold"
+	}
+
+	format = {
+		name = fo_ink_navy_mono
+		format = "font:FoTerminalFont;color:{ 0.102, 0.180, 0.298 };bold"
+	}
+
+	format = {
+		name = fo_ink_cobalt
+		format = "font:FoSlocumSansFont;color:{ 0.122, 0.271, 0.569 };bold"
+	}
+
+	format = {
+		name = fo_ink_cobalt_mono
+		format = "font:FoTerminalFont;color:{ 0.122, 0.271, 0.569 };bold"
+	}
+
+	format = {
+		name = fo_ink_sage
+		format = "font:FoSlocumSansFont;color:{ 0.208, 0.329, 0.235 };bold"
+	}
+
+	format = {
+		name = fo_ink_sage_mono
+		format = "font:FoTerminalFont;color:{ 0.208, 0.329, 0.235 };bold"
+	}
+
+	format = {
+		name = fo_ink_hud_ivory
+		format = "font:FoSlocumSansFont;color:{ 0.918, 0.890, 0.824 };bold"
+	}
+
+	format = {
+		name = fo_ink_hud_ivory_mono
+		format = "font:FoTerminalFont;color:{ 0.918, 0.890, 0.824 };bold"
+	}
+
+	format = {
+		name = fo_ink_hud_amber
+		format = "font:FoSlocumSansFont;color:{ 1.000, 0.714, 0.259 };bold"
+	}
+
+	format = {
+		name = fo_ink_hud_amber_mono
+		format = "font:FoTerminalFont;color:{ 1.000, 0.714, 0.259 };bold"
+	}
+
+	format = {
+		name = fo_ink_crimson
+		format = "font:FoSlocumSansFont;color:{ 0.549, 0.149, 0.149 };bold"
+	}
+
+	format = {
+		name = fo_ink_crimson_mono
+		format = "font:FoTerminalFont;color:{ 0.549, 0.149, 0.149 };bold"
+	}
+}

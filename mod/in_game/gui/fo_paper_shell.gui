@@ -1,0 +1,195 @@
+﻿@fo_paper_lateral_width = 570
+
+template fo_paper_scrollbar_vertical {
+	scrollbar = {
+		size = { 10 10 }
+		wheelstep = 50
+		direction = vertical
+		block "fo_paper_scrollbar_setup" {}
+		block "fo_paper_scrollbar_visible" {}
+
+		track = {
+			button = {
+				gfxtype = buttongfx maximumsize = { 8 -1 }
+				texture = "gfx/interface/fo_ui/paper/fo_paper_scroll_track.dds"
+				texture_density = 1 spriteType = Corneredtiled spriteborder = { 0 4 } effectname = "NoHighlight"
+			}
+		}
+
+		slider = {
+			button = {
+				gfxtype = framedbuttongfx effectname = "NoHighlight"
+				texture = "gfx/interface/fo_ui/paper/fo_paper_scroll_thumb.dds"
+				texture_density = 1 spriteType = Corneredtiled spriteborder = { 0 4 }
+				framesize = { 8 24 } maximumsize = { 8 -1 } upframe = 1 overframe = 2 downframe = 2
+			}
+		}
+
+		dec_button = { button = {} }
+		inc_button = { button = {} }
+	}
+}
+
+types fo_paper_shell_types {
+	type fo_paper_topbuttons = widget {
+		size = { 100% 44 }
+		allow_outside = yes
+
+		button = {
+			parentanchor = left|top
+			position = { 12 10 }
+			size = { 28 28 }
+			texture = "gfx/interface/fo_ui/paper/fo_paper_btn_back.dds"
+			texture_density = 1 frame_grid = { 4 1 }
+			using = button_common_properties_template
+			enabled = "[LateralView.CanGoBack]"
+			action_tooltip = { click_type = left title = "BACK" enabled = "[LateralView.CanGoBack]" on_action = "[LateralView.GoBack]" }
+			action_tooltip = { visible = "[Not(LateralView.IsFullscreen)]" click_type = right title = "SHOW_HISTORY" on_action = "[LateralView.ToggleSelectLateralViewHistory(PdxGuiWidget.Self)]" }
+			input_action = "[Select_CString(LateralView.IsLeftPanel,'previous_window_left', 'previous_window_right')]"
+			tooltipwidget = { FoPressSimpleTooltip = { blockoverride "tooltip_title_block" {} blockoverride "tooltip_desc_block" {} } }
+		}
+
+		block "fo_paper_topbuttons_extra" {}
+
+		button = {
+			parentanchor = right|top
+			position = { -12 10 }
+			size = { 28 28 }
+			texture = "gfx/interface/fo_ui/paper/fo_paper_btn_close.dds"
+			texture_density = 1 frame_grid = { 4 1 }
+			using = button_common_properties_template
+			action_tooltip = { click_type = left title = "CLOSE" on_action = "[LateralView.Close]" }
+			input_action = "[Select_CString(LateralView.IsLeftPanel,'close_window_left', 'close_window_right')]"
+			tooltipwidget = { FoPressSimpleTooltip = { blockoverride "tooltip_title_block" {} blockoverride "tooltip_desc_block" {} } }
+		}
+	}
+
+	type fo_paper_telemetry_well = vbox {
+		layoutpolicy_horizontal = expanding
+		margin = { 10 6 }
+		spacing = 4
+
+		block "fo_paper_well_bg" {
+			background = { texture = "gfx/interface/fo_ui/paper/fo_paper_well.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		}
+
+		block "fo_paper_telemetry_content" {
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+				text_single = { autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" block "fo_paper_telemetry_left" { raw_text = "" } }
+				expand = {}
+				text_single = { autoresize = yes align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" block "fo_paper_telemetry_center" { raw_text = "" } }
+				expand = {}
+				text_single = { autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" block "fo_paper_telemetry_right" { raw_text = "" } }
+			}
+		}
+	}
+
+	type fo_paper_lateralview = widget {
+		block "fo_paper_panel_size" { size = { 100% 100% } }
+		alwaystransparent = no
+		filter_mouse = all
+		allow_outside = yes
+		block "snd_panel_default" { using = snd_UI_panel }
+
+		vbox = {
+			using = lateralview_margins
+
+			widget = {
+				using = layoutpolicy_expanding
+				block "fo_paper_width_bounds" {}
+
+				block "fo_paper_bg_block" {
+					background = {
+						block "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/paper/fo_paper_bg.dds" }
+						texture_density = 1 spriteType = corneredtiled
+						block "fo_paper_bg_border" { spriteBorder = { 6 6 } }
+					}
+				}
+
+				vbox = {
+					using = layoutpolicy_expanding
+					block "fo_paper_outer_margin" { margin = { 16 10 } }
+					spacing = 6
+
+					block "fo_paper_masthead" {
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = preferred
+							spacing = 3
+
+							text_single = {
+								layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 11
+								block "fo_paper_kicker_format" { default_format = "#fo_ink_mono_muted" }
+								block "fo_paper_kicker_text" { raw_text = "" }
+							}
+
+							text_single = {
+								layoutpolicy_horizontal = expanding margin = { 36 0 } autoresize = yes align = center|nobaseline fontsize = 22
+								block "fo_paper_title_format" { default_format = "#fo_ink_display" }
+								block "fo_paper_title_text" { raw_text = "" }
+							}
+
+							icon = { layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_double.dds" }
+
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								block "fo_paper_dateline_visible" { visible = no }
+
+								hbox = {
+									layoutpolicy_horizontal = expanding margin = { 2 0 } spacing = 6
+									text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_mono_muted" block "fo_paper_dateline_left" { raw_text = "" } }
+									expand = {}
+									text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_mono_muted" block "fo_paper_dateline_right" { raw_text = "" } }
+								}
+
+								icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_ink.dds" }
+							}
+						}
+					}
+
+					block "fo_paper_header_well" {
+						fo_paper_telemetry_well = { block "fo_paper_header_well_visible" { visible = no } }
+					}
+
+					block "fo_paper_tabs" {
+						hbox = {
+							layoutpolicy_horizontal = expanding layoutpolicy_vertical = fixed spacing = 4
+							block "fo_paper_tabs_visible" { visible = no }
+							block "fo_paper_tabs_content" {}
+						}
+					}
+
+					block "fo_paper_subheader" {}
+
+					block "fo_paper_body_scrollarea" {
+						scrollarea = {
+							using = layoutpolicy_expanding
+							scrollbarpolicy_horizontal = always_off
+							autoresizeviewport = yes
+							viewportwidget = { widget = { scissor = yes } }
+							scrollbar_vertical = { block "fo_paper_scrollbar" { using = fo_paper_scrollbar_vertical } }
+
+							scrollwidget = {
+								vbox = {
+									layoutpolicy_horizontal = expanding spacing = 8
+									block "fo_paper_body_margin" { margin = { 0 4 } margin_right = 14 }
+									block "fo_paper_body_content" {}
+									expand = {}
+								}
+							}
+						}
+					}
+
+					block "fo_paper_footer" {}
+				}
+
+				block "fo_paper_overlays" {}
+			}
+		}
+
+		block "fo_paper_topbuttons_slot" { fo_paper_topbuttons = {} }
+	}
+}
