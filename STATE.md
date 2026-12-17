@@ -33,7 +33,7 @@
 
 ## 4. Deterministic Workspace Snapshot
 <!-- SYNC_SNAPSHOT_START -->
-- **Last Sync**: 2026-12-17T00:55:56.666Z (branch: `agy/stage2-portraits`)
+- **Last Sync**: 2026-12-17T04:08:28.023Z (branch: `agy/fix-portrait-perf`)
 - **Mod Script Files (`.txt`)**: 72
 - **Localization Files (`.yml`)**: 17
 - **Cached Lore Entries (`docs/lore/*.md`)**: 16

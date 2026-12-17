@@ -107,10 +107,10 @@ types FoCharacterFrames {
 	type character_frame_medium = widget {
 		block "character_frame_size" { size = { 108 128 } }
 		using = fo_character_crt_core
-		blockoverride "character_small_ribbon_visible" { visible = no }
 
 		block "character_ribbon" {}
 		using = fo_character_frame_ribbons
+		blockoverride "character_small_ribbon_visible" { visible = no }
 
 		icon = {
 			block "religious_order_icon_medium" {}
@@ -138,6 +138,7 @@ types FoCharacterFrames {
 	type character_frame_small = widget {
 		block "character_frame_size" { size = { 64 76 } }
 		using = fo_character_crt_core
+		blockoverride "fo_head_ani_wrapper" { fo_robco_portrait_tall = {} }
 
 		block "character_ribbon" {}
 		using = fo_character_frame_ribbons
