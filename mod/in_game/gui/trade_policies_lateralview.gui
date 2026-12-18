@@ -1,0 +1,36 @@
+﻿# Explicit override of vanilla trade_policies_lateralview.gui (2,879L) -> Blue Ridge Caravan Co. Tariff Schedule.
+
+fo_paper_lateralview = {
+	name = "trade_policies_lateralview"
+	widgetid = "trade_policies_lateralview"
+
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/waybill/fo_waybill_canvas.dds" }
+	blockoverride "fo_paper_masthead" {
+		fo_waybill_masthead = {
+			blockoverride "fo_waybill_kicker" { text = "fo_waybill_kicker_policies" }
+		}
+	}
+	blockoverride "fo_paper_header_well" { fo_waybill_tabs = {} }
+
+	blockoverride "fo_paper_body_scrollarea" {
+		vbox = {
+			using = layoutpolicy_expanding
+			margin = { 0 4 }
+			spacing = 6
+			fo_waybill_policies_body = {}
+		}
+	}
+
+	blockoverride "fo_paper_overlays" {
+		AutomatedSection = {
+			datacontext = "[GetAutomatedSystemItem('TradePolicies')]"
+			blockoverride "glow_anim_automation_visible" { visible = "[AutomatedSystemsItem.IsEnabled]" }
+		}
+	}
+
+	blockoverride "fo_paper_topbuttons_extra" {
+		fo_ledger_top_auto_btn = {}
+	}
+}
+
+fo_waybill_popup_policy_market = {}

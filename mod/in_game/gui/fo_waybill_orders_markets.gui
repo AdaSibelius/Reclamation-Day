@@ -1,0 +1,123 @@
+﻿types fo_waybill_order_market_types {
+	type fo_waybill_order_market_row = widget {
+		layoutpolicy_horizontal = expanding size = { 100% 34 }
+		background = { texture = "gfx/interface/fo_ui/paper/fo_paper_row_stripe.dds" texture_density = 1 spriteType = stretched visible = "[And(GreaterThan_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)0'), IsOdd_int32(PdxGuiWidget.GetIndexInDataModel))]" }
+		hbox = {
+			margin = { 6 2 } spacing = 6
+			fo_paper_checkbox = {
+				size = { 20 20 } enabled = "[TradeOrderLateralView.IsMarketSelectionEnabled]"
+				down = "[TradeOrderLateralView.IsMarketSelectedInPanel(Market.Self)]"
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+				action_tooltip = { click_type = left click_mode = single title = "[Market.GetNameWithNoTooltip]" enabled = "[TradeOrderLateralView.IsMarketSelectionEnabled]" on_action = "[TradeOrderLateralView.ToggleMarketInPanel(Market.Self)]" }
+			}
+			widget = {
+				size = { 26 18 } datacontext = "[Market.GetOwner]"
+				icon = {
+					parentanchor = center size = { 26 18 } texture_density = 2
+					datacontext = "[GetCountryCoatOfArms(Country.Self)]"
+					texture = "[CoatOfArmsWrapper.GetTexture('(int32)144','(int32)96')]"
+					frame = "[CoatOfArmsWrapper.GetFrame('(int32)144','(int32)96')]"
+					framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)144','(int32)96','(float)0.5')]"
+				}
+			}
+			button = {
+				layoutpolicy_horizontal = expanding size = { -1 28 }
+				texture = "gfx/interface/fo_ui/paper/fo_paper_row_btn.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 6 4 } frame_grid = { 4 1 }
+				using = button_common_properties_template
+				enabled = "[TradeOrderLateralView.IsMarketSelectionEnabled]"
+				action_tooltip = { click_type = left click_mode = single title = "[Market.GetNameWithNoTooltip]" enabled = "[TradeOrderLateralView.IsMarketSelectionEnabled]" on_action = "[TradeOrderLateralView.ToggleMarketInPanel(Market.Self)]" }
+				action_tooltip = { click_type = right click_mode = single title = "[SelectLocalization( TradeOrderLateralView.IsMarketSelectedInPanel(Market.Self), 'TRADE_ORDER_MARKET_DESELECT_ALL_TT', 'TRADE_ORDER_MARKET_SELECT_ALL_TT' )]" enabled = "[TradeOrderLateralView.IsMarketSelectionEnabled]" on_action = "[TradeOrderLateralView.ToggleAllMarketsInPanel(Market.Self)]" }
+				hbox = {
+					margin = { 6 0 } spacing = 6
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Market.GetNameWithNoTooltip]" }
+					text_single = { autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" text = "[Market.GetOwner.GetLongNameWithNoTooltip]" }
+				}
+			}
+		}
+	}
+
+	type fo_waybill_order_markets = vbox {
+		using = layoutpolicy_expanding spacing = 6
+		visible = "[TradeOrderLateralView.IsMarketPanelOpen]"
+
+		text_single = {
+			layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_ink_rust_mono"
+			text = "[SelectLocalization( EqualTo_int32(TradeOrderLateralView.GetMarketPanelMode, '(int32)1'), 'TRADE_ORDER_MARKET_PANEL_TITLE_IMPORT', 'TRADE_ORDER_MARKET_PANEL_TITLE_EXPORT' )]"
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 4
+			background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 6
+				fo_paper_checkbox = {
+					visible = "[EqualTo_int32(TradeOrderLateralView.GetMarketPanelMode, '(int32)1')]" size = { 18 18 }
+					down = "[TradeOrderLateralView.GetAnyImportMarket]" tooltipwidget = { BasicFunctionalTooltip = {} }
+					action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_MARKET_LONG" on_action = "[TradeOrderLateralView.SetAnyImportMarket('(bool)yes')]" }
+				}
+				fo_paper_checkbox = {
+					visible = "[Not(EqualTo_int32(TradeOrderLateralView.GetMarketPanelMode, '(int32)1'))]" size = { 18 18 }
+					down = "[TradeOrderLateralView.GetAnyExportMarket]" tooltipwidget = { BasicFunctionalTooltip = {} }
+					action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_MARKET_LONG" on_action = "[TradeOrderLateralView.SetAnyExportMarket('(bool)yes')]" }
+				}
+				text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "TRADE_ORDER_ANY_MARKET_LONG" }
+				expand = {}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 10
+				hbox = {
+					spacing = 4
+					fo_paper_checkbox = { visible = "[EqualTo_int32(TradeOrderLateralView.GetMarketPanelMode, '(int32)1')]" size = { 18 18 } down = "[TradeOrderLateralView.GetImportMarketGroupDomestic]" action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_MARKET_GROUP_DOMESTIC" on_action = "[TradeOrderLateralView.ToggleImportMarketGroupDomestic]" } }
+					fo_paper_checkbox = { visible = "[Not(EqualTo_int32(TradeOrderLateralView.GetMarketPanelMode, '(int32)1'))]" size = { 18 18 } down = "[TradeOrderLateralView.GetExportMarketGroupDomestic]" action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_MARKET_GROUP_DOMESTIC" on_action = "[TradeOrderLateralView.ToggleExportMarketGroupDomestic]" } }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_ink_charcoal" text = "TRADE_ORDER_MARKET_GROUP_DOMESTIC" }
+				}
+				hbox = {
+					spacing = 4
+					fo_paper_checkbox = { visible = "[EqualTo_int32(TradeOrderLateralView.GetMarketPanelMode, '(int32)1')]" size = { 18 18 } down = "[TradeOrderLateralView.GetImportMarketGroupSubject]" action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_MARKET_GROUP_SUBJECT" on_action = "[TradeOrderLateralView.ToggleImportMarketGroupSubject]" } }
+					fo_paper_checkbox = { visible = "[Not(EqualTo_int32(TradeOrderLateralView.GetMarketPanelMode, '(int32)1'))]" size = { 18 18 } down = "[TradeOrderLateralView.GetExportMarketGroupSubject]" action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_MARKET_GROUP_SUBJECT" on_action = "[TradeOrderLateralView.ToggleExportMarketGroupSubject]" } }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_ink_charcoal" text = "TRADE_ORDER_MARKET_GROUP_SUBJECT" }
+				}
+				hbox = {
+					spacing = 4
+					fo_paper_checkbox = { visible = "[EqualTo_int32(TradeOrderLateralView.GetMarketPanelMode, '(int32)1')]" size = { 18 18 } down = "[TradeOrderLateralView.GetImportCustomMarketSelection]" action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_CUSTOM_SELECTION_MARKET" on_action = "[TradeOrderLateralView.SetImportCustomMarketSelection]" } }
+					fo_paper_checkbox = { visible = "[Not(EqualTo_int32(TradeOrderLateralView.GetMarketPanelMode, '(int32)1'))]" size = { 18 18 } down = "[TradeOrderLateralView.GetExportCustomMarketSelection]" action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_CUSTOM_SELECTION_MARKET" on_action = "[TradeOrderLateralView.SetExportCustomMarketSelection]" } }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_ink_charcoal" text = "TRADE_ORDER_CUSTOM_SELECTION_MARKET" }
+				}
+				expand = {}
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			fo_paper_action_btn = {
+				size = { -1 26 } enabled = "[TradeOrderLateralView.IsMarketSelectionEnabled]"
+				blockoverride "fo_paper_action_text" { text = "fo_waybill_btn_sel_all" fontsize = 10 }
+				action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_MARKET_SELECT_FILTERED" enabled = "[TradeOrderLateralView.IsMarketSelectionEnabled]" on_action = "[TradeOrderLateralView.SelectFilteredMarkets]" }
+			}
+			fo_paper_action_btn = {
+				size = { -1 26 } enabled = "[TradeOrderLateralView.IsMarketSelectionEnabled]"
+				blockoverride "fo_paper_action_text" { text = "fo_waybill_btn_clr_all" fontsize = 10 }
+				action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_MARKET_DESELECT_FILTERED" enabled = "[TradeOrderLateralView.IsMarketSelectionEnabled]" on_action = "[TradeOrderLateralView.DeselectFilteredMarkets]" }
+			}
+		}
+
+		filtered_sorted_list = {
+			datacontext = "[TradeOrderLateralView.GetKnownMarketsSortSearch]"
+			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
+			blockoverride "scroll_list_layout" {
+				fixedgridbox = {
+					addcolumn = 100% addrow = 36 datamodel_reuse_widgets = yes
+					datamodel = "[TradeOrderLateralView.GetKnownMarkets]"
+					item = { fo_waybill_order_market_row = {} }
+				}
+			}
+		}
+
+		fo_paper_action_btn = {
+			size = { -1 30 }
+			blockoverride "fo_paper_action_text" { text = "fo_waybill_btn_done" align = center|nobaseline fontsize = 12 }
+			action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_MARKET_SELECT_DONE" on_action = "[TradeOrderLateralView.CloseMarketsPanel]" }
+		}
+	}
+}

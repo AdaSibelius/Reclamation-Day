@@ -1,0 +1,184 @@
+﻿types fo_waybill_popup_goods_types {
+	type fo_waybill_order_good_row = widget {
+		size = { 100% 30 }
+		background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		button = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fo_ui/paper/fo_paper_row_btn.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 6 4 } frame_grid = { 4 1 }
+			using = button_common_properties_template
+			enabled = "[TradeOrderSelectGood.Parent.CanAddGoodFromPanel(Goods.Self)]"
+			datacontext = "[TradeOrderSelectGood.Parent.GetMarket]"
+			tooltipwidget = { using = SpecificGoodsMarket_tooltip }
+			action_tooltip = {
+				click_type = left click_mode = single title = "[Goods.GetNameWithNoTooltip]"
+				enabled = "[TradeOrderSelectGood.Parent.CanAddGoodFromPanel(Goods.Self)]"
+				conditions = "[MakeItFailIfLoc(Not(TradeOrderSelectGood.Parent.CanAddGoodFromPanel(Goods.Self)), 'TRADE_ORDER_GOOD_CANNOT_ADD_TT')]"
+				on_action = "[TradeOrderSelectGood.Parent.AddGoodFromPanel(Goods.Self)]"
+			}
+			action_tooltip = { click_type = right click_mode = single title = "GOODS_MARKET_CTXMENU_OPEN" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+			contextmenu_widget = { GoodsMarketContextMenu = {} }
+		}
+		hbox = {
+			margin = { 8 0 } spacing = 6
+			icon = { size = { 22 22 } texture = "[GetGoodsIcon(Goods.Self)]" }
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Goods.GetNameWithNoTooltip]" }
+			datacontext = "[TradeOrderSelectGood.Parent.GetMarket]"
+			datacontext = "[Market.GetMarketEntry(Goods.Self)]"
+			text_single = {
+				visible = "[LessThan_CFixedPoint(Market.GetSurplus(Goods.Self), '(CFixedPoint)0')]"
+				autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "[Market.GetSurplus(Goods.Self)|+2]"
+			}
+			text_single = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint(Market.GetSurplus(Goods.Self), '(CFixedPoint)0')]"
+				autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[Market.GetSurplus(Goods.Self)|+2]"
+			}
+			text_single = { size = { 48 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_rust_mono" raw_text = "[GoodsMarketEntry.GetPrice|2]" }
+		}
+	}
+
+	type fo_waybill_popup_possible_goods = select_menu_left {
+		blockoverride "menu_setup" { name = "possible_trades_select_good" }
+		blockoverride "close_on_action" { on_action = "[PossibleTradesSelectGood.OnClose]" }
+		blockoverride "select_header_text" { text = "TRADE_ORDER_GOODS_PANEL_TITLE_IMPORT" }
+		blockoverride "select_content" {
+			vbox = {
+				layoutpolicy_horizontal = expanding minimumsize = { 480 -1 } margin = { 8 8 } spacing = 4
+				background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+
+				text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_ink_rust_mono" text = "fo_waybill_stamp_import" }
+				trade_order_preset_card = {
+					blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/flat_icons/trade_market/import.dds" }
+					blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_IMPORT" }
+					blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_IMPORT" on_action = "[PossibleTradesSelectGood.Parent.CreateAnyImportGood]" } }
+				}
+				trade_order_preset_card = {
+					blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/alerts_icons/constructions_missing_input.dds" }
+					blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_GOVERNMENT_NEED" }
+					blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_GOVERNMENT_NEED" on_action = "[PossibleTradesSelectGood.Parent.CreateAnyGovernmentNeedGood]" } }
+				}
+				trade_order_preset_card = {
+					blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/alerts_icons/buildings_missing_input.dds" }
+					blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_BUILDING_NEED" }
+					blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_BUILDING_NEED" on_action = "[PossibleTradesSelectGood.Parent.CreateAnyBuildingNeedGood]" } }
+				}
+				trade_order_preset_card = {
+					blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/alerts_icons/pops_wanting_stuff.dds" }
+					blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_POP_NEED" }
+					blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_POP_NEED" on_action = "[PossibleTradesSelectGood.Parent.CreateAnyPopNeedGood]" } }
+				}
+				trade_order_preset_card = {
+					blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/flat_icons/trade_market/trade_categories/profitable_food_trades.dds" }
+					blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_FOOD" }
+					blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_FOOD" on_action = "[PossibleTradesSelectGood.Parent.CreateAnyFoodImportGood]" } }
+				}
+
+				icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_ink.dds" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_ink_rust_mono" text = "fo_waybill_stamp_export" }
+				trade_order_preset_card = {
+					blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/flat_icons/trade_market/export.dds" }
+					blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_EXPORT" }
+					blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_EXPORT" on_action = "[PossibleTradesSelectGood.Parent.CreateAnyExportGood]" } }
+				}
+				trade_order_preset_card = {
+					blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/flat_icons/trade_market/export.dds" }
+					blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_NEED_OWNED_MARKETS" }
+					blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_NEED_OWNED_MARKETS" on_action = "[PossibleTradesSelectGood.Parent.CreateAnyNeedOwnedMarketsGood]" } }
+				}
+				trade_order_preset_card = {
+					blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/flat_icons/trade_market/export.dds" }
+					blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_NEED_COLONIAL_MARKETS" }
+					blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_NEED_COLONIAL_MARKETS" on_action = "[PossibleTradesSelectGood.Parent.CreateAnyNeedColonialMarketsGood]" } }
+				}
+			}
+		}
+	}
+
+	type fo_waybill_popup_order_good = select_menu_left {
+		blockoverride "menu_setup" { name = "trade_order_select_good" }
+		blockoverride "close_on_action" { on_action = "[TradeOrderSelectGood.OnClose]" }
+		blockoverride "select_header_text" { text = "[SelectLocalization( TradeOrderSelectGood.Parent.IsGoodsPanelImport, 'TRADE_ORDER_ADD_IMPORT_GOOD', 'TRADE_ORDER_ADD_EXPORT_GOOD' )]" }
+		blockoverride "select_content" {
+			vbox = {
+				layoutpolicy_horizontal = expanding minimumsize = { 490 -1 } margin = { 8 8 } spacing = 4
+				background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 3 visible = "[TradeOrderSelectGood.Parent.IsGoodsPanelImport]"
+					trade_order_preset_card = {
+						blockoverride "any_good_card_enabled" { enabled = "[TradeOrderSelectGood.Parent.CanAddAnyImportGood]" }
+						blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/flat_icons/trade_market/import.dds" }
+						blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_IMPORT" }
+						blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_IMPORT" enabled = "[TradeOrderSelectGood.Parent.CanAddAnyImportGood]" conditions = "[MakeItFailIfLoc(Not(TradeOrderSelectGood.Parent.CanAddAnyImportGood), 'TRADE_ORDER_GOOD_CANNOT_ADD_TT')]" on_action = "[TradeOrderSelectGood.Parent.AddAnyImportGood]" } }
+					}
+					trade_order_preset_card = {
+						blockoverride "any_good_card_enabled" { enabled = "[TradeOrderSelectGood.Parent.CanAddAnyGovernmentNeedGood]" }
+						blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/alerts_icons/constructions_missing_input.dds" }
+						blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_GOVERNMENT_NEED" }
+						blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_GOVERNMENT_NEED" enabled = "[TradeOrderSelectGood.Parent.CanAddAnyGovernmentNeedGood]" conditions = "[MakeItFailIfLoc(Not(TradeOrderSelectGood.Parent.CanAddAnyGovernmentNeedGood), 'TRADE_ORDER_GOOD_CANNOT_ADD_TT')]" on_action = "[TradeOrderSelectGood.Parent.AddAnyGovernmentNeedGood]" } }
+					}
+					trade_order_preset_card = {
+						blockoverride "any_good_card_enabled" { enabled = "[TradeOrderSelectGood.Parent.CanAddAnyBuildingNeedGood]" }
+						blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/alerts_icons/buildings_missing_input.dds" }
+						blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_BUILDING_NEED" }
+						blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_BUILDING_NEED" enabled = "[TradeOrderSelectGood.Parent.CanAddAnyBuildingNeedGood]" conditions = "[MakeItFailIfLoc(Not(TradeOrderSelectGood.Parent.CanAddAnyBuildingNeedGood), 'TRADE_ORDER_GOOD_CANNOT_ADD_TT')]" on_action = "[TradeOrderSelectGood.Parent.AddAnyBuildingNeedGood]" } }
+					}
+					trade_order_preset_card = {
+						blockoverride "any_good_card_enabled" { enabled = "[TradeOrderSelectGood.Parent.CanAddAnyPopNeedGood]" }
+						blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/alerts_icons/pops_wanting_stuff.dds" }
+						blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_POP_NEED" }
+						blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_POP_NEED" enabled = "[TradeOrderSelectGood.Parent.CanAddAnyPopNeedGood]" conditions = "[MakeItFailIfLoc(Not(TradeOrderSelectGood.Parent.CanAddAnyPopNeedGood), 'TRADE_ORDER_GOOD_CANNOT_ADD_TT')]" on_action = "[TradeOrderSelectGood.Parent.AddAnyPopNeedGood]" } }
+					}
+					trade_order_preset_card = {
+						blockoverride "any_good_card_enabled" { enabled = "[TradeOrderSelectGood.Parent.CanAddAnyFoodImportGood]" }
+						blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/flat_icons/trade_market/trade_categories/profitable_food_trades.dds" }
+						blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_FOOD" }
+						blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_FOOD" enabled = "[TradeOrderSelectGood.Parent.CanAddAnyFoodImportGood]" conditions = "[MakeItFailIfLoc(Not(TradeOrderSelectGood.Parent.CanAddAnyFoodImportGood), 'TRADE_ORDER_GOOD_CANNOT_ADD_TT')]" on_action = "[TradeOrderSelectGood.Parent.AddAnyFoodImportGood]" } }
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 3 visible = "[Not(TradeOrderSelectGood.Parent.IsGoodsPanelImport)]"
+					trade_order_preset_card = {
+						blockoverride "any_good_card_enabled" { enabled = "[TradeOrderSelectGood.Parent.CanAddAnyExportGood]" }
+						blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/flat_icons/trade_market/export.dds" }
+						blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_EXPORT" }
+						blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_EXPORT" enabled = "[TradeOrderSelectGood.Parent.CanAddAnyExportGood]" conditions = "[MakeItFailIfLoc(Not(TradeOrderSelectGood.Parent.CanAddAnyExportGood), 'TRADE_ORDER_GOOD_CANNOT_ADD_TT')]" on_action = "[TradeOrderSelectGood.Parent.AddAnyExportGood]" } }
+					}
+					trade_order_preset_card = {
+						blockoverride "any_good_card_enabled" { enabled = "[TradeOrderSelectGood.Parent.CanAddAnyFoodExportGood]" }
+						blockoverride "any_good_card_icon" { texture = "gfx/interface/icons/flat_icons/trade_market/trade_categories/profitable_food_trades.dds" }
+						blockoverride "any_good_card_label" { text = "TRADE_ORDER_ANY_FOOD" }
+						blockoverride "any_good_card_action" { action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_ANY_FOOD" enabled = "[TradeOrderSelectGood.Parent.CanAddAnyFoodExportGood]" conditions = "[MakeItFailIfLoc(Not(TradeOrderSelectGood.Parent.CanAddAnyFoodExportGood), 'TRADE_ORDER_GOOD_CANNOT_ADD_TT')]" on_action = "[TradeOrderSelectGood.Parent.AddAnyFoodExportGood]" } }
+					}
+				}
+
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 6
+					fo_paper_action_btn = {
+						size = { -1 26 }
+						blockoverride "fo_paper_action_text" { text = "fo_waybill_btn_sel_all" fontsize = 11 }
+						action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_GOODS_SELECT_FILTERED" on_action = "[TradeOrderSelectGood.Parent.SelectFilteredGoods]" }
+					}
+					fo_paper_action_btn = {
+						size = { -1 26 }
+						blockoverride "fo_paper_action_text" { text = "fo_waybill_btn_clr_all" fontsize = 11 }
+						action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_GOODS_DESELECT_FILTERED" on_action = "[TradeOrderSelectGood.Parent.DeselectFilteredGoods]" }
+					}
+				}
+
+				filtered_sorted_list = {
+					size = { 474 360 }
+					datacontext = "[TradeOrderSelectGood.Parent.GetMarketGoodsSortSearch]"
+					blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
+					blockoverride "scroll_list_layout" {
+						fixedgridbox = {
+							addcolumn = 100% addrow = 32 datamodel_reuse_widgets = yes
+							datamodel = "[TradeOrderSelectGood.Parent.GetMarketGoods]"
+							item = { fo_waybill_order_good_row = {} }
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,199 @@
+﻿types fo_waybill_policy_types {
+	type fo_waybill_slider = ranged_slider {
+		direction = horizontal allow_outside = yes step = 0.01 wheelstep = 0.01
+		track = { button = { parentanchor = vcenter enabled = no texture = "gfx/interface/fo_ui/ledger/fo_ledger_slider_track.dds" texture_density = 1 spriteType = Corneredstretched spriteborder = { 2 2 } effectname = "NoHighlight" } }
+		track_range = { button = { parentanchor = vcenter texture = "gfx/interface/fo_ui/ledger/fo_ledger_slider_range.dds" texture_density = 1 spriteType = Corneredstretched spriteborder = { 2 2 } effectname = "NoHighlight" } }
+		track_highlight = { button = { parentanchor = vcenter texture = "gfx/interface/fo_ui/ledger/fo_ledger_slider_fill.dds" texture_density = 1 spriteType = Corneredstretched spriteborder = { 2 2 } effectname = "NoHighlight" } }
+		slider = { button = { size = { 12 18 } parentanchor = vcenter texture = "gfx/interface/fo_ui/ledger/fo_ledger_slider_thumb.dds" texture_density = 1 effectname = "NoHighlight" } }
+		dec_button = { button = {} }
+		inc_button = { button = {} }
+	}
+
+	type fo_waybill_policy_row = vbox {
+		layoutpolicy_horizontal = expanding margin = { 8 4 } spacing = 3
+		datacontext = "[GoodsTradePolicyItem.GetGoods]"
+		background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			button = {
+				size = { 22 22 } texture = "[GetGoodsIcon(GoodsTradePolicyItem.GetGoods)]"
+				tooltipwidget = { using = Goods_tooltip }
+				action_tooltip = { click_type = left click_mode = single title = "OPEN_GOOD_PANEL" on_action = "[ShowGoods(GoodsTradePolicyItem.GetGoods)]" }
+			}
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[GoodsTradePolicyItem.GetGoods.GetNameWithNoTooltip]" }
+			text_single = {
+				visible = "[TradePoliciesLateralView.IsMarketFilterActive]"
+				datacontext = "[TradePoliciesLateralView.GetSelectedMarket]"
+				datacontext = "[TradePoliciesLateralView.GetSelectedMarket.GetMarketEntry(Goods.Self)]"
+				autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted"
+				raw_text = "[GoodsMarketEntry.GetPrice|2]"
+			}
+			text_single = {
+				autoresize = yes align = right|nobaseline fontsize = 10
+				default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 }
+				text = "[GoodsTradePolicyItem.GetTradeVolumeText]"
+			}
+			text_single = {
+				autoresize = yes align = right|nobaseline fontsize = 10
+				default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 }
+				text = "[GoodsTradePolicyItem.GetExportVolumeText]"
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 5
+			fo_waybill_stamp = { blockoverride "stamp_format" { default_format = "#fo_ink_sage_mono" } blockoverride "stamp_text" { text = "fo_waybill_stamp_import" } }
+			button_square_minus = {
+				size = { 15 15 }
+				enabled = "[And(Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets)), GoodsTradePolicyItem.CanLowerImportTariff)]"
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+				action_tooltip = { enabled = "[And(Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets)), GoodsTradePolicyItem.CanLowerImportTariff)]" click_type = left click_mode = single title = "TARIFF_BTN_LOWER_1" on_action = "[AdjustImportTariff(GoodsTradePolicyItem.GetGoods, '(float)-1')]" }
+				action_tooltip = { click_type = left click_mode = single click_modifier = ctrl title = "TARIFF_BTN_LOWER_5" on_action = "[AdjustImportTariff(GoodsTradePolicyItem.GetGoods, '(float)-5')]" }
+				action_tooltip = { click_type = right click_mode = single title = "TARIFF_BTN_RESET" on_action = "[ResetImportTariff(GoodsTradePolicyItem.GetGoods)]" }
+			}
+			fo_waybill_slider = {
+				layoutpolicy_horizontal = expanding size = { -1 12 }
+				value = "[GoodsTradePolicyItem.GetSliderValue]"
+				min = "[GoodsTradePolicyItem.GetSliderMin]"
+				max = "[GoodsTradePolicyItem.GetSliderMax]"
+				mincap = "[GoodsTradePolicyItem.GetSliderMinCap]"
+				maxcap = "[GoodsTradePolicyItem.GetSliderMaxCap]"
+				enabled = "[Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets))]"
+				onvaluechanged = "[GoodsTradePolicyItem.OnChanged]"
+				onchangefinish = "[GoodsTradePolicyItem.Post]"
+			}
+			button_square_plus = {
+				size = { 15 15 }
+				enabled = "[And(Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets)), GoodsTradePolicyItem.CanRaiseImportTariff)]"
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+				action_tooltip = { enabled = "[And(Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets)), GoodsTradePolicyItem.CanRaiseImportTariff)]" click_type = left click_mode = single title = "TARIFF_BTN_RAISE_1" on_action = "[AdjustImportTariff(GoodsTradePolicyItem.GetGoods, '(float)1')]" }
+				action_tooltip = { click_type = left click_mode = single click_modifier = ctrl title = "TARIFF_BTN_RAISE_5" on_action = "[AdjustImportTariff(GoodsTradePolicyItem.GetGoods, '(float)5')]" }
+				action_tooltip = { click_type = right click_mode = single title = "TARIFF_BTN_RESET" on_action = "[ResetImportTariff(GoodsTradePolicyItem.GetGoods)]" }
+			}
+			text_single = { visible = "[GreaterThan_CFixedPoint(ShowGoodsTariff(GoodsTradePolicyItem.GetGoods, '(bool)yes'), '(CFixedPoint)0')]" size = { 42 18 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "[ShowGoodsTariff(GoodsTradePolicyItem.GetGoods, '(bool)yes')|0%]" }
+			text_single = { visible = "[EqualTo_CFixedPoint(ShowGoodsTariff(GoodsTradePolicyItem.GetGoods, '(bool)yes'), '(CFixedPoint)0')]" size = { 42 18 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "0%" }
+			text_single = { visible = "[LessThan_CFixedPoint(ShowGoodsTariff(GoodsTradePolicyItem.GetGoods, '(bool)yes'), '(CFixedPoint)0')]" size = { 42 18 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "[ShowGoodsTariff(GoodsTradePolicyItem.GetGoods, '(bool)yes')|0%]" }
+			text_single = { size = { 54 18 } autoresize = no align = right|nobaseline fontsize = 10 default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } text = "[GoodsTradePolicyItem.GetMonthlyGoldText]" }
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 5
+			fo_waybill_stamp = { blockoverride "stamp_format" { default_format = "#fo_ink_rust_mono" } blockoverride "stamp_text" { text = "fo_waybill_stamp_export" } }
+			button_square_minus = {
+				size = { 15 15 }
+				enabled = "[And(Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets)), GoodsTradePolicyItem.CanLowerExportTariff)]"
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+				action_tooltip = { enabled = "[And(Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets)), GoodsTradePolicyItem.CanLowerExportTariff)]" click_type = left click_mode = single title = "TARIFF_BTN_LOWER_1" on_action = "[AdjustExportTariff(GoodsTradePolicyItem.GetGoods, '(float)-1')]" }
+				action_tooltip = { click_type = left click_mode = single click_modifier = ctrl title = "TARIFF_BTN_LOWER_5" on_action = "[AdjustExportTariff(GoodsTradePolicyItem.GetGoods, '(float)-5')]" }
+				action_tooltip = { click_type = right click_mode = single title = "TARIFF_BTN_RESET" on_action = "[ResetExportTariff(GoodsTradePolicyItem.GetGoods)]" }
+			}
+			fo_waybill_slider = {
+				layoutpolicy_horizontal = expanding size = { -1 12 }
+				value = "[GoodsTradePolicyItem.GetExportSliderValue]"
+				min = "[GoodsTradePolicyItem.GetSliderMin]"
+				max = "[GoodsTradePolicyItem.GetSliderMax]"
+				mincap = "[GoodsTradePolicyItem.GetSliderMinCap]"
+				maxcap = "[GoodsTradePolicyItem.GetSliderMaxCap]"
+				enabled = "[Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets))]"
+				onvaluechanged = "[GoodsTradePolicyItem.OnExportChanged]"
+				onchangefinish = "[GoodsTradePolicyItem.PostExport]"
+			}
+			button_square_plus = {
+				size = { 15 15 }
+				enabled = "[And(Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets)), GoodsTradePolicyItem.CanRaiseExportTariff)]"
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+				action_tooltip = { enabled = "[And(Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets)), GoodsTradePolicyItem.CanRaiseExportTariff)]" click_type = left click_mode = single title = "TARIFF_BTN_RAISE_1" on_action = "[AdjustExportTariff(GoodsTradePolicyItem.GetGoods, '(float)1')]" }
+				action_tooltip = { click_type = left click_mode = single click_modifier = ctrl title = "TARIFF_BTN_RAISE_5" on_action = "[AdjustExportTariff(GoodsTradePolicyItem.GetGoods, '(float)5')]" }
+				action_tooltip = { click_type = right click_mode = single title = "TARIFF_BTN_RESET" on_action = "[ResetExportTariff(GoodsTradePolicyItem.GetGoods)]" }
+			}
+			text_single = { visible = "[GreaterThan_CFixedPoint(ShowGoodsTariff(GoodsTradePolicyItem.GetGoods, '(bool)no'), '(CFixedPoint)0')]" size = { 42 18 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "[ShowGoodsTariff(GoodsTradePolicyItem.GetGoods, '(bool)no')|0%]" }
+			text_single = { visible = "[EqualTo_CFixedPoint(ShowGoodsTariff(GoodsTradePolicyItem.GetGoods, '(bool)no'), '(CFixedPoint)0')]" size = { 42 18 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "0%" }
+			text_single = { visible = "[LessThan_CFixedPoint(ShowGoodsTariff(GoodsTradePolicyItem.GetGoods, '(bool)no'), '(CFixedPoint)0')]" size = { 42 18 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "[ShowGoodsTariff(GoodsTradePolicyItem.GetGoods, '(bool)no')|0%]" }
+			text_single = { size = { 54 18 } autoresize = no align = right|nobaseline fontsize = 10 default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } text = "[GoodsTradePolicyItem.GetExportMonthlyGoldText]" }
+		}
+	}
+
+	type fo_waybill_policies_body = vbox {
+		widgetid = "markets_policies_tab_content"
+		using = layoutpolicy_expanding spacing = 5
+
+		hbox = {
+			name = "trade_policies_filter_anchor"
+			layoutpolicy_horizontal = expanding margin = { 8 5 } spacing = 5
+			background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			datacontext = "[TradePoliciesLateralView.GetSelectedMarket]"
+
+			fo_paper_action_btn = {
+				size = { -1 28 }
+				blockoverride "fo_paper_action_text" {
+					text = "[SelectLocalization(TradePoliciesLateralView.IsMarketFilterEnabled, Market.GetNameWithNoTooltip, 'TRADE_POLICIES_SHOWING_ALL_MARKETS')]"
+					fontsize = 11
+				}
+				action_tooltip = { click_type = left click_mode = single title = "TOGGLE_MARKET_SELECTION" on_action = "[TradePoliciesLateralView.ToggleTradePoliciesSelectMarket(PdxGuiWidget.FindParent('trade_policies_filter_anchor').Self)]" }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+			fo_paper_action_btn = {
+				layoutpolicy_horizontal = fixed size = { 26 28 } visible = "[TradePoliciesLateralView.IsMarketFilterEnabled]" enabled = "[TradePoliciesLateralView.CanSelectPrevOwnedMarket]"
+				blockoverride "fo_paper_action_text" { raw_text = "<" align = center|nobaseline fontsize = 11 }
+				action_tooltip = { click_type = left click_mode = single enabled = "[TradePoliciesLateralView.CanSelectPrevOwnedMarket]" title = "SCROLL_UP_MARKET_FILTER" on_action = "[TradePoliciesLateralView.SelectPrevOwnedMarket]" }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+			fo_paper_action_btn = {
+				layoutpolicy_horizontal = fixed size = { 26 28 } visible = "[TradePoliciesLateralView.IsMarketFilterEnabled]" enabled = "[TradePoliciesLateralView.CanSelectNextOwnedMarket]"
+				blockoverride "fo_paper_action_text" { raw_text = ">" align = center|nobaseline fontsize = 11 }
+				action_tooltip = { click_type = left click_mode = single enabled = "[TradePoliciesLateralView.CanSelectNextOwnedMarket]" title = "SCROLL_DOWN_MARKET_FILTER" on_action = "[TradePoliciesLateralView.SelectNextOwnedMarket]" }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+			fo_paper_action_btn = {
+				layoutpolicy_horizontal = fixed size = { 56 28 } visible = "[TradePoliciesLateralView.IsMarketFilterEnabled]"
+				blockoverride "fo_paper_action_text" { raw_text = "ALL" align = center|nobaseline fontsize = 10 }
+				action_tooltip = { click_type = left click_mode = single title = "REMOVE_MARKET_FILTER" on_action = "[TradePoliciesLateralView.RemoveMarketFilter]" }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 8 4 } spacing = 6
+			background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			fo_waybill_kpi = {
+				blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_tar_inc" }
+				blockoverride "wb_kpi_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } }
+				blockoverride "wb_kpi_val" { text = "[TradePoliciesLateralView.GetTotalTariffRawIncomeText]" }
+			}
+			icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+			fo_waybill_kpi = {
+				blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_tar_exp" }
+				blockoverride "wb_kpi_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } }
+				blockoverride "wb_kpi_val" { text = "[TradePoliciesLateralView.GetTotalTariffExpenseText]" }
+			}
+			icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+			fo_waybill_kpi = {
+				blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_tar_max" }
+				blockoverride "wb_kpi_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } }
+				blockoverride "wb_kpi_val" { text = "[TradePoliciesLateralView.GetMaxTariffsText]" }
+			}
+			hbox = {
+				spacing = 4
+				button_square_minus = { size = { 16 16 } enabled = "[And(Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets)), TradePoliciesLateralView.CanMassLowerImportTariff)]" tooltipwidget = { BasicFunctionalTooltip = {} } action_tooltip = { click_type = left click_mode = single title = "TARIFF_BTN_MASS_IMPORT_LOWER_1" on_action = "[TradePoliciesLateralView.MassAdjustImportTariff('(float)-1')]" } action_tooltip = { click_type = right click_mode = single title = "TARIFF_BTN_MASS_IMPORT_RESET" on_action = "[TradePoliciesLateralView.MassResetImportTariff]" } }
+				text_single = { autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_sage_mono" raw_text = "IMP" }
+				button_square_plus = { size = { 16 16 } enabled = "[And(Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets)), TradePoliciesLateralView.CanMassRaiseImportTariff)]" tooltipwidget = { BasicFunctionalTooltip = {} } action_tooltip = { click_type = left click_mode = single title = "TARIFF_BTN_MASS_IMPORT_RAISE_1" on_action = "[TradePoliciesLateralView.MassAdjustImportTariff('(float)1')]" } action_tooltip = { click_type = right click_mode = single title = "TARIFF_BTN_MASS_IMPORT_RESET" on_action = "[TradePoliciesLateralView.MassResetImportTariff]" } }
+				button_square_minus = { size = { 16 16 } enabled = "[And(Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets)), TradePoliciesLateralView.CanMassLowerExportTariff)]" tooltipwidget = { BasicFunctionalTooltip = {} } action_tooltip = { click_type = left click_mode = single title = "TARIFF_BTN_MASS_EXPORT_LOWER_1" on_action = "[TradePoliciesLateralView.MassAdjustExportTariff('(float)-1')]" } action_tooltip = { click_type = right click_mode = single title = "TARIFF_BTN_MASS_EXPORT_RESET" on_action = "[TradePoliciesLateralView.MassResetExportTariff]" } }
+				text_single = { autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_rust_mono" raw_text = "EXP" }
+				button_square_plus = { size = { 16 16 } enabled = "[And(Not(And(TradePoliciesLateralView.IsMarketFilterActive, TradePoliciesLateralView.OwnsMultipleMarkets)), TradePoliciesLateralView.CanMassRaiseExportTariff)]" tooltipwidget = { BasicFunctionalTooltip = {} } action_tooltip = { click_type = left click_mode = single title = "TARIFF_BTN_MASS_EXPORT_RAISE_1" on_action = "[TradePoliciesLateralView.MassAdjustExportTariff('(float)1')]" } action_tooltip = { click_type = right click_mode = single title = "TARIFF_BTN_MASS_EXPORT_RESET" on_action = "[TradePoliciesLateralView.MassResetExportTariff]" } }
+			}
+		}
+
+		filtered_sorted_list = {
+			datacontext = "[TradePoliciesLateralView.GetPolicySortSearch]"
+			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
+			blockoverride "scroll_list_layout" {
+				fixedgridbox = {
+					addcolumn = 100% addrow = 74
+					datamodel = "[TradePoliciesLateralView.GetPolicyRows]"
+					item = { fo_waybill_policy_row = {} }
+				}
+			}
+		}
+	}
+}

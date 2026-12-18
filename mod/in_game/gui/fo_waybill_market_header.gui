@@ -1,0 +1,132 @@
+﻿types fo_waybill_market_header_types {
+	type fo_waybill_market_masthead = vbox {
+		layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
+		datacontext = "[SelectedMarketLateralView.GetMarket]"
+		icon = { layoutpolicy_horizontal = expanding size = { -1 10 } texture = "gfx/interface/fo_ui/waybill/fo_waybill_perf.dds" texture_density = 1 spriteType = stretched }
+		text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 10 default_format = "#fo_ink_rust_mono" text = "fo_waybill_kicker_market" }
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 56 0 } spacing = 6
+			expand = {}
+			text_single = { autoresize = yes maximumsize = { 340 -1 } align = center|nobaseline fontsize = 20 elide = right default_format = "#fo_ink_display" text = "[SelectedMarketLateralView.GetMarket.GetNameWithNoTooltip]" }
+			button_pin = {
+				size = { 20 20 } visible = "[IsPlayerValid]"
+				action_tooltip = { title = "[SelectLocalization(IsMarketFaved(Market.Self), 'UNPIN_OUTLINER', 'PIN_OUTLINER')]" on_action = "[ToggleMarketFav(Market.Self)]" }
+				tooltipwidget = { BasicFunctionalTooltip = {} } down = "[IsMarketFaved(Market.Self)]"
+			}
+			expand = {}
+		}
+		icon = { layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_double.dds" }
+	}
+
+	type fo_waybill_market_selector = hbox {
+		name = "selected_market"
+		layoutpolicy_horizontal = expanding margin = { 8 5 } spacing = 6
+		background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		datacontext = "[SelectedMarketLateralView.GetMarket]"
+
+		widget = {
+			size = { 30 20 } datacontext = "[Market.GetOwner]"
+			icon = {
+				parentanchor = center size = { 30 20 } texture_density = 2
+				datacontext = "[GetCountryCoatOfArms(Country.Self)]"
+				texture = "[CoatOfArmsWrapper.GetTexture('(int32)144','(int32)96')]"
+				frame = "[CoatOfArmsWrapper.GetFrame('(int32)144','(int32)96')]"
+				framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)144','(int32)96','(float)0.5')]"
+			}
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 1
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Market.GetOwner.GetLongNameWithNoTooltip]" }
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 13 } align = left|nobaseline elide = right fontsize = 10 default_format = "#fo_ink_muted" text = "[SelectedMarketLateralView.GetMarket.GetCenterLocation.GetNameWithNoTooltip]" }
+		}
+		fo_paper_action_btn = {
+			layoutpolicy_horizontal = fixed size = { 26 26 } visible = "[IsFocusMarketSelected]" enabled = "[CanSelectPrevMarket(Market.Self)]"
+			blockoverride "fo_paper_action_text" { raw_text = "<" align = center|nobaseline fontsize = 12 }
+			blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			action_tooltip = { click_type = left click_mode = single enabled = "[CanSelectPrevMarket(Market.Self)]" conditions = "[MakeItFailIfLoc(Not(CanSelectPrevMarket(Market.Self)), 'CANNOT_SCROLL_UP_MARKET_FILTER')]" title = "SCROLL_UP_MARKET_FILTER" on_action = "[SelectPrevMarket(Market.Self)]" }
+		}
+		fo_paper_action_btn = {
+			layoutpolicy_horizontal = fixed size = { 26 26 } visible = "[IsFocusMarketSelected]" enabled = "[CanSelectNextMarket(Market.Self)]"
+			blockoverride "fo_paper_action_text" { raw_text = ">" align = center|nobaseline fontsize = 12 }
+			blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			action_tooltip = { click_type = left click_mode = single enabled = "[CanSelectNextMarket(Market.Self)]" conditions = "[MakeItFailIfLoc(Not(CanSelectNextMarket(Market.Self)), 'CANNOT_SCROLL_DOWN_MARKET_FILTER')]" title = "SCROLL_DOWN_MARKET_FILTER" on_action = "[SelectNextMarket(Market.Self)]" }
+		}
+		fo_paper_action_btn = {
+			layoutpolicy_horizontal = fixed size = { 116 26 }
+			blockoverride "fo_paper_action_text" { text = "SELECT_MARKET_HEADER" fontsize = 10 }
+			action_tooltip = { click_type = left click_mode = single title = "TOGGLE_MARKET_SELECTION" on_action = "[SelectedMarketLateralView.ToggleMarketViewSelectMarket(PdxGuiWidget.FindParent('selected_market').Self)]" }
+			blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+		}
+	}
+
+	type fo_waybill_market_summary = hbox {
+		layoutpolicy_horizontal = expanding margin = { 8 5 } spacing = 4
+		background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		datacontext = "[SelectedMarketLateralView.GetMarket]"
+
+		fo_waybill_kpi = {
+			tooltipwidget = { using = market_value_tooltip }
+			blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_val" }
+			blockoverride "wb_kpi_val" { raw_text = "[Market.GetTotalValueTraded|1]" }
+		}
+		icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		fo_waybill_kpi = {
+			blockoverride "wb_kpi_lbl" { text = "fo_waybill_col_cap" }
+			blockoverride "wb_kpi_fmt" { default_format = "#fo_ink_rust_mono" }
+			blockoverride "wb_kpi_val" { raw_text = "[Market.GetMerchantAvailableCapacity(Player.Self)|1]/[Market.GetMerchantTotalCapacity(Player.Self)|1]" }
+		}
+		icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		fo_waybill_kpi = {
+			blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_food" }
+			blockoverride "wb_kpi_val" { raw_text = "[SelectedMarketLateralView.GetMarket.GetFoodStockpile|0]/[SelectedMarketLateralView.GetMarket.GetMaxFoodStockpile|0]" }
+		}
+		icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 1
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 12 } align = center|nobaseline fontsize = 9 elide = right default_format = "#fo_ink_mono_muted" text = "fo_waybill_kpi_food_net" }
+			text_single = { visible = "[GreaterThan_CFixedPoint(SelectedMarketLateralView.GetMarket.GetMonthlyFoodBalance, '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_sage_mono" raw_text = "+[SelectedMarketLateralView.GetMarket.GetMonthlyFoodBalance|0]" }
+			text_single = { visible = "[EqualTo_CFixedPoint(SelectedMarketLateralView.GetMarket.GetMonthlyFoodBalance, '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono_muted" raw_text = "0" }
+			text_single = { visible = "[LessThan_CFixedPoint(SelectedMarketLateralView.GetMarket.GetMonthlyFoodBalance, '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_crimson_mono" raw_text = "[SelectedMarketLateralView.GetMarket.GetMonthlyFoodBalance|0]" }
+		}
+		icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		fo_waybill_kpi = {
+			blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_pwr" }
+			blockoverride "wb_kpi_val" { raw_text = "[SelectedMarketLateralView.GetMarket.GetCenterLocation.GetModifierValueWithCountryNoFormat('local_trade_center_power','global_trade_center_power')]" }
+		}
+	}
+
+	type fo_waybill_market_subtabs_bar = hbox {
+		layoutpolicy_horizontal = expanding layoutpolicy_vertical = fixed spacing = 3
+
+		fo_waybill_tab_item = {
+			tooltipwidget = { using = SubTabMarketTradeGoodsTooltip }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[SelectedMarketLateralView.Vars.Set('low_tab', 'goods')]" }
+			down = "[SelectedMarketLateralView.Vars.NotExistOrHasValue('low_tab', 'goods')]"
+			blockoverride "fo_paper_tab_text" { text = "fo_waybill_sub_goods" }
+		}
+		fo_waybill_tab_item = {
+			tooltipwidget = { using = SubTabMarketTradesTooltip }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[SelectedMarketLateralView.Vars.Set('low_tab', 'trades')]" }
+			down = "[SelectedMarketLateralView.Vars.HasValue('low_tab', 'trades')]"
+			blockoverride "fo_paper_tab_text" { text = "fo_waybill_sub_trades" }
+		}
+		fo_waybill_tab_item = {
+			tooltipwidget = { using = SubTabMarketCountriesTooltip }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[SelectedMarketLateralView.Vars.Set('low_tab', 'merchants')]" }
+			down = "[SelectedMarketLateralView.Vars.HasValue('low_tab', 'merchants')]"
+			blockoverride "fo_paper_tab_text" { text = "fo_waybill_sub_merchants" }
+		}
+		fo_waybill_tab_item = {
+			tooltipwidget = { using = SubTabMarketFoodTooltip }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[SelectedMarketLateralView.Vars.Set('low_tab', 'food')]" }
+			down = "[SelectedMarketLateralView.Vars.HasValue('low_tab', 'food')]"
+			blockoverride "fo_paper_tab_text" { text = "fo_waybill_sub_food" }
+		}
+		fo_waybill_tab_item = {
+			tooltipwidget = { using = SubTabMarketRegionTooltip }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[SelectedMarketLateralView.Vars.Set('low_tab', 'region')]" }
+			down = "[SelectedMarketLateralView.Vars.HasValue('low_tab', 'region')]"
+			blockoverride "fo_paper_tab_text" { text = "fo_waybill_sub_region" }
+		}
+	}
+}

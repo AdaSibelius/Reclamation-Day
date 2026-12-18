@@ -1,0 +1,211 @@
+﻿types fo_waybill_overview_types {
+	type fo_waybill_stamp = widget {
+		autoresize = yes
+		hbox = {
+			margin = { 5 2 }
+			background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_stamp_rust.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+			text_single = {
+				autoresize = yes align = center|nobaseline fontsize = 9
+				block "stamp_format" { default_format = "#fo_ink_rust_mono" }
+				block "stamp_text" { raw_text = "" }
+			}
+		}
+	}
+
+	type fo_waybill_masthead = vbox {
+		layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
+		icon = { layoutpolicy_horizontal = expanding size = { -1 10 } texture = "gfx/interface/fo_ui/waybill/fo_waybill_perf.dds" texture_density = 1 spriteType = stretched }
+		text_single = {
+			layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 10
+			default_format = "#fo_ink_rust_mono"
+			block "fo_waybill_kicker" { text = "fo_waybill_kicker_overview" }
+		}
+		text_single = {
+			layoutpolicy_horizontal = expanding margin = { 64 0 } autoresize = yes align = center|nobaseline fontsize = 21
+			default_format = "#fo_ink_display"
+			block "fo_waybill_title" { text = "THE_ECONOMY_OVERVIEW_TITLE" }
+		}
+		icon = { layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_double.dds" }
+	}
+
+	type fo_waybill_tab_item = fo_paper_tab_btn {
+		layoutpolicy_horizontal = expanding size = { -1 28 }
+		blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/waybill/fo_waybill_tab_btn.dds" }
+		blockoverride "fo_paper_tab_format" { default_format = "#fo_ink_rust_mono" fontsize = 10 }
+	}
+
+	type fo_waybill_tabs = hbox {
+		layoutpolicy_horizontal = expanding layoutpolicy_vertical = fixed spacing = 3
+
+		fo_waybill_tab_item = {
+			tooltipwidget = { using = SubTabBalanceTooltip }
+			widget = { visible = "[Not(IsLateralViewOpened('economy'))]" size = { 100% 100% } name = "tab_balance" }
+			down = "[IsLateralViewOpened('economy')]"
+			datacontext = "[GetAutomatedSystemItem('finances')]"
+			using = fo_ledger_auto_tab_actions
+			blockoverride "on_action_left" { on_action = "[OpenLateralView('economy')]" }
+			blockoverride "fo_paper_tab_text" { text = "BALANCE_TEXT" }
+		}
+		fo_waybill_tab_item = {
+			tooltipwidget = { using = SubTabCreditTooltip }
+			widget = { visible = "[Not(IsLateralViewOpened('credit'))]" size = { 100% 100% } name = "tab_credit" }
+			down = "[IsLateralViewOpened('credit')]"
+			datacontext = "[GetAutomatedSystemItem('credit')]"
+			using = fo_ledger_auto_tab_actions
+			blockoverride "on_action_left" { on_action = "[OpenLateralView('credit')]" }
+			blockoverride "fo_paper_tab_text" { text = "lateralview_credit_entry_name" }
+		}
+		fo_waybill_tab_item = {
+			tooltipwidget = { using = SubTabMarketsTooltip }
+			widget = { visible = "[Not(And(IsLateralViewOpened('trade'), LateralView.Vars.NotExistOrHasValue('subtab', 'markets')))]" size = { 100% 100% } name = "tab_markets" }
+			down = "[And(IsLateralViewOpened('trade'), LateralView.Vars.NotExistOrHasValue('subtab', 'markets'))]"
+			blockoverride "fo_paper_tab_text" { text = "SUBTAB_TRADE_MARKETS" }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[OpenLateralViewWithParams('trade', 'subtab = markets')]" }
+		}
+		fo_waybill_tab_item = {
+			enabled = "[Player.HasOwnedMarket]"
+			datacontext = "[GetAutomatedSystemItem('TradePolicies')]"
+			tooltipwidget = { using = SubTabTariffsTooltip }
+			widget = { visible = "[Not(IsLateralViewOpened('trade_policies'))]" size = { 100% 100% } name = "tab_trade_policies" }
+			down = "[IsLateralViewOpened('trade_policies')]"
+			using = fo_ledger_auto_tab_actions
+			blockoverride "on_action_left" {
+				click_mode = single enabled = "[Player.HasOwnedMarket]"
+				conditions = "[MakeItFailIfLoc(Not(Player.HasOwnedMarket), 'TRADE_POLICIES_TAB_REQUIRES_MARKET')]"
+				on_action = "[OpenLateralView('trade_policies')]"
+			}
+			blockoverride "fo_paper_tab_text" { text = "lateralview_trade_policies_name" }
+		}
+		fo_waybill_tab_item = {
+			tooltipwidget = { using = SubTabTradingTooltip }
+			down = "[And(IsLateralViewOpened('trade'), LateralView.Vars.HasValue('subtab', 'trades'))]"
+			blockoverride "fo_paper_tab_text" { text = "TRADE_TAB" }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[OpenLateralViewWithParams('trade', 'subtab = trades')]" }
+		}
+	}
+
+	type fo_waybill_kpi = vbox {
+		layoutpolicy_horizontal = expanding spacing = 1
+		text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 12 } align = center|nobaseline fontsize = 9 elide = right default_format = "#fo_ink_mono_muted" block "wb_kpi_lbl" { raw_text = "" } }
+		text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 elide = right block "wb_kpi_fmt" { default_format = "#fo_ink_mono" } block "wb_kpi_val" { raw_text = "" } }
+	}
+
+	type fo_waybill_trade_summary_strip = hbox {
+		layoutpolicy_horizontal = expanding margin = { 8 5 } spacing = 4
+		background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		datacontext = "[Player]"
+		fo_waybill_kpi = { tooltipwidget = { using = merchant_power_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_pwr" } blockoverride "wb_kpi_val" { text = "[Player.GetModifierValueNoFormat('global_merchant_power')]" } }
+		icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		fo_waybill_kpi = { tooltipwidget = { using = merchant_capacity_modifier_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_cap" } blockoverride "wb_kpi_val" { text = "[Player.GetModifierValueNoFormat('global_merchant_capacity_modifier')]" } }
+		icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		fo_waybill_kpi = { tooltipwidget = { using = trade_range_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_range" } blockoverride "wb_kpi_fmt" { default_format = "#fo_ink_rust_mono" } blockoverride "wb_kpi_val" { text = "[Player.GetDoubleModifierValueNoFormatTruncated('trade_range','trade_range_modifier')]" } }
+		icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		fo_waybill_kpi = { tooltipwidget = { using = import_efficiency_modifier_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_imp_eff" } blockoverride "wb_kpi_val" { text = "[Player.GetModifierValueNoFormat('import_efficiency')]" } }
+		icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		fo_waybill_kpi = { tooltipwidget = { using = export_efficiency_modifier_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_exp_eff" } blockoverride "wb_kpi_val" { text = "[Player.GetModifierValueNoFormat('export_efficiency')]" } }
+	}
+
+	type fo_waybill_market_row = widget {
+		layoutpolicy_horizontal = expanding size = { 100% 48 }
+		background = { texture = "gfx/interface/fo_ui/paper/fo_paper_row_stripe.dds" texture_density = 1 spriteType = stretched visible = "[And(GreaterThan_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)0'), IsOdd_int32(PdxGuiWidget.GetIndexInDataModel))]" }
+		button = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fo_ui/paper/fo_paper_row_btn.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 6 4 } frame_grid = { 4 1 }
+			using = button_common_properties_template
+			tooltipwidget = { using = Market_tooltip }
+			onmousehierarchyenter = "[PdxGuiWidget.SetHighlightMarket(Market.Self)]"
+			ondoubleclick = "[PanToLocation(Market.GetCenterLocation)]"
+			action_tooltip = { click_type = left click_mode = single title = "OPEN_MARKET" on_action = "[ShowMarket(Market.Self)]" }
+			action_tooltip = { click_type = right click_mode = single cursor = "market_menu" title = "CLICK_ACTION_MARKET_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+			contextmenu_widget = { MarketContextMenu = {} }
+		}
+
+		hbox = {
+			margin = { 8 4 } spacing = 6
+			widget = {
+				size = { 30 20 } datacontext = "[Market.GetOwner]"
+				icon = {
+					parentanchor = center size = { 30 20 } texture_density = 2
+					datacontext = "[GetCountryCoatOfArms(Country.Self)]"
+					texture = "[CoatOfArmsWrapper.GetTexture('(int32)144','(int32)96')]"
+					frame = "[CoatOfArmsWrapper.GetFrame('(int32)144','(int32)96')]"
+					framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)144','(int32)96','(float)0.5')]"
+				}
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 1
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 13 default_format = "#fo_ink_charcoal_bold" text = "[Market.GetNameWithNoTooltip]" }
+					button_pin = {
+						size = { 16 16 } visible = "[IsPlayerValid]"
+						action_tooltip = { title = "[SelectLocalization(IsMarketFaved(Market.Self), 'UNPIN_OUTLINER', 'PIN_OUTLINER')]" on_action = "[ToggleMarketFav(Market.Self)]" }
+						tooltipwidget = { BasicFunctionalTooltip = {} } down = "[IsMarketFaved(Market.Self)]"
+					}
+				}
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } align = left|nobaseline elide = right fontsize = 10 default_format = "#fo_ink_muted" text = "[Market.GetOwner.GetLongNameWithNoTooltip]" }
+			}
+			text_single = { size = { 56 20 } autoresize = no align = right|nobaseline fontsize = 12 default_format = "#fo_ink_mono" raw_text = "[Market.GetTotalValueTraded|1]" }
+			text_single = { size = { 76 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[Market.GetMerchantAvailableCapacity(Player.Self)|1]/[Market.GetMerchantTotalCapacity(Player.Self)|1]" }
+			text_single = { visible = "[GreaterThan_int32(Market.GetMerchantRanking(Player.Self), '(int32)0')]" size = { 34 20 } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_rust_mono" raw_text = "([Market.GetMerchantRanking(Player.Self)])" }
+			text_single = { visible = "[Not(GreaterThan_int32(Market.GetMerchantRanking(Player.Self), '(int32)0'))]" size = { 34 20 } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "-" }
+			button = {
+				size = { 64 22 }
+				texture = "gfx/interface/fo_ui/waybill/fo_waybill_stamp_rust.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+				action_tooltip = { title = "AUTOMATE_SINGLE_MARKET_TOOLTIP" on_action = "[ToggleMarketAutomation(Market.Self)]" }
+				text_single = { visible = "[IsMarketAutomated(Market.Self)]" parentanchor = center autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_rust_mono" text = "fo_waybill_stamp_auto" }
+				text_single = { visible = "[Not(IsMarketAutomated(Market.Self))]" parentanchor = center autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_waybill_stamp_manual" }
+			}
+		}
+	}
+
+	type fo_waybill_markets_body = vbox {
+		widgetid = "markets_tab_content"
+		using = layoutpolicy_expanding spacing = 6
+		visible = "[TradeOverview.Vars.NotExistOrHasValue('subtab', 'markets')]"
+
+		fo_waybill_trade_summary_strip = {}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			fo_paper_action_btn = {
+				name = "create market button"
+				size = { -1 30 } datacontext = "[Player]"
+				visible = "[PdxGuiWidget.IsUberButtonVisible]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+				scripted_action_tooltip = { click_type = left click_mode = single action_name = "create_market" actor = "[Player]" }
+				blockoverride "fo_paper_action_text" { text = "create_market" fontsize = 11 }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+			fo_waybill_stamp = { blockoverride "stamp_format" { default_format = "#fo_ink_crimson_mono" } blockoverride "stamp_text" { raw_text = "EMBARGO: [GetDataModelSize(TradeOverview.GetEmbargoedCountries)]" } }
+			fo_waybill_stamp = { blockoverride "stamp_format" { default_format = "#fo_ink_rust_mono" } blockoverride "stamp_text" { raw_text = "PACT: [GetDataModelSize(TradeOverview.GetTradePactCountries)]" } }
+			fo_waybill_stamp = { blockoverride "stamp_format" { default_format = "#fo_ink_mono_muted" } blockoverride "stamp_text" { raw_text = "EXEMPT: [GetDataModelSize(TradeOverview.GetTariffExemptCountries)]" } }
+			expand = {}
+		}
+
+		fo_paper_table_header = {
+			blockoverride "fo_paper_hdr_label_format" { default_format = "#fo_ink_rust_mono" fontsize = 10 }
+			blockoverride "fo_paper_hdr_label" { text = "fo_waybill_col_depot" }
+			blockoverride "fo_paper_hdr_extra_cols" {
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 56 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_val" }
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 76 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_cap" }
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 34 24 } } align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_rank" }
+			}
+			blockoverride "fo_paper_hdr_col1_size" { size = { 64 24 } }
+			blockoverride "fo_paper_hdr_col1_text" { text = "fo_waybill_col_act" align = center|nobaseline fontsize = 10 }
+		}
+
+		filtered_sorted_list = {
+			name = "market_list"
+			datacontext = "[TradeOverview.GetMarketsSortSearch]"
+			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
+			blockoverride "scroll_list_layout" {
+				fixedgridbox = {
+					addcolumn = 100% addrow = 50
+					datamodel = "[TradeOverview.GetVisibleMarkets]"
+					item = { fo_waybill_market_row = {} }
+				}
+			}
+		}
+	}
+}
