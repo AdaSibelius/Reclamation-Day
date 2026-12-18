@@ -86,7 +86,7 @@ types FoMedtekCabinetCardsOverride {
 						}
 					}
 					icon = { size = { 100% 100% } alwaystransparent = yes texture = "gfx/interface/fo_ui/gov/fo_medtek_crt_recess.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
-					text_single = { parentanchor = center alwaystransparent = yes autoresize = yes align = center|nobaseline fontsize = 8 default_format = "#fo_phosphor_muted" text = "fo_gov_vacant_crt" }
+					text_single = { parentanchor = center alwaystransparent = yes autoresize = yes align = center|nobaseline fontsize = 9 fontsize_min = 7 default_format = "#fo_phosphor_muted" text = "fo_gov_vacant_crt" }
 				}
 
 				widget = {

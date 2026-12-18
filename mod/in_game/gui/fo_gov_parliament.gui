@@ -35,7 +35,7 @@ template fo_gov_parliament_area {
 						icon = { size = { 18 18 } texture = "gfx/interface/icons/flat_icons/parliament.dds" }
 						text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "CALL_PARLIAMENT" }
 						expand = {}
-						text_single = { autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_muted" raw_text = "[GovernmentView.GetPlayer.GetGovernment.GetParliament.GetLastParliamentCalledDate]" }
+						text_single = { autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_slocum_ink_white" fonttintcolor = { 0.180 0.172 0.155 1.0 } raw_text = "[GovernmentView.GetPlayer.GetGovernment.GetParliament.GetLastParliamentCalledDate]" }
 					}
 				}
 			}
@@ -90,7 +90,7 @@ template fo_gov_parliament_area {
 						hbox = {
 							margin = { 8 2 } spacing = 6
 							text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 24 } align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[GenericAction.GetNameWithNoTooltip]" }
-							text_single = { visible = "[And(Not(EqualTo_string(GenericAction.GetKey, 'force_parliament_issue')), Not(EqualTo_string(GenericAction.GetKey, 'reroll_parliament_agendas')))]" autoresize = yes fontsize = 11 default_format = "#fo_ink_navy_mono" raw_text = "[GovernmentView.GetPlayer.GetModifierValueNoSign('parliament_request_issue_support_needed')]" }
+							text_single = { visible = "[And(Not(EqualTo_string(GenericAction.GetKey, 'force_parliament_issue')), Not(EqualTo_string(GenericAction.GetKey, 'reroll_parliament_agendas')))]" autoresize = yes fontsize = 11 default_format = "#fo_ink_navy_mono" raw_text = "[Player.GetModifier('parliament_request_issue_support_needed')|0%]" }
 						}
 					}
 				}

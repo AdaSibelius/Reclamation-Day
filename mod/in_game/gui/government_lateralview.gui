@@ -63,7 +63,7 @@ template fo_gov_ruler_header {
 
 				hbox = {
 					layoutpolicy_horizontal = expanding spacing = 5
-					text_single = { visible = "[Player.GetGovernment.HasRulerOrRegent]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 13 default_format = "#fo_ink_charcoal_bold" text = "[Character.GetNameToFitWithNoTooltip('(int32)22', '(bool)yes')]" }
+					text_single = { visible = "[Player.GetGovernment.HasRulerOrRegent]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 13 default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } text = "[Character.GetNameToFitWithNoTooltip('(int32)22', '(bool)yes')]" }
 					text_single = { visible = "[Player.GetGovernment.HasRulerOrRegent]" autoresize = yes fontsize = 11 default_format = "#fo_ink_navy_mono" raw_text = "[Character.GetAge]" tooltipwidget = { using = AgeAndSex_tooltip } }
 					gender_icon = { visible = "[Player.GetGovernment.HasRulerOrRegent]" blockoverride "gender_icon_size" { size = { 14 14 } } blockoverride "tooltip_override" {} }
 					dynasty_shield_mid = { visible = "[And(Player.GetGovernment.HasRulerOrRegent, Character.HasDynasty)]" datacontext = "[Character.GetDynasty]" }

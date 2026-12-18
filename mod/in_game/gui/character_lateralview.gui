@@ -28,7 +28,7 @@ fo_paper_lateralview = {
 			hbox = {
 				layoutpolicy_horizontal = expanding margin = { 46 0 } spacing = 6
 				expand = {}
-				text_single = { autoresize = yes maximumsize = { 360 26 } align = center|nobaseline elide = right fontsize = 20 default_format = "#fo_ink_display" text = "[CharacterLateralview.GetCharacter.GetNameToFitWithNoTooltip('(int32)-1', '(bool)yes')]" using = snd_UI_window_state }
+				text_single = { autoresize = yes maximumsize = { 360 26 } align = center|nobaseline elide = right fontsize = 20 default_format = "#fo_ink_display_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } text = "[CharacterLateralview.GetCharacter.GetNameToFitWithNoTooltip('(int32)-1', '(bool)yes')]" using = snd_UI_window_state }
 				button_pin = {
 					size = { 20 20 } visible = "[IsPlayerValid]" datacontext = "[CharacterLateralview.GetCharacter]"
 					action_tooltip = { title = "[SelectLocalization(IsCharacterFaved(Character.Self), 'UNPIN_OUTLINER', 'PIN_OUTLINER')]" on_action = "[ToggleCharacterFav(Character.Self)]" }

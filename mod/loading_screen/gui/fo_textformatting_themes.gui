@@ -25,6 +25,11 @@
 	}
 
 	format = {
+		name = fo_ink_display_white
+		format = "font:FoPressDisplayFont;color:{ 1.0, 1.0, 1.0 };bold"
+	}
+
+	format = {
 		name = fo_ink_mono
 		format = "font:FoTerminalFont;color:{ 0.110, 0.106, 0.098 };bold"
 	}
