@@ -121,8 +121,9 @@ types FoHudTopbarPrimitives {
 			icon = {
 				visible = "[Not(Player.GetCurrentResearch.IsActive)]"
 				parentanchor = center
-				size = { 22 22 }
-				texture = "gfx/interface/advance/_no_research.dds"
+				size = { 24 24 }
+				texture = "gfx/interface/fo_ui/hud/icons/fo_hud_icon_no_research.dds"
+				texture_density = 1
 				modify_texture = {
 					texture = "gfx/interface/colors/clergy.dds"
 					alpha = "[GetHighlightAnim('5.0, 0.0, 0.2')]"

@@ -38,6 +38,7 @@ fo_adv_wasteland_scouting = {
 	depth = 0
 	research_cost = 1.0
 	global_monthly_literacy = 0.01
+	starting_technology_level = 5
 }
 
 fo_adv_salvage_standards = {
@@ -46,6 +47,7 @@ fo_adv_salvage_standards = {
 	research_cost = 1.5
 	requires = fo_adv_salvage_logistics
 	global_build_buildings_efficiency = 0.05
+	starting_technology_level = 5
 }
 
 fo_adv_settlement_charters = {
@@ -54,6 +56,7 @@ fo_adv_settlement_charters = {
 	research_cost = 1.5
 	requires = fo_adv_wasteland_scouting
 	global_max_literacy = 2.5
+	starting_technology_level = 5
 }
 
 # Age of Reclamation (2202+)

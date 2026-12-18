@@ -44,7 +44,7 @@ template fo_hud_topbar_stats_row {
 				}
 				tooltipwidget = { using = GoldResourceTooltip blockoverride "content_datacontext" { datacontext = "[GetEconomyView]" } }
 			}
-			blockoverride "stat_icon" { icon = { size = { 22 22 } texture = "gfx/interface/icons/resources/gold.dds" texture_density = 2 } }
+			blockoverride "stat_icon" { icon = { size = { 22 22 } texture = "gfx/interface/fo_ui/hud/icons/fo_hud_icon_caps.dds" texture_density = 1 } }
 			blockoverride "ivory_value" {
 				text_single = {
 					parentanchor = center align = center|nobaseline autoresize = yes fontsize = 12
@@ -69,7 +69,7 @@ template fo_hud_topbar_stats_row {
 				action_tooltip = { click_type = right title = "AUTOMATED_SYSTEM_CABINETMEMBERS_CLICK" on_action = "[OpenLateralViewWithParams('government', 'tabcontent = cabinet')]" }
 				tooltipwidget = { using = StabilityResourceTooltip blockoverride "content_datacontext" { datacontext = "[Country.GetEconomy]" } }
 			}
-			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/stability.dds" texture_density = 2 } }
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/fo_ui/hud/icons/fo_hud_icon_stability.dds" texture_density = 1 } }
 			blockoverride "ivory_value" {
 				text_single = {
 					parentanchor = center align = center|nobaseline autoresize = yes fontsize = 12
@@ -92,7 +92,7 @@ template fo_hud_topbar_stats_row {
 				action_tooltip = { click_type = left title = "GOTO_POPS" on_action = "[OpenLateralView('country_people')]" }
 				tooltip = "[Country.GetTotalPopulation]" tagtooltip_enabled = yes
 			}
-			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/location_icons/population.dds" texture_density = 2 } }
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/fo_ui/hud/icons/fo_hud_icon_population.dds" texture_density = 1 } }
 			blockoverride "stat_body" {
 				vbox = {
 					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_hud_ivory_mono" text = "[Country.GetTotalPopulationNoLink]" }
@@ -110,7 +110,7 @@ template fo_hud_topbar_stats_row {
 				action_tooltip = { click_type = right title = "AUTOMATED_SYSTEM_CABINETMEMBERS_CLICK" on_action = "[OpenLateralViewWithParams('government', 'tabcontent = cabinet')]" }
 				tooltipwidget = { using = LegitimacyResourceTooltip blockoverride "content_datacontext" { datacontext = "[Country.GetEconomy]" } }
 			}
-			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "[GetLegitimacyIcon(Country.GetGovernment.GetGovernmentType)]" texture_density = 2 } }
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/fo_ui/hud/icons/fo_hud_icon_legitimacy.dds" texture_density = 1 } }
 			blockoverride "ivory_value" {
 				text_single = {
 					parentanchor = center align = center|nobaseline autoresize = yes fontsize = 12
@@ -128,7 +128,7 @@ template fo_hud_topbar_stats_row {
 				action_tooltip = { click_type = right title = "CULTURE_LATERAL_VIEW_WORKS_OF_ART" on_action = "[OpenLateralViewWithParams('country_culture', 'subtab = works_of_art')]" }
 				tooltipwidget = { using = PrestigeResourceTooltip blockoverride "content_datacontext" { datacontext = "[Country.GetEconomy]" } }
 			}
-			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/prestige.dds" texture_density = 2 } }
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/fo_ui/hud/icons/fo_hud_icon_prestige.dds" texture_density = 1 } }
 			blockoverride "stat_body" {
 				vbox = {
 					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_hud_ivory_mono" text = "[Country.GetCurrencyValue('prestige')]" }
@@ -144,7 +144,7 @@ template fo_hud_topbar_stats_row {
 				action_tooltip = { click_type = left title = "GOTO_GOVERNMENT" on_action = "[OpenLateralView('government')]" }
 				tooltipwidget = { using = PoliticalInfluenceResourceTooltip blockoverride "content_datacontext" { datacontext = "[Country.GetEconomy]" } }
 			}
-			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/political_influence.dds" texture_density = 2 } }
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/fo_ui/hud/icons/fo_hud_icon_political_influence.dds" texture_density = 1 } }
 			blockoverride "stat_body" {
 				vbox = {
 					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_hud_ivory_mono" text = "[Country.GetCurrencyValue('political_influence')]" }
@@ -161,7 +161,7 @@ template fo_hud_topbar_stats_row {
 				action_tooltip = { click_type = right title = "AUTOMATED_SYSTEM_DIPLOMACY_CLICK" on_action = "[OpenLateralView('diplomacy_macrobuilder')]" }
 				tooltipwidget = { using = DiplomatResourceTooltip }
 			}
-			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/diplo_actions.dds" texture_density = 2 } }
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/fo_ui/hud/icons/fo_hud_icon_diplomats.dds" texture_density = 1 } }
 			blockoverride "stat_body" {
 				vbox = {
 					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_hud_ivory_mono" text = "[Player.GetDiplomacy.GetNumOfDiplomats|2]" }
@@ -177,7 +177,7 @@ template fo_hud_topbar_stats_row {
 				action_tooltip = { click_type = left title = "AUTOMATED_SYSTEM_CABINETMEMBERS_CLICK" on_action = "[OpenLateralViewWithParams('government', 'tabcontent = cabinet')]" }
 				tooltipwidget = { using = WarExhaustionTooltip }
 			}
-			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/war_exhaustion.dds" texture_density = 2 } }
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/fo_ui/hud/icons/fo_hud_icon_war_exhaustion.dds" texture_density = 1 } }
 			blockoverride "stat_body" {
 				vbox = {
 					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_hud_ivory_mono" text = "[Country.GetFixedPointCurrencyValue('war_exhaustion')|1]" }
@@ -199,7 +199,7 @@ template fo_hud_topbar_stats_row {
 				action_tooltip = { click_type = right title = "RECRUIT_ARMIES" on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = recruiting | unit_type = army')]" }
 				tooltipwidget = { using = ManpowerResourceTooltip }
 			}
-			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/manpower.dds" texture_density = 2 } }
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/fo_ui/hud/icons/fo_hud_icon_manpower.dds" texture_density = 1 } }
 			blockoverride "ivory_value" {
 				text_single = {
 					parentanchor = center align = center|nobaseline autoresize = yes fontsize = 12
@@ -222,7 +222,7 @@ template fo_hud_topbar_stats_row {
 				action_tooltip = { click_type = right title = "RECRUIT_NAVIES" on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = recruiting | unit_type = navy')]" }
 				tooltipwidget = { using = SailorsResourceTooltip }
 			}
-			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/icons/resources/sailors.dds" texture_density = 2 } }
+			blockoverride "stat_icon" { icon = { size = { 20 20 } texture = "gfx/interface/fo_ui/hud/icons/fo_hud_icon_sailors.dds" texture_density = 1 } }
 			blockoverride "stat_body" {
 				vbox = {
 					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_hud_ivory_mono" text = "[Country.GetCurrencyValue('sailors')]" }
