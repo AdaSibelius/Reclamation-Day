@@ -1,11 +1,12 @@
 ﻿# Explicit override of vanilla select_interaction_target.gui (670L) -> Med-Tek / Warm-Paper Selection View.
 # Compat templates and warm-paper filter strips live in fo_gov_select_compat.gui.
 
-template fo_select_interaction_target_shell {
-	blockoverride "fo_paper_bg_block" {
-		background = { visible = "[Or(SelectInteractionTargetView.IsCharacter, SelectInteractionTargetView.IsCabinetAction)]" texture = "gfx/interface/fo_ui/gov/fo_medtek_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
-		background = { visible = "[Not(Or(SelectInteractionTargetView.IsCharacter, SelectInteractionTargetView.IsCabinetAction))]" texture = "gfx/interface/fo_ui/paper/fo_paper_bg.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
-	}
+types FoSelectInteractionTargetTypes {
+	type fo_select_interaction_target_view = fo_paper_lateralview {
+		blockoverride "fo_paper_bg_block" {
+			background = { visible = "[Or(SelectInteractionTargetView.IsCharacter, SelectInteractionTargetView.IsCabinetAction)]" texture = "gfx/interface/fo_ui/gov/fo_medtek_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+			background = { visible = "[Not(Or(SelectInteractionTargetView.IsCharacter, SelectInteractionTargetView.IsCabinetAction))]" texture = "gfx/interface/fo_ui/paper/fo_paper_bg.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+		}
 
 		blockoverride "fo_paper_masthead" {
 			vbox = {
@@ -85,7 +86,7 @@ template fo_select_interaction_target_shell {
 
 					blockoverride "scroll_list_layout" {
 						table = {
-							name = "selection_table" size = { 540 100% } margin = { 0 5 } margin_left = 4 spacing = 6
+							name = "selection_table" size = { 504 100% } margin = { 0 5 } margin_left = 2 spacing = 6
 							even_row_widget = { interaction_target_table_entry = { size = { -1 30 } } }
 							odd_row_widget = { interaction_target_table_entry = { size = { -1 30 } } }
 						}
@@ -97,16 +98,13 @@ template fo_select_interaction_target_shell {
 		blockoverride "fo_paper_footer" {
 			vbox = { layoutpolicy_vertical = fixed layoutpolicy_horizontal = expanding name = "bottom_widget_container" }
 		}
+	}
 }
 
-fo_paper_lateralview = {
+fo_select_interaction_target_view = {
 	name = "select_interaction_target_left"
-	using = fo_select_interaction_target_shell
-	blockoverride "snd_panel_default" { soundeffect = "UI_panelAux_selectInteractionTarget_show" }
 }
 
-fo_paper_lateralview = {
+fo_select_interaction_target_view = {
 	name = "select_interaction_target_right"
-	using = fo_select_interaction_target_shell
-	blockoverride "snd_panel_default" { soundeffect = "UI_panelAux_selectInteractionTarget_show" }
 }
