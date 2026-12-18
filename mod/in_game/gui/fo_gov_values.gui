@@ -1,0 +1,71 @@
+﻿# Poseidon Energy warm-paper Societal Values & Select-Menu Reforms.
+
+types FoGovValuesTypes {
+	type fo_gov_values_body = vbox {
+		using = layoutpolicy_expanding spacing = 6
+
+		fo_gov_section_header = { blockoverride "fo_sec_title" { text = "fo_gov_sec_values" } }
+
+		text_single = {
+			visible = "[IsDataModelEmpty(SocietalValuesLateralView.GetSocietalValues)]"
+			layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 12 default_format = "#fo_ink_muted"
+			text = "SCROLL_LIST_EMPTY"
+		}
+
+		scrollarea = {
+			using = layoutpolicy_expanding scrollbarpolicy_horizontal = always_off autoresizeviewport = yes
+			viewportwidget = { widget = { scissor = yes } }
+			scrollbar_vertical = { using = fo_paper_scrollbar_vertical }
+
+			scrollwidget = {
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 6 margin_right = 12
+					datamodel = "[SocietalValuesLateralView.GetSocietalValues]"
+					item = { widget = { layoutpolicy_horizontal = expanding size = { -1 62 } using = societal_values } }
+					expand = {}
+				}
+			}
+		}
+	}
+
+	type fo_gov_values_select_body = vbox {
+		layoutpolicy_horizontal = expanding spacing = 6
+
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 8
+			background = { texture = "gfx/interface/fo_ui/gov/fo_poseidon_well.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			icon = { visible = "[SocietalValuesLateralView.IsLeft]" size = { 28 28 } texture = "[SocietalValueItem.GetType.GetLeftIcon]" tooltipwidget = { using = SocietalValueItemLeft_tooltip } }
+			icon = { visible = "[Not(SocietalValuesLateralView.IsLeft)]" size = { 28 28 } texture = "[SocietalValueItem.GetType.GetRightIcon]" tooltipwidget = { using = SocietalValueItemRight_tooltip } }
+			text_multi = { visible = "[SocietalValuesLateralView.IsLeft]" layoutpolicy_horizontal = expanding autoresize = yes fontsize = 13 align = left|nobaseline default_format = "#fo_ink_charcoal_bold" raw_text = "[Localize('GOV_REFORMS_BASED_ON')] [SocietalValueItem.GetType.GetLeftLabelWithNoTooltip]" }
+			text_multi = { visible = "[Not(SocietalValuesLateralView.IsLeft)]" layoutpolicy_horizontal = expanding autoresize = yes fontsize = 13 align = left|nobaseline default_format = "#fo_ink_charcoal_bold" raw_text = "[Localize('GOV_REFORMS_BASED_ON')] [SocietalValueItem.GetType.GetRightLabelWithNoTooltip]" }
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 6 datamodel = "[SocietalValuesLateralView.GetAges]"
+			item = {
+				vbox = {
+					visible = "[Not(IsDataModelEmpty(SocietalValuesLateralView.GetGovernmentReformsForAge(Age.GetIndex)))]"
+					layoutpolicy_horizontal = expanding spacing = 4
+					text_single = { layoutpolicy_horizontal = expanding autoresize = yes fontsize = 11 default_format = "#fo_ink_navy_mono" text = "[Age.GetNameWithNoTooltip]" }
+					vbox = {
+						layoutpolicy_horizontal = expanding spacing = 4 datamodel = "[SocietalValuesLateralView.GetGovernmentReformsForAge(Age.GetIndex)]"
+						item = {
+							fo_poseidon_flat_btn = {
+								layoutpolicy_horizontal = expanding size = { -1 40 } enabled = "[GovernmentReform.IsAvailableForUI]"
+								tooltipwidget = { using = GovernmentReform_tooltip }
+								action_tooltip = { click_type = left click_mode = single title = "GOTO_REFORMS" conditions = "[MakeItFailIfLoc(Not(GovernmentReform.IsAvailableForUI), GovernmentReform.GetUnavailableReasonTooltip)]" enabled = "[GovernmentReform.IsAvailableForUI]" on_action = "[OpenLateralViewWithParams('government', 'tabcontent = estates')]" }
+								blockoverride "fo_btn_content" {
+									hbox = {
+										margin = { 6 2 } spacing = 6
+										icon = { size = { 26 32 } texture = "[GetGovernmentReformIllustration(GovernmentReform.Self)]" }
+										text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 24 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[GovernmentReform.GetNameWithNoTooltip]" }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

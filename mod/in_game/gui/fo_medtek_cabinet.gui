@@ -1,0 +1,134 @@
+﻿# Med-Tek warm-ivory Cabinet Lower-Tab Body (`GovernmentView.IsLowerTabCabinet`).
+
+template fo_medtek_cabinet_area {
+	vbox = {
+		visible = "[GovernmentView.IsLowerTabCabinet]"
+		layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 6
+		background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		fo_gov_section_header = {
+			blockoverride "fo_sec_rule" { icon = { layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/gov/fo_medtek_rule.dds" } }
+			blockoverride "fo_sec_title" { text = "fo_gov_sec_cabinet" default_format = "#fo_ink_westtek_mono" }
+			blockoverride "fo_sec_right_extra" { fo_medtek_stamp = { blockoverride "fo_stamp_text" { text = "fo_gov_stamp_cabinet" } } }
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 8 margin = { 2 2 }
+
+			hbox = {
+				spacing = 4 tooltipwidget = { using = cabinet_seats_tooltip }
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_seats" }
+				text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_westtek_mono" raw_text = "[GovernmentView.GetPlayer.GetModifierCappedValueWithNoTooltip('government_size')]" }
+			}
+
+			fo_medtek_flat_btn = {
+				size = { 74 26 } onclick = "[LateralView.Vars.Toggle('cabinet_compacted')]"
+				tooltipwidget = { LeftClickButtonTooltip = { blockoverride "onclick_text" { text = "[SelectLocalization(Not(LateralView.Vars.Exists('cabinet_compacted')), 'COMPACT_CABINET_VIEW', 'EXPANDED_CABINET_VIEW')]" } } }
+				blockoverride "fo_btn_content" { text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_charcoal_bold" text = "fo_gov_lbl_compact" } }
+			}
+
+			expand = {}
+
+			fo_medtek_flat_btn = {
+				visible = "[PdxGuiWidget.IsUberButtonVisible]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]" size = { 136 26 }
+				scripted_action_tooltip = { click_type = left click_mode = confirm action_name = "hire_advisor" actor = "[GovernmentView.GetPlayer]" }
+				tooltipwidget = { using = hire_advisor_tooltip blockoverride "tooltip_content" { using = action_tooltip_inner_content } }
+				blockoverride "fo_btn_content" {
+					hbox = {
+						margin = { 6 0 } spacing = 4
+						icon = { size = { 16 16 } texture = "gfx/interface/icons/character_roles/cabinet.dds" texture_density = 2 }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = center|nobaseline fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "hire_advisor" }
+					}
+				}
+			}
+
+			expand = {}
+
+			hbox = {
+				spacing = 4 tooltipwidget = { using = cabinet_efficiency_tooltip }
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_efficiency" }
+				text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_westtek_mono" raw_text = "[Player.GetModifier('country_cabinet_efficiency')|2%]" }
+			}
+		}
+
+		icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_muted.dds" }
+
+		text_single = {
+			visible = "[IsDataModelEmpty(GovernmentView.GetCabinets)]"
+			layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 12 default_format = "#fo_ink_muted"
+			text = "CABINETS_SCROLL_LIST_EMPTY"
+		}
+
+		vbox = {
+			name = "cabinet_list" visible = "[Not(IsDataModelEmpty(GovernmentView.GetCabinets))]"
+			layoutpolicy_horizontal = expanding spacing = 7 datamodel = "[GovernmentView.GetCabinets]"
+
+			item = {
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4 datacontext = "[CabinetItem.GetCabinet]"
+
+					cabinet_card = {
+						datacontext = "[GovernmentView]"
+						visible = "[And3(Not(Cabinet.IsCharacterSet), Not(Cabinet.IsActive), Not(LateralView.Vars.Exists('cabinet_compacted')))]"
+						blockoverride "cabinet_card_size" { layoutpolicy_horizontal = expanding size = { -1 112 } }
+					}
+
+					cabinet_card = {
+						datacontext = "[GovernmentView]"
+						visible = "[And(Or(Cabinet.IsCharacterSet, Cabinet.IsActive), Not(LateralView.Vars.Exists('cabinet_compacted')))]"
+						blockoverride "cabinet_card_size" { layoutpolicy_horizontal = expanding size = { -1 124 } }
+						blockoverride "char_abilities_visible" { visible = "[Cabinet.IsCharacterSet]" }
+					}
+
+					cabinet_card = {
+						datacontext = "[GovernmentView]"
+						visible = "[LateralView.Vars.Exists('cabinet_compacted')]"
+						blockoverride "cabinet_card_size" { layoutpolicy_horizontal = expanding size = { -1 38 } }
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 4
+						cabinet_character_button = { tooltipwidget = { using = appoint_cabinet_member } using = cabinet_item_advisor_action_provider }
+
+						fo_medtek_flat_btn = {
+							size = { 28 28 } visible = "[CabinetItem.IsRemoveMemberVisible]" enabled = "[CabinetItem.IsRemoveMemberEnabled]"
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+							action_tooltip = { click_type = left click_mode = confirm title = "REMOVE_CABINET_MEMBER" enabled = "[CabinetItem.IsRemoveMemberEnabled]" cost = "[CabinetItem.GetRemoveMemberCost]" description = "[CabinetItem.GetRemoveMemberDescription]" on_action = "[CabinetItem.OnRemoveMember]" }
+							blockoverride "fo_btn_content" { icon = { parentanchor = center size = { 16 16 } texture = "gfx/interface/buttons/flats/clean_text.dds" tintcolor = { 0.549 0.149 0.149 1.0 } texture_density = 2 } }
+						}
+
+						fo_medtek_flat_btn = {
+							size = { 28 28 } visible = "[And(CabinetItem.GetCabinet.IsCharacterSet, Not(CabinetItem.GetCabinet.GetCharacter.IsHeadOfCabinet))]"
+							enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+							scripted_action_tooltip = { click_type = left click_mode = confirm action_name = "promote_to_head_of_cabinet" actor = "[Player]" parameter = { parameter_name = "recipient" parameter_value = "[CabinetItem.GetCabinet.GetCharacter]" } }
+							tooltipwidget = { ContextualTooltipType = { blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/character_roles/head_of_cabinet.dds" } } blockoverride "title_text" { text = "promote_to_head_of_cabinet" } blockoverride "tooltip_content" { using = action_tooltip_inner_content } } }
+							blockoverride "fo_btn_content" { icon = { parentanchor = center size = { 20 20 } texture = "gfx/interface/icons/character_roles/head_of_cabinet.dds" } }
+						}
+
+						fo_medtek_flat_btn = {
+							size = { 28 28 }
+							tooltipwidget = {
+								SimpleContextualTooltipType = {
+									blockoverride "title_icon" {
+										icon = { using = tooltip_title_icon_size visible = "[Not(CabinetItem.GetCabinet.IsLocked)]" texture = "gfx/interface/icons/map_subdivisons/unlocked.dds" }
+										icon = { using = tooltip_title_icon_size visible = "[CabinetItem.GetCabinet.IsLocked]" texture = "gfx/interface/icons/map_subdivisons/locked.dds" }
+									}
+									blockoverride "concept_link" { raw_text = "[cabinet_seat|e]" }
+									lowpriotextcontext = "LOCK_CABINET_TOOLTIP"
+								}
+							}
+							action_tooltip = { click_type = left title = "LOCK_CABINET" visible = "[Not(CabinetItem.GetCabinet.IsLocked)]" on_action = "[CabinetItem.ToggleLockedStatus]" description = "LOCK_CABINET_DESC" }
+							action_tooltip = { click_type = left title = "UNLOCK_CABINET" visible = "[CabinetItem.GetCabinet.IsLocked]" on_action = "[CabinetItem.ToggleLockedStatus]" description = "UNLOCK_CABINET_DESC" }
+							blockoverride "fo_btn_content" {
+								icon = { parentanchor = center size = { 18 18 } visible = "[Not(CabinetItem.GetCabinet.IsLocked)]" texture = "gfx/interface/icons/map_subdivisons/unlocked.dds" tintcolor = { 0.122 0.369 0.357 1.0 } }
+								icon = { parentanchor = center size = { 18 18 } visible = "[CabinetItem.GetCabinet.IsLocked]" texture = "gfx/interface/icons/map_subdivisons/locked.dds" tintcolor = { 0.549 0.149 0.149 1.0 } }
+							}
+						}
+					}
+
+					icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_muted.dds" }
+				}
+			}
+		}
+	}
+}

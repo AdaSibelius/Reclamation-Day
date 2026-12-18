@@ -1,0 +1,131 @@
+﻿# Poseidon Energy warm-paper Parliament Lower-Tab (`GovernmentView.IsLowerTabParliament`).
+
+template fo_gov_parliament_area {
+	vbox = {
+		name = "parliament_area_intro" widgetid = "parliament_area_intro"
+		visible = "[GovernmentView.IsLowerTabParliament]" layoutpolicy_horizontal = expanding spacing = 6
+
+		fo_gov_section_header = {
+			blockoverride "fo_sec_title" { text = "fo_gov_sec_parliament" }
+			blockoverride "fo_sec_metric_visible" { visible = yes }
+			blockoverride "fo_sec_metric" { raw_text = "[Player.GetModifier('parliament_base_support')|2%]" }
+		}
+
+		hbox = {
+			visible = "[Not(GovernmentView.GetPlayer.GetGovernment.GetParliament.IsParliamentActive)]"
+			layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 6
+			background = { texture = "gfx/interface/fo_ui/gov/fo_poseidon_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+			fo_poseidon_flat_btn = {
+				size = { 36 36 } datacontext = "[GovernmentView.GetPlayer.GetGovernment.GetParliament.GetParliamentType]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+				scripted_action_tooltip = { click_type = left click_mode = single action_name = "change_parliament_type" actor = "[GovernmentView.GetPlayer]" }
+				tooltipwidget = { using = ParliamentType_tooltip }
+				blockoverride "fo_btn_content" { icon = { parentanchor = center size = { 24 24 } texture = "[GetParliamentTypeIcon(ParliamentType.Self)]" } }
+			}
+
+			fo_poseidon_flat_btn = {
+				layoutpolicy_horizontal = expanding size = { -1 36 }
+				datacontext = "[GovernmentView.GetPlayer]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+				scripted_action_tooltip = { click_type = left click_mode = single action_name = "call_parliament" actor = "[GovernmentView.GetPlayer]" }
+				button_tooltip_override = { title = "CALL_PARLIAMENT" }
+				tooltipwidget = { using = action_tooltip_pop_out blockoverride "title_icon_texture" { texture = "gfx/interface/icons/flat_icons/parliament.dds" } }
+				blockoverride "fo_btn_content" {
+					hbox = {
+						margin = { 8 2 } spacing = 6
+						icon = { size = { 18 18 } texture = "gfx/interface/icons/flat_icons/parliament.dds" }
+						text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "CALL_PARLIAMENT" }
+						expand = {}
+						text_single = { autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_muted" raw_text = "[GovernmentView.GetPlayer.GetGovernment.GetParliament.GetLastParliamentCalledDate]" }
+					}
+				}
+			}
+
+			vbox = {
+				spacing = 1 tooltipwidget = { using = parliament_base_support_tooltip }
+				text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_base_support" }
+				text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_navy_mono" raw_text = "[Player.GetModifier('parliament_base_support')|2%]" }
+			}
+		}
+
+		vbox = {
+			visible = "[And(GovernmentView.GetPlayer.GetGovernment.GetParliament.HasOngoingParliamentDebate, GovernmentView.GetPlayer.GetGovernment.GetParliament.IsParliamentActive)]"
+			layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 4
+			background = { texture = "gfx/interface/fo_ui/gov/fo_poseidon_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 8
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 2
+					text_single = { layoutpolicy_horizontal = expanding autoresize = yes fontsize = 13 default_format = "#fo_ink_charcoal_bold" text = "[GovernmentView.GetPlayer.GetGovernment.GetParliament.GetCurrentDebateName]" }
+					text_single = { visible = "[Player.GetGovernment.GetParliament.GetParliamentLocation.IsValid]" autoresize = yes fontsize = 11 default_format = "#fo_ink_muted" text = "PARLIAMENT_DURATION_TXT" tooltipwidget = { using = ParliamentInSession_tooltip } }
+					text_single = { visible = "[Not(Player.GetGovernment.GetParliament.GetParliamentLocation.IsValid)]" autoresize = yes fontsize = 11 default_format = "#fo_ink_muted" text = "PARLIAMENT_DURATION_TXT_NO_LOCATION" tooltipwidget = { using = ParliamentInSession_tooltip } }
+				}
+				vbox = {
+					tooltipwidget = { using = parliament_support_tooltip }
+					text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_support" }
+					text_single = { autoresize = yes fontsize = 13 default_format = "#fo_ink_navy_mono" raw_text = "[GovernmentView.GetPlayer.GetGovernment.GetParliament.GetParliamentIssueSupport|2%]" }
+				}
+			}
+
+			progressbar = {
+				layoutpolicy_horizontal = expanding size = { -1 10 }
+				value = "[FixedPointToFloat(GovernmentView.GetPlayer.GetGovernment.GetParliament.GetParliamentDurationProgress)]"
+				min = 0 max = 1 texture_density = 1 spriteType = Corneredtiled spriteborder = { 2 2 }
+				noprogresstexture = "gfx/interface/fo_ui/paper/fo_paper_bar_track.dds"
+				progresstexture = "gfx/interface/fo_ui/gov/fo_poseidon_bar_fill.dds"
+			}
+		}
+
+		text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_navy_mono" text = "game_concept_parliament_requests" }
+
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 4 datamodel = "[GovernmentView.GetParliamentActions]"
+			item = {
+				fo_poseidon_flat_btn = {
+					visible = "[PdxGuiWidget.IsUberButtonVisible]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+					layoutpolicy_horizontal = expanding size = { -1 30 }
+					scripted_action_tooltip = { click_type = left click_mode = single action_name = "[GenericAction.GetKey]" actor = "[GovernmentView.GetPlayer]" }
+					tooltipwidget = { using = action_tooltip_pop_out }
+					blockoverride "fo_btn_content" {
+						hbox = {
+							margin = { 8 2 } spacing = 6
+							text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 24 } align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[GenericAction.GetNameWithNoTooltip]" }
+							text_single = { visible = "[And(Not(EqualTo_string(GenericAction.GetKey, 'force_parliament_issue')), Not(EqualTo_string(GenericAction.GetKey, 'reroll_parliament_agendas')))]" autoresize = yes fontsize = 11 default_format = "#fo_ink_navy_mono" raw_text = "[GovernmentView.GetPlayer.GetModifierValueNoSign('parliament_request_issue_support_needed')]" }
+						}
+					}
+				}
+			}
+		}
+
+		vbox = {
+			visible = "[GovernmentView.GetPlayer.GetGovernment.GetParliament.IsParliamentActive]"
+			layoutpolicy_horizontal = expanding spacing = 4
+			icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_muted.dds" }
+			text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_navy_mono" text = "game_concept_parliament_agendas" }
+			text_single = { visible = "[IsDataModelEmpty(GovernmentView.GetAgendas)]" autoresize = yes fontsize = 11 default_format = "#fo_ink_muted" text = "fo_gov_lbl_no_agenda" }
+			datamodel = "[GovernmentView.GetAgendas]"
+			item = {
+				fo_poseidon_flat_btn = {
+					layoutpolicy_horizontal = expanding size = { -1 32 }
+					using = parliament_agenda_item_action_provider datacontext = "[ParliamentAgendaItem.GetAgenda]"
+					tooltipwidget = {
+						ContextualTooltipType = {
+							blockoverride "title_text" { text = "[ParliamentAgendaItem.GetName]" }
+							blockoverride "concept_link" { text = [parliament_agenda|E] }
+							blockoverride "title_icon_texture" { texture = "[GetEstateIcon(ParliamentAgendaItem.GetType)]" }
+							blockoverride "tooltip_content" { TooltipTextBlock = { blockoverride "text" { text = "[ParliamentAgendaItem.GetImpact]" } } TooltipStringPairList = { textcontext = "[ParliamentAgendaItem.GetSatisfaction]" } }
+						}
+					}
+					blockoverride "fo_btn_content" {
+						hbox = {
+							margin = { 8 2 } spacing = 6
+							icon = { size = { 20 20 } texture = "[GetEstateIcon(ParliamentAgendaItem.GetType)]" }
+							text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 24 } align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[ParliamentAgendaItem.GetName]" }
+							text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_navy_mono" raw_text = "[ParliamentAgendaItem.GetSupport|2%]" }
+						}
+					}
+				}
+			}
+		}
+	}
+}

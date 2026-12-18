@@ -1,25 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { countLines, relPath, walkFiles } from './lib/fs-utils.ts';
+import { DOCUMENTED_OVERRIDE_FILES } from './lib/override-files.ts';
 
 const TARGET_LINES = 250;
 const MAX_LINES = 300;
 const STRUCTURAL_KEYS = new Set(['namespace', 'replace_path', 'supported_version', 'name', 'version', 'tags']);
-const DOCUMENTED_OVERRIDE_FILES = new Set([
-  'mod/main_menu/common/bookmarks/00_bookmarks.txt', 'mod/main_menu/common/scenarios/00_scenarios.txt',
-  'mod/main_menu/localization/english/replace/fo_appalachia_locations_l_english.yml',
-  'mod/main_menu/localization/english/replace/fo_estates_l_english.yml',
-  'mod/main_menu/localization/english/replace/fo_government_and_reclamation_l_english.yml',
-  'mod/main_menu/localization/english/replace/fo_outliner_categories_l_english.yml',
-  'mod/in_game/common/customizable_localization/country_name_construction.txt',
-  'mod/in_game/gui/z_fo_country_dossier.gui', 'mod/in_game/gui/eventwindow.gui',
-  'mod/in_game/gui/fo_robco_event_body.gui', 'mod/in_game/gui/fo_robco_event_options.gui',
-  'mod/in_game/gui/fo_event_compat_types.gui', 'mod/in_game/gui/panels/situation/common.gui',
-  'mod/in_game/gui/outliner.gui', 'mod/in_game/gui/outliner_entries.gui',
-  'mod/loading_screen/gui/fo_textformatting.gui', 'mod/loading_screen/gui/z_fo_tooltip_base.gui',
-  'mod/main_menu/gui/shared/z_fo_tooltip_chrome.gui', 'mod/main_menu/gui/shared/z_fo_tooltip_lists.gui',
-  'mod/in_game/gui/z_fo_character_frames.gui', 'mod/in_game/gui/economy_lateralview.gui', 'mod/in_game/gui/credit.gui', 'mod/in_game/gui/z_fo_hud_topbar.gui', 'mod/in_game/gui/z_fo_hud_left.gui', 'mod/in_game/gui/z_fo_hud_right.gui', 'mod/in_game/gui/z_fo_hud_bot.gui',
-]);
 
 function hasUtf8Bom(buf: Buffer): boolean {
   return buf.length >= 3 && buf[0] === 0xef && buf[1] === 0xbb && buf[2] === 0xbf;

@@ -1,0 +1,73 @@
+﻿# Preserves vanilla `template societal_values` (5 external consumers) and `type button_societal_flag`.
+
+template societal_values {
+	widget = {
+		size = { 100% 100% }
+		onmousehierarchyenter = "[SetSelectedSocietalValue(SocietalValueItem.GetType.Self)]"
+		onmousehierarchyleave = "[ClearSelectedSocietalValue]"
+		onmousehierarchyenter = "[PdxGuiWidget.PushMapModeOverride('societal_value')]"
+		tooltipwidget = { using = SocietalValueItem_tooltip }
+
+		vbox = {
+			alwaystransparent = no layoutpolicy_horizontal = expanding spacing = 3
+			background = { texture = "gfx/interface/fo_ui/gov/fo_poseidon_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+			hbox = {
+				layoutpolicy_horizontal = expanding margin = { 8 4 } spacing = 6
+				button_societal_flag = {
+					visible = "[SocietalValueItem.GetCountry.IsPlayer]"
+					blockoverride "extra_on_click" { onclick = "[SocietalValuesLateralView.SetClickedSocietalValueItem(SocietalValueItem.Self, '(bool)yes')]" }
+					blockoverride "encourage_enabled" { enabled = "[SocietalValueItem.IsEncourageLeftEnabled]" }
+					blockoverride "encourage_title" { title = "[SocietalValueItem.GetEncourageLeftTitle]" }
+					blockoverride "encourage_description" { description = "[SocietalValueItem.GetEncourageLeftDescription]" }
+					blockoverride "encourage_on_action" { on_action_with_params = "[SocietalValueItem.OnEncourageLeft]" }
+				}
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[SocietalValueItem.GetType.GetLeftLabelWithNoTooltip]" tooltipwidget = { using = SocietalValueItemLeft_tooltip } }
+				text_single = { autoresize = yes align = center|nobaseline fontsize = 11 default_format = "#fo_ink_navy_mono" raw_text = "[SocietalValueItem.GetPosition|0]" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = right|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[SocietalValueItem.GetType.GetRightLabelWithNoTooltip]" tooltipwidget = { using = SocietalValueItemRight_tooltip } }
+				button_societal_flag = {
+					visible = "[SocietalValueItem.GetCountry.IsPlayer]"
+					blockoverride "icon_texture" { texture = "[SocietalValueItem.GetType.GetRightIcon]" }
+					blockoverride "icon_tooltip" { tooltipwidget = { using = SocietalValueItemRight_tooltip } }
+					blockoverride "extra_on_click" { onclick = "[SocietalValuesLateralView.SetClickedSocietalValueItem(SocietalValueItem.Self, '(bool)no')]" }
+					blockoverride "encourage_enabled" { enabled = "[SocietalValueItem.IsEncourageRightEnabled]" }
+					blockoverride "encourage_title" { title = "[SocietalValueItem.GetEncourageRightTitle]" }
+					blockoverride "encourage_description" { description = "[SocietalValueItem.GetEncourageRightDescription]" }
+					blockoverride "encourage_on_action" { on_action_with_params = "[SocietalValueItem.OnEncourageRight]" }
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding margin = { 10 2 } spacing = 6
+				progressbar = {
+					layoutpolicy_horizontal = expanding size = { -1 8 }
+					value = "[Abs_float(Min_float(SocietalValueItem.GetPosition, '(float)0'))]" min = 0 max = 100
+					invertprogress = yes texture_density = 1 spriteType = Corneredtiled spriteborder = { 2 2 }
+					noprogresstexture = "gfx/interface/fo_ui/paper/fo_paper_bar_track.dds"
+					progresstexture = "gfx/interface/fo_ui/gov/fo_poseidon_bar_fill.dds"
+				}
+				text_single = { size = { 54 14 } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[Abs_float(SocietalValueItem.GetDirection)|2]" }
+				progressbar = {
+					layoutpolicy_horizontal = expanding size = { -1 8 }
+					value = "[Abs_float(Max_float(SocietalValueItem.GetPosition, '(float)0'))]" min = 0 max = 100
+					texture_density = 1 spriteType = Corneredtiled spriteborder = { 2 2 }
+					noprogresstexture = "gfx/interface/fo_ui/paper/fo_paper_bar_track.dds"
+					progresstexture = "gfx/interface/fo_ui/gov/fo_poseidon_bar_fill.dds"
+				}
+			}
+		}
+	}
+}
+
+types Values {
+	type button_societal_flag = button {
+		name = "societal_values_toggle_anchor"
+		size = { 30 30 }
+		texture = "gfx/interface/fo_ui/gov/fo_poseidon_btn_flat.dds" texture_density = 1 spriteType = Corneredstretched spriteborder = { 4 4 } frame_grid = { 4 1 }
+		using = button_common_properties_template
+		action_tooltip = { click_type = right click_mode = single block "encourage_enabled" { enabled = yes } block "encourage_title" { title = "" } block "encourage_description" { description = "" } block "encourage_on_action" {} }
+		action_tooltip = { click_type = left click_mode = single title = "GOVERNMENT_REFORMS" on_action = "[SocietalValuesLateralView.ToggleSocietalValuesSelectMenu(PdxGuiWidget.FindParent('societal_values_toggle_anchor').Self)]" }
+		tooltipwidget = { using = SocietalValueItem_tooltip }
+		icon = { parentanchor = center size = { 22 22 } block "icon_texture" { texture = "[SocietalValueItem.GetType.GetLeftIcon]" } block "icon_tooltip" { tooltipwidget = { using = SocietalValueItemLeft_tooltip } } }
+	}
+}

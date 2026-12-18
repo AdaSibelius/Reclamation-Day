@@ -58,7 +58,7 @@ types FoSurveyInfraTypes {
 				}
 				fo_survey_nav_chip = {
 					size = { 22 22 } visible = "[And3(Building.CanPlayerUpgrade, Or(Not(BuildingType.IsForeign), LocationBuildingItem.IsPlayerBuilding), Not(BuildingType.OnlyEstatesCanBuild))]"
-					datacontext = "[BuildingType.GetNextReplacementBuilding(Player.Self)]" enabled = "[CanUpgradeToBuilding(BuildingType.Self, Location.Self)]"
+					datacontext = "[LocationBuildingItem.GetBuilding.GetType.GetNextReplacementBuilding(Player.Self)]" enabled = "[CanUpgradeToBuilding(BuildingType.Self, Location.Self)]"
 					action_tooltip = { click_mode = single click_type = left click_modifier = default title = "UPGRADE_BUILDING_ACTION" enabled = "[CanUpgradeToBuilding(BuildingType.Self, Location.Self)]" description = "[CanUpgradeToBuildingInfo(BuildingType.Self, Location.Self)]" cost = "[GetBuildOrExpandBuildingCostValue(BuildingType.Self, Location.Self)]" on_action = "[UpgradeBuildingDefault(BuildingType.Self, Location.Self)]" }
 					tooltipwidget = { using = construct_building_in_location_tt }
 					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono" raw_text = "^" }
@@ -150,8 +150,8 @@ types FoSurveyInfraTypes {
 							}
 						}
 					}
-					fo_paper_action_btn = { name = "location_road" size = { 104 44 } tooltipwidget = { BasicFunctionalTooltip = {} } action_tooltip = { click_type = left click_mode = single title = "LOC_OPEN_ROADS" on_action = "[ShowRoadBuilder(LocationView.GetLocation)]" } action_tooltip = { visible = "[Not(And(Location.IsCapital, Location.GetOwner.IsPlayer))]" click_type = right click_mode = confirm conditions = "LOC_CANNOT_BUILD_ROAD_TO_CAPITAL" title = "LOC_BUILD_ROAD_TO_CAPITAL" enabled = "[LocationView.IsBuildRoadToCapitalEnabled]" on_action = "[LocationView.BuildRoadToCapital]" } blockoverride "fo_paper_action_text" { text = "fo_survey_lbl_roads" fontsize = 11 } }
-					fo_paper_action_btn = { size = { 104 44 } visible = "[Location.HasOwner]" tooltipwidget = { BasicFunctionalTooltip = {} } action_tooltip = { click_type = left click_mode = single title = "MANAGE_LOCATION_BUILDINGS" on_action = "[ShowLocationProductionView(Location.GetId, '(bool)no')]" on_action = "[OpenLateralViewWithParams('location_production', 'display = lists')]" } blockoverride "fo_paper_action_text" { text = "fo_survey_lbl_manage" fontsize = 10 } }
+					fo_paper_action_btn = { name = "location_road" layoutpolicy_horizontal = fixed size = { 76 44 } tooltipwidget = { BasicFunctionalTooltip = {} } action_tooltip = { click_type = left click_mode = single title = "LOC_OPEN_ROADS" on_action = "[ShowRoadBuilder(LocationView.GetLocation)]" } action_tooltip = { visible = "[Not(And(Location.IsCapital, Location.GetOwner.IsPlayer))]" click_type = right click_mode = confirm conditions = "LOC_CANNOT_BUILD_ROAD_TO_CAPITAL" title = "LOC_BUILD_ROAD_TO_CAPITAL" enabled = "[LocationView.IsBuildRoadToCapitalEnabled]" on_action = "[LocationView.BuildRoadToCapital]" } blockoverride "fo_paper_action_text" { text = "fo_survey_lbl_roads" align = center|nobaseline fontsize = 10 } }
+					fo_paper_action_btn = { layoutpolicy_horizontal = fixed size = { 98 44 } visible = "[Location.HasOwner]" tooltipwidget = { BasicFunctionalTooltip = {} } action_tooltip = { click_type = left click_mode = single title = "MANAGE_LOCATION_BUILDINGS" on_action = "[ShowLocationProductionView(Location.GetId, '(bool)no')]" on_action = "[OpenLateralViewWithParams('location_production', 'display = lists')]" } blockoverride "fo_paper_action_text" { text = "fo_survey_lbl_manage" align = center|nobaseline fontsize = 10 } }
 				}
 
 				vbox = {

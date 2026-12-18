@@ -1,0 +1,33 @@
+﻿# Explicit override of vanilla societal_values_lateralview.gui (1,071L) -> Poseidon Energy Values Register.
+
+fo_paper_lateralview = {
+	name = "societal_values_lateralview"
+	widgetid = "societal_values_lateralview"
+
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/gov/fo_poseidon_canvas.dds" }
+	blockoverride "fo_paper_topbuttons_extra" { using = fo_gov_topbuttons_extra }
+
+	blockoverride "fo_paper_masthead" {
+		vbox = {
+			layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
+			text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 10 default_format = "#fo_ink_navy_mono" text = "fo_gov_poseidon_kicker" }
+			text_single = { layoutpolicy_horizontal = expanding margin = { 80 0 } autoresize = yes align = center|nobaseline fontsize = 21 default_format = "#fo_ink_display" text = "GOV_TAB" }
+			icon = { layoutpolicy_horizontal = expanding size = { -1 6 } texture = "gfx/interface/fo_ui/gov/fo_poseidon_rule.dds" }
+		}
+	}
+
+	blockoverride "fo_paper_tabs" { using = fo_gov_main_tabs }
+
+	blockoverride "fo_paper_body_scrollarea" {
+		fo_gov_values_body = {}
+	}
+}
+
+select_menu_left = {
+	datacontext = "[SocietalValuesSelectMenu.Parent]"
+	datacontext = "[SocietalValuesLateralView.GetClickedSocietalValueItem]"
+	blockoverride "menu_setup" { name = "societal_values_select_menu" }
+	blockoverride "close_on_action" { on_action = "[SocietalValuesSelectMenu.OnClose]" }
+	blockoverride "select_header_text" { text = "GOVERNMENT_REFORMS" }
+	blockoverride "select_content" { fo_gov_values_select_body = {} }
+}

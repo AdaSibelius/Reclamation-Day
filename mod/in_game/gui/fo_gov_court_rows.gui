@@ -1,0 +1,95 @@
+﻿# Reusable Med-Tek warm-ivory court & dynasty personnel rows for character/court/dynasty views.
+
+types FoGovCourtRowTypes {
+	type fo_medtek_person_row = widget {
+		layoutpolicy_horizontal = expanding
+		size = { -1 62 }
+		background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 8
+			margin = { 6 4 }
+
+			fo_gov_empty_aperture = {
+				blockoverride "fo_aperture_size" { size = { 46 54 } }
+				blockoverride "fo_aperture_ctx" {}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 2
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 6
+
+					text_single = {
+						layoutpolicy_horizontal = expanding
+						autoresize = no
+						size = { -1 18 }
+						align = left|nobaseline
+						elide = right
+						fontsize = 12
+						default_format = "#fo_ink_charcoal_bold"
+						text = "[Character.GetNameWithNoTooltip]"
+					}
+
+					text_single = {
+						autoresize = yes
+						align = right|nobaseline
+						fontsize = 11
+						default_format = "#fo_ink_navy_mono"
+						raw_text = "[Character.GetAge]Y"
+						tooltipwidget = { using = AgeAndSex_tooltip }
+					}
+
+					gender_icon = {
+						blockoverride "gender_icon_size" { size = { 15 15 } }
+						blockoverride "tooltip_override" {}
+					}
+				}
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 8
+
+					text_single = {
+						autoresize = yes
+						align = left|nobaseline
+						fontsize = 11
+						default_format = "#fo_ink_muted"
+						text = "[Character.GetRoleName]"
+					}
+
+					expand = {}
+
+					hbox = {
+						visible = "[Character.ShowsStats]"
+						spacing = 6
+						tagtooltip_enabled = yes
+						tooltip = "[Character.GetAbilityTooltip]"
+
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_westtek_mono" raw_text = "A:[Character.GetAbility('adm')]" }
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_westtek_mono" raw_text = "D:[Character.GetAbility('dip')]" }
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_westtek_mono" raw_text = "M:[Character.GetAbility('mil')]" }
+					}
+				}
+			}
+
+			block "fo_medtek_person_row_extra" {}
+		}
+	}
+
+	type fo_medtek_person_chip = widget {
+		size = { 46 54 }
+		visible = "[Character.IsValid]"
+
+		fo_gov_empty_aperture = {
+			blockoverride "fo_aperture_size" { size = { 42 50 } }
+			blockoverride "fo_aperture_ctx" {}
+		}
+
+		block "fo_medtek_person_chip_badge" {}
+	}
+}

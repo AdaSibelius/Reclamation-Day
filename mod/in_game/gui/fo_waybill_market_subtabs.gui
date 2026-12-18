@@ -119,14 +119,14 @@
 			blockoverride "fo_paper_hdr_label_format" { default_format = "#fo_ink_rust_mono" fontsize = 10 }
 			blockoverride "fo_paper_hdr_label" { text = "fo_waybill_col_route" }
 			blockoverride "fo_paper_hdr_extra_cols" {
-				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 46 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_qty" }
-				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 46 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_cap" }
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 52 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_qty" }
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 52 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_cap_short" }
 			}
-			blockoverride "fo_paper_hdr_col1_size" { size = { 56 24 } }
+			blockoverride "fo_paper_hdr_col1_size" { size = { 72 24 } }
 			blockoverride "fo_paper_hdr_col1_text" { text = "fo_waybill_col_ppu" fontsize = 10 }
 		}
 
-		filtered_sorted_list = {
+		fo_paper_filtered_list = {
 			name = "trade_filtered_sorted_list"
 			datacontext = "[SelectedMarketLateralView.GetTradeMarketEntriesSortSearch]"
 			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
@@ -155,7 +155,7 @@
 			blockoverride "fo_paper_hdr_col1_size" { size = { 54 24 } }
 			blockoverride "fo_paper_hdr_col1_text" { raw_text = "PWR" fontsize = 10 }
 		}
-		filtered_sorted_list = {
+		fo_paper_filtered_list = {
 			datacontext = "[SelectedMarketLateralView.GetMerchantsSortSearch]"
 			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
 			blockoverride "scroll_list_layout" {
@@ -180,7 +180,7 @@
 			blockoverride "fo_paper_hdr_col1_size" { size = { 56 24 } }
 			blockoverride "fo_paper_hdr_col1_text" { text = "fo_waybill_col_stock" fontsize = 10 }
 		}
-		filtered_sorted_list = {
+		fo_paper_filtered_list = {
 			datacontext = "[SelectedMarketLateralView.GetFoodSourcesSortSearch]"
 			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
 			blockoverride "scroll_list_layout" {

@@ -66,7 +66,7 @@ fo_paper_lateralview = {
 	}
 
 	blockoverride "fo_paper_body_scrollarea" {
-		filtered_sorted_list = {
+		fo_paper_filtered_list = {
 			datacontext = "[LocationProductionView.GetBuildingsSortSearch.WithFilterTags('building')]"
 			name = "location_production_filtered_list"
 			using = layoutpolicy_expanding
@@ -92,7 +92,6 @@ fo_paper_lateralview = {
 
 			blockoverride "scroll_list_is_empty" {
 				visible = "[And(IsDataModelEmpty(LocationProductionView.GetBuildingItems), LocationProductionView.Vars.NotExistOrHasValue('display', 'lists'))]"
-				default_format = "#fo_ink_muted"
 			}
 			blockoverride "scroll_list_is_empty_text" { text = "BUILDINGS_SCROLL_LIST_EMPTY" }
 

@@ -99,7 +99,7 @@ template trade_order_trades_tooltip {
 								blockoverride "field_text" {
 									visible = "[GreaterThan_int32(TradeOrderGoodsEntryItem.GetTradeCount, '(int32)0')]"
 									align = right|nobaseline
-									raw_text = "[TradeOrderGoodsEntryItem.GetTradeCount]@trade! [TradeOrderGoodsEntryItem.GetProfitPerCapacity|+=2]@profit_trade!"
+									raw_text = "[TradeOrderGoodsEntryItem.GetTradeCount]@trade! [TradeOrderGoodsEntryItem.GetProfitPerTC|+=2]@profit_trade!"
 								}
 								blockoverride "field_right" {}
 							}

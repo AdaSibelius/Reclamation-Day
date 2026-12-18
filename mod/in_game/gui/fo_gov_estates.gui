@@ -1,0 +1,94 @@
+﻿# Poseidon Energy warm-paper Estates Lower-Tab (`GovernmentView.IsLowerTabEstates`).
+
+template fo_gov_estates_area {
+	vbox = {
+		name = "estates_area_intro" widgetid = "estates_area_intro"
+		visible = "[GovernmentView.IsLowerTabEstates]" layoutpolicy_horizontal = expanding spacing = 6
+
+		fo_gov_section_header = {
+			blockoverride "fo_sec_title" { text = "fo_gov_sec_estates" }
+			blockoverride "fo_sec_metric_visible" { visible = yes }
+			blockoverride "fo_sec_metric" { raw_text = "[GovernmentView.GetImplementedReforms] / [GovernmentView.GetPossibleReformsAmount]" }
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 6 datamodel = "[GovernmentView.GetSortedEstates]"
+
+			item = {
+				vbox = {
+					layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 5 datacontext = "[EstatesItem.GetEstate]"
+					background = { texture = "gfx/interface/fo_ui/gov/fo_poseidon_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 8 datacontext = "[Estate]" tooltipwidget = { using = Estate_tooltip }
+						icon = { size = { 32 32 } texture = "[GetEstateIcon(Estate.GetType)]" }
+
+						vbox = {
+							layoutpolicy_horizontal = expanding spacing = 1
+							text_single = { autoresize = yes fontsize = 13 default_format = "#fo_ink_charcoal_bold" text = "[Estate.GetNameWithNoTooltip]" }
+							hbox = {
+								spacing = 8
+								text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_navy_mono" raw_text = "[Estate.GetRelativePower|0%] PWR" tooltipwidget = { using = estate_relative_power_tooltip } }
+								text_single = { visible = "[Not(Estate.GetType.IsAlwaysLoyal)]" autoresize = yes fontsize = 10 default_format = "#fo_ink_muted" raw_text = "[Estate.GetTotalPopulation] POP" tooltipwidget = { using = estate_population_tooltip } }
+								text_single = { visible = "[Estate.GetType.IsAlwaysLoyal]" autoresize = yes fontsize = 10 default_format = "#fo_ink_muted" raw_text = "[Player.GetAverageControl|0%] CTRL" datacontext = "[Player]" tooltipwidget = { using = AverageControlTooltip } }
+							}
+						}
+						expand = {}
+
+						hbox = {
+							visible = "[Estate.GetType.IsAlwaysLoyal]" spacing = 6
+							text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_reforms" }
+							text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_navy_mono" raw_text = "[GovernmentView.GetImplementedReforms] / [GovernmentView.GetPossibleReformsAmount]" }
+						}
+
+						hbox = {
+							visible = "[Not(Estate.GetType.IsAlwaysLoyal)]" spacing = 6 tooltipwidget = { using = estate_satisfaction_tooltip }
+							button = { visible = "[Estate.HasRebel]" size = { 24 24 } texture = "[GetRebelsIcon(Estate.GetRebel)]" onclick = "[ShowRebel(Estate.GetRebel)]" datacontext = "[Estate.GetRebel]" tooltipwidget = { using = Rebel_tooltip } }
+							vbox = {
+								spacing = 1
+								text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_sat" }
+								hbox = {
+									spacing = 3
+									text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_navy_mono" raw_text = "[Estate.GetSatisfaction|1%] ->" }
+									text_single = { autoresize = yes fontsize = 11 default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } text = "[Estate.GetTargetSatisfactionTooltipWrapper]" }
+								}
+							}
+						}
+					}
+
+					hbox = {
+						visible = "[ObjectsEqual(Player.GetGovernment.GetEstateFromKey('crown_estate').GetType, Estate.GetType)]"
+						layoutpolicy_horizontal = expanding spacing = 4
+						reform_details_dynamic = { visible = "[Not(GreaterThan_int32(GetDataModelSize(GovernmentView.GetReforms), GetReformsUILimit))]" blockoverride "reforms_datamodel" { datamodel = "[DataModelFirst(GovernmentView.GetReforms, GetReformsUILimit)]" } }
+						reform_details_dynamic = { visible = "[GreaterThan_int32(GetDataModelSize(GovernmentView.GetReforms), GetReformsUILimit)]" blockoverride "reforms_datamodel" { datamodel = "[DataModelFirst(GovernmentView.GetReforms, Subtract_int32(GetReformsUILimit, '(int32)1'))]" } }
+						expand = {}
+						fo_poseidon_flat_btn = {
+							size = { 30 38 }
+							enabled = "[GreaterThan_int32(Subtract_int32(GovernmentView.GetPossibleReformsAmount, GovernmentView.GetImplementedReforms), '(int32)0')]"
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+							action_tooltip = { click_type = left click_mode = single title = "REFORMS_SIDEMENU" on_action = "[ShowGovernmentReformsLateralView]" enabled = "[GreaterThan_int32(Subtract_int32(GovernmentView.GetPossibleReformsAmount, GovernmentView.GetImplementedReforms), '(int32)0')]" conditions = "[MakeItFailLoc('REFORMS_AT_MAXIMUM_CAPACITY')]" }
+							action_tooltip = { click_type = left click_mode = single click_modifier = ctrl title = "REFORMS_SIDEMENU_FULLSCREEN" on_action = "[ShowGovernmentReformsPerAgeLateralView]" enabled = "[GreaterThan_int32(Subtract_int32(GovernmentView.GetPossibleReformsAmount, GovernmentView.GetImplementedReforms), '(int32)0')]" conditions = "[MakeItFailLoc('REFORMS_AT_MAXIMUM_CAPACITY')]" }
+							blockoverride "fo_btn_content" { text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 16 default_format = "#fo_ink_navy_mono" raw_text = "+" } }
+						}
+					}
+
+					hbox = {
+						visible = "[Not(ObjectsEqual(Player.GetGovernment.GetEstateFromKey('crown_estate').GetType, Estate.GetType))]"
+						layoutpolicy_horizontal = expanding spacing = 4
+						privilige_details_dynamic = { visible = "[Not(GreaterThan_int32(GetDataModelSize(EstatesItem.GetPrivileges), GetEstatePriviligesUILimit))]" blockoverride "reforms_datamodel" { datamodel = "[DataModelFirst(EstatesItem.GetPrivileges, GetEstatePriviligesUILimit)]" } }
+						privilige_details_dynamic = { visible = "[GreaterThan_int32(GetDataModelSize(EstatesItem.GetPrivileges), GetEstatePriviligesUILimit)]" blockoverride "reforms_datamodel" { datamodel = "[DataModelFirst(EstatesItem.GetPrivileges, Subtract_int32(GetEstatePriviligesUILimit, '(int32)1'))]" } }
+						expand = {}
+						fo_poseidon_flat_btn = {
+							size = { 30 38 } action_tooltip = { title = "ADD_NEW_PRIVILEGE" on_action = "[EstatesItem.AddNewPrivilege]" } tooltipwidget = { BasicFunctionalTooltip = {} }
+							blockoverride "fo_btn_content" { text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 16 default_format = "#fo_ink_navy_mono" raw_text = "+" } }
+						}
+						fo_poseidon_flat_btn = {
+							size = { 30 38 } action_tooltip = { title = "ESTATE_ACTIONS_MENU_T" on_action = "[EstatesItem.OpenActionsWindow]" } tooltipwidget = { BasicFunctionalTooltip = {} }
+							blockoverride "fo_btn_content" { icon = { parentanchor = center size = { 16 16 } texture = "gfx/interface/icons/flat_icons/menu_icon.dds" tintcolor = { 0.141 0.220 0.302 1.0 } texture_density = 2 } }
+						}
+					}
+				}
+			}
+		}
+	}
+}

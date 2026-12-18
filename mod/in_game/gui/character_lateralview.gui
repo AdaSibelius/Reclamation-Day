@@ -1,70 +1,73 @@
-﻿# Explicit override of vanilla character_lateralview.gui (1,924L) -> RobCo UOS Personnel Dossier.
+﻿# Explicit override of vanilla character_lateralview.gui (1,924L) -> Med-Tek Biometric Personnel Intake Form.
 
-fo_crt_lateralview = {
+fo_paper_lateralview = {
 	name = "character_lateralview"
 	datacontext = "[CharacterLateralview.GetCharacter]"
 
-	blockoverride "fo_crt_topbuttons_extra" {
-		button = {
-			parentanchor = right|top position = { -54 20 } size = { 24 24 }
-			texture = "gfx/interface/fo_ui/crt/fo_crt_btn_flat.dds" texture_density = 1 frame_grid = { 4 1 }
-			using = button_common_properties_template
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/gov/fo_medtek_canvas.dds" }
+
+	blockoverride "fo_paper_topbuttons_extra" {
+		button_minimize = {
+			parentanchor = right|top position = { -46 12 } size = { 24 24 }
+			blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/goto.dds" texture_density = 2 }
 			action_tooltip = { title = "GO_TO_CAPITAL_TEXT" on_action = "[PanToLocation(CharacterLateralview.GetCharacter.GetLocation)]" }
 			tooltipwidget = { BasicFunctionalTooltip = {} } using = snd_UI_backward
-			icon = { parentanchor = center size = { 16 16 } texture = "gfx/interface/buttons/flats/goto.dds" texture_density = 2 }
 		}
 	}
 
-	blockoverride "fo_crt_kicker" { text = "fo_crt_char_kicker" }
-
-	blockoverride "fo_crt_title_slot" {
-		hbox = {
-			layoutpolicy_horizontal = expanding margin = { 4 2 } spacing = 8
-			expand = {}
-			textbox = {
-				raw_text = "#fo_phosphor_white > [CharacterLateralview.GetCharacter.GetNameToFitWithNoTooltip('(int32)-1', '(bool)yes')]#!"
-				font = FoTerminalFont fontsize = 16 default_format = "#fo_phosphor_white" fonttintcolor = { 0.722 1.0 0.808 1.0 }
-				align = center|nobaseline elide = right maximumsize = { 420 -1 } autoresize = yes using = snd_UI_window_state
+	blockoverride "fo_paper_masthead" {
+		vbox = {
+			layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
+			hbox = {
+				layoutpolicy_horizontal = expanding margin = { 46 0 } spacing = 6
+				expand = {}
+				text_single = { autoresize = yes align = center|nobaseline fontsize = 10 default_format = "#fo_ink_westtek_mono" text = "fo_gov_medtek_kicker" }
+				fo_medtek_stamp = { blockoverride "fo_stamp_text" { text = "fo_gov_stamp_bio" } }
+				expand = {}
 			}
-			button_pin = {
-				size = { 20 20 } visible = "[IsPlayerValid]" datacontext = "[CharacterLateralview.GetCharacter]"
-				action_tooltip = { title = "[SelectLocalization(IsCharacterFaved(Character.Self), 'UNPIN_OUTLINER', 'PIN_OUTLINER')]" on_action = "[ToggleCharacterFav(Character.Self)]" }
-				tooltipwidget = { BasicFunctionalTooltip = {} } down = "[IsCharacterFaved(Character.Self)]"
+			hbox = {
+				layoutpolicy_horizontal = expanding margin = { 46 0 } spacing = 6
+				expand = {}
+				text_single = { autoresize = yes maximumsize = { 360 26 } align = center|nobaseline elide = right fontsize = 20 default_format = "#fo_ink_display" text = "[CharacterLateralview.GetCharacter.GetNameToFitWithNoTooltip('(int32)-1', '(bool)yes')]" using = snd_UI_window_state }
+				button_pin = {
+					size = { 20 20 } visible = "[IsPlayerValid]" datacontext = "[CharacterLateralview.GetCharacter]"
+					action_tooltip = { title = "[SelectLocalization(IsCharacterFaved(Character.Self), 'UNPIN_OUTLINER', 'PIN_OUTLINER')]" on_action = "[ToggleCharacterFav(Character.Self)]" }
+					tooltipwidget = { BasicFunctionalTooltip = {} } down = "[IsCharacterFaved(Character.Self)]"
+				}
+				expand = {}
 			}
-			expand = {}
+			icon = { layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/gov/fo_medtek_rule.dds" }
 		}
-		using = fo_crt_rule
 	}
 
-	blockoverride "fo_crt_subheader" { using = fo_crt_char_hero_panel }
+	blockoverride "fo_paper_subheader" { using = fo_medtek_char_hero_panel }
 
-	blockoverride "fo_crt_body_content" {
-		fo_crt_section_header = {
+	blockoverride "fo_paper_body_content" {
+		fo_gov_section_header = {
 			visible = "[Or4(CharacterLateralview.GetCharacter.GetFather.IsValid, CharacterLateralview.GetCharacter.GetMother.IsValid, GreaterThan_int32(CharacterLateralview.GetCharacter.GetSpousesAmount, '(int32)0'), Or(GreaterThan_int32(GetDataModelSize(CharacterLateralview.GetCharacter.GetChildren), '(int32)0'), GreaterThan_int32(CharacterLateralview.GetCharacter.GetBetrothedAmount, '(int32)0')))]"
-			blockoverride "fo_crt_sec_title" { text = "fo_crt_sec_lineage" }
+			blockoverride "fo_sec_rule" { icon = { layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/gov/fo_medtek_rule.dds" } }
+			blockoverride "fo_sec_title" { text = "fo_gov_sec_lineage" default_format = "#fo_ink_westtek_mono" }
 		}
 
 		hbox = {
 			layoutpolicy_horizontal = expanding spacing = 10
 			visible = "[Or(CharacterLateralview.GetCharacter.GetFather.IsValid, CharacterLateralview.GetCharacter.GetMother.IsValid)]"
-
 			hbox = {
 				visible = "[CharacterLateralview.GetCharacter.GetFather.IsValid]" layoutpolicy_horizontal = expanding spacing = 6
-				using = fo_crt_lineage_frame blockoverride "fo_lineage_ctx" { datacontext = "[CharacterLateralview.GetCharacter.GetFather]" }
+				using = fo_medtek_lineage_frame blockoverride "fo_lineage_ctx" { datacontext = "[CharacterLateralview.GetCharacter.GetFather]" }
 				vbox = {
 					layoutpolicy_horizontal = expanding
-					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_phosphor_muted" text = "fo_crt_lbl_father" }
-					textbox = { raw_text = "#fo_phosphor_white [CharacterLateralview.GetCharacter.GetFather.GetNameWithNoTooltip]#!" font = FoTerminalFont fontsize = 11 default_format = "#fo_phosphor_white" fonttintcolor = { 0.722 1.0 0.808 1.0 } elide = right maximumsize = { 170 -1 } autoresize = yes }
+					text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_father" }
+					text_single = { autoresize = yes maximumsize = { 170 -1 } elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[CharacterLateralview.GetCharacter.GetFather.GetNameWithNoTooltip]" }
 				}
 			}
-
 			hbox = {
 				visible = "[CharacterLateralview.GetCharacter.GetMother.IsValid]" layoutpolicy_horizontal = expanding spacing = 6
-				using = fo_crt_lineage_frame blockoverride "fo_lineage_ctx" { datacontext = "[CharacterLateralview.GetCharacter.GetMother]" }
+				using = fo_medtek_lineage_frame blockoverride "fo_lineage_ctx" { datacontext = "[CharacterLateralview.GetCharacter.GetMother]" }
 				vbox = {
 					layoutpolicy_horizontal = expanding
-					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_phosphor_muted" text = "fo_crt_lbl_mother" }
-					textbox = { raw_text = "#fo_phosphor_white [CharacterLateralview.GetCharacter.GetMother.GetNameWithNoTooltip]#!" font = FoTerminalFont fontsize = 11 default_format = "#fo_phosphor_white" fonttintcolor = { 0.722 1.0 0.808 1.0 } elide = right maximumsize = { 170 -1 } autoresize = yes }
+					text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_mother" }
+					text_single = { autoresize = yes maximumsize = { 170 -1 } elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[CharacterLateralview.GetCharacter.GetMother.GetNameWithNoTooltip]" }
 				}
 			}
 		}
@@ -78,7 +81,11 @@ fo_crt_lateralview = {
 
 		vbox = { layoutpolicy_horizontal = expanding visible = "[GreaterThan_int32(CharacterLateralview.GetCharacter.GetBetrothedAmount, '(int32)0')]" using = betrothed_character_view }
 
-		fo_crt_section_header = { visible = "[CharacterLateralview.GetCharacter.IsAlive]" blockoverride "fo_crt_sec_title" { text = "fo_crt_sec_actions" } }
+		fo_gov_section_header = {
+			visible = "[CharacterLateralview.GetCharacter.IsAlive]"
+			blockoverride "fo_sec_rule" { icon = { layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/gov/fo_medtek_rule.dds" } }
+			blockoverride "fo_sec_title" { text = "fo_gov_sec_actions" default_format = "#fo_ink_westtek_mono" }
+		}
 
 		vbox = {
 			visible = "[CharacterLateralview.GetCharacter.IsAlive]" layoutpolicy_horizontal = expanding spacing = 4
@@ -88,8 +95,8 @@ fo_crt_lateralview = {
 				hbox = {
 					layoutpolicy_horizontal = expanding spacing = 4 datacontext = "[CharacterActionItem.GetUIAction]"
 
-					fo_crt_flat_btn = {
-						layoutpolicy_horizontal = expanding size = { -1 32 } using = button_action_provider
+					fo_medtek_flat_btn = {
+						layoutpolicy_horizontal = expanding size = { -1 30 } using = button_action_provider
 						tooltipwidget = {
 							ContextualTooltipType = {
 								blockoverride "title_text" { text = "[UIAction.GetTitle]" }
@@ -108,14 +115,14 @@ fo_crt_lateralview = {
 								}
 							}
 						}
-						blockoverride "fo_crt_flat_btn_content" {
+						blockoverride "fo_btn_content" {
 							hbox = {
 								margin = { 8 2 } spacing = 8
-								icon = { visible = "[Not(CharacterActionItem.HasEffectsInfo)]" size = { 20 20 } texture = "[CharacterActionItem.GetIcon]" texture_density = 2 }
-								icon = { visible = "[CharacterActionItem.HasEffectsInfo]" size = { 20 20 } datacontext = "[Character.GetEducation]" texture = "[GetEducationIcon(ChildEducation.Self)]" texture_density = 2 }
-								text_single = { visible = "[Not(CharacterActionItem.HasEffectsInfo)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 24 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_phosphor" raw_text = "> [UIActionProvider.GetTitle]" }
-								text_single = { visible = "[CharacterActionItem.HasEffectsInfo]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 24 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_phosphor" raw_text = "> [Select_CString(Character.HasEducation, CharacterActionItem.GetTitle, Localize('SELECT_EDUCATION'))]" }
-								text_single = { visible = "[CharacterActionItem.HasEffectsInfo]" autoresize = yes fontsize = 11 default_format = "#fo_phosphor_mint" text = "[CharacterActionItem.GetEffectsInfo]" }
+								icon = { visible = "[Not(CharacterActionItem.HasEffectsInfo)]" size = { 18 18 } texture = "[CharacterActionItem.GetIcon]" texture_density = 2 }
+								icon = { visible = "[CharacterActionItem.HasEffectsInfo]" size = { 18 18 } datacontext = "[Character.GetEducation]" texture = "[GetEducationIcon(ChildEducation.Self)]" texture_density = 2 }
+								text_single = { visible = "[Not(CharacterActionItem.HasEffectsInfo)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[UIActionProvider.GetTitle]" }
+								text_single = { visible = "[CharacterActionItem.HasEffectsInfo]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Select_CString(Character.HasEducation, CharacterActionItem.GetTitle, Localize('SELECT_EDUCATION'))]" }
+								text_single = { visible = "[CharacterActionItem.HasEffectsInfo]" autoresize = yes fontsize = 10 default_format = "#fo_ink_westtek_mono" text = "[CharacterActionItem.GetEffectsInfo]" }
 							}
 						}
 					}

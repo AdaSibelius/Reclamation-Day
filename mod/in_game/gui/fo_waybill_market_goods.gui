@@ -155,7 +155,7 @@
 			blockoverride "fo_paper_hdr_col1_text" { text = "fo_waybill_col_act" align = center|nobaseline fontsize = 10 }
 		}
 
-		filtered_sorted_list = {
+		fo_paper_filtered_list = {
 			datacontext = "[SelectedMarketLateralView.GetGoodsMarketEntriesSortSearch]"
 			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
 			blockoverride "scroll_list_layout" {
@@ -182,7 +182,7 @@
 			blockoverride "fo_paper_hdr_col1_size" { size = { 48 24 } }
 			blockoverride "fo_paper_hdr_col1_text" { raw_text = "IMP" fontsize = 10 }
 		}
-		filtered_sorted_list = {
+		fo_paper_filtered_list = {
 			datacontext = "[SelectedMarketLateralView.GetInRangeGoodsEntriesSortSearch]"
 			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
 			blockoverride "scroll_list_layout" {

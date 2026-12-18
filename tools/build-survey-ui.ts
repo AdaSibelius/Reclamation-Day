@@ -63,7 +63,7 @@ function main(): void {
     32,
     make4FrameStrip(128, 32, [
       {
-        fill: C.inset,
+        fill: [190, 181, 158, 255] as Rgba,
         sideRule: { t: 1, color: C.muted },
         topRule: { t: 1, color: C.muted },
         bottomRule: { t: 2, color: C.sage },
@@ -75,17 +75,17 @@ function main(): void {
         bottomRule: { t: 2, color: C.sage },
       },
       {
-        fill: C.hover,
+        fill: C.canvas,
         sideRule: { t: 1, color: C.sage },
         topRule: { t: 2, color: C.sageSoft },
         bottomRule: { t: 2, color: C.sage },
       },
       {
-        fill: C.canvas,
-        sideRule: { t: 1, color: C.sage },
-        topRule: { t: 3, color: C.sage },
+        fill: [243, 239, 228, 255] as Rgba,
+        sideRule: { t: 2, color: C.sage },
+        topRule: { t: 5, color: C.sage },
         draw: (b, sw, sh, ox, fw) => {
-          rect(b, sw, sh, ox + 1, 3, fw - 2, 1, C.ink);
+          rect(b, sw, sh, ox + 2, 5, fw - 4, 1, C.ink);
         },
       },
     ]),

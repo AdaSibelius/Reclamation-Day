@@ -1,0 +1,159 @@
+﻿# Poseidon Energy warm-paper Laws & Statutes views (`LawsView`).
+
+types FoGovLawsTypes {
+	type fo_gov_statute_chip = fo_poseidon_flat_btn {
+		layoutpolicy_horizontal = expanding size = { -1 42 }
+		block "chip_setup" {}
+		blockoverride "fo_btn_content" {
+			hbox = {
+				margin = { 6 3 } spacing = 6
+				icon = { size = { 22 22 } block "chip_icon" {} }
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 1
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 13 } align = left|nobaseline elide = right fontsize = 9 default_format = "#fo_ink_navy_mono" block "chip_lbl" { raw_text = "" } }
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" block "chip_val" { raw_text = "" } }
+				}
+			}
+		}
+	}
+
+	type fo_gov_laws_body = vbox {
+		name = "laws_tab_area" widgetid = "laws_tab_area"
+		using = layoutpolicy_expanding spacing = 6
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			fo_gov_statute_chip = {
+				datacontext = "[Player.GetGovernment.GetHeirSelection]" tooltipwidget = { using = HeirSelection_tooltip }
+				action_tooltip = { click_type = left title = "NEW_SUCCESSION_LAW" on_action = "[ShowSelectSuccessionLaw]" }
+				blockoverride "chip_icon" { texture = "[GetConceptTexture('succession_law')]" }
+				blockoverride "chip_lbl" { text = "game_concept_succession_law" }
+				blockoverride "chip_val" { text = "[Player.GetGovernment.GetHeirSelection.GetNameWithNoTooltip]" }
+			}
+			fo_gov_statute_chip = {
+				datacontext = "[GetGenericAction('change_employment_system')]" tooltipwidget = { using = generic_action_tooltip }
+				visible = "[PdxGuiWidget.IsUberButtonVisible]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+				scripted_action_tooltip = { click_type = left click_mode = single action_name = "change_employment_system" actor = "[Player]" }
+				blockoverride "chip_icon" { texture = "[GetConceptTexture('employment_system')]" }
+				blockoverride "chip_lbl" { text = "game_concept_employment_system" }
+				blockoverride "chip_val" { text = "[Player.GetEmploymentSystem.GetNameWithNoTooltip]" }
+			}
+			fo_gov_statute_chip = {
+				datacontext = "[GetGenericAction('change_parliament_type')]" tooltipwidget = { using = generic_action_tooltip }
+				visible = "[PdxGuiWidget.IsUberButtonVisible]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+				scripted_action_tooltip = { click_type = left click_mode = single action_name = "change_parliament_type" actor = "[Player]" }
+				blockoverride "chip_icon" { texture = "[GetConceptTexture('parliament')]" }
+				blockoverride "chip_lbl" { text = "game_concept_parliament_type" }
+				blockoverride "chip_val" { text = "[Player.GetGovernment.GetParliament.GetParliamentType.GetNameWithNoTooltip]" }
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			fo_gov_statute_chip = {
+				size = { -1 38 } datacontext = "[Player]" tooltipwidget = { using = court_language_tooltip }
+				enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+				scripted_action_tooltip = { click_type = left click_mode = single action_name = "change_court_language" actor = "[Player]" }
+				blockoverride "chip_icon" { texture = "[GetConceptTexture('court_language')]" }
+				blockoverride "chip_lbl" { text = "game_concept_court_language" }
+				blockoverride "chip_val" { text = "[Player.GetCourtLanguage.GetNameWithNoTooltip]" }
+			}
+			fo_gov_statute_chip = {
+				size = { -1 38 } datacontext = "[Player]" tooltipwidget = { using = liturgical_language_tooltip }
+				enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+				scripted_action_tooltip = { click_type = left click_mode = single action_name = "change_liturgical_language" actor = "[Player]" }
+				blockoverride "chip_icon" { texture = "gfx/interface/icons/flat_icons/language.dds" tintcolor = { 0.141 0.220 0.302 1.0 } }
+				blockoverride "chip_lbl" { text = "game_concept_liturgical_language" }
+				blockoverride "chip_val" { text = "[Player.GetLiturgicalLanguage.GetNameWithNoTooltip]" }
+			}
+		}
+
+		fo_paper_filtered_list = {
+			datacontext = "[LawsView.GetLawCategoriesSortSearch]"
+			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
+			blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(LawsView.GetLawCategories)]" }
+			blockoverride "scroll_list_is_empty_text" { text = "LAWS_SCROLL_LIST_EMPTY" }
+
+			blockoverride "searchbar_extra_pre_content" {
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+					datamodel = "[LawsView.GetFilterCategories]"
+					item = {
+						fo_poseidon_tab_item = {
+							size = { -1 26 } down = "[LawCategory.IsFilterActive]"
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+							action_tooltip = { title = "[LawCategory.GetName]" on_action = "[LawCategory.ToggleFilter]" }
+							blockoverride "fo_paper_tab_left" { icon = { size = { 16 16 } texture = "[LawCategory.GetCategoryIcon]" } }
+							blockoverride "fo_paper_tab_text" { text = "[LawCategory.GetName]" fontsize = 9 }
+						}
+					}
+				}
+			}
+
+			blockoverride "scroll_list_layout" {
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 8 margin_right = 12
+					datamodel = "[LawsView.GetLawCategories]"
+					item = {
+						vbox = {
+							layoutpolicy_horizontal = expanding spacing = 5
+							datamodel = "[LawCategory.GetLaws]"
+							item = {
+								vbox = {
+									layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 5
+									background = { texture = "gfx/interface/fo_ui/gov/fo_poseidon_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+									button = {
+										layoutpolicy_horizontal = expanding size = { -1 38 }
+										enabled = "[LawsView.IsLawEnabled(Law.Self)]" tooltipwidget = { using = Law_tooltip }
+										action_tooltip = { click_type = left click_mode = single title = "[LawsView.GetLawEnabledInfo(Law.Self)]" on_action = "[ShowSelectPolicies(Law.Self)]" }
+										hbox = {
+											size = { 100% 100% } spacing = 8
+											icon = { size = { 28 28 } texture = "[GetLawIcon(Law.Self)]" }
+											vbox = {
+												layoutpolicy_horizontal = expanding spacing = 1
+												text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Law.GetNameWithNoTooltip]" }
+												text_single = { visible = "[Player.GetGovernment.HasPolicyForLaw(Law.Self)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } align = left|nobaseline elide = right fontsize = 10 default_format = "#fo_ink_navy_mono" text = "[Player.GetGovernment.GetPolicyForLaw(Law.Self).GetNameWithNoTooltip]" }
+												text_single = { visible = "[Not(Player.GetGovernment.HasPolicyForLaw(Law.Self))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } align = left|nobaseline elide = right fontsize = 10 default_format = "#fo_ink_muted" text = "NO_POLICY_SELECTED" }
+											}
+											text_single = { visible = "[Law.HasLevels]" size = { 24 20 } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_brass_mono" text = "[Player.GetGovernment.GetPolicyForLaw(Law.Self).GetPolicyLevel]" }
+											text_single = { visible = "[Player.GetGovernment.ShouldDisplayProgressForLaw(Law.Self)]" autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_navy_mono" raw_text = "[Player.GetGovernment.GetPolicyProgressForLaw(Law.Self)|0%]" }
+										}
+									}
+
+									hbox = {
+										layoutpolicy_horizontal = expanding spacing = 5
+										datamodel = "[Law.GetPoliciesDataModel]"
+										item = {
+											fo_poseidon_flat_btn = {
+												size = { 30 30 } visible = "[LawsView.CanCodifyPolicy(Policy.Self)]"
+												enabled = "[LawsView.CanChangeToPolicy(Policy.Self)]"
+												action_tooltip = {
+													click_type = left click_mode = confirm title = "[Policy.GetNameWithNoTooltip]"
+													enabled = "[LawsView.CanChangeToPolicy(Policy.Self)]" cost = "[LawsView.GetChangePolicyCost(Policy.Self)]"
+													description = "[Policy.GetDesc]" effects = "[Policy.GetModifierText]"
+													conditions = "[LawsView.GetChangePolicyConditions(Policy.Self)]" conditions = "[MakeItFail(LawsView.GetChangePolicyLockConditions(Policy.Self))]"
+													on_action = "[LawsView.ChangeToPolicy(Policy.Self)]"
+												}
+												tooltipwidget = { using = Policy_tooltip blockoverride "title_icon_texture" { texture = "[GetLawIcon(Policy.GetLaw.Self)]" } }
+												blockoverride "fo_btn_content" {
+													widget = {
+														size = { 100% 100% }
+														background = { visible = "[And(Player.GetGovernment.HasPolicyForLaw(Law.Self), ObjectsEqual(Player.GetGovernment.GetPolicyForLaw(Law.Self), Policy.Self))]" texture = "gfx/interface/fo_ui/gov/fo_poseidon_well.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+														icon = { parentanchor = center size = { 22 22 } texture = "[GetPolicyEffectIcon(Policy.Self)]" }
+													}
+												}
+											}
+										}
+										expand = {}
+									}
+								}
+							}
+						}
+					}
+					expand = {}
+				}
+			}
+		}
+	}
+}

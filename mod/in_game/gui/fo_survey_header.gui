@@ -19,8 +19,9 @@ types FoSurveyHeaderTypes {
 		}
 
 		hbox = {
-			layoutpolicy_horizontal = expanding margin = { 68 0 } spacing = 6
+			layoutpolicy_horizontal = expanding margin = { 80 0 } spacing = 6
 			visible = "[Not(LocationView.Vars.Exists('edit_name'))]"
+			expand = {}
 
 			button = {
 				size = { 24 24 }
@@ -45,17 +46,20 @@ types FoSurveyHeaderTypes {
 			}
 
 			button = {
-				layoutpolicy_horizontal = expanding size = { -1 26 }
+				size = { -1 -1 }
 				action_tooltip = { click_type = right click_mode = single cursor = "location_menu" title = "CLICK_ACTION_LOCATION_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
 				tooltipwidget = { using = location_tooltip_alt }
 				contextmenu_widget = { LocationContextMenu = {} }
-				text_single = {
-					size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 20 elide = right
-					default_format = "#fo_ink_display" text = "[Location.GetNameWithNoTooltip]"
+				hbox = {
+					set_parent_size_to_minimum = yes margin = { 2 0 }
+					text_single = {
+						autoresize = yes maximumsize = { 290 26 } align = center|nobaseline fontsize = 20 elide = right
+						default_format = "#fo_ink_display" text = "[Location.GetNameWithNoTooltip]"
+					}
 				}
 			}
 
-			widget = { size = { 24 24 } visible = "[Location.HasOwner]" }
+			expand = {}
 		}
 
 		hbox = {
@@ -215,7 +219,7 @@ types FoSurveyHeaderTypes {
 	type fo_survey_tab_item = fo_paper_tab_btn {
 		layoutpolicy_horizontal = expanding size = { -1 28 }
 		blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/survey/fo_survey_tab_btn.dds" }
-		blockoverride "fo_paper_tab_format" { default_format = "#fo_ink_sage_mono" fontsize = 10 }
+		blockoverride "fo_paper_tab_format" { default_format = "#fo_ink_charcoal_bold" fontsize = 10 }
 	}
 
 	type fo_survey_tabs = hbox {

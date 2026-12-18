@@ -150,11 +150,11 @@ types FoSurveyGoodsTypes {
 
 		fo_survey_section_hdr = { blockoverride "hdr_text" { text = "fo_survey_hdr_goods" } }
 
-		filtered_sorted_list = {
+		fo_paper_filtered_list = {
 			using = layoutpolicy_expanding
 			datacontext = "[LocationView.GetLocationGoodsSortSearch]"
 			blockoverride "scroll_list_setup" { using = layoutpolicy_expanding scrollbarpolicy_horizontal = always_off autoresizeviewport = yes viewportwidget = { widget = { scissor = yes } } scrollbar_vertical = { using = fo_paper_scrollbar_vertical } }
-			blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(LocationView.GetLocationGoodsItems)]" default_format = "#fo_ink_muted" }
+			blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(LocationView.GetLocationGoodsItems)]" }
 			blockoverride "scroll_list_is_empty_text" { text = "LOC_VIEW_GOODS_SCROLL_LIST_EMPTY" }
 			blockoverride "sort_buttons_filtered_list" {
 				sort_by_key_button = { name = "name" using = layoutpolicy_expanding }

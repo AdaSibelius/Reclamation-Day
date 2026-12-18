@@ -1,0 +1,177 @@
+﻿# Med-Tek warm-ivory Character Sheet hero biometric panel and family strips.
+
+template fo_medtek_lineage_frame {
+	fo_gov_empty_aperture = {
+		blockoverride "fo_aperture_size" { size = { 42 50 } }
+		blockoverride "fo_aperture_ctx" { block "fo_lineage_ctx" {} }
+	}
+}
+
+template fo_medtek_char_hero_panel {
+	datacontext = "[CharacterLateralview.GetCharacter]"
+
+	hbox = {
+		layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 10
+		background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		widget = {
+			size = { 166 196 } scissor = yes
+			background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_crt_recess.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+			ecs_scene_viewer_widget = {
+				visible = "[CharacterLateralview.GetCharacter.IsAlive]"
+				size = { 100% 100% } name = "event_window_scene_viewer"
+				scene = "[CharacterLateralview.GetCharacter.GenerateSceneDesc]"
+			}
+			ecs_scene_viewer_widget = {
+				visible = "[Not(CharacterLateralview.GetCharacter.IsAlive)]"
+				size = { 100% 100% } name = "event_window_scene_viewer_dead"
+				scene = "[CharacterLateralview.GetCharacter.GenerateSceneDesc]"
+				blockoverride "camera_shader" { shaderfile = "gfx/FX/pdxgui_desaturate.shader" effectname = "PdxGuiDesaturate" }
+			}
+
+			portrait_standard_full_body_center_button = { parentanchor = bottom|hcenter position = { 0 -4 } size = { 216 196 } }
+
+			fo_robco_portrait_tall_ani = {
+				size = { 166 196 }
+				blockoverride "fo_wrapper_bg_visible" { visible = "[Character.IsValid]" }
+			}
+
+			icon = { size = { 100% 100% } alwaystransparent = yes texture = "gfx/interface/fo_ui/fo_robco_crt_aperture_bezel.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding layoutpolicy_vertical = expanding spacing = 5
+
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 6
+				datacontext = "[CharacterLateralview.GetCharacter.GetCourtCountry]"
+				icon = {
+					visible = "[Character.HasCourtCountry]" size = { 27 18 }
+					datacontext = "[GetCountryCoatOfArms(Country.Self)]"
+					texture = "[CoatOfArmsWrapper.GetTexture('(int32)72','(int32)48')]"
+					frame = "[CoatOfArmsWrapper.GetFrame('(int32)72','(int32)48')]"
+					framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)72','(int32)48','(float)0.5')]"
+					texture_density = 2
+				}
+				text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_muted" text = "[CharacterLateralview.GetCharacter.GetRoleMask.GetRolesName]" }
+				expand = {}
+				text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_navy_mono" raw_text = "[Character.GetAge]Y" tooltipwidget = { using = AgeAndSex_tooltip } }
+				gender_icon = { blockoverride "gender_icon_size" { size = { 15 15 } } blockoverride "tooltip_override" {} tooltipwidget = { using = AgeAndSex_tooltip } }
+				text_single = { visible = "[And(Character.IsAdult, Character.IsAlive)]" autoresize = yes fontsize = 9 default_format = "#fo_ink_westtek_mono" text = "fo_gov_status_adult" }
+				text_single = { visible = "[And(Not(Character.IsAdult), Character.IsAlive)]" autoresize = yes fontsize = 9 default_format = "#fo_ink_navy_mono" text = "fo_gov_status_minor" }
+				text_single = { visible = "[Not(Character.IsAlive)]" autoresize = yes fontsize = 9 default_format = "#fo_ink_crimson_mono" text = "fo_gov_status_deceased" tooltipwidget = { using = dead_character_tooltip } }
+			}
+
+			icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_muted.dds" }
+
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 10
+				visible = "[And(Not(Character.IsArtist), Character.ShowsStats)]"
+				tagtooltip_enabled = yes tooltip = "[Character.GetAbilityTooltip]"
+				hbox = { spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_adm" } text_single = { autoresize = yes fontsize = 14 default_format = "#fo_ink_westtek_mono" text = "[Character.GetAbility('adm')]" } }
+				hbox = { spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_dip" } text_single = { autoresize = yes fontsize = 14 default_format = "#fo_ink_westtek_mono" text = "[Character.GetAbility('dip')]" } }
+				hbox = { spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_mil" } text_single = { autoresize = yes fontsize = 14 default_format = "#fo_ink_westtek_mono" text = "[Character.GetAbility('mil')]" } }
+				expand = {}
+				character_label_dynasty = { visible = "[Character.HasDynasty]" }
+			}
+
+			artist_abilities = { visible = "[Character.IsArtist]" blockoverride "abilities_format" { layoutpolicy_horizontal = expanding spacing = 10 } }
+
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 6
+				visible = "[And(CharacterLateralview.GetCharacter.HasUnit, CharacterLateralview.GetCharacter.CanSelectUnit)]"
+				datacontext = "[CharacterLateralview.GetCharacter.GetUnitPointer]"
+				fo_medtek_flat_btn = {
+					size = { 112 24 } action_tooltip = { title = "SELECT_UNIT_TT" on_action = "[SelectUnitAndPan(Character.GetUnitPointer)]" } tooltipwidget = { using = Unit_tooltip }
+					blockoverride "fo_btn_content" {
+						hbox = {
+							margin = { 6 0 } spacing = 4
+							text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_westtek_mono" raw_text = "[Unit.GetVisualStrength]" }
+							expand = {}
+							text_single = { visible = "[Unit.IsArmy]" autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" raw_text = "ARMY" }
+							text_single = { visible = "[Not(Unit.IsArmy)]" autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" raw_text = "NAVY" }
+						}
+					}
+				}
+				expand = {}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				hbox = { spacing = 4 datamodel = "[CharacterLateralview.GetTraits]" item = { widget = { size = { 28 28 } icon = { size = { 100% 100% } using = trait_item parentanchor = center } } } }
+				hbox = {
+					spacing = 4 datamodel = "[CharacterLateralview.GetNextRulerTraits]"
+					item = {
+						widget = {
+							size = { 24 24 }
+							piechart = {
+								size = { 24 24 } parentanchor = center using = piechart_angles
+								tooltipwidget = { SimpleContextualTooltipType = { blockoverride "concept_link" { text = "[trait|e]" } blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[GetConceptTexture('ruler_trait')]" } } lowpriotextcontext = "[RulerTraitEntry.GetProgressInfo]" } }
+								pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[RulerTraitEntry.GetProgressToNextTrait]" using = color_value_progress_blue }
+								pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Subtract_float('(float)100.0', RulerTraitEntry.GetProgressToNextTrait)]" using = color_value_progress_gray }
+							}
+							icon = { size = { 16 16 } parentanchor = center texture = "gfx/interface/icons/ruler_default.dds" texture_density = 2 }
+						}
+					}
+				}
+				expand = {}
+				hbox = { spacing = 4 OneOrSeveralTimedModifiers = { datacontext = "[CharacterLateralview.GetCharacter.GetTimedModifierOwner]" } }
+			}
+
+			expand = {}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 6 datacontext = "[CharacterLateralview.GetCharacter]"
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 1 datacontext = "[Character.GetCulture]" tooltipwidget = { using = culture_tooltip }
+					text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_culture" }
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[Character.GetCulture.GetNameWithNoTooltip]" }
+				}
+				icon = {
+					visible = "[Character.HasCourtCountry]" size = { 26 26 } texture = "[GetEstateIcon(Character.GetEstateType)]"
+					datacontext = "[Character.GetCourtCountry.GetGovernment.GetEstate(Character.GetEstateType)]"
+					datacontext = "[Character.GetCourtCountry]" tooltipwidget = { using = Estate_tooltip }
+				}
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 1 datacontext = "[Character.GetReligion]" tooltipwidget = { using = religion_tooltip }
+					text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_religion" }
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[Character.GetReligion.GetAdjectiveWithNoTooltip]" }
+				}
+			}
+		}
+	}
+}
+
+template partner_character_view {
+	vbox = {
+		layoutpolicy_horizontal = expanding spacing = 3
+		hbox = { layoutpolicy_horizontal = expanding spacing = 4 text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_spouses" } text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_westtek_mono" raw_text = "([CharacterLateralview.GetCharacter.GetSpousesAmount])" } expand = {} }
+		dynamicgridbox = { layoutpolicy_horizontal = expanding flipdirection = yes datamodel_wrap = 3 datamodel = "[CharacterLateralview.GetCharacter.GetSpouses]" item = { widget = { size = { 46 54 } visible = "[Character.IsValid]" using = fo_medtek_lineage_frame blockoverride "fo_lineage_ctx" { datacontext = "[Character]" } } } }
+	}
+}
+
+template betrothed_character_view {
+	vbox = {
+		layoutpolicy_horizontal = expanding spacing = 3
+		hbox = { layoutpolicy_horizontal = expanding spacing = 4 text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_betrothed" } text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_westtek_mono" raw_text = "([CharacterLateralview.GetCharacter.GetBetrothedAmount])" } expand = {} }
+		dynamicgridbox = { layoutpolicy_horizontal = expanding flipdirection = yes datamodel_wrap = 6 datamodel = "[CharacterLateralview.GetCharacter.GetBetrothed]" item = { widget = { size = { 46 54 } visible = "[Character.IsValid]" using = fo_medtek_lineage_frame blockoverride "fo_lineage_ctx" { datacontext = "[Character]" } } } }
+	}
+}
+
+template children_character_view {
+	vbox = {
+		layoutpolicy_horizontal = expanding spacing = 3
+		hbox = { layoutpolicy_horizontal = expanding spacing = 4 text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_children" } text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_westtek_mono" raw_text = "([GetDataModelSize(CharacterLateralview.GetCharacter.GetChildren)])" } expand = {} }
+		dynamicgridbox = {
+			layoutpolicy_horizontal = expanding flipdirection = yes datamodel_wrap = 6 datamodel = "[CharacterLateralview.GetChildrenSortedByAge]"
+			item = {
+				widget = {
+					size = { 46 54 }
+					using = fo_medtek_lineage_frame blockoverride "fo_lineage_ctx" { datacontext = "[Character]" }
+					icon = { visible = "[Character.IsHeir]" parentanchor = right|bottom size = { 14 14 } texture = "gfx/interface/icons/character_roles/heir.dds" }
+				}
+			}
+		}
+	}
+}

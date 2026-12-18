@@ -1,0 +1,182 @@
+﻿types fo_paper_search_types {
+	type fo_paper_searchbar = vbox {
+		layoutpolicy_horizontal = expanding spacing = 4
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 5
+			block "searchbar_top_extra" {}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding size = { -1 30 } margin = { 8 0 } spacing = 6
+				background = { texture = "gfx/interface/fo_ui/paper/fo_paper_well.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+				icon = { size = { 16 16 } texture = "gfx/interface/icons/flat_icons/search_icon.dds" tintcolor = { 0.290 0.275 0.243 1.0 } }
+
+				widget = {
+					layoutpolicy_horizontal = expanding size = { -1 28 } filter_mouse = none alwaystransparent = no
+
+					text_single = {
+						size = { 100% 100% } autoresize = no align = left|nobaseline fontsize = 12
+						default_format = "#fo_ink_muted" text = "SEARCHBAR_SEARCH_TEXT" visible = "[SearchBar.IsTextFilterEmpty]"
+					}
+
+					editbox = {
+						name = "searchbar_editbox" size = { 100% 100% } alwaystransparent = no focuspolicy = all
+						fontsize = 12 default_format = "#fo_ink_charcoal" align = left|nobaseline
+						oneditingstart = "[SearchBar.OnEditingStart(PdxGuiWidget.AccessSelf, PdxGuiWidget.AccessParent.FindChild('autocomplete'))]"
+						ontextedited = "[SearchBar.OnTextEdited(PdxGuiWidget.AccessSelf, PdxGuiWidget.AccessParent.FindChild('autocomplete'))]"
+						oneditingfinished = "[SearchBar.OnEditingFinished(PdxGuiWidget.AccessSelf, PdxGuiWidget.AccessParent.FindChild('autocomplete'))]"
+						oneditingfinished_with_changes = "[SearchBar.OnEditingFinishedWithChanges(PdxGuiWidget.AccessSelf, PdxGuiWidget.AccessParent.FindChild('autocomplete'))]"
+						onreturnpressed = "[SearchBar.OnReturnPressed(PdxGuiWidget.AccessSelf, PdxGuiWidget.AccessParent.FindChild('autocomplete'))]"
+						onfocusout = "[SearchBar.OnFocusOut(PdxGuiWidget.AccessSelf, PdxGuiWidget.AccessParent.FindChild('autocomplete'))]"
+						block "searchbar_editbox_setup" {}
+					}
+
+					scrollarea = {
+						name = "autocomplete" visible_at_creation = no size = { 100% -1 } maximumsize = { -1 110 } position = { 0 30 }
+						autoresizescrollarea = yes autoresizeviewport = yes alwaystransparent = yes scrollbarpolicy_horizontal = always_off
+						scrollbar_vertical = { using = fo_paper_scrollbar_vertical }
+						background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+						scrollwidget = {
+							fixedgridbox = {
+								setitemsizefromcell = yes alwaystransparent = no addcolumn = 100% addrow = 28
+								datamodel = "[SearchBar.GetAutocompleteEntries]"
+								item = {
+									widget = {
+										button = {
+											size = { 100% 100% } texture = "gfx/interface/fo_ui/paper/fo_paper_row_btn.dds"
+											texture_density = 1 spriteType = corneredstretched spriteborder = { 6 4 } frame_grid = { 4 1 }
+											using = button_common_properties_template
+											action_tooltip = { title = "TOGGLE_FILTER" on_action = "[AutocompleteEntry.ToggleFilter]" }
+											tooltipwidget = { BasicFunctionalTooltip = {} }
+										}
+										hbox = {
+											margin = { 8 0 } spacing = 5
+											icon = { visible = "[AutocompleteEntry.IsFilterEnabled]" size = { 14 14 } texture = "gfx/interface/icons/text_icons/trigger_yes.dds" }
+											datacontext = "[StringToIconAndText(AutocompleteEntry.GetName)]"
+											text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 24 } align = left|nobaseline fontsize = 11 default_format = "#fo_ink_charcoal" text = "[IconAndText.GetText]" }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+
+				button = {
+					size = { 20 20 } visible = "[Not(SearchBar.IsTextFilterEmpty)]"
+					texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 }
+					action_tooltip = { title = "SEARCHBAR_CLEAR_TEXT" on_action = "[SearchBar.ClearTextFilter(PdxGuiWidget.AccessParent.FindChild('searchbar_editbox'))]" }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_crimson_mono" raw_text = "X" }
+				}
+
+				button = {
+					size = { 24 24 } visible = "[SearchBar.HasSearchFilterCategories]"
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = Corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					using = button_common_properties_template down = "[SearchBar.Manager.IsSelectSearchFilterOpened(PdxGuiWidget.Self)]"
+					action_tooltip = { visible = "[Not(SearchBar.Manager.IsFullscreen)]" title = "FILTERS_SIDEMENU" on_action = "[SearchBar.Manager.ToggleSelectSearchFilter(PdxGuiWidget.Self, SearchBar.AccessSelf)]" }
+					action_tooltip = { visible = "[SearchBar.Manager.IsFullscreen]" title = "FILTERS_SIDEMENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+					action_tooltip = { click_type = right title = "[SelectLocalization(SearchBar.HasPin, 'SEARCHBAR_SET_FAV_SEARCH_FILTERS_BT', 'SEARCHBAR_SET_DEFAULT_FILTERS_BT')]" on_action = "[SearchBar.ResetFiltersToDefault]" }
+					contextmenu_widget = { ContextMenuBase = { blockoverride "contextmenu_content" { using = select_search_filter_content } } }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					icon = { parentanchor = center size = { 15 15 } texture = "gfx/interface/buttons/flats/filter.dds" tintcolor = { 0.110 0.106 0.098 1.0 } }
+				}
+			}
+
+			block "searchbar_top_extra_right" {}
+		}
+
+		block "searchbar_extra_pre_content" {}
+
+		scrollarea = {
+			visible = "[SearchBar.HasVisibleEnabledSearchFilters]" layoutpolicy_horizontal = expanding
+			scrollbarpolicy_horizontal = always_off autoresizescrollarea = yes maximumsize = { -1 100 }
+			scrollbar_vertical = { using = fo_paper_scrollbar_vertical }
+
+			scrollwidget = {
+				flowcontainer = {
+					direction = vertical margin = { 2 0 } spacing = 4
+					flowcontainer = {
+						block "filters_wrap_length" { wrap_length = 520 } spacing = 4
+						datamodel = "[SearchBar.GetEnabledFilters]"
+						item = {
+							button = {
+								size = { -1 -1 } texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds"
+								texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 }
+								action_tooltip = { title = "REMOVE_FILTER" on_action = "[SearchBar.DisableFilter(SearchFilter.Self)]" }
+								tooltipwidget = { SearchFilterTooltipType = {} }
+
+								hbox = {
+									set_parent_size_to_minimum = yes margin = { 7 3 } spacing = 5
+									button_pin_alt = {
+										size = { 14 14 } visible = "[SearchBar.HasPin]" down = "[SearchBar.IsFilterPinned(SearchFilter.Self)]"
+										action_tooltip = { title = "[SelectLocalization(SearchBar.IsFilterPinned(SearchFilter.Self), 'UNPIN_FILTER', 'PIN_FILTER')]" on_action = "[SearchBar.ToggleFilterPin(SearchFilter.Self)]" }
+										tooltipwidget = { BasicFunctionalTooltip = {} }
+									}
+									hbox = {
+										spacing = 4 visible = "[Not(SearchFilter.IsCustomFilter)]" datacontext = "[StringToIconAndText(SearchFilter.GetName)]"
+										text_single = { autoresize = yes align = left|nobaseline maximumsize = { 420 -1 } fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[IconAndText.GetText]" }
+									}
+									text_single = { visible = "[SearchFilter.IsCustomFilter]" autoresize = yes align = left|nobaseline maximumsize = { 420 -1 } fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[SearchFilter.GetName]" }
+									text_single = { autoresize = yes align = center|nobaseline fontsize = 10 default_format = "#fo_ink_crimson_mono" raw_text = "x" }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		block "custom_search_filter" {}
+	}
+
+	type fo_paper_filtered_list = vbox {
+		using = layoutpolicy_expanding spacing = 4
+		block "subheader_upper_divider" {}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			fo_paper_searchbar = {
+				datacontext = "[FilteredSortedList.GetSearchBar]"
+				block "searchbar_visible" { visible = "[Or(SearchBar.HasSearchFilterCategories, SearchBar.HasTextSearchFilters)]" }
+			}
+			block "extra_searchbar_content" {}
+		}
+
+		widget = {
+			layoutpolicy_horizontal = expanding size = { -1 28 }
+			block "filtered_sorted_list_sorts_visible" { visible = "[Or(DataModelHasItems(FilteredSortedList.GetSortKeys), FilteredSortedList.ToggleAllEnabled)]" }
+			background = { texture = "gfx/interface/fo_ui/paper/fo_paper_table_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			hbox = {
+				using = layoutpolicy_expanding margin = { 4 2 } spacing = 4
+				block "sort_buttons_filtered_list" {
+					datamodel = "[FilteredSortedList.GetSortKeys]"
+					item = { sort_by_key_button = { using = layoutpolicy_expanding blockoverride "sort_by_key_button_datacontext" {} } }
+				}
+			}
+		}
+
+		block "subheader_lower_divider" {}
+
+		block "scroll_list_vbox" {
+			scrollarea = {
+				block "scroll_list_setup" {
+					using = layoutpolicy_expanding scrollbarpolicy_horizontal = always_off autoresizeviewport = yes
+					viewportwidget = { widget = { block "scroll_list_scissor" { scissor = yes } } }
+					scrollbar_vertical = { using = fo_paper_scrollbar_vertical }
+				}
+				scrollwidget = {
+					block "scroll_list_layout" { fixedgridbox = { position = { 0 2 } block "scroll_list_content" {} } }
+				}
+				text_multi = {
+					parentanchor = hcenter position = { 0 18 } size = { 460 60 } align = center|hcenter fontsize = 12
+					default_format = "#fo_ink_muted"
+					block "scroll_list_is_empty" { visible = no }
+					block "scroll_list_is_empty_text" { text = "SCROLL_LIST_EMPTY" }
+				}
+			}
+		}
+	}
+}

@@ -1,14 +1,11 @@
 ﻿types fo_waybill_overview_types {
-	type fo_waybill_stamp = widget {
-		autoresize = yes
-		hbox = {
-			margin = { 5 2 }
-			background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_stamp_rust.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
-			text_single = {
-				autoresize = yes align = center|nobaseline fontsize = 9
-				block "stamp_format" { default_format = "#fo_ink_rust_mono" }
-				block "stamp_text" { raw_text = "" }
-			}
+	type fo_waybill_stamp = hbox {
+		margin = { 5 2 }
+		background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_stamp_rust.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+		text_single = {
+			autoresize = yes align = center|nobaseline fontsize = 9
+			block "stamp_format" { default_format = "#fo_ink_rust_mono" }
+			block "stamp_text" { raw_text = "" }
 		}
 	}
 
@@ -87,22 +84,56 @@
 	type fo_waybill_kpi = vbox {
 		layoutpolicy_horizontal = expanding spacing = 1
 		text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 12 } align = center|nobaseline fontsize = 9 elide = right default_format = "#fo_ink_mono_muted" block "wb_kpi_lbl" { raw_text = "" } }
-		text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 elide = right block "wb_kpi_fmt" { default_format = "#fo_ink_mono" } block "wb_kpi_val" { raw_text = "" } }
+		block "wb_kpi_val_slot" {
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 elide = right block "wb_kpi_fmt" { default_format = "#fo_ink_mono" } block "wb_kpi_val" { raw_text = "" } }
+		}
 	}
 
 	type fo_waybill_trade_summary_strip = hbox {
 		layoutpolicy_horizontal = expanding margin = { 8 5 } spacing = 4
 		background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
 		datacontext = "[Player]"
-		fo_waybill_kpi = { tooltipwidget = { using = merchant_power_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_pwr" } blockoverride "wb_kpi_val" { text = "[Player.GetModifierValueNoFormat('global_merchant_power')]" } }
+		fo_waybill_kpi = {
+			tooltipwidget = { using = merchant_power_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_pwr" }
+			blockoverride "wb_kpi_val_slot" {
+				text_single = { visible = "[GreaterThan_CFixedPoint(Player.GetModifier('global_merchant_power'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_sage_mono" raw_text = "+[Player.GetModifier('global_merchant_power')|2%]" }
+				text_single = { visible = "[EqualTo_CFixedPoint(Player.GetModifier('global_merchant_power'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono_muted" raw_text = "0.00%" }
+				text_single = { visible = "[LessThan_CFixedPoint(Player.GetModifier('global_merchant_power'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_crimson_mono" raw_text = "[Player.GetModifier('global_merchant_power')|2%]" }
+			}
+		}
 		icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
-		fo_waybill_kpi = { tooltipwidget = { using = merchant_capacity_modifier_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_cap" } blockoverride "wb_kpi_val" { text = "[Player.GetModifierValueNoFormat('global_merchant_capacity_modifier')]" } }
+		fo_waybill_kpi = {
+			tooltipwidget = { using = merchant_capacity_modifier_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_cap" }
+			blockoverride "wb_kpi_val_slot" {
+				text_single = { visible = "[GreaterThan_CFixedPoint(Player.GetModifier('global_merchant_capacity_modifier'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_sage_mono" raw_text = "+[Player.GetModifier('global_merchant_capacity_modifier')|2%]" }
+				text_single = { visible = "[EqualTo_CFixedPoint(Player.GetModifier('global_merchant_capacity_modifier'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono_muted" raw_text = "0.00%" }
+				text_single = { visible = "[LessThan_CFixedPoint(Player.GetModifier('global_merchant_capacity_modifier'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_crimson_mono" raw_text = "[Player.GetModifier('global_merchant_capacity_modifier')|2%]" }
+			}
+		}
 		icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
-		fo_waybill_kpi = { tooltipwidget = { using = trade_range_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_range" } blockoverride "wb_kpi_fmt" { default_format = "#fo_ink_rust_mono" } blockoverride "wb_kpi_val" { text = "[Player.GetDoubleModifierValueNoFormatTruncated('trade_range','trade_range_modifier')]" } }
+		fo_waybill_kpi = {
+			tooltipwidget = { using = trade_range_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_range" }
+			blockoverride "wb_kpi_fmt" { default_format = "#fo_ink_rust_mono" }
+			blockoverride "wb_kpi_val" { raw_text = "[Multiply_CFixedPoint(Player.GetModifier('trade_range'), Add_CFixedPoint('(CFixedPoint)1', Player.GetModifier('trade_range_modifier')))|0]" }
+		}
 		icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
-		fo_waybill_kpi = { tooltipwidget = { using = import_efficiency_modifier_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_imp_eff" } blockoverride "wb_kpi_val" { text = "[Player.GetModifierValueNoFormat('import_efficiency')]" } }
+		fo_waybill_kpi = {
+			tooltipwidget = { using = import_efficiency_modifier_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_imp_eff" }
+			blockoverride "wb_kpi_val_slot" {
+				text_single = { visible = "[GreaterThan_CFixedPoint(Player.GetModifier('import_efficiency'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_sage_mono" raw_text = "+[Player.GetModifier('import_efficiency')|2%]" }
+				text_single = { visible = "[EqualTo_CFixedPoint(Player.GetModifier('import_efficiency'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono_muted" raw_text = "0.00%" }
+				text_single = { visible = "[LessThan_CFixedPoint(Player.GetModifier('import_efficiency'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_crimson_mono" raw_text = "[Player.GetModifier('import_efficiency')|2%]" }
+			}
+		}
 		icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
-		fo_waybill_kpi = { tooltipwidget = { using = export_efficiency_modifier_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_exp_eff" } blockoverride "wb_kpi_val" { text = "[Player.GetModifierValueNoFormat('export_efficiency')]" } }
+		fo_waybill_kpi = {
+			tooltipwidget = { using = export_efficiency_modifier_tooltip } blockoverride "wb_kpi_lbl" { text = "fo_waybill_kpi_exp_eff" }
+			blockoverride "wb_kpi_val_slot" {
+				text_single = { visible = "[GreaterThan_CFixedPoint(Player.GetModifier('export_efficiency'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_sage_mono" raw_text = "+[Player.GetModifier('export_efficiency')|2%]" }
+				text_single = { visible = "[EqualTo_CFixedPoint(Player.GetModifier('export_efficiency'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono_muted" raw_text = "0.00%" }
+				text_single = { visible = "[LessThan_CFixedPoint(Player.GetModifier('export_efficiency'), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_crimson_mono" raw_text = "[Player.GetModifier('export_efficiency')|2%]" }
+			}
+		}
 	}
 
 	type fo_waybill_market_row = widget {
@@ -168,10 +199,10 @@
 		fo_waybill_trade_summary_strip = {}
 
 		hbox = {
-			layoutpolicy_horizontal = expanding spacing = 6
+			layoutpolicy_horizontal = expanding spacing = 4
 			fo_paper_action_btn = {
 				name = "create market button"
-				size = { -1 30 } datacontext = "[Player]"
+				layoutpolicy_horizontal = expanding size = { -1 28 } datacontext = "[Player]"
 				visible = "[PdxGuiWidget.IsUberButtonVisible]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
 				scripted_action_tooltip = { click_type = left click_mode = single action_name = "create_market" actor = "[Player]" }
 				blockoverride "fo_paper_action_text" { text = "create_market" fontsize = 11 }
@@ -180,7 +211,6 @@
 			fo_waybill_stamp = { blockoverride "stamp_format" { default_format = "#fo_ink_crimson_mono" } blockoverride "stamp_text" { raw_text = "EMBARGO: [GetDataModelSize(TradeOverview.GetEmbargoedCountries)]" } }
 			fo_waybill_stamp = { blockoverride "stamp_format" { default_format = "#fo_ink_rust_mono" } blockoverride "stamp_text" { raw_text = "PACT: [GetDataModelSize(TradeOverview.GetTradePactCountries)]" } }
 			fo_waybill_stamp = { blockoverride "stamp_format" { default_format = "#fo_ink_mono_muted" } blockoverride "stamp_text" { raw_text = "EXEMPT: [GetDataModelSize(TradeOverview.GetTariffExemptCountries)]" } }
-			expand = {}
 		}
 
 		fo_paper_table_header = {
@@ -195,7 +225,7 @@
 			blockoverride "fo_paper_hdr_col1_text" { text = "fo_waybill_col_act" align = center|nobaseline fontsize = 10 }
 		}
 
-		filtered_sorted_list = {
+		fo_paper_filtered_list = {
 			name = "market_list"
 			datacontext = "[TradeOverview.GetMarketsSortSearch]"
 			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }

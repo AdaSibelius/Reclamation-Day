@@ -1,4 +1,4 @@
-﻿# Preserves vanilla Government external templates & compat primitives for laws, bureaucracies, values, town_rights, and select_interaction_cards.
+﻿# Preserves vanilla Government external templates & compat primitives for bureaucracies, town_rights, and select_interaction_cards.
 
 template government_main_tabs {
 	button_main_tab_alt = {
@@ -181,23 +181,11 @@ template fo_compat_law_item_hbox {
 	}
 }
 
-types FoCrtGovCompatBaseTypes {
+types FoGovCompatBaseTypes {
 	type estate_decor = widget {
 		ignore_layout = yes layoutpolicy_horizontal = expanding size = { 100% 100% }
-		icon = {
-			block "decor_size" { size = { 25 40 } }
-			parentanchor = left
-			block "decor_position_left" { position = { -15 0 } }
-			block "decor_texture_left" { texture = "gfx/interface/component_tiles/estates/estates_frame_decor_crown.dds" }
-			texture_density = 2 using = non_clickable_color_gold_texture
-		}
-		icon = {
-			block "decor_size" { size = { 25 40 } }
-			parentanchor = right
-			block "decor_position_right" { position = { 15 0 } }
-			block "decor_texture_right" { texture = "gfx/interface/component_tiles/estates/estates_frame_decor_crown.dds" }
-			texture_density = 2 mirror = horizontal using = non_clickable_color_gold_texture
-		}
+		icon = { block "decor_size" { size = { 25 40 } } parentanchor = left block "decor_position_left" { position = { -15 0 } } block "decor_texture_left" { texture = "gfx/interface/component_tiles/estates/estates_frame_decor_crown.dds" } texture_density = 2 using = non_clickable_color_gold_texture }
+		icon = { block "decor_size" { size = { 25 40 } } parentanchor = right block "decor_position_right" { position = { 15 0 } } block "decor_texture_right" { texture = "gfx/interface/component_tiles/estates/estates_frame_decor_crown.dds" } texture_density = 2 mirror = horizontal using = non_clickable_color_gold_texture }
 	}
 
 	type estate_card_background = widget {
@@ -216,16 +204,8 @@ types FoCrtGovCompatBaseTypes {
 		block "estate_add_reform_button" {
 			card_header_button_04 = {
 				size = { 100% 100% } tooltipwidget = { BasicFunctionalTooltip = {} }
-				action_tooltip = {
-					click_type = left click_mode = single title = "REFORMS_SIDEMENU" on_action = "[ShowGovernmentReformsLateralView]"
-					enabled = "[GreaterThan_int32(Subtract_int32(GovernmentView.GetPossibleReformsAmount, GovernmentView.GetImplementedReforms), '(int32)0')]"
-					conditions = "[MakeItFailLoc('REFORMS_AT_MAXIMUM_CAPACITY')]"
-				}
-				action_tooltip = {
-					click_type = left click_mode = single click_modifier = ctrl title = "REFORMS_SIDEMENU_FULLSCREEN" on_action = "[ShowGovernmentReformsPerAgeLateralView]"
-					enabled = "[GreaterThan_int32(Subtract_int32(GovernmentView.GetPossibleReformsAmount, GovernmentView.GetImplementedReforms), '(int32)0')]"
-					conditions = "[MakeItFailLoc('REFORMS_AT_MAXIMUM_CAPACITY')]"
-				}
+				action_tooltip = { click_type = left click_mode = single title = "REFORMS_SIDEMENU" on_action = "[ShowGovernmentReformsLateralView]" enabled = "[GreaterThan_int32(Subtract_int32(GovernmentView.GetPossibleReformsAmount, GovernmentView.GetImplementedReforms), '(int32)0')]" conditions = "[MakeItFailLoc('REFORMS_AT_MAXIMUM_CAPACITY')]" }
+				action_tooltip = { click_type = left click_mode = single click_modifier = ctrl title = "REFORMS_SIDEMENU_FULLSCREEN" on_action = "[ShowGovernmentReformsPerAgeLateralView]" enabled = "[GreaterThan_int32(Subtract_int32(GovernmentView.GetPossibleReformsAmount, GovernmentView.GetImplementedReforms), '(int32)0')]" conditions = "[MakeItFailLoc('REFORMS_AT_MAXIMUM_CAPACITY')]" }
 			}
 		}
 	}

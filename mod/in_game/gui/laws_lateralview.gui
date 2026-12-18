@@ -1,0 +1,31 @@
+﻿# Explicit override of vanilla laws_lateralview.gui (789L) -> Poseidon Energy Policy Register.
+
+fo_paper_lateralview = {
+	name = "laws_lateralview"
+	widgetid = "laws_lateralview"
+
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/gov/fo_poseidon_canvas.dds" }
+	blockoverride "fo_paper_topbuttons_extra" { using = fo_gov_topbuttons_extra }
+
+	blockoverride "fo_paper_masthead" {
+		vbox = {
+			layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
+			text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 10 default_format = "#fo_ink_navy_mono" text = "fo_gov_poseidon_kicker" }
+			text_single = { layoutpolicy_horizontal = expanding margin = { 80 0 } autoresize = yes align = center|nobaseline fontsize = 21 default_format = "#fo_ink_display" text = "GOV_TAB" }
+			icon = { layoutpolicy_horizontal = expanding size = { -1 6 } texture = "gfx/interface/fo_ui/gov/fo_poseidon_rule.dds" }
+		}
+	}
+
+	blockoverride "fo_paper_tabs" { using = fo_gov_main_tabs }
+
+	blockoverride "fo_paper_body_scrollarea" {
+		fo_gov_laws_body = {}
+	}
+
+	blockoverride "fo_paper_overlays" {
+		AutomatedSection = {
+			datacontext = "[GetAutomatedSystemItem('laws')]"
+			blockoverride "glow_anim_automation_visible" { visible = "[AutomatedSystemsItem.IsEnabled]" }
+		}
+	}
+}

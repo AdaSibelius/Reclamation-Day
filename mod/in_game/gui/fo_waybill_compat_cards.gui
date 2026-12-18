@@ -103,16 +103,36 @@ types SelectedMarketView {
 			expand = {}
 			hbox = {
 				visible = "[IsMarketAutomated(Market.Self)]" spacing = 8
-				text_single = { autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[AutomationTradeItem.GetTradeCount]" }
-				text_single = { size = { 60 16 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_rust_mono" raw_text = "[AutomationTradeItem.GetProfitPerCapacity|2]" }
-				text_single = { size = { 48 16 } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[AutomationTradeItem.GetUsedPercentage|0]%" }
-				text_single = { size = { 70 16 } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[AutomationTradeItem.GetUsedTC|<2]" }
+				vbox = {
+					spacing = 1
+					text_single = { size = { 44 10 } autoresize = no align = right|nobaseline fontsize = 8 default_format = "#fo_ink_mono_muted" text = "fo_waybill_auto_routes" }
+					text_single = { size = { 44 16 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[AutomationTradeItem.GetTradeCount]" }
+				}
+				vbox = {
+					spacing = 1
+					text_single = { size = { 64 10 } autoresize = no align = right|nobaseline fontsize = 8 default_format = "#fo_ink_mono_muted" text = "fo_waybill_auto_ppu" }
+					text_single = { size = { 64 16 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_rust_mono" raw_text = "[AutomationTradeItem.GetProfitPerCapacity|2]" }
+				}
+				vbox = {
+					spacing = 1
+					text_single = { size = { 46 10 } autoresize = no align = center|nobaseline fontsize = 8 default_format = "#fo_ink_mono_muted" text = "fo_waybill_auto_pct" }
+					text_single = { size = { 46 16 } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[AutomationTradeItem.GetUsedPercentage|0]%" }
+				}
+				vbox = {
+					spacing = 1
+					text_single = { size = { 64 10 } autoresize = no align = right|nobaseline fontsize = 8 default_format = "#fo_ink_mono_muted" text = "fo_waybill_auto_cap" }
+					text_single = { size = { 64 16 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[AutomationTradeItem.GetUsedTC|<2]" }
+				}
 			}
 			hbox = {
 				visible = "[Not(IsMarketAutomated(Market.Self))]" spacing = 8
 				text_single = { autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_ink_muted" text = "TRADE_ORDER_UNUSED_CAPACITY_LABEL" }
 				expand = {}
-				text_single = { size = { 70 16 } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "[Market.GetMerchantAvailableCapacity(Player.Self)|2]" }
+				vbox = {
+					spacing = 1
+					text_single = { size = { 64 10 } autoresize = no align = right|nobaseline fontsize = 8 default_format = "#fo_ink_mono_muted" text = "fo_waybill_auto_cap" }
+					text_single = { size = { 64 16 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "[Market.GetMerchantAvailableCapacity(Player.Self)|2]" }
+				}
 			}
 		}
 	}

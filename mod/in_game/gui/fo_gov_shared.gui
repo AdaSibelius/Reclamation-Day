@@ -1,0 +1,144 @@
+﻿# Shared Poseidon Energy & Med-Tek warm-paper UI primitives, tabs, and recessed CRT apertures.
+
+types FoGovSharedTypes {
+	type fo_poseidon_tab_item = fo_paper_tab_btn {
+		layoutpolicy_horizontal = expanding size = { -1 28 }
+		blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/gov/fo_poseidon_tab_btn.dds" }
+		blockoverride "fo_paper_tab_format" { default_format = "#fo_ink_navy_mono" fontsize = 10 }
+	}
+
+	type fo_poseidon_flat_btn = button {
+		size = { -1 28 }
+		texture = "gfx/interface/fo_ui/gov/fo_poseidon_btn_flat.dds" texture_density = 1
+		spriteType = Corneredstretched spriteborder = { 4 4 } frame_grid = { 4 1 }
+		using = button_common_properties_template
+		block "fo_btn_content" {}
+	}
+
+	type fo_medtek_flat_btn = button {
+		size = { -1 28 }
+		texture = "gfx/interface/fo_ui/gov/fo_medtek_btn_flat.dds" texture_density = 1
+		spriteType = Corneredstretched spriteborder = { 4 4 } frame_grid = { 4 1 }
+		using = button_common_properties_template
+		block "fo_btn_content" {}
+	}
+
+	type fo_medtek_stamp = hbox {
+		margin = { 6 2 }
+		background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_stamp.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+		text_single = {
+			autoresize = yes align = center|nobaseline fontsize = 9
+			default_format = "#fo_ink_crimson_mono"
+			block "fo_stamp_text" { raw_text = "" }
+		}
+	}
+
+	type fo_gov_section_header = vbox {
+		layoutpolicy_horizontal = expanding spacing = 3
+		block "fo_sec_rule" {
+			icon = { layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/gov/fo_poseidon_rule.dds" }
+		}
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 2 0 } spacing = 6
+			text_single = { autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_ink_navy_mono" block "fo_sec_title" { raw_text = "" } }
+			expand = {}
+			block "fo_sec_right_extra" {}
+			text_single = {
+				autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted"
+				block "fo_sec_metric_visible" { visible = no }
+				block "fo_sec_metric" { raw_text = "" }
+			}
+		}
+	}
+
+	type fo_gov_empty_aperture = widget {
+		block "fo_aperture_size" { size = { 44 52 } }
+		block "fo_aperture_ctx" {}
+		background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_crt_recess.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		character_frame_small = {
+			blockoverride "character_frame_size" { block "fo_aperture_size" { size = { 44 52 } } }
+			blockoverride "portrait_datacontext" {}
+			blockoverride "character_frame_estate_visible" { visible = no }
+			blockoverride "dynasty_shield" {}
+		}
+		text_single = {
+			visible = "[Not(Character.IsValid)]" parentanchor = center alwaystransparent = yes
+			autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_phosphor_muted"
+			block "fo_aperture_empty_lbl" { raw_text = "--" }
+		}
+	}
+}
+
+template fo_gov_main_tabs {
+	hbox = {
+		layoutpolicy_horizontal = expanding spacing = 3
+
+		fo_poseidon_tab_item = {
+			widget = { visible = "[Not(IsLateralViewOpened('government'))]" size = { 100% 100% } name = "tab_country" }
+			tooltipwidget = { using = TabCountryTooltip } down = "[IsLateralViewOpened('government')]"
+			datacontext = "[GetAutomatedSystemItem4('estates', 'parliament', 'cabinetmembers', 'cabinet')]" using = multi_automated_tab
+			blockoverride "on_action_left" { on_action = "[OpenLateralView('government')]" }
+			blockoverride "on_action_right_title" { title = "TOGGLE_COUNTRY_AUTOMATION" }
+			blockoverride "fo_paper_tab_text" { text = "COUNTRY_TEXT" }
+		}
+
+		fo_poseidon_tab_item = {
+			widget = { visible = "[Not(IsLateralViewOpened('laws'))]" size = { 100% 100% } name = "laws_tab" }
+			tooltipwidget = { using = SubTabPoliticsTooltip } down = "[IsLateralViewOpened('laws')]"
+			datacontext = "[GetAutomatedSystemItem('laws')]" using = automated_tab
+			blockoverride "on_action_left" { on_action = "[OpenLateralView('laws')]" }
+			blockoverride "fo_paper_tab_text" { text = "SUBTAB_GOVERNMENT_POLITICS" }
+		}
+
+		fo_poseidon_tab_item = {
+			visible = "[PlayerHasBureaucracies]"
+			widget = { visible = "[Not(IsLateralViewOpened('bureaucracies'))]" size = { 100% 100% } name = "tab_bureaucracies" }
+			tooltipwidget = { using = TabBureaucraciesTooltip } down = "[IsLateralViewOpened('bureaucracies')]"
+			datacontext = "[GetAutomatedSystemItem('bureaucracy')]" using = automated_tab
+			blockoverride "on_action_left" { on_action = "[OpenLateralView('bureaucracies')]" }
+			blockoverride "fo_paper_tab_text" { text = "BUREAUCRACIES_TEXT" }
+		}
+
+		fo_poseidon_tab_item = {
+			widget = { visible = "[Not(IsLateralViewOpened('societal_values'))]" size = { 100% 100% } name = "tab_values" }
+			tooltipwidget = { using = SubTabValuesTooltip }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[OpenLateralView('societal_values')]" }
+			down = "[IsLateralViewOpened('societal_values')]"
+			blockoverride "fo_paper_tab_text" { text = "SUBTAB_GOVERNMENT_VALUES" }
+		}
+	}
+}
+
+template fo_gov_lower_tabs {
+	hbox = {
+		layoutpolicy_horizontal = expanding spacing = 3
+
+		fo_poseidon_tab_item = {
+			name = "estates_tab" tooltipwidget = { using = SubTabEstatesTooltip }
+			down = "[GovernmentView.IsLowerTabEstates]" datacontext = "[GetAutomatedSystemItem('estates')]" using = automated_tab
+			blockoverride "on_action_left" { on_action = "[GovernmentView.SetLowerTabToEstates]" }
+			blockoverride "fo_paper_tab_text" { text = "SUBTAB_GOVERNMENT_ESTATES" }
+		}
+
+		fo_poseidon_tab_item = {
+			name = "parliament_tab" tooltipwidget = { using = SubTabParliamentTooltip }
+			down = "[GovernmentView.IsLowerTabParliament]" datacontext = "[GetAutomatedSystemItem('parliament')]" using = automated_tab
+			blockoverride "on_action_left" { on_action = "[GovernmentView.SetLowerTabToParliament]" }
+			blockoverride "fo_paper_tab_text" { text = "SUBTAB_GOVERNMENT_PARLIAMENT" }
+		}
+
+		fo_poseidon_tab_item = {
+			name = "cabinet_tab" tooltipwidget = { using = SubTabCabinetTooltip }
+			down = "[GovernmentView.IsLowerTabCabinet]" datacontext = "[GetAutomatedSystemItem2('cabinetmembers', 'cabinet')]" using = multi_automated_tab
+			blockoverride "on_action_right_title" { title = "TOGGLE_CABINET_AUTOMATION" }
+			blockoverride "on_action_left" { on_action = "[GovernmentView.SetLowerTabToCabinet]" }
+			blockoverride "fo_paper_tab_text" { text = "SUBTAB_GOVERNMENT_CABINET" }
+		}
+	}
+}
+
+template fo_gov_topbuttons_extra {
+	button_automation_shortcut = { parentanchor = left|top position = { 46 12 } size = { 24 24 } action_tooltip = { title = "OPEN_AUTOMATION_PANEL_FILTER" on_action = "[OpenLateralViewWithFilter('automation', 'automation_filter_government')]" } tooltipwidget = { BasicFunctionalTooltip = {} } }
+	button_round_shortcut = { parentanchor = right|top position = { -46 12 } size = { 24 24 } visible = "[IsInmersionModeDisabled]" enabled = "[HasDHEEvents(Player.Self)]" blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/rulinghistory.dds" texture_density = 2 } action_tooltip = { enabled = "[HasDHEEvents(Player.Self)]" title = "DHE_HISTORICAL_EVENTS_BUTTON" on_action = "[ShowDHEHistoryForCountry(Player.Self)]" } }
+	button_round_shortcut = { parentanchor = right|top position = { -74 12 } size = { 24 24 } blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/historical_events.dds" texture_density = 2 } action_tooltip = { title = "RULING_HISTORY" on_action = "[ShowRulingHistoryForCountry(Player.Self)]" } }
+}

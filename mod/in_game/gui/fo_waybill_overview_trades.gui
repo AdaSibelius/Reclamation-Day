@@ -38,19 +38,19 @@
 				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Trade.GetGoods.GetNameWithNoTooltip]" }
 				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 13 } align = left|nobaseline elide = right fontsize = 10 default_format = "#fo_ink_muted" raw_text = "[Trade.GetFromMarket.GetNameWithNoTooltip] -> [Trade.GetToMarket.GetNameWithNoTooltip]" }
 			}
-			text_single = { size = { 46 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[Trade.GetQuantityOfGoodsActuallyMovedOrDesired|2]" }
-			text_single = { size = { 46 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "[Trade.GetAssignedMerchantCapacity|2]" }
+			text_single = { size = { 52 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[Trade.GetQuantityOfGoodsActuallyMovedOrDesired|2]" }
+			text_single = { size = { 52 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "[Trade.GetAssignedMerchantCapacity|2]" }
 			text_single = {
 				visible = "[GreaterThan_CFixedPoint(Trade.GetProfitPerMerchantCapacity, '(CFixedPoint)0')]"
-				size = { 56 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "+[Trade.GetProfitPerMerchantCapacity|2]"
+				size = { 72 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "+[Trade.GetProfitPerMerchantCapacity|2]"
 			}
 			text_single = {
 				visible = "[EqualTo_CFixedPoint(Trade.GetProfitPerMerchantCapacity, '(CFixedPoint)0')]"
-				size = { 56 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "0.00"
+				size = { 72 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "0.00"
 			}
 			text_single = {
 				visible = "[LessThan_CFixedPoint(Trade.GetProfitPerMerchantCapacity, '(CFixedPoint)0')]"
-				size = { 56 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "[Trade.GetProfitPerMerchantCapacity|2]"
+				size = { 72 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "[Trade.GetProfitPerMerchantCapacity|2]"
 			}
 		}
 	}
@@ -124,7 +124,7 @@
 						layoutpolicy_horizontal = expanding spacing = 3 margin_right = 12
 						datamodel = "[QuickTradeOrders.GetTradeOrders]"
 						item = { widget = { layoutpolicy_horizontal = expanding size = { -1 40 } TradeOrderCard = {} } }
-						widget = { layoutpolicy_horizontal = expanding size = { -1 40 } datacontext = "[QuickTradeOrders.GetAutomationItem]" AutomationTradeCard = {} }
+						widget = { layoutpolicy_horizontal = expanding size = { -1 46 } datacontext = "[QuickTradeOrders.GetAutomationItem]" AutomationTradeCard = {} }
 					}
 				}
 			}
@@ -134,14 +134,14 @@
 			blockoverride "fo_paper_hdr_label_format" { default_format = "#fo_ink_rust_mono" fontsize = 10 }
 			blockoverride "fo_paper_hdr_label" { text = "fo_waybill_col_route" }
 			blockoverride "fo_paper_hdr_extra_cols" {
-				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 46 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_qty" }
-				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 46 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_cap" }
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 52 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_qty" }
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 52 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_cap_short" }
 			}
-			blockoverride "fo_paper_hdr_col1_size" { size = { 56 24 } }
+			blockoverride "fo_paper_hdr_col1_size" { size = { 72 24 } }
 			blockoverride "fo_paper_hdr_col1_text" { text = "fo_waybill_col_ppu" fontsize = 10 }
 		}
 
-		filtered_sorted_list = {
+		fo_paper_filtered_list = {
 			datacontext = "[TradeOverview.GetPossibleTradesSortSearch]"
 			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
 			blockoverride "scroll_list_layout" {

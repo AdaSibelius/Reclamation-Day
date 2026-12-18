@@ -1,0 +1,159 @@
+﻿# Preserves externally referenced law_item_icon, io_law_item, laws_list_item, estate_card_top_part, reform_details_dynamic, and privilige_details_dynamic.
+
+types FoGovLawAndEstateCompatTypes {
+	type law_item_icon = widget {
+		size = { 36 36 }
+		using = bg_law_category_frame
+		icon = { size = { 90% 90% } parentanchor = center block "law_list_icon" {} }
+	}
+
+	type io_law_item = widget {
+		layoutpolicy_horizontal = expanding size = { -1 44 } block "laws_list_datacontext" {}
+		card_list_button = {
+			size = { 100% 100% } block "laws_list_button_visible" {}
+			icon = { ignore_layout = yes size = { 99% 97% } parentanchor = center block "law_unique_flavor_visible" {} texture = "gfx/interface/component_masks/mask_fade_horizontal.dds" texture_density = 2 mirror = horizontal alpha = 0.1 modify_texture = { texture = "[LawCategory.GetBgCategoryColor]" texture_density = 2 blend_mode = multiply } }
+			block "law_action" { tooltip_enabled = no } using = fo_compat_law_item_hbox
+		}
+		widget = {
+			block "laws_list_action_button_visible" { visible = no } size = { 100% 100% }
+			button_list_paper = {
+				size = { 100% 100% }
+				icon = { size = { 99% 97% } ignore_layout = yes parentanchor = center block "law_unique_flavor_visible" {} texture = "gfx/interface/component_masks/mask_fade_horizontal.dds" texture_density = 2 mirror = horizontal alpha = 0.1 modify_texture = { texture = "[LawCategory.GetBgCategoryColor]" texture_density = 2 blend_mode = multiply } }
+				block "law_action_button_setup" { tooltipwidget = { BasicFunctionalTooltip = {} } } using = fo_compat_law_item_hbox
+			}
+		}
+	}
+
+	type laws_list_item = vbox {
+		layoutpolicy_horizontal = expanding margin = { 1 0 } margin_right = 4
+		law_card_header = {
+			layoutpolicy_horizontal = expanding size = { -1 60 }
+			blockoverride "law_header_button_color" { modify_texture = { block "law_category_color" { using = color_government_texture } alpha = 0.5 blend_mode = add } modify_texture = { texture = "gfx/interface/component_overlay/cloth_texture.dds" texture_density = 2 spriteType = Corneredtiled spriteborder = { 0 0 } blend_mode = overlay alpha = 0.9 } }
+			blockoverride "law_header_button_properties" { block "law_type_button" { tooltip_enabled = no } }
+			blockoverride "law_header_button_content" {
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 5 margin = { 5 0 }
+					icon = { size = { 32 32 } block "law_icon" {} using = bg_circle_piechart }
+					text_single = { maximumsize = { 200 18 } align = left|nobaseline block "law_type_button_text" {} }
+					expand = {}
+					text_single = {
+						size = { 24 24 } autoresize = no align = center|nobaseline block "laws_amount" {} using = bg_circle_piechart
+						blockoverride "frame_color" { modify_texture = { using = color_new_gold_texture blend_mode = multiply } modify_texture = { using = color_new_gold_texture blend_mode = add alpha = 0.4 } }
+						blockoverride "inside_color" { modify_texture = { using = color_dark_brown_texture blend_mode = multiply } alpha = 0.9 }
+					}
+					icon = { block "law_arrow_expanded" {} size = { 22 22 } texture = "gfx/interface/buttons/flats/button_simple_down.dds" using = color_gold }
+					icon = { block "law_arrow_not_expanded" { visible = "[Not(LawCategory.IsExpanded)]" } size = { 22 22 } texture = "gfx/interface/buttons/flats/button_simple_right.dds" using = color_gold }
+				}
+			}
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 3 margin = { 8 3 } margin_bottom = 6
+			background = { texture = "gfx/interface/cards/laws/header_container_bottom.dds" texture_density = 2 spriteType = corneredstretched spriteBorder = { 10 10 } }
+			block "laws_list_datamodel" {}
+			item = {
+				block "laws_list_inner_item" {
+					widget = {
+						layoutpolicy_horizontal = expanding size = { -1 44 } block "laws_list_datacontext" {}
+						card_list_button = { size = { 100% 100% } block "laws_list_button_visible" {} block "law_action" { tooltip_enabled = no } using = fo_compat_law_item_hbox }
+						widget = {
+							block "laws_list_action_button_visible" { visible = no } size = { 100% 100% }
+							law_card_header_button = {
+								visible = "[PdxGuiWidget.IsUberButtonVisible]" size = { 100% 100% }
+								blockoverride "law_header_button_properties" { block "law_action_button_setup" { tooltipwidget = { BasicFunctionalTooltip = {} } } }
+								blockoverride "law_header_button_content" { using = fo_compat_law_item_hbox }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type estate_card_privilege_common_widget = estate_privilege_action_button_alt {
+		datacontext = "[PrivilegeItem.GetPrivilege]"
+		blockoverride "icon_texture" { visible = "[Or(PrivilegeItem.IsEnabled, PrivilegeItem.HasPrivilege)]" texture = "[GetEstatePrivilegeIcon(PrivilegeItem.GetPrivilege)]" }
+		blockoverride "estate_privilege_size" { size = { 31 43 } }
+		blockoverride "privilege_action" {
+			using = privilege_item_action_provider
+			tooltipwidget = { using = EstatePrivilege_tooltip }
+			enabled = "[Or(PrivilegeItem.IsEnabled, PrivilegeItem.HasPrivilege)]"
+			widget = {
+				size = { 18 18 } using = bg_circle parentanchor = top|hcenter datacontext = "[EstatePrivilege]"
+				visible = "[LessThan_CFixedPoint(PrivilegeItem.GetPercentageImplemented, '(CFixedPoint)99.9')]"
+				piechart = {
+					datacontext = "[EstatePrivilege]" size = { 100% 100% } parentanchor = center using = piechart_angles
+					icon = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" size = { 97% 97% } parentanchor = center using = color_value_progress_gray }
+					pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[FixedPointToFloat(PrivilegeItem.GetPercentageImplemented)]" using = color_value_progress_blue }
+					pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Subtract_float('(float)100.0', FixedPointToFloat(PrivilegeItem.GetPercentageImplemented))]" using = color_value_progress_gray }
+				}
+				icon = { parentanchor = center size = { 70% 70% } texture = "gfx/interface/icons/situations/_default.dds" texture_density = 2 }
+			}
+		}
+	}
+
+	type estate_reform_action_button_common_widget = estate_reform_action_button_alt {
+		visible = "[ReformItem.IsValid]" parentanchor = center
+		blockoverride "reform_action" {
+			datacontext = "[ReformItem.GetReform]" using = reform_item_action_provider
+			tooltipwidget = { using = GovernmentReform_tooltip blockoverride "UIActionDescription" { TooltipBlockList = { visible = "[And(ReformItem.ShowImplementedTooltip, Not(StringIsEmpty(ReformItem.GetImplementedTooltip)))]" textcontext = "[ReformItem.GetImplementedTooltip]" } } }
+		}
+		blockoverride "icon_texture" { texture = "[GetGovernmentReformIllustration(ReformItem.GetReform)]" }
+	}
+
+	type estate_reform_implementation_progress = widget {
+		size = { 18 18 } visible = "[And(Not(ReformItem.IsImplemented), ReformItem.IsValid)]" parentanchor = top|hcenter
+		piechart = {
+			size = { 100% 100% } parentanchor = center using = piechart_angles
+			icon = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" size = { 97% 97% } parentanchor = center using = color_value_progress_gray }
+			pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[FixedPointToFloat(ReformItem.GetPercentageImplemented)]" using = color_value_progress_blue }
+			pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Subtract_float('(float)100.0', FixedPointToFloat(ReformItem.GetPercentageImplemented))]" using = color_value_progress_gray }
+		}
+		icon = { parentanchor = center size = { 70% 70% } texture = "gfx/interface/icons/situations/_default.dds" texture_density = 2 }
+		using = bg_circle_piechart datacontext = "[ReformItem.GetReform]"
+		tooltipwidget = {
+			using = GovernmentReform_tooltip
+			blockoverride "UIActionDescription" { TooltipBlockList = { visible = "[And(ReformItem.ShowImplementedTooltip, Not(StringIsEmpty(ReformItem.GetImplementedTooltip)))]" textcontext = "[ReformItem.GetImplementedTooltip]" } TooltipConditionList = { visible = "[Not(StringIsEmpty(ReformItem.CanRemoveReformTooltip))]" textcontext = "[ReformItem.CanRemoveReformTooltip]" } }
+		}
+	}
+
+	type reform_details_dynamic = fixedgridbox {
+		addcolumn = 37 addrow = 51 flipdirection = yes block "reforms_datamodel" {}
+		item = { widget = { size = { 37 51 } estate_reform_action_button_common_widget = {} estate_reform_implementation_progress = {} } }
+	}
+
+	type privilige_details_dynamic = fixedgridbox {
+		addcolumn = 37 addrow = 45 flipdirection = yes block "reforms_datamodel" {}
+		item = { widget = { size = { 37 45 } estate_card_privilege_common_widget = { parentanchor = center } } }
+	}
+
+	type estate_card_top_part = widget {
+		size = { -1 45 } layoutpolicy_horizontal = expanding using = bg_square_tile_black_shadow
+		background = { using = color_white_texture texture_density = 2 color = "[Estate.GetType.GetMapColor]" modify_texture = { using = overlay_cloth_texture blend_mode = multiply alpha = 0.4 } modify_texture = { using = color_dark_brown_texture blend_mode = multiply alpha = 0.2 } }
+		hbox = {
+			margin_left = 5 margin_right = 15
+			hbox = {
+				layoutpolicy_horizontal = expanding layoutpolicy_vertical = expanding spacing = 5 datacontext = "[Estate]" tooltipwidget = { using = Estate_tooltip }
+				button = { size = { 45 45 } datacontext = "[Estate]" tooltipwidget = { using = Estate_tooltip } icon = { size = { 100% 100% } texture = "[GetEstateIcon(Estate.GetType)]" } }
+				vbox = {
+					hbox = { layoutpolicy_horizontal = expanding spacing = 3 text_single = { align = left autoresize = yes default_format = "#yellow_titles" text = "[Estate.GetNameWithNoTooltip]" } expand = {} }
+					hbox = {
+						spacing = 3
+						text_single = { align = left|nobaseline maximumsize = { 55 20 } autoresize = yes raw_text = "[Estate.GetRelativePower|0%] @power!|" datacontext = "[Estate]" tooltipwidget = { using = estate_relative_power_tooltip } }
+						text_single = { visible = "[Not(Estate.GetType.IsAlwaysLoyal)]" align = left|nobaseline autoresize = yes maximumsize = { 70 20 } default_format = "#light" raw_text = "[Estate.GetTotalPopulation]@population!" datacontext = "[Estate]" tooltipwidget = { using = estate_population_tooltip } }
+						text_single = { visible = "[Estate.GetType.IsAlwaysLoyal]" align = left|nobaseline autoresize = yes maximumsize = { 70 20 } default_format = "#light" raw_text = " [Player.GetAverageControl|0%] @control!" datacontext = "[Player]" tooltipwidget = { using = AverageControlTooltip } }
+					}
+				}
+				expand = {}
+			}
+			expand = {}
+			block "estate_card_right_header" {
+				hbox = {
+					layoutpolicy_horizontal = expanding layoutpolicy_vertical = expanding spacing = 10 visible = "[Not(Estate.GetType.IsAlwaysLoyal)]" datacontext = "[Estate]" tooltipwidget = { using = estate_satisfaction_tooltip }
+					expand = {}
+					vbox = { text_single = { layoutpolicy_horizontal = preferred fontsize = 16 align = right|nobaseline autoresize = yes text = "[estate_satisfaction_short|e]" } text_single = { maximumsize = { 50 -1 } text = "[Estate.GetSatisfaction|2%]" fontsize = 13 align = left|nobaseline autoresize = yes } }
+				}
+			}
+		}
+		estate_decor = { visible = "[ObjectsEqual(Player.GetGovernment.GetEstateFromKey('crown_estate').GetType, Estate.GetType)]" }
+	}
+}

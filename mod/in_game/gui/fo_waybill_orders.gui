@@ -40,7 +40,7 @@
 					icon = { visible = "[Not(TradeOrderGoodsEntryItem.GetIsAny)]" size = { 20 20 } texture = "[GetGoodsIcon(TradeOrderGoodsEntryItem.GetGoods)]" }
 					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[TradeOrderGoodsEntryItem.GetDisplayName]" }
 					text_single = { visible = "[GreaterThan_int32(TradeOrderGoodsEntryItem.GetTradeCount, '(int32)0')]" size = { 28 18 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[TradeOrderGoodsEntryItem.GetTradeCount]" }
-					text_single = { visible = "[GreaterThan_int32(TradeOrderGoodsEntryItem.GetTradeCount, '(int32)0')]" size = { 54 18 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "[TradeOrderGoodsEntryItem.GetProfitPerCapacity|2]" }
+					text_single = { visible = "[GreaterThan_int32(TradeOrderGoodsEntryItem.GetTradeCount, '(int32)0')]" size = { 54 18 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "[TradeOrderGoodsEntryItem.GetProfitPerTC|2]" }
 				}
 			}
 			button_square_plus = {
