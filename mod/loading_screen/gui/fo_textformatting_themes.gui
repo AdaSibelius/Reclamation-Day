@@ -95,6 +95,16 @@
 	}
 
 	format = {
+		name = fo_ink_medtek
+		format = "font:FoSlocumSansFont;color:{ 0.157, 0.294, 0.333 };bold"
+	}
+
+	format = {
+		name = fo_ink_medtek_mono
+		format = "font:FoTerminalFont;color:{ 0.157, 0.294, 0.333 };bold"
+	}
+
+	format = {
 		name = fo_ink_army
 		format = "font:FoSlocumSansFont;color:{ 0.239, 0.310, 0.157 };bold"
 	}

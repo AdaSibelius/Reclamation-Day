@@ -51,6 +51,15 @@ types FoGovSharedTypes {
 		}
 	}
 
+	type fo_medtek_section_band = hbox {
+		layoutpolicy_horizontal = expanding size = { -1 24 } margin = { 8 2 } spacing = 6
+		background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_section_band.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 3 } }
+		block "fo_band_icon" {}
+		text_single = { autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_ink_medtek_mono" block "fo_band_title" { raw_text = "" } }
+		expand = {}
+		block "fo_band_right" {}
+	}
+
 	type fo_gov_empty_aperture = widget {
 		block "fo_aperture_size" { size = { 44 52 } }
 		block "fo_aperture_ctx" {}

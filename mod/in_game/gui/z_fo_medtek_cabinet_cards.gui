@@ -5,7 +5,8 @@ types FoMedtekCabinetCardsOverride {
 	type cabinet_card = widget {
 		block "cabinet_card_size" { size = { 465 120 } }
 		layoutpolicy_vertical = expanding
-		background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		background = { visible = "[Cabinet.IsCharacterSet]" texture = "gfx/interface/fo_ui/gov/fo_medtek_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+		background = { visible = "[Not(Cabinet.IsCharacterSet)]" texture = "gfx/interface/fo_ui/gov/fo_medtek_card_dashed.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
 
 		vbox = {
 			layoutpolicy_horizontal = expanding layoutpolicy_vertical = expanding margin = { 6 5 } spacing = 5
@@ -56,7 +57,7 @@ types FoMedtekCabinetCardsOverride {
 						text_single = {
 							visible = "[Cabinet.IsActive]"
 							autoresize = yes align = right|nobaseline fontsize = 11
-							default_format = "#fo_ink_westtek_mono" raw_text = "[Cabinet.GetEffectiveSkill|0%]"
+							default_format = "#fo_ink_medtek_mono" raw_text = "[Cabinet.GetEffectiveSkill|0%]"
 							datacontext = "[Cabinet]" tooltipwidget = { using = effective_skill_tooltip }
 						}
 						cabinet_efficiency_icon = {}
@@ -72,7 +73,6 @@ types FoMedtekCabinetCardsOverride {
 
 				widget = {
 					visible = "[Not(Cabinet.IsCharacterSet)]" size = { 58 68 }
-					background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_crt_recess.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
 					block "no_advisor_portrait" {
 						portrait_standard_head_button = {
 							parentanchor = center size = { 52 62 }
@@ -85,8 +85,7 @@ types FoMedtekCabinetCardsOverride {
 							blockoverride "hover" {}
 						}
 					}
-					icon = { size = { 100% 100% } alwaystransparent = yes texture = "gfx/interface/fo_ui/gov/fo_medtek_crt_recess.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
-					text_single = { parentanchor = center alwaystransparent = yes autoresize = yes align = center|nobaseline fontsize = 9 fontsize_min = 7 default_format = "#fo_phosphor_muted" text = "fo_gov_vacant_crt" }
+					icon = { size = { 100% 100% } alwaystransparent = yes texture = "gfx/interface/fo_ui/gov/fo_medtek_vacant_slot.dds" texture_density = 1 }
 				}
 
 				widget = {
@@ -113,13 +112,13 @@ types FoMedtekCabinetCardsOverride {
 						block "char_abilities_visible" { visible = no }
 						layoutpolicy_horizontal = expanding spacing = 10
 						tagtooltip_enabled = yes datacontext = "[Cabinet.GetCharacter]" tooltip = "[Character.GetAbilityTooltip]"
-						hbox = { visible = "[Cabinet.GetCharacter.ShowsStats]" spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_adm" } text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_navy_mono" text = "[Cabinet.GetCharacter.GetAbility('adm')]" } }
-						hbox = { visible = "[Cabinet.GetCharacter.ShowsStats]" spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_dip" } text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_navy_mono" text = "[Cabinet.GetCharacter.GetAbility('dip')]" } }
-						hbox = { visible = "[Cabinet.GetCharacter.ShowsStats]" spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_mil" } text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_navy_mono" text = "[Cabinet.GetCharacter.GetAbility('mil')]" } }
+						hbox = { visible = "[Cabinet.GetCharacter.ShowsStats]" spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_adm" } text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Cabinet.GetCharacter.GetAbility('adm')]" } }
+						hbox = { visible = "[Cabinet.GetCharacter.ShowsStats]" spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_dip" } text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Cabinet.GetCharacter.GetAbility('dip')]" } }
+						hbox = { visible = "[Cabinet.GetCharacter.ShowsStats]" spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_mil" } text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Cabinet.GetCharacter.GetAbility('mil')]" } }
 						expand = {}
 					}
 
-					text_single = { visible = "[Not(Cabinet.IsCharacterSet)]" layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_ink_westtek_mono" text = "fo_gov_empty_seat" }
+					text_single = { visible = "[Not(Cabinet.IsCharacterSet)]" layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_ink_medtek_mono" text = "fo_gov_empty_seat" }
 					text_single = { visible = "[Not(Cabinet.IsActive)]" layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_ink_muted" text = "fo_gov_no_directive" }
 
 					vbox = {
@@ -145,13 +144,13 @@ types FoMedtekCabinetCardsOverride {
 								hbox = {
 									spacing = 3 tooltipwidget = { using = effective_skill_tooltip }
 									text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_muted" text = "[CabinetCardModifierEntry.GetKey]" }
-									text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_westtek_mono" text = "[CabinetCardModifierEntry.GetValue]" }
+									text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_medtek_mono" text = "[CabinetCardModifierEntry.GetValue]" }
 								}
 							}
 						}
 						text_single = {
 							visible = "[GreaterThan_int32(CabinetCardModifier.GetNumEntries, '(int32)3')]"
-							autoresize = yes fontsize = 10 default_format = "#fo_ink_westtek_mono"
+							autoresize = yes fontsize = 10 default_format = "#fo_ink_medtek_mono"
 							raw_text = "+[Subtract_int32(CabinetCardModifier.GetNumEntries, '(int32)3')]"
 							datacontext = "[Cabinet]" tooltipwidget = { using = extra_modifiers_tooltip }
 						}
@@ -171,14 +170,14 @@ types FoMedtekCabinetCardsOverride {
 
 		hbox = {
 			margin = { 8 2 } spacing = 6
-			text_single = { visible = "[Not(Cabinet.IsCharacterSet)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = left|nobaseline fontsize = 11 default_format = "#fo_ink_westtek_mono" raw_text = "+ [Localize('ADD_CABINET_CHARACTER')]" }
+			text_single = { visible = "[Not(Cabinet.IsCharacterSet)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = left|nobaseline fontsize = 11 default_format = "#fo_ink_medtek_mono" raw_text = "+ [Localize('ADD_CABINET_CHARACTER')]" }
 			icon = {
 				visible = "[And(Cabinet.IsCharacterSet, LateralView.Vars.Exists('cabinet_compacted'))]" size = { 20 20 }
 				texture = "[GetEstateIcon(Cabinet.GetCharacter.GetEstateType)]"
 				datacontext = "[Cabinet.GetCharacter.GetCourtCountry.GetGovernment.GetEstate(Cabinet.GetCharacter.GetEstateType)]"
 				datacontext = "[Cabinet.GetCharacter.GetCourtCountry]" tooltipwidget = { using = Estate_tooltip }
 			}
-			text_single = { visible = "[And(Cabinet.IsCharacterSet, Cabinet.GetCharacter.IsHeadOfCabinet)]" autoresize = yes fontsize = 10 default_format = "#fo_ink_westtek_mono" text = "fo_gov_lbl_head_of_cabinet" }
+			text_single = { visible = "[And(Cabinet.IsCharacterSet, Cabinet.GetCharacter.IsHeadOfCabinet)]" autoresize = yes fontsize = 10 default_format = "#fo_ink_medtek_mono" text = "fo_gov_lbl_head_of_cabinet" }
 			text_single = {
 				visible = "[Cabinet.IsCharacterSet]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 }
 				align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold"

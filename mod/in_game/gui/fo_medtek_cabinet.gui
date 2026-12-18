@@ -4,12 +4,12 @@ template fo_medtek_cabinet_area {
 	vbox = {
 		visible = "[GovernmentView.IsLowerTabCabinet]"
 		layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 6
-		background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
 
-		fo_gov_section_header = {
-			blockoverride "fo_sec_rule" { icon = { layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/gov/fo_medtek_rule.dds" } }
-			blockoverride "fo_sec_title" { text = "fo_gov_sec_cabinet" default_format = "#fo_ink_westtek_mono" }
-			blockoverride "fo_sec_right_extra" { fo_medtek_stamp = { blockoverride "fo_stamp_text" { text = "fo_gov_stamp_cabinet" } } }
+		fo_medtek_section_band = {
+			blockoverride "fo_band_icon" { icon = { size = { 16 16 } texture = "gfx/interface/fo_ui/paper/fo_medtek_logo.dds" texture_density = 1 } }
+			blockoverride "fo_band_title" { text = "fo_gov_sec_cabinet" }
+			blockoverride "fo_band_right" { fo_medtek_stamp = { blockoverride "fo_stamp_text" { text = "fo_gov_stamp_cabinet" } } }
 		}
 
 		hbox = {
@@ -18,7 +18,7 @@ template fo_medtek_cabinet_area {
 			hbox = {
 				spacing = 4 tooltipwidget = { using = cabinet_seats_tooltip }
 				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_seats" }
-				text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_westtek_mono" raw_text = "[GovernmentView.GetPlayer.GetModifierCappedValueWithNoTooltip('government_size')]" }
+				text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_medtek_mono" raw_text = "[GovernmentView.GetPlayer.GetModifierCappedValueWithNoTooltip('government_size')]" }
 			}
 
 			fo_medtek_flat_btn = {
@@ -47,7 +47,7 @@ template fo_medtek_cabinet_area {
 			hbox = {
 				spacing = 4 tooltipwidget = { using = cabinet_efficiency_tooltip }
 				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_efficiency" }
-				text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_westtek_mono" raw_text = "[Player.GetModifier('country_cabinet_efficiency')|2%]" }
+				text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_medtek_mono" raw_text = "[Player.GetModifier('country_cabinet_efficiency')|2%]" }
 			}
 		}
 
@@ -120,7 +120,7 @@ template fo_medtek_cabinet_area {
 							action_tooltip = { click_type = left title = "LOCK_CABINET" visible = "[Not(CabinetItem.GetCabinet.IsLocked)]" on_action = "[CabinetItem.ToggleLockedStatus]" description = "LOCK_CABINET_DESC" }
 							action_tooltip = { click_type = left title = "UNLOCK_CABINET" visible = "[CabinetItem.GetCabinet.IsLocked]" on_action = "[CabinetItem.ToggleLockedStatus]" description = "UNLOCK_CABINET_DESC" }
 							blockoverride "fo_btn_content" {
-								icon = { parentanchor = center size = { 18 18 } visible = "[Not(CabinetItem.GetCabinet.IsLocked)]" texture = "gfx/interface/icons/map_subdivisons/unlocked.dds" tintcolor = { 0.122 0.369 0.357 1.0 } }
+								icon = { parentanchor = center size = { 18 18 } visible = "[Not(CabinetItem.GetCabinet.IsLocked)]" texture = "gfx/interface/icons/map_subdivisons/unlocked.dds" tintcolor = { 0.157 0.294 0.333 1.0 } }
 								icon = { parentanchor = center size = { 18 18 } visible = "[CabinetItem.GetCabinet.IsLocked]" texture = "gfx/interface/icons/map_subdivisons/locked.dds" tintcolor = { 0.549 0.149 0.149 1.0 } }
 							}
 						}

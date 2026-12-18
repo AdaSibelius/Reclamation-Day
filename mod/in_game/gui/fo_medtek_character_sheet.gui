@@ -58,7 +58,7 @@ template fo_medtek_char_hero_panel {
 				expand = {}
 				text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_navy_mono" raw_text = "[Character.GetAge]Y" tooltipwidget = { using = AgeAndSex_tooltip } }
 				gender_icon = { blockoverride "gender_icon_size" { size = { 15 15 } } blockoverride "tooltip_override" {} tooltipwidget = { using = AgeAndSex_tooltip } }
-				text_single = { visible = "[And(Character.IsAdult, Character.IsAlive)]" autoresize = yes fontsize = 9 default_format = "#fo_ink_westtek_mono" text = "fo_gov_status_adult" }
+				text_single = { visible = "[And(Character.IsAdult, Character.IsAlive)]" autoresize = yes fontsize = 9 default_format = "#fo_ink_medtek_mono" text = "fo_gov_status_adult" }
 				text_single = { visible = "[And(Not(Character.IsAdult), Character.IsAlive)]" autoresize = yes fontsize = 9 default_format = "#fo_ink_navy_mono" text = "fo_gov_status_minor" }
 				text_single = { visible = "[Not(Character.IsAlive)]" autoresize = yes fontsize = 9 default_format = "#fo_ink_crimson_mono" text = "fo_gov_status_deceased" tooltipwidget = { using = dead_character_tooltip } }
 			}
@@ -69,9 +69,9 @@ template fo_medtek_char_hero_panel {
 				layoutpolicy_horizontal = expanding spacing = 10
 				visible = "[And(Not(Character.IsArtist), Character.ShowsStats)]"
 				tagtooltip_enabled = yes tooltip = "[Character.GetAbilityTooltip]"
-				hbox = { spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_adm" } text_single = { autoresize = yes fontsize = 14 default_format = "#fo_ink_westtek_mono" text = "[Character.GetAbility('adm')]" } }
-				hbox = { spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_dip" } text_single = { autoresize = yes fontsize = 14 default_format = "#fo_ink_westtek_mono" text = "[Character.GetAbility('dip')]" } }
-				hbox = { spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_mil" } text_single = { autoresize = yes fontsize = 14 default_format = "#fo_ink_westtek_mono" text = "[Character.GetAbility('mil')]" } }
+				hbox = { spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_adm" } text_single = { autoresize = yes fontsize = 14 default_format = "#fo_ink_charcoal_bold" text = "[Character.GetAbility('adm')]" } }
+				hbox = { spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_dip" } text_single = { autoresize = yes fontsize = 14 default_format = "#fo_ink_charcoal_bold" text = "[Character.GetAbility('dip')]" } }
+				hbox = { spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_mil" } text_single = { autoresize = yes fontsize = 14 default_format = "#fo_ink_charcoal_bold" text = "[Character.GetAbility('mil')]" } }
 				expand = {}
 				character_label_dynasty = { visible = "[Character.HasDynasty]" }
 			}
@@ -87,7 +87,7 @@ template fo_medtek_char_hero_panel {
 					blockoverride "fo_btn_content" {
 						hbox = {
 							margin = { 6 0 } spacing = 4
-							text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_westtek_mono" raw_text = "[Unit.GetVisualStrength]" }
+							text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_medtek_mono" raw_text = "[Unit.GetVisualStrength]" }
 							expand = {}
 							text_single = { visible = "[Unit.IsArmy]" autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" raw_text = "ARMY" }
 							text_single = { visible = "[Not(Unit.IsArmy)]" autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" raw_text = "NAVY" }
@@ -146,7 +146,7 @@ template fo_medtek_char_hero_panel {
 template partner_character_view {
 	vbox = {
 		layoutpolicy_horizontal = expanding spacing = 3
-		hbox = { layoutpolicy_horizontal = expanding spacing = 4 text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_spouses" } text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_westtek_mono" raw_text = "([CharacterLateralview.GetCharacter.GetSpousesAmount])" } expand = {} }
+		hbox = { layoutpolicy_horizontal = expanding spacing = 4 text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_spouses" } text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_medtek_mono" raw_text = "([CharacterLateralview.GetCharacter.GetSpousesAmount])" } expand = {} }
 		dynamicgridbox = { layoutpolicy_horizontal = expanding flipdirection = yes datamodel_wrap = 3 datamodel = "[CharacterLateralview.GetCharacter.GetSpouses]" item = { widget = { size = { 46 54 } visible = "[Character.IsValid]" using = fo_medtek_lineage_frame blockoverride "fo_lineage_ctx" { datacontext = "[Character]" } } } }
 	}
 }
@@ -154,7 +154,7 @@ template partner_character_view {
 template betrothed_character_view {
 	vbox = {
 		layoutpolicy_horizontal = expanding spacing = 3
-		hbox = { layoutpolicy_horizontal = expanding spacing = 4 text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_betrothed" } text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_westtek_mono" raw_text = "([CharacterLateralview.GetCharacter.GetBetrothedAmount])" } expand = {} }
+		hbox = { layoutpolicy_horizontal = expanding spacing = 4 text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_betrothed" } text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_medtek_mono" raw_text = "([CharacterLateralview.GetCharacter.GetBetrothedAmount])" } expand = {} }
 		dynamicgridbox = { layoutpolicy_horizontal = expanding flipdirection = yes datamodel_wrap = 6 datamodel = "[CharacterLateralview.GetCharacter.GetBetrothed]" item = { widget = { size = { 46 54 } visible = "[Character.IsValid]" using = fo_medtek_lineage_frame blockoverride "fo_lineage_ctx" { datacontext = "[Character]" } } } }
 	}
 }
@@ -162,7 +162,7 @@ template betrothed_character_view {
 template children_character_view {
 	vbox = {
 		layoutpolicy_horizontal = expanding spacing = 3
-		hbox = { layoutpolicy_horizontal = expanding spacing = 4 text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_children" } text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_westtek_mono" raw_text = "([GetDataModelSize(CharacterLateralview.GetCharacter.GetChildren)])" } expand = {} }
+		hbox = { layoutpolicy_horizontal = expanding spacing = 4 text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_children" } text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_medtek_mono" raw_text = "([GetDataModelSize(CharacterLateralview.GetCharacter.GetChildren)])" } expand = {} }
 		dynamicgridbox = {
 			layoutpolicy_horizontal = expanding flipdirection = yes datamodel_wrap = 6 datamodel = "[CharacterLateralview.GetChildrenSortedByAge]"
 			item = {

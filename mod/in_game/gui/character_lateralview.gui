@@ -17,18 +17,26 @@ fo_paper_lateralview = {
 
 	blockoverride "fo_paper_masthead" {
 		vbox = {
-			layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
+			layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 4
 			hbox = {
-				layoutpolicy_horizontal = expanding margin = { 46 0 } spacing = 6
-				expand = {}
-				text_single = { autoresize = yes align = center|nobaseline fontsize = 10 default_format = "#fo_ink_westtek_mono" text = "fo_gov_medtek_kicker" }
-				fo_medtek_stamp = { blockoverride "fo_stamp_text" { text = "fo_gov_stamp_bio" } }
-				expand = {}
+				layoutpolicy_horizontal = expanding margin_left = 28 margin_right = 62 spacing = 6
+				icon = { size = { 28 28 } texture = "gfx/interface/fo_ui/paper/fo_medtek_logo.dds" texture_density = 1 }
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 1
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 13 default_format = "#fo_ink_medtek" text = "fo_gov_medtek_title" }
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 12 } align = left|nobaseline elide = right fontsize = 8 fontsize_min = 7 default_format = "#fo_ink_mono_muted" text = "fo_gov_medtek_subtitle" }
+				}
+				vbox = {
+					spacing = 1
+					fo_medtek_stamp = { blockoverride "fo_stamp_text" { text = "fo_gov_stamp_bio" } }
+					text_single = { autoresize = yes align = right|nobaseline fontsize = 8 fontsize_min = 7 default_format = "#fo_ink_crimson_mono" text = "fo_gov_stamp_branch" }
+				}
 			}
+			icon = { layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/gov/fo_medtek_rule.dds" }
 			hbox = {
-				layoutpolicy_horizontal = expanding margin = { 46 0 } spacing = 6
+				layoutpolicy_horizontal = expanding margin = { 4 0 } spacing = 6
 				expand = {}
-				text_single = { autoresize = yes maximumsize = { 360 26 } align = center|nobaseline elide = right fontsize = 20 default_format = "#fo_ink_display_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } text = "[CharacterLateralview.GetCharacter.GetNameToFitWithNoTooltip('(int32)-1', '(bool)yes')]" using = snd_UI_window_state }
+				text_single = { autoresize = yes maximumsize = { 360 24 } align = center|nobaseline elide = right fontsize = 19 default_format = "#fo_ink_display_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } text = "[CharacterLateralview.GetCharacter.GetNameToFitWithNoTooltip('(int32)-1', '(bool)yes')]" using = snd_UI_window_state }
 				button_pin = {
 					size = { 20 20 } visible = "[IsPlayerValid]" datacontext = "[CharacterLateralview.GetCharacter]"
 					action_tooltip = { title = "[SelectLocalization(IsCharacterFaved(Character.Self), 'UNPIN_OUTLINER', 'PIN_OUTLINER')]" on_action = "[ToggleCharacterFav(Character.Self)]" }
@@ -36,17 +44,15 @@ fo_paper_lateralview = {
 				}
 				expand = {}
 			}
-			icon = { layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/gov/fo_medtek_rule.dds" }
 		}
 	}
 
 	blockoverride "fo_paper_subheader" { using = fo_medtek_char_hero_panel }
 
 	blockoverride "fo_paper_body_content" {
-		fo_gov_section_header = {
+		fo_medtek_section_band = {
 			visible = "[Or4(CharacterLateralview.GetCharacter.GetFather.IsValid, CharacterLateralview.GetCharacter.GetMother.IsValid, GreaterThan_int32(CharacterLateralview.GetCharacter.GetSpousesAmount, '(int32)0'), Or(GreaterThan_int32(GetDataModelSize(CharacterLateralview.GetCharacter.GetChildren), '(int32)0'), GreaterThan_int32(CharacterLateralview.GetCharacter.GetBetrothedAmount, '(int32)0')))]"
-			blockoverride "fo_sec_rule" { icon = { layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/gov/fo_medtek_rule.dds" } }
-			blockoverride "fo_sec_title" { text = "fo_gov_sec_lineage" default_format = "#fo_ink_westtek_mono" }
+			blockoverride "fo_band_title" { text = "fo_gov_sec_lineage" }
 		}
 
 		hbox = {
@@ -81,10 +87,9 @@ fo_paper_lateralview = {
 
 		vbox = { layoutpolicy_horizontal = expanding visible = "[GreaterThan_int32(CharacterLateralview.GetCharacter.GetBetrothedAmount, '(int32)0')]" using = betrothed_character_view }
 
-		fo_gov_section_header = {
+		fo_medtek_section_band = {
 			visible = "[CharacterLateralview.GetCharacter.IsAlive]"
-			blockoverride "fo_sec_rule" { icon = { layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/gov/fo_medtek_rule.dds" } }
-			blockoverride "fo_sec_title" { text = "fo_gov_sec_actions" default_format = "#fo_ink_westtek_mono" }
+			blockoverride "fo_band_title" { text = "fo_gov_sec_actions" }
 		}
 
 		vbox = {
@@ -122,7 +127,7 @@ fo_paper_lateralview = {
 								icon = { visible = "[CharacterActionItem.HasEffectsInfo]" size = { 18 18 } datacontext = "[Character.GetEducation]" texture = "[GetEducationIcon(ChildEducation.Self)]" texture_density = 2 }
 								text_single = { visible = "[Not(CharacterActionItem.HasEffectsInfo)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[UIActionProvider.GetTitle]" }
 								text_single = { visible = "[CharacterActionItem.HasEffectsInfo]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Select_CString(Character.HasEducation, CharacterActionItem.GetTitle, Localize('SELECT_EDUCATION'))]" }
-								text_single = { visible = "[CharacterActionItem.HasEffectsInfo]" autoresize = yes fontsize = 10 default_format = "#fo_ink_westtek_mono" text = "[CharacterActionItem.GetEffectsInfo]" }
+								text_single = { visible = "[CharacterActionItem.HasEffectsInfo]" autoresize = yes fontsize = 10 default_format = "#fo_ink_medtek_mono" text = "[CharacterActionItem.GetEffectsInfo]" }
 							}
 						}
 					}
