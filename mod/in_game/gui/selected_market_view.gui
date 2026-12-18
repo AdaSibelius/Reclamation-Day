@@ -1,0 +1,27 @@
+﻿# Explicit override of vanilla selected_market_view.gui (2,458L) -> Blue Ridge Caravan Co. Depot Manifest.
+
+fo_paper_lateralview = {
+	name = "selected_market_view"
+	datacontext = "[SelectedMarketLateralView.GetMarket]"
+
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/waybill/fo_waybill_canvas.dds" }
+	blockoverride "fo_paper_masthead" { fo_waybill_market_masthead = {} }
+	blockoverride "fo_paper_header_well" { fo_waybill_market_selector = {} }
+	blockoverride "fo_paper_tabs" { fo_waybill_market_summary = {} }
+	blockoverride "fo_paper_subheader" { fo_waybill_market_subtabs_bar = {} }
+
+	blockoverride "fo_paper_body_scrollarea" {
+		vbox = {
+			using = layoutpolicy_expanding
+			margin = { 0 4 }
+			spacing = 4
+			fo_waybill_market_goods = {}
+			fo_waybill_market_trades = {}
+			fo_waybill_market_merchants = {}
+			fo_waybill_market_food = {}
+			fo_waybill_market_region = {}
+		}
+	}
+}
+
+fo_waybill_popup_market_select = {}

@@ -1,0 +1,195 @@
+﻿types fo_waybill_market_subtabs_types {
+	type fo_waybill_merchant_row = widget {
+		layoutpolicy_horizontal = expanding size = { 100% 36 }
+		background = { texture = "gfx/interface/fo_ui/paper/fo_paper_row_stripe.dds" texture_density = 1 spriteType = stretched visible = "[And(GreaterThan_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)0'), IsOdd_int32(PdxGuiWidget.GetIndexInDataModel))]" }
+		hbox = {
+			margin = { 6 2 } spacing = 6
+			widget = {
+				size = { 26 18 } datacontext = "[Merchant.GetCountry]"
+				icon = {
+					parentanchor = center size = { 26 18 } texture_density = 2
+					datacontext = "[GetCountryCoatOfArms(Country.Self)]"
+					texture = "[CoatOfArmsWrapper.GetTexture('(int32)144','(int32)96')]"
+					frame = "[CoatOfArmsWrapper.GetFrame('(int32)144','(int32)96')]"
+					framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)144','(int32)96','(float)0.5')]"
+				}
+			}
+			text_single = {
+				layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = left|nobaseline elide = right fontsize = 12
+				default_format = "#fo_ink_charcoal_bold" text = "[Merchant.GetCountry.GetLongNameWithNoTooltip]"
+				datacontext = "[Merchant.GetCountry]" tooltipwidget = { using = CountryTooltip }
+			}
+			text_single = {
+				visible = "[GreaterThan_CFixedPoint(Merchant.GetTotalCapacity, '(CFixedPoint)0')]"
+				size = { 54 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono"
+				raw_text = "[Merchant.GetTotalCapacity|2]"
+			}
+			text_single = {
+				visible = "[LessThanOrEqualTo_CFixedPoint(Merchant.GetTotalCapacity, '(CFixedPoint)0')]"
+				size = { 54 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "-"
+			}
+			widget = {
+				size = { 58 20 }
+				text_single = {
+					visible = "[And(GreaterThan_CFixedPoint(Merchant.GetTotalCapacity, '(CFixedPoint)0'), GreaterThan_CFixedPoint(Merchant.GetProjectedTradeProfit, '(CFixedPoint)0'))]"
+					size = { 58 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono"
+					raw_text = "+[Merchant.GetProjectedTradeProfit|2]"
+				}
+				text_single = {
+					visible = "[And(GreaterThan_CFixedPoint(Merchant.GetTotalCapacity, '(CFixedPoint)0'), LessThanOrEqualTo_CFixedPoint(Merchant.GetProjectedTradeProfit, '(CFixedPoint)0'))]"
+					size = { 58 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono"
+					raw_text = "[Merchant.GetProjectedTradeProfit|2]"
+				}
+				text_single = {
+					visible = "[LessThanOrEqualTo_CFixedPoint(Merchant.GetTotalCapacity, '(CFixedPoint)0')]"
+					size = { 58 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "-"
+				}
+			}
+			text_single = {
+				size = { 54 20 } autoresize = no align = right|nobaseline fontsize = 11
+				default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 }
+				text = "[Merchant.GetPowerWithLabel]"
+			}
+		}
+	}
+
+	type fo_waybill_food_row = widget {
+		layoutpolicy_horizontal = expanding size = { 100% 38 }
+		background = { texture = "gfx/interface/fo_ui/paper/fo_paper_row_stripe.dds" texture_density = 1 spriteType = stretched visible = "[And(GreaterThan_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)0'), IsOdd_int32(PdxGuiWidget.GetIndexInDataModel))]" }
+		button = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fo_ui/paper/fo_paper_row_btn.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 6 4 } frame_grid = { 4 1 }
+			using = button_common_properties_template
+			enabled = "[ObjectsEqual(Province.GetCountry, GetPlayer)]"
+			tooltipwidget = { using = province_food_tooltip }
+			action_tooltip = { click_type = left click_mode = single title = "SHOW_PROVINCE_FOOD" enabled = "[ObjectsEqual(Province.GetCountry, GetPlayer)]" on_action = "[ShowFoodProductionViewWithProvince(Province.Self, '(bool)yes')]" }
+		}
+		hbox = {
+			margin = { 6 2 } spacing = 6
+			widget = {
+				size = { 26 18 } datacontext = "[Province.GetCountry]"
+				icon = {
+					parentanchor = center size = { 26 18 } texture_density = 2
+					datacontext = "[GetCountryCoatOfArms(Country.Self)]"
+					texture = "[CoatOfArmsWrapper.GetTexture('(int32)144','(int32)96')]"
+					frame = "[CoatOfArmsWrapper.GetFrame('(int32)144','(int32)96')]"
+					framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)144','(int32)96','(float)0.5')]"
+				}
+			}
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Province.GetNameWithNoTooltip]" }
+			widget = {
+				size = { 58 20 } tooltipwidget = { using = province_food_production }
+				text_single = { visible = "[GreaterThan_float(FixedPointToFloat(Province.GetMonthlyFoodChange), '(float)0')]" size = { 58 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "+[Province.GetMonthlyFoodChange|1]" }
+				text_single = { visible = "[EqualTo_float(FixedPointToFloat(Province.GetMonthlyFoodChange), '(float)0')]" size = { 58 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "0.0" }
+				text_single = { visible = "[LessThan_float(FixedPointToFloat(Province.GetMonthlyFoodChange), '(float)0')]" size = { 58 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "[Province.GetMonthlyFoodChange|1]" }
+			}
+			vbox = {
+				size = { 56 24 } spacing = 2
+				text_single = { size = { 56 12 } autoresize = no align = right|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted" raw_text = "[Province.GetFoodCapacityPercent|0]%" }
+				progressbar = {
+					visible = "[GreaterThan_float(FixedPointToFloat(Province.GetFoodCapacityPercent), '(float)15')]"
+					size = { 56 8 } value = "[FixedPointToFloat(Province.GetFoodCapacityPercent)]" min = 0 max = 100
+					texture_density = 1 spriteType = Corneredtiled spriteborder = { 2 2 }
+					noprogresstexture = "gfx/interface/fo_ui/paper/fo_paper_bar_track.dds"
+					progresstexture = "gfx/interface/fo_ui/waybill/fo_waybill_bar_fill_rust.dds"
+				}
+				progressbar = {
+					visible = "[LessThanOrEqualTo_float(FixedPointToFloat(Province.GetFoodCapacityPercent), '(float)15')]"
+					size = { 56 8 } value = "[FixedPointToFloat(Province.GetFoodCapacityPercent)]" min = 0 max = 100
+					texture_density = 1 spriteType = Corneredtiled spriteborder = { 2 2 }
+					noprogresstexture = "gfx/interface/fo_ui/paper/fo_paper_bar_track.dds"
+					progresstexture = "gfx/interface/fo_ui/waybill/fo_waybill_bar_fill_red.dds"
+				}
+			}
+		}
+	}
+
+	type fo_waybill_market_trades = vbox {
+		using = layoutpolicy_expanding spacing = 4
+		visible = "[SelectedMarketLateralView.Vars.HasValue('low_tab', 'trades')]"
+
+		fo_paper_action_btn = {
+			size = { -1 28 }
+			blockoverride "fo_paper_action_text" { text = "GO_TO_TRADING" fontsize = 11 }
+			blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			action_tooltip = { click_type = left click_mode = single title = "SHOW_MARKET_TRADES" on_action = "[ShowTradeOverviewWithMarket(SelectedMarketLateralView.GetMarket.Self, '(bool)yes')]" }
+		}
+
+		fo_paper_table_header = {
+			blockoverride "fo_paper_hdr_label_format" { default_format = "#fo_ink_rust_mono" fontsize = 10 }
+			blockoverride "fo_paper_hdr_label" { text = "fo_waybill_col_route" }
+			blockoverride "fo_paper_hdr_extra_cols" {
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 46 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_qty" }
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 46 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_cap" }
+			}
+			blockoverride "fo_paper_hdr_col1_size" { size = { 56 24 } }
+			blockoverride "fo_paper_hdr_col1_text" { text = "fo_waybill_col_ppu" fontsize = 10 }
+		}
+
+		filtered_sorted_list = {
+			name = "trade_filtered_sorted_list"
+			datacontext = "[SelectedMarketLateralView.GetTradeMarketEntriesSortSearch]"
+			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
+			blockoverride "scroll_list_layout" {
+				fixedgridbox = {
+					addcolumn = 100% addrow = 40
+					datamodel = "[SelectedMarketLateralView.GetTradeMarketEntries]"
+					item = {
+						fo_waybill_trade_row = { datacontext = "[Trade]" datacontext = "[SelectedMarketLateralView.GetMarket]" }
+					}
+				}
+			}
+		}
+	}
+
+	type fo_waybill_market_merchants = vbox {
+		using = layoutpolicy_expanding spacing = 4
+		visible = "[SelectedMarketLateralView.Vars.HasValue('low_tab', 'merchants')]"
+		fo_paper_table_header = {
+			blockoverride "fo_paper_hdr_label_format" { default_format = "#fo_ink_rust_mono" fontsize = 10 }
+			blockoverride "fo_paper_hdr_label" { text = "fo_waybill_col_country" }
+			blockoverride "fo_paper_hdr_extra_cols" {
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 54 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "CAP" }
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 58 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "PROFIT" }
+			}
+			blockoverride "fo_paper_hdr_col1_size" { size = { 54 24 } }
+			blockoverride "fo_paper_hdr_col1_text" { raw_text = "PWR" fontsize = 10 }
+		}
+		filtered_sorted_list = {
+			datacontext = "[SelectedMarketLateralView.GetMerchantsSortSearch]"
+			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
+			blockoverride "scroll_list_layout" {
+				fixedgridbox = {
+					addcolumn = 100% addrow = 38
+					datamodel = "[SelectedMarketLateralView.GetMerchants]"
+					item = { fo_waybill_merchant_row = {} }
+				}
+			}
+		}
+	}
+
+	type fo_waybill_market_food = vbox {
+		using = layoutpolicy_expanding spacing = 4
+		visible = "[SelectedMarketLateralView.Vars.HasValue('low_tab', 'food')]"
+		fo_paper_table_header = {
+			blockoverride "fo_paper_hdr_label_format" { default_format = "#fo_ink_rust_mono" fontsize = 10 }
+			blockoverride "fo_paper_hdr_label" { text = "fo_waybill_col_prov" }
+			blockoverride "fo_paper_hdr_extra_cols" {
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 58 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_kpi_food_net" }
+			}
+			blockoverride "fo_paper_hdr_col1_size" { size = { 56 24 } }
+			blockoverride "fo_paper_hdr_col1_text" { text = "fo_waybill_col_stock" fontsize = 10 }
+		}
+		filtered_sorted_list = {
+			datacontext = "[SelectedMarketLateralView.GetFoodSourcesSortSearch]"
+			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
+			blockoverride "scroll_list_layout" {
+				fixedgridbox = {
+					addcolumn = 100% addrow = 40
+					datamodel = "[SelectedMarketLateralView.GetFoodSources]"
+					item = { fo_waybill_food_row = {} }
+				}
+			}
+		}
+	}
+}

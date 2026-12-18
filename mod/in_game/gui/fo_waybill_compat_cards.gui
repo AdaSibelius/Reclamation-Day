@@ -1,0 +1,119 @@
+﻿# Preserves TradeOrderCard and AutomationTradeCard for panels/trade/trade_overview_possible_trades.gui.
+
+types SelectedMarketView {
+	type TradeOrderCard = widget {
+		size = { 100% 100% }
+		layoutpolicy_horizontal = expanding
+		background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		button = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fo_ui/paper/fo_paper_row_btn.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 6 4 } frame_grid = { 4 1 }
+			using = button_common_properties_template
+			tooltipwidget = { using = trade_order_trades_tooltip }
+			action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_EDIT_TT" on_action = "[TradeOrderItem.Edit]" }
+			action_tooltip = { click_type = right click_mode = confirm title = "TRADE_ORDER_CANCEL" on_action = "[TradeOrderItem.Cancel]" }
+			onmousehierarchyenter = "[TradeOrderItem.PushTradeLinesOverride(PdxGuiWidget.AccessSelf)]"
+		}
+
+		hbox = {
+			using = layoutpolicy_expanding margin = { 8 4 } spacing = 6
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				icon = { visible = "[TradeOrderItem.IsEmpty]" size = { 22 22 } alpha = 0.5 texture = "gfx/interface/icons/flat_icons/trade_market/missing_goods.dds" }
+				hbox = {
+					visible = "[Not(TradeOrderItem.IsEmpty)]" spacing = 2
+					datamodel = "[DataModelFirst(TradeOrderItem.GetGoodsEntries, Select_int32(GreaterThan_int32(GetDataModelSize(TradeOrderItem.GetGoodsEntries), '(int32)3'), '(int32)2', '(int32)3'))]"
+					item = {
+						widget = {
+							size = { 24 24 }
+							icon = { visible = "[Not(TradeOrderGoodsEntryItem.GetIsAny)]" size = { 24 24 } texture = "[GetGoodsIcon(TradeOrderGoodsEntryItem.GetGoods)]" }
+							icon = { visible = "[And(And(TradeOrderGoodsEntryItem.GetIsAny, TradeOrderGoodsEntryItem.GetIsImport), Not(TradeOrderGoodsEntryItem.GetIsNeed))]" size = { 24 24 } texture = "gfx/interface/icons/flat_icons/trade_market/import.dds" }
+							icon = { visible = "[And(And(TradeOrderGoodsEntryItem.GetIsAny, Not(TradeOrderGoodsEntryItem.GetIsImport)), Not(TradeOrderGoodsEntryItem.GetIsNeed))]" size = { 24 24 } texture = "gfx/interface/icons/flat_icons/trade_market/export.dds" }
+							icon = { visible = "[EqualTo_int32(TradeOrderGoodsEntryItem.GetNeedCategory, '(int32)1')]" size = { 24 24 } texture = "gfx/interface/icons/alerts_icons/constructions_missing_input.dds" }
+							icon = { visible = "[EqualTo_int32(TradeOrderGoodsEntryItem.GetNeedCategory, '(int32)2')]" size = { 24 24 } texture = "gfx/interface/icons/alerts_icons/buildings_missing_input.dds" }
+							icon = { visible = "[EqualTo_int32(TradeOrderGoodsEntryItem.GetNeedCategory, '(int32)3')]" size = { 24 24 } texture = "gfx/interface/icons/alerts_icons/pops_wanting_stuff.dds" }
+							icon = { visible = "[EqualTo_int32(TradeOrderGoodsEntryItem.GetNeedCategory, '(int32)4')]" size = { 24 24 } texture = "gfx/interface/icons/flat_icons/trade_market/trade_categories/profitable_food_trades.dds" }
+						}
+					}
+				}
+				text_single = {
+					visible = "[GreaterThan_int32(GetDataModelSize(TradeOrderItem.GetGoodsEntries), '(int32)3')]"
+					autoresize = yes align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted"
+					raw_text = "+[Subtract_int32(GetDataModelSize(TradeOrderItem.GetGoodsEntries), '(int32)2')]"
+				}
+				expand = {}
+				text_single = { autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[TradeOrderItem.GetTradeCount]" }
+				text_single = { visible = "[GreaterThan_int32(TradeOrderItem.GetTradeCount, '(int32)0')]" size = { 62 16 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_rust_mono" raw_text = "[TradeOrderItem.GetProfitPerCapacity|2]" }
+				text_single = { visible = "[Not(GreaterThan_int32(TradeOrderItem.GetTradeCount, '(int32)0'))]" size = { 62 16 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "0.00" }
+			}
+
+			hbox = {
+				spacing = 3
+				checkbox_round_alt = {
+					size = { 18 18 } down = "[TradeOrderItem.GetIsPercentage]" tooltipwidget = { BasicFunctionalTooltip = {} }
+					action_tooltip = { click_type = left click_mode = single title = "[SelectLocalization( TradeOrderItem.GetIsPercentage, 'TRADE_ORDER_TC_TOGGLE_TO_ABSOLUTE_TT', 'TRADE_ORDER_TC_TOGGLE_TO_PERCENTAGE_TT' )]" on_action = "[TradeOrderItem.TogglePercentage]" }
+				}
+				button_square_minus = {
+					size = { 16 16 } enabled = "[TradeOrderItem.CanDecrease]" tooltipwidget = { BasicFunctionalTooltip = {} }
+					action_tooltip = { click_type = left click_mode = single title = "POSSIBLE_TRADE_CAPACITY_DECREASE" enabled = "[TradeOrderItem.CanDecrease]" on_action = "[TradeOrderItem.Decrease('(float)1')]" }
+					action_tooltip = { click_type = left click_mode = single click_modifier = shift title = "POSSIBLE_TRADE_CAPACITY_DECREASE_10" enabled = "[TradeOrderItem.CanDecrease]" on_action = "[TradeOrderItem.Decrease('(float)10')]" }
+				}
+				text_single = { visible = "[TradeOrderItem.GetIsPercentage]" size = { 46 16 } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[TradeOrderItem.GetEffectivePercentage|0]%" }
+				text_single = { visible = "[Not(TradeOrderItem.GetIsPercentage)]" size = { 70 16 } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[TradeOrderItem.GetUsedTC|<2]/[TradeOrderItem.GetEffectiveTC|<2]" }
+				button_square_plus = {
+					size = { 16 16 } enabled = "[TradeOrderItem.CanIncrease]" tooltipwidget = { BasicFunctionalTooltip = {} }
+					action_tooltip = { click_type = left click_mode = single title = "POSSIBLE_TRADE_CAPACITY_INCREASE" enabled = "[TradeOrderItem.CanIncrease]" conditions = "[TradeOrderItem.CanIncreaseTT]" on_action = "[TradeOrderItem.Increase('(float)1')]" }
+					action_tooltip = { click_type = left click_mode = single click_modifier = shift title = "POSSIBLE_TRADE_CAPACITY_INCREASE_10" enabled = "[TradeOrderItem.CanIncrease]" conditions = "[TradeOrderItem.CanIncreaseTT]" on_action = "[TradeOrderItem.Increase('(float)10')]" }
+				}
+			}
+
+			block "trade_order_card_reorder_column" {
+				vbox = {
+					spacing = 1
+					button_square_plus = {
+						size = { 14 14 } enabled = "[TradeOrderItem.CanMoveUp]" tooltipwidget = { BasicFunctionalTooltip = {} }
+						blockoverride "plusminus_icon" { texture = "gfx/interface/icons/outliner/arrow_down.dds" mirror = vertical }
+						action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_MOVE_UP_TT" enabled = "[TradeOrderItem.CanMoveUp]" on_action = "[TradeOrderItem.MoveUp]" }
+					}
+					button_square_plus = {
+						size = { 14 14 } enabled = "[TradeOrderItem.CanMoveDown]" tooltipwidget = { BasicFunctionalTooltip = {} }
+						blockoverride "plusminus_icon" { texture = "gfx/interface/icons/outliner/arrow_down.dds" }
+						action_tooltip = { click_type = left click_mode = single title = "TRADE_ORDER_MOVE_DOWN_TT" enabled = "[TradeOrderItem.CanMoveDown]" on_action = "[TradeOrderItem.MoveDown]" }
+					}
+				}
+			}
+		}
+	}
+
+	type AutomationTradeCard = widget {
+		size = { 100% 100% }
+		layoutpolicy_horizontal = expanding
+		datacontext = "[AutomationTradeItem.GetMarket]"
+		background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		onmousehierarchyenter = "[PdxGuiWidget.SetTradeLinesMarket(Market.Self)]"
+		tooltipwidget = { using = automation_trade_card_tooltip }
+
+		hbox = {
+			using = layoutpolicy_expanding margin = { 8 4 } spacing = 6
+			button_checkbox_auto = {
+				size = { 24 24 } down = "[IsMarketAutomated(Market.Self)]" tooltipwidget = { BasicFunctionalTooltip = {} }
+				action_tooltip = { click_type = left click_mode = single title = "AUTOMATE_SINGLE_MARKET_TOOLTIP" on_action = "[ToggleMarketAutomation(Market.Self)]" }
+			}
+			expand = {}
+			hbox = {
+				visible = "[IsMarketAutomated(Market.Self)]" spacing = 8
+				text_single = { autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[AutomationTradeItem.GetTradeCount]" }
+				text_single = { size = { 60 16 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_rust_mono" raw_text = "[AutomationTradeItem.GetProfitPerCapacity|2]" }
+				text_single = { size = { 48 16 } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[AutomationTradeItem.GetUsedPercentage|0]%" }
+				text_single = { size = { 70 16 } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[AutomationTradeItem.GetUsedTC|<2]" }
+			}
+			hbox = {
+				visible = "[Not(IsMarketAutomated(Market.Self))]" spacing = 8
+				text_single = { autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_ink_muted" text = "TRADE_ORDER_UNUSED_CAPACITY_LABEL" }
+				expand = {}
+				text_single = { size = { 70 16 } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "[Market.GetMerchantAvailableCapacity(Player.Self)|2]" }
+			}
+		}
+	}
+}

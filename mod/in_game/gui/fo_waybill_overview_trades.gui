@@ -1,0 +1,159 @@
+﻿types fo_waybill_overview_trades_types {
+	type fo_waybill_trade_row = widget {
+		layoutpolicy_horizontal = expanding size = { 100% 38 }
+		background = { texture = "gfx/interface/fo_ui/paper/fo_paper_row_stripe.dds" texture_density = 1 spriteType = stretched visible = "[And(GreaterThan_int32(PdxGuiWidget.GetIndexInDataModel, '(int32)0'), IsOdd_int32(PdxGuiWidget.GetIndexInDataModel))]" }
+		button = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fo_ui/paper/fo_paper_row_btn.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 6 4 } frame_grid = { 4 1 }
+			using = button_common_properties_template
+			onmousehierarchyenter = "[PdxGuiWidget.SetTradeLinesTrade(Trade.Self)]"
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+			action_tooltip = { click_type = left click_mode = single title = "OPEN_TRADE_DETAILS" on_action = "[ShowTradeDetails(Trade.Self)]" }
+		}
+		hbox = {
+			margin = { 6 2 } spacing = 5
+			widget = {
+				size = { 24 16 } datacontext = "[Trade.GetOwner]"
+				icon = {
+					parentanchor = center size = { 24 16 } texture_density = 2
+					datacontext = "[GetCountryCoatOfArms(Country.Self)]"
+					texture = "[CoatOfArmsWrapper.GetTexture('(int32)144','(int32)96')]"
+					frame = "[CoatOfArmsWrapper.GetFrame('(int32)144','(int32)96')]"
+					framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)144','(int32)96','(float)0.5')]"
+				}
+			}
+			fo_waybill_stamp = {
+				visible = "[Not(EqualTo_string(Market.GetNameWithNoTooltip, Trade.GetToMarket.GetNameWithNoTooltip))]"
+				blockoverride "stamp_format" { default_format = "#fo_ink_rust_mono" }
+				blockoverride "stamp_text" { text = "fo_waybill_stamp_export" }
+			}
+			fo_waybill_stamp = {
+				visible = "[EqualTo_string(Market.GetNameWithNoTooltip, Trade.GetToMarket.GetNameWithNoTooltip)]"
+				blockoverride "stamp_format" { default_format = "#fo_ink_sage_mono" }
+				blockoverride "stamp_text" { text = "fo_waybill_stamp_import" }
+			}
+			icon = { size = { 22 22 } texture = "[GetGoodsIcon(Trade.GetGoods)]" }
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 0
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Trade.GetGoods.GetNameWithNoTooltip]" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 13 } align = left|nobaseline elide = right fontsize = 10 default_format = "#fo_ink_muted" raw_text = "[Trade.GetFromMarket.GetNameWithNoTooltip] -> [Trade.GetToMarket.GetNameWithNoTooltip]" }
+			}
+			text_single = { size = { 46 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[Trade.GetQuantityOfGoodsActuallyMovedOrDesired|2]" }
+			text_single = { size = { 46 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "[Trade.GetAssignedMerchantCapacity|2]" }
+			text_single = {
+				visible = "[GreaterThan_CFixedPoint(Trade.GetProfitPerMerchantCapacity, '(CFixedPoint)0')]"
+				size = { 56 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "+[Trade.GetProfitPerMerchantCapacity|2]"
+			}
+			text_single = {
+				visible = "[EqualTo_CFixedPoint(Trade.GetProfitPerMerchantCapacity, '(CFixedPoint)0')]"
+				size = { 56 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "0.00"
+			}
+			text_single = {
+				visible = "[LessThan_CFixedPoint(Trade.GetProfitPerMerchantCapacity, '(CFixedPoint)0')]"
+				size = { 56 20 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "[Trade.GetProfitPerMerchantCapacity|2]"
+			}
+		}
+	}
+
+	type fo_waybill_trades_body = vbox {
+		name = "possible_trades_content_root"
+		widgetid = "trading_tab_content"
+		using = layoutpolicy_expanding spacing = 5
+		visible = "[TradeOverview.Vars.HasValue('subtab', 'trades')]"
+
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 8 5 } spacing = 6
+			background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			datacontext = "[TradeOverview.GetSelectedMarket]"
+
+			fo_paper_action_btn = {
+				size = { -1 30 }
+				blockoverride "fo_paper_action_text" {
+					text = "[SelectLocalization(TradeOverview.IsMarketFilterEnabled, Market.GetNameWithNoTooltip, 'NOT_FILTERED_BY_MARKET')]"
+					fontsize = 12
+				}
+				blockoverride "fo_paper_action_right_visible" { visible = "[TradeOverview.IsMarketFilterEnabled]" }
+				blockoverride "fo_paper_action_right_text" { raw_text = "[Market.GetMerchantAvailableCapacity(Player.Self)|1]/[Market.GetMerchantTotalCapacity(Player.Self)|1]" }
+				action_tooltip = { click_type = left click_mode = single title = "TOGGLE_MARKET_SELECTION" on_action = "[TradeOverview.TogglePossibleTradesSelectMarket(PdxGuiWidget.FindParent('possible_trades_content_root').Self)]" }
+				action_tooltip = { click_type = right click_mode = single title = "SCROLL_CAPITAL_MARKET_FILTER" on_action = "[SelectDefaultFocusMarket]" }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+		}
+
+		vbox = {
+			visible = "[And(TradeOverview.IsMarketFilterEnabled, Or(TradeOverview.Vars.HasValue('trade', 'trade_orders'), TradeOverview.Vars.NotExistOrHasValue('trade', 'both')))]"
+			layoutpolicy_horizontal = expanding spacing = 4
+			datacontext = "[GetQuickTradeOrders(TradeOverview.GetSelectedMarket)]"
+
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 6
+				text_single = { autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_ink_rust_mono" text = "fo_waybill_hdr_orders" }
+				expand = {}
+				fo_paper_action_btn = {
+					layoutpolicy_horizontal = fixed size = { 114 26 } enabled = "[QuickTradeOrders.HasMerchantCapacity]"
+					blockoverride "fo_paper_action_text" { text = "fo_waybill_btn_new_order" fontsize = 10 }
+					action_tooltip = {
+						click_type = left click_mode = single title = "TRADE_ORDER_CREATE_NEW"
+						enabled = "[QuickTradeOrders.HasMerchantCapacity]"
+						conditions = "[MakeItFailIfLoc(Not(QuickTradeOrders.HasMerchantCapacity), 'TRADE_ORDER_NO_TC_IN_MARKET_TT')]"
+						on_action = "[QuickTradeOrders.OpenBlankTradeOrder]"
+					}
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+				}
+				fo_paper_action_btn = {
+					layoutpolicy_horizontal = fixed size = { 96 26 } enabled = "[QuickTradeOrders.HasMerchantCapacity]"
+					blockoverride "fo_paper_action_text" { text = "fo_waybill_btn_presets" fontsize = 10 }
+					action_tooltip = {
+						click_type = left click_mode = single title = "TRADE_ORDER_PRESETS_BUTTON"
+						enabled = "[QuickTradeOrders.HasMerchantCapacity]"
+						conditions = "[MakeItFailIfLoc(Not(QuickTradeOrders.HasMerchantCapacity), 'TRADE_ORDER_NO_TC_IN_MARKET_TT')]"
+						on_action = "[TradeOverview.OpenGoodsPanel]"
+						on_action = "[TradeOverview.TogglePossibleTradesSelectGood(PdxGuiWidget.Self)]"
+					}
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+				}
+			}
+
+			scrollarea = {
+				layoutpolicy_horizontal = expanding size = { -1 140 }
+				scrollbarpolicy_horizontal = always_off autoresizeviewport = yes
+				viewportwidget = { widget = { scissor = yes } }
+				scrollbar_vertical = { using = fo_paper_scrollbar_vertical }
+				scrollwidget = {
+					vbox = {
+						layoutpolicy_horizontal = expanding spacing = 3 margin_right = 12
+						datamodel = "[QuickTradeOrders.GetTradeOrders]"
+						item = { widget = { layoutpolicy_horizontal = expanding size = { -1 40 } TradeOrderCard = {} } }
+						widget = { layoutpolicy_horizontal = expanding size = { -1 40 } datacontext = "[QuickTradeOrders.GetAutomationItem]" AutomationTradeCard = {} }
+					}
+				}
+			}
+		}
+
+		fo_paper_table_header = {
+			blockoverride "fo_paper_hdr_label_format" { default_format = "#fo_ink_rust_mono" fontsize = 10 }
+			blockoverride "fo_paper_hdr_label" { text = "fo_waybill_col_route" }
+			blockoverride "fo_paper_hdr_extra_cols" {
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 46 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_qty" }
+				fo_paper_num_cell = { blockoverride "fo_paper_num_size" { size = { 46 24 } } fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_waybill_col_cap" }
+			}
+			blockoverride "fo_paper_hdr_col1_size" { size = { 56 24 } }
+			blockoverride "fo_paper_hdr_col1_text" { text = "fo_waybill_col_ppu" fontsize = 10 }
+		}
+
+		filtered_sorted_list = {
+			datacontext = "[TradeOverview.GetPossibleTradesSortSearch]"
+			blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
+			blockoverride "scroll_list_layout" {
+				fixedgridbox = {
+					visible = "[TradeOverview.IsMarketFilterEnabled]"
+					addcolumn = 100% addrow = 40 datamodel_reuse_widgets = yes
+					datamodel = "[TradeOverview.GetPossibleTrades]"
+					item = {
+						fo_waybill_trade_row = { datacontext = "[TradeOverview.GetSelectedMarket]" }
+					}
+				}
+			}
+		}
+	}
+}

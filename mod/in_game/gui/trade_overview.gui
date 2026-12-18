@@ -1,0 +1,27 @@
+﻿# Explicit override of vanilla trade_overview.gui (1,255L) -> Blue Ridge Caravan Co. Freight Waybill.
+
+fo_paper_lateralview = {
+	name = "trade_overview"
+	widgetid = "trade_overview"
+
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/waybill/fo_waybill_canvas.dds" }
+	blockoverride "fo_paper_masthead" { fo_waybill_masthead = {} }
+	blockoverride "fo_paper_header_well" { fo_waybill_tabs = {} }
+
+	blockoverride "fo_paper_body_scrollarea" {
+		vbox = {
+			using = layoutpolicy_expanding
+			margin = { 0 4 }
+			spacing = 6
+			fo_waybill_markets_body = {}
+			fo_waybill_trades_body = {}
+		}
+	}
+
+	blockoverride "fo_paper_topbuttons_extra" {
+		fo_ledger_top_auto_btn = {}
+	}
+}
+
+fo_waybill_popup_possible_markets = {}
+fo_waybill_popup_possible_goods = {}

@@ -1,0 +1,186 @@
+﻿# Preserves external Trade/Market compat templates & types removed when replacing the 4 lateralviews.
+
+template trade_order_good_trades_tooltip {
+	SimpleContextualTooltipType = {
+		blockoverride "title_icon" {
+			icon = { size = { 50 50 } visible = "[Not(TradeOrderGoodsEntryItem.GetIsAny)]" texture = "[GetGoodsIcon(TradeOrderGoodsEntryItem.GetGoods)]" }
+			icon = { size = { 50 50 } visible = "[TradeOrderGoodsEntryItem.GetIsAny]" texture = "[GetConceptTexture('trade_orders')]" }
+		}
+		blockoverride "title_text" { text = "[TradeOrderGoodsEntryItem.GetDisplayName]" }
+		blockoverride "concept_link" { text = "[trade_order|E]" }
+		blockoverride "tooltip_content" {
+			TooltipTextBlock = {
+				visible = "[Not(GreaterThan_int32(TradeOrderGoodsEntryItem.GetTradeCount, '(int32)0'))]"
+				blockoverride "text" { text = "TRADE_ORDER_TRADES_TOOLTIP_NONE" }
+			}
+			TooltipTextBlock = {
+				visible = "[TradeOrderGoodsEntryItem.HasTrend]"
+				blockoverride "text" { text = "[TradeOrderGoodsEntryItem.GetTrendTooltip]" }
+			}
+			TooltipTextBlock = {
+				visible = "[TradeOrderGoodsEntryItem.IsIgnoredInFoodMode]"
+				blockoverride "text" { text = "TRADE_ORDER_GOOD_IGNORED_FOOD_TT" }
+			}
+			TooltipTextBlock = {
+				visible = "[TradeOrderGoodsEntryItem.IsAnyEntryRestrictedToFood]"
+				blockoverride "text" { text = "TRADE_ORDER_ANY_FOOD_ONLY_TT" }
+			}
+			TooltipScrolledStringPairList = {
+				visible = "[And(TradeOrderGoodsEntryItem.GetIsAny, TradeOrderGoodsEntryItem.GetIsNeed)]"
+				blockoverride "block_scrollarea" { maximumsize = { -1 200 } }
+				textcontext = "[TradeOrderGoodsEntryItem.GetQualifyingNeedGoodsTooltip]"
+			}
+			TooltipScrolledStringPairList = {
+				tooltipmeta = { game_concept = "[trade_profit|e]" title = "[trade_profit]" }
+				blockoverride "block_scrollarea" { maximumsize = { -1 200 } }
+				textcontext = "[TradeOrderGoodsEntryItem.GetTradesListTooltip]"
+			}
+		}
+	}
+}
+
+template trade_order_trades_tooltip {
+	SimpleContextualTooltipType = {
+		blockoverride "title_icon" { icon = { size = { 50 50 } texture = "[GetConceptTexture('trade_orders')]" } }
+		blockoverride "title_text" { text = "TRADE_ORDER_TRADES_TOOLTIP_TITLE" }
+		blockoverride "concept_link" { text = "[trade_order|E]" }
+		blockoverride "tooltip_content" {
+			TooltipListBase = {
+				TooltipListRowContent = {
+					TooltipManualTableField = {
+						blockoverride "field_content" {
+							text_single = { layoutpolicy_horizontal = expanding autoresize = no text = "TRADE_ORDER_TT_MODE_LABEL" }
+							text_single = { visible = "[EqualTo_int32(TradeOrderItem.GetMode, '(int32)0')]" autoresize = yes text = "TRADE_ORDER_MODE_PROFIT_WITH_ICON" default_format = "#l" }
+							text_single = { visible = "[EqualTo_int32(TradeOrderItem.GetMode, '(int32)1')]" autoresize = yes text = "TRADE_ORDER_MODE_FOOD_WITH_ICON" default_format = "#l" }
+							text_single = { visible = "[EqualTo_int32(TradeOrderItem.GetMode, '(int32)2')]" autoresize = yes text = "TRADE_ORDER_MODE_NEEDS_WITH_ICON" default_format = "#l" }
+						}
+					}
+					TooltipManualTableField = {
+						blockoverride "field_content" {
+							text_single = { layoutpolicy_horizontal = expanding autoresize = no text = "TRADE_ORDER_TT_MIN_PROFIT_LABEL" }
+							text_single = { visible = "[TradeOrderItem.GetUseMinProfit]" autoresize = yes raw_text = "[TradeOrderItem.GetMinProfit|+=2]@profit_trade!" }
+							text_single = { visible = "[Not(TradeOrderItem.GetUseMinProfit)]" autoresize = yes text = "TRADE_ORDER_ANY_MARKET" }
+						}
+					}
+					TooltipManualTableField = {
+						blockoverride "field_content" {
+							text_single = { layoutpolicy_horizontal = expanding autoresize = no text = "TRADE_ORDER_TT_IMPORT_MARKETS_LABEL" }
+							text_single = { visible = "[TradeOrderItem.GetAnyImportMarket]" autoresize = yes text = "TRADE_ORDER_ANY_MARKET" }
+							text_single = { visible = "[Not(TradeOrderItem.GetAnyImportMarket)]" autoresize = yes text = "[TradeOrderItem.GetImportMarketsCount]" }
+						}
+					}
+					TooltipManualTableField = {
+						blockoverride "field_content" {
+							text_single = { layoutpolicy_horizontal = expanding autoresize = no text = "TRADE_ORDER_TT_EXPORT_MARKETS_LABEL" }
+							text_single = { visible = "[TradeOrderItem.GetAnyExportMarket]" autoresize = yes text = "TRADE_ORDER_ANY_MARKET" }
+							text_single = { visible = "[Not(TradeOrderItem.GetAnyExportMarket)]" autoresize = yes text = "[TradeOrderItem.GetExportMarketsCount]" }
+						}
+					}
+				}
+			}
+			TooltipListBase = {
+				visible = "[DataModelHasItems(TradeOrderItem.GetGoodsEntries)]"
+				blockoverride "block_title" { text = "TRADE_ORDER_GOODS_LIST_HEADER" }
+				TooltipScrolledContentSection = {
+					blockoverride "block_scrollarea" { maximumsize = { -1 280 } }
+					blockoverride "section_content" {
+						TooltipListColumnContent = {
+							blockoverride "column_datamodel" { datamodel = "[TradeOrderItem.GetGoodsEntries]" }
+							TooltipTableColumn = {
+								layoutpolicy_horizontal = expanding
+								blockoverride "tooltip_table_text_single" {
+									text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline text = "[TradeOrderGoodsEntryItem.GetDisplayName]" }
+								}
+								blockoverride "field_right" {}
+							}
+							TooltipTableColumn = {
+								layoutpolicy_horizontal = fixed
+								blockoverride "field_left" { tooltipwidget = { using = trade_order_good_trades_tooltip } expand = {} }
+								blockoverride "field_text" {
+									visible = "[GreaterThan_int32(TradeOrderGoodsEntryItem.GetTradeCount, '(int32)0')]"
+									align = right|nobaseline
+									raw_text = "[TradeOrderGoodsEntryItem.GetTradeCount]@trade! [TradeOrderGoodsEntryItem.GetProfitPerCapacity|+=2]@profit_trade!"
+								}
+								blockoverride "field_right" {}
+							}
+						}
+					}
+				}
+			}
+			TooltipTextBlock = {
+				visible = "[Not(GreaterThan_int32(TradeOrderItem.GetTradeCount, '(int32)0'))]"
+				blockoverride "text" { text = "TRADE_ORDER_TRADES_TOOLTIP_NONE" }
+			}
+			TooltipScrolledStringPairList = {
+				tooltipmeta = { game_concept = "[trade_profit|e]" title = "[trade_profit]" }
+				blockoverride "block_scrollarea" { maximumsize = { -1 200 } }
+				textcontext = "[TradeOrderItem.GetTradesListTooltip]"
+			}
+		}
+	}
+}
+
+template automation_trade_card_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/flat_icons/trade_capacity.dds" } }
+		blockoverride "title_text" { text = "AUTOMATED_TRADE_CAPACITY" }
+		blockoverride "concept_link" { text = "[merchant_capacity|e]" }
+		blockoverride "tooltip_content" {
+			TooltipStringPairList = { textcontext = "PLANNED_AUTOMATED_TRADE_CAPACITY_TT" }
+			TooltipStringPairList = { textcontext = "USED_AUTOMATED_TRADE_CAPACITY_TT" }
+			TooltipTextBlock = { blockoverride "text" { text = "EXTRA_TRADE_CAPACITY_TT" } }
+			TooltipScrolledStringPairList = {
+				tooltipmeta = { game_concept = "[trade_profit|e]" title = "[trade_profit]" }
+				blockoverride "block_scrollarea" { maximumsize = { -1 200 } }
+				textcontext = "[AutomationTradeItem.GetTradesListTooltip]"
+			}
+		}
+	}
+}
+
+types fo_waybill_compat_types {
+	type trade_order_preset_card = widget {
+		block "any_good_card_button_size" { layoutpolicy_horizontal = expanding size = { -1 32 } }
+		background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		button = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fo_ui/paper/fo_paper_row_btn.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 6 4 } frame_grid = { 4 1 }
+			using = button_common_properties_template
+			block "any_good_card_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			block "any_good_card_enabled" {}
+			block "any_good_card_action" {}
+		}
+		hbox = {
+			block "any_good_card_margins" { margin = { 8 0 } spacing = 6 }
+			widget = {
+				size = { 24 24 }
+				icon = { size = { 22 22 } parentanchor = center block "any_good_card_icon" {} }
+			}
+			text_single = {
+				layoutpolicy_horizontal = expanding layoutpolicy_vertical = expanding autoresize = no align = left|nobaseline fontsize = 12
+				default_format = "#fo_ink_charcoal_bold"
+				block "any_good_card_label" {}
+			}
+			expand = {}
+		}
+	}
+
+	type any_good_card_button = card_list_button {
+		block "any_good_card_button_size" { layoutpolicy_horizontal = expanding size = { -1 32 } }
+		block "any_good_card_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+		block "any_good_card_enabled" {}
+		block "any_good_card_action" {}
+		hbox = {
+			block "any_good_card_margins" { margin = { 8 0 } spacing = 6 }
+			widget = {
+				size = { 26 26 }
+				icon = { size = { 24 24 } parentanchor = center block "any_good_card_icon" {} }
+			}
+			text_single = {
+				layoutpolicy_horizontal = expanding layoutpolicy_vertical = expanding autoresize = no align = left|nobaseline fontsize = 13
+				block "any_good_card_label" {}
+			}
+			expand = {}
+		}
+	}
+}

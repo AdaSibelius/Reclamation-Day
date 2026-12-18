@@ -1,0 +1,21 @@
+﻿# Explicit override of vanilla trade_order_lateral_view.gui (3,424L) -> Blue Ridge Caravan Co. Dispatch Order.
+
+fo_paper_lateralview = {
+	name = "trade_order_lateral_view"
+	widgetid = "trade_order_lateral_view"
+
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/waybill/fo_waybill_canvas.dds" }
+	blockoverride "fo_paper_masthead" { fo_waybill_order_masthead = {} }
+
+	blockoverride "fo_paper_body_scrollarea" {
+		vbox = {
+			using = layoutpolicy_expanding
+			margin = { 0 4 }
+			spacing = 6
+			fo_waybill_order_editor = {}
+			fo_waybill_order_markets = {}
+		}
+	}
+}
+
+fo_waybill_popup_order_good = {}

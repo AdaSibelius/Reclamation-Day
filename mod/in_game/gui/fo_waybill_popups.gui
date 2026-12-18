@@ -1,0 +1,136 @@
+﻿types fo_waybill_popup_types {
+	type fo_waybill_popup_market_row = widget {
+		layoutpolicy_horizontal = expanding
+		size = { 460 54 }
+		background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		button = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fo_ui/paper/fo_paper_row_btn.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 6 4 } frame_grid = { 4 1 }
+			using = button_common_properties_template
+			tooltipwidget = { using = Market_tooltip }
+			onmousehierarchyenter = "[PdxGuiWidget.SetHighlightMarket(Market.Self)]"
+			ondoubleclick = "[PanToLocation(Market.GetCenterLocation)]"
+			block "popup_mkt_action" {}
+		}
+
+		hbox = {
+			margin = { 8 4 } spacing = 8
+			widget = {
+				size = { 30 20 }
+				datacontext = "[Market.GetOwner]"
+				icon = {
+					parentanchor = center size = { 30 20 } texture_density = 2
+					datacontext = "[GetCountryCoatOfArms(Country.Self)]"
+					texture = "[CoatOfArmsWrapper.GetTexture('(int32)144','(int32)96')]"
+					frame = "[CoatOfArmsWrapper.GetFrame('(int32)144','(int32)96')]"
+					framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)144','(int32)96','(float)0.5')]"
+				}
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 1
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 13 default_format = "#fo_ink_charcoal_bold" text = "[Market.GetNameWithNoTooltip]" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } align = left|nobaseline elide = right fontsize = 10 default_format = "#fo_ink_muted" text = "[Market.GetOwner.GetLongNameWithNoTooltip]" }
+			}
+			vbox = {
+				spacing = 1
+				text_single = { autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_rust_mono" raw_text = "[Market.GetTotalValueTraded|1]" }
+				text_single = { autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[Market.GetMerchantAvailableCapacity(Player.Self)|1]/[Market.GetMerchantTotalCapacity(Player.Self)|1]" }
+			}
+		}
+	}
+
+	type fo_waybill_popup_possible_markets = select_menu_left {
+		datacontext = "[GetQuickVisibleMarkets(Player.Self)]"
+		blockoverride "menu_setup" { name = "possible_trades_select_market" }
+		blockoverride "close_on_action" { on_action = "[PossibleTradesSelectMarket.OnClose]" }
+		blockoverride "select_header_text" { text = "SELECT_MARKET_HEADER" }
+		blockoverride "select_content" {
+			vbox = {
+				layoutpolicy_horizontal = expanding margin = { 8 8 } spacing = 6
+				background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 6
+					fo_paper_checkbox = {
+						down = "[PossibleTradesSelectMarket.Parent.Vars.Exists('inrange_markets')]"
+						tooltipwidget = { BasicFunctionalTooltip = {} }
+						action_tooltip = { title = "TOGGLE_INRANGE_MARKETS" on_action = "[PossibleTradesSelectMarket.Parent.Vars.Toggle('inrange_markets')]" }
+					}
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "fo_waybill_lbl_inrange" }
+					expand = {}
+				}
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					datamodel = "[QuickVisibleMarkets.GetVisibleMarkets]"
+					item = {
+						fo_waybill_popup_market_row = {
+							visible = "[Or3(GreaterThan_CFixedPoint(Market.GetCountryPopulation(Player.Self),'(CFixedPoint)0'), GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0'), And(PossibleTradesSelectMarket.Parent.Vars.Exists('inrange_markets'), IsMarketInRange(Market.Self)))]"
+							blockoverride "popup_mkt_action" {
+								action_tooltip = { click_type = left click_mode = single title = "TOGGLE_MARKET_SELECTION" on_action = "[PossibleTradesSelectMarket.Parent.FilterByMarket(Market.Self)]" }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type fo_waybill_popup_market_select = select_menu_left {
+		datacontext = "[GetQuickVisibleMarkets(Player.Self)]"
+		blockoverride "menu_setup" { name = "market_view_select_market" }
+		blockoverride "close_on_action" { on_action = "[MarketViewSelectMarket.OnClose]" }
+		blockoverride "select_header_text" { text = "SELECT_MARKET_HEADER" }
+		blockoverride "select_content" {
+			vbox = {
+				layoutpolicy_horizontal = expanding margin = { 8 8 } spacing = 6
+				background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 6
+					fo_paper_checkbox = {
+						down = "[MarketViewSelectMarket.Parent.Vars.Exists('inrange_markets')]"
+						tooltipwidget = { BasicFunctionalTooltip = {} }
+						action_tooltip = { title = "TOGGLE_INRANGE_MARKETS" on_action = "[MarketViewSelectMarket.Parent.Vars.Toggle('inrange_markets')]" }
+					}
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "fo_waybill_lbl_inrange" }
+					expand = {}
+				}
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					datamodel = "[QuickVisibleMarkets.GetVisibleMarkets]"
+					item = {
+						fo_waybill_popup_market_row = {
+							visible = "[Or3(GreaterThan_CFixedPoint(Market.GetCountryPopulation(Player.Self),'(CFixedPoint)0'), GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0'), And(MarketViewSelectMarket.Parent.Vars.Exists('inrange_markets'), IsMarketInRange(Market.Self)))]"
+							blockoverride "popup_mkt_action" {
+								action_tooltip = { click_type = left click_mode = single title = "OPEN_MARKET" on_action = "[ShowMarket(Market.Self)]" on_action = "[MarketViewSelectMarket.OnClose]" }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type fo_waybill_popup_policy_market = select_menu_left {
+		blockoverride "menu_setup" { name = "trade_policies_select_market" }
+		blockoverride "close_on_action" { on_action = "[TradePoliciesSelectMarket.OnClose]" }
+		blockoverride "select_header_text" { text = "SELECT_MARKET_HEADER" }
+		blockoverride "select_content" {
+			vbox = {
+				layoutpolicy_horizontal = expanding margin = { 8 8 } spacing = 4
+				background = { texture = "gfx/interface/fo_ui/waybill/fo_waybill_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+				datamodel = "[TradePoliciesSelectMarket.Parent.GetOwnedMarkets]"
+				item = {
+					fo_waybill_popup_market_row = {
+						blockoverride "popup_mkt_action" {
+							action_tooltip = {
+								click_type = left click_mode = single title = "TOGGLE_MARKET_SELECTION"
+								on_action = "[TradePoliciesSelectMarket.Parent.SetMarketFilter(Market.Self)]"
+								on_action = "[TradePoliciesSelectMarket.OnClose]"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
