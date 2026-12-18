@@ -33,7 +33,7 @@
 
 ## 4. Deterministic Workspace Snapshot
 <!-- SYNC_SNAPSHOT_START -->
-- **Last Sync**: 2026-12-18T21:37:45.253Z (branch: `agy/ui-wave2-preview`)
+- **Last Sync**: 2026-12-18T21:49:25.485Z (branch: `main`)
 - **Mod Script Files (`.txt`)**: 73
 - **Localization Files (`.yml`)**: 22
 - **Cached Lore Entries (`docs/lore/*.md`)**: 16
