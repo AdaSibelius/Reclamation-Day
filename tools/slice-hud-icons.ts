@@ -122,6 +122,37 @@ function areaDownsampleFit(src: Uint8Array, sw: number, bx0: number, by0: number
   return out;
 }
 
+const ESTATES_SHEET =
+  '/Users/emmett/.gemini/antigravity/brain/a4f1bdf4-4d1d-44b8-8e4c-6686b7442700/.user_uploaded/media_1797555770690_535c1fd7.jpg';
+const ESTATES_OUT_DIR = path.resolve(process.cwd(), 'mod/main_menu/gfx/interface/icons/estates');
+const ESTATE_TARGETS = [
+  { file: 'clergy_estate.dds', dir: ESTATES_OUT_DIR, size: 64, pad: 4 },
+  { file: 'nobles_estate.dds', dir: ESTATES_OUT_DIR, size: 64, pad: 4 },
+  { file: 'burghers_estate.dds', dir: ESTATES_OUT_DIR, size: 64, pad: 4 },
+  { file: 'peasants_estate.dds', dir: ESTATES_OUT_DIR, size: 64, pad: 4 },
+  { file: 'fo_hud_icon_estates_power.dds', dir: OUT_DIR, size: 48, pad: 3 },
+] as const;
+
+function sliceEstatesStrip(sheet: string): void {
+  if (!fs.existsSync(sheet)) return;
+  fs.mkdirSync(ESTATES_OUT_DIR, { recursive: true });
+  const tmpPng = '/tmp/fo_hud_estates_sheet_tmp.png';
+  try {
+    execFileSync('sips', ['-s', 'format', 'png', sheet, '--out', tmpPng], { stdio: 'pipe' });
+    const img = decodePng(tmpPng);
+    const cw = Math.floor(img.width / ESTATE_TARGETS.length);
+    ESTATE_TARGETS.forEach((t, idx) => {
+      const cell = extractCellRgba(img.pixels, img.width, img.channels, idx * cw, 0, cw, img.height);
+      const b = findBounds(cell, cw, img.height);
+      const fitted = areaDownsampleFit(cell, cw, b.x0, b.y0, b.x1 - b.x0 + 1, b.y1 - b.y0 + 1, t.size, t.pad);
+      fs.writeFileSync(path.join(t.dir, t.file), encodeDdsBgra(t.size, t.size, fitted));
+      console.log(`[slice-hud-icons] ${t.file} (${t.size}x${t.size}, crop ${b.x1 - b.x0 + 1}x${b.y1 - b.y0 + 1})`);
+    });
+  } finally {
+    if (fs.existsSync(tmpPng)) fs.unlinkSync(tmpPng);
+  }
+}
+
 function main(): void {
   const sheet = process.argv[2] ?? DEFAULT_SHEET;
   if (!fs.existsSync(sheet)) throw new Error(`Missing icon sheet: ${sheet}`);
@@ -151,6 +182,7 @@ function main(): void {
   } finally {
     if (fs.existsSync(tmpPng)) fs.unlinkSync(tmpPng);
   }
+  sliceEstatesStrip(process.argv[3] ?? ESTATES_SHEET);
 }
 
 main();

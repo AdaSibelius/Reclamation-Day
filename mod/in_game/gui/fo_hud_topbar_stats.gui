@@ -26,7 +26,7 @@ template fo_hud_topbar_stats_row {
 							}
 						}
 					}
-					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/icons/flat_icons/estates/estates.dds" }
+					icon = { parentanchor = center size = { 16 16 } texture = "gfx/interface/fo_ui/hud/icons/fo_hud_icon_estates_power.dds" texture_density = 1 }
 				}
 			}
 		}
