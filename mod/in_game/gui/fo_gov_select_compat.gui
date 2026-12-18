@@ -2,8 +2,8 @@
 
 template flexible_interaction_target_entry_setup {
 	set_parent_size_to_minimum = yes
-	minimumsize = { 530 -1 }
-	maximumsize = { 530 -1 }
+	minimumsize = { 494 -1 }
+	maximumsize = { 494 -1 }
 }
 
 template select_interaction_target_map_tooltip {
@@ -96,7 +96,7 @@ template fo_select_target_cabinet_filters {
 					icon = { size = { 16 16 } using = icon_adm_alt }
 					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_adm" }
 					expand = {}
-					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_charcoal_bold" datacontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('cabinet').GetCabinet]" raw_text = "[Cabinet.GetEffectiveSkillByAbilityType('adm')|2%+=]" }
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_medtek_mono" datacontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('cabinet').GetCabinet]" raw_text = "[Cabinet.GetEffectiveSkillByAbilityType('adm')|2%]" }
 				}
 			}
 		}
@@ -111,7 +111,7 @@ template fo_select_target_cabinet_filters {
 					icon = { size = { 16 16 } using = icon_dip_alt }
 					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_dip" }
 					expand = {}
-					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_charcoal_bold" datacontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('cabinet').GetCabinet]" raw_text = "[Cabinet.GetEffectiveSkillByAbilityType('dip')|2%+=]" }
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_medtek_mono" datacontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('cabinet').GetCabinet]" raw_text = "[Cabinet.GetEffectiveSkillByAbilityType('dip')|2%]" }
 				}
 			}
 		}
@@ -126,7 +126,7 @@ template fo_select_target_cabinet_filters {
 					icon = { size = { 16 16 } using = icon_mil_alt }
 					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_mil" }
 					expand = {}
-					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_charcoal_bold" datacontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('cabinet').GetCabinet]" raw_text = "[Cabinet.GetEffectiveSkillByAbilityType('mil')|2%+=]" }
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_medtek_mono" datacontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('cabinet').GetCabinet]" raw_text = "[Cabinet.GetEffectiveSkillByAbilityType('mil')|2%]" }
 				}
 			}
 		}
