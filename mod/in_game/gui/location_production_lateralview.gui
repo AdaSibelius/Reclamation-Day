@@ -1,0 +1,146 @@
+﻿# Explicit override of vanilla location_production_lateralview.gui -> USGS / C.A.M.P. Infrastructure Ledger.
+
+fo_paper_lateralview = {
+	name = "location_production_lateralview"
+	widgetid = "location_production_lateralview"
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/survey/fo_survey_canvas.dds" }
+
+	blockoverride "fo_paper_masthead" {
+		vbox = {
+			layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
+			datacontext = "[LocationProductionView.GetSelectedLocation]"
+			text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_sage_mono" text = "fo_survey_kicker_prod" }
+			hbox = {
+				layoutpolicy_horizontal = expanding margin = { 48 0 } spacing = 6
+				expand = {}
+				location_building_levels_piechart = { size = { 24 24 } }
+				text_single = { autoresize = yes maximumsize = { 380 -1 } align = center|nobaseline fontsize = 20 elide = right default_format = "#fo_ink_display" text = "[Location.GetNameWithNoTooltip]" }
+				expand = {}
+			}
+			icon = { layoutpolicy_horizontal = expanding size = { -1 8 } texture = "gfx/interface/fo_ui/survey/fo_survey_contour_strip.dds" }
+		}
+	}
+
+	blockoverride "fo_paper_header_well" {
+		widget = {
+			name = "location_production_content"
+			layoutpolicy_horizontal = expanding size = { -1 44 }
+			datacontext = "[LocationProductionView.GetSelectedLocation]"
+			background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+			hbox = {
+				size = { 100% 100% } margin = { 8 4 } spacing = 8
+				fo_survey_coa_plate = { visible = "[Location.HasOwner]" datacontext = "[Location.GetOwner]" blockoverride "coa_size" { size = { 38 26 } } blockoverride "coa_btn_size" { size = { 34 22 } } }
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 1
+					text_single = { visible = "[Location.HasOwner]" datacontext = "[Location.GetProvince]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" raw_text = "[Province.GetNameWithNoTooltip]  /  [Location.GetArea.GetNameWithNoTooltip]" tooltipwidget = { using = province_tooltip } }
+					text_single = { visible = "[Not(Location.HasOwner)]" datacontext = "[Location.GetProvinceDefinition]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_muted" raw_text = "[ProvinceDefinition.GetNameWithNoTooltip]  /  [Location.GetArea.GetNameWithNoTooltip]" tooltipwidget = { using = ProvinceDefinition_tooltip } }
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 8
+						text_single = { visible = "[Location.HasOwner]" autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "CTRL [Location.GetControl|0%]" }
+						text_single = { visible = "[Location.HasOwner]" autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono" raw_text = "MKT [Location.GetMarketAccess|0%]" }
+						text_single = { visible = "[HasPopBreakdownIntelOn(Location.Self)]" autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_ink_mono" text = "[Location.GetTotalPopulation]" }
+						expand = {}
+					}
+				}
+				hbox = {
+					spacing = 2
+					fo_survey_nav_chip = {
+						enabled = "[CanSelectPrevRelevantLocation(Location.Self)]" tooltipwidget = { BasicFunctionalTooltip = {} }
+						action_tooltip = { click_type = left click_mode = single enabled = "[CanSelectPrevRelevantLocation(Location.Self)]" title = "SCROLL_UP_LOCATION_FILTER" on_action = "[ShowLocationProductionView(GetPrevRelevantLocation(Location.Self).GetId, '(bool)no')]" }
+						text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "<" }
+					}
+					fo_survey_nav_chip = {
+						size = { 34 24 } tooltipwidget = { BasicFunctionalTooltip = {} }
+						action_tooltip = { click_type = left click_mode = single title = "TOGGLE_LOCATION_SELECTION" on_action = "[LocationProductionView.ToggleLocationProductionSelectLocation(PdxGuiWidget.FindParent('location_production_content').Self)]" }
+						text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9 default_format = "#fo_ink_sage_mono" raw_text = "LIST" }
+					}
+					fo_survey_nav_chip = {
+						enabled = "[CanSelectNextRelevantLocation(Location.Self)]" tooltipwidget = { BasicFunctionalTooltip = {} }
+						action_tooltip = { click_type = left click_mode = single enabled = "[CanSelectNextRelevantLocation(Location.Self)]" title = "SCROLL_DOWN_LOCATION_FILTER" on_action = "[ShowLocationProductionView(GetNextRelevantLocation(Location.Self).GetId, '(bool)no')]" }
+						text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = ">" }
+					}
+				}
+			}
+		}
+	}
+
+	blockoverride "fo_paper_body_scrollarea" {
+		filtered_sorted_list = {
+			datacontext = "[LocationProductionView.GetBuildingsSortSearch.WithFilterTags('building')]"
+			name = "location_production_filtered_list"
+			using = layoutpolicy_expanding
+			blockoverride "subheader_upper_divider" {}
+			blockoverride "scroll_list_setup" { using = layoutpolicy_expanding scrollbarpolicy_horizontal = always_off autoresizeviewport = yes viewportwidget = { widget = { scissor = yes } } scrollbar_vertical = { using = fo_paper_scrollbar_vertical } }
+
+			blockoverride "custom_search_filter" {
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 2 margin = { 2 4 }
+					datamodel = "[GetPopTypes]" datacontext = "[LocationProductionView.GetSelectedLocation]"
+					item = {
+						estates_filter_button = {
+							visible = "[ShowBuildingCardForLocation(Location.Self, PopType.Self)]"
+							blockoverride "building_color" { color = "[PopType.GetColor]" alpha = 0.8 blend_mode = overlay }
+							blockoverride "estates_filter_button_action" { action_tooltip = { click_type = left click_mode = single on_action = "[SearchBar.ToggleFilterByKeyForceExclusive(PopType.GetKey)]" on_action = "[ShowLocationProductionView(Location.GetId, '(bool)no')]" title = "TOGGLE_BUILDINGS_POP_TYPE" } }
+							blockoverride "estates_filter_button_texture" { texture = "[GetGraphicalCultureTextureForCountryPopType(PopType.Self, Location.GetOwner.Self)]" }
+							blockoverride "estates_filter_button_pin" { widget = { size = { 14 14 } datacontext = "[LocationProductionView.GetBuildingsSortSearch.GetSearchBar]" using = estates_filter_button_pin_overlay } }
+							blockoverride "estates_filter_button_searchbar_datacontext" { datacontext = "[LocationProductionView.GetBuildingsSortSearch.GetSearchBar]" }
+						}
+					}
+				}
+			}
+
+			blockoverride "scroll_list_is_empty" {
+				visible = "[And(IsDataModelEmpty(LocationProductionView.GetBuildingItems), LocationProductionView.Vars.NotExistOrHasValue('display', 'lists'))]"
+				default_format = "#fo_ink_muted"
+			}
+			blockoverride "scroll_list_is_empty_text" { text = "BUILDINGS_SCROLL_LIST_EMPTY" }
+
+			blockoverride "sort_buttons_filtered_list" {
+				sort_by_key_button = { name = "name" layoutpolicy_vertical = expanding size = { 220 -1 } }
+				sort_by_key_button = { size = { 110 -1 } name = "production_efficiency" layoutpolicy_vertical = expanding blockoverride "sort_by_key_button_texture" { texture = "gfx/interface/icons/sort/efficiency.dds" } }
+				sort_by_key_button = { name = "profit" layoutpolicy_vertical = expanding size = { 40 -1 } }
+				sort_by_key_button = { name = "income" layoutpolicy_vertical = expanding size = { 40 -1 } }
+				sort_by_key_button = { name = "level" using = layoutpolicy_expanding }
+			}
+
+			blockoverride "scroll_list_layout" {
+				fixedgridbox = {
+					visible = "[And(LocationProductionView.Vars.NotExistOrHasValue('display', 'lists'), LocationProductionView.IsLocationFilterEnabled)]"
+					addrow = 65 addcolumn = 100%
+					datamodel = "[LocationProductionView.GetBuildingItems]"
+					item = {
+						widget = {
+							size = { 100% 60 }
+							hbox = {
+								location_filtered_header_with_candidate = {
+									using = layoutpolicy_expanding
+									blockoverride "location_filtered_header_with_candidate_visible" { visible = "[And(LocationProductionView.IsLocationFilterEnabled, Not(IsDataModelEmpty(BuildingItem.GetBuildingCandidates)))]" }
+								}
+								location_filtered_header_no_candidate = {
+									using = layoutpolicy_expanding
+									blockoverride "location_filtered_header_no_candidate_visible" { visible = "[And(LocationProductionView.IsLocationFilterEnabled, IsDataModelEmpty(BuildingItem.GetBuildingCandidates))]" }
+									blockoverride "location_context" { datacontext = "[LocationProductionView.GetSelectedLocation]" }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	blockoverride "fo_paper_overlays" {
+		AutomatedSection = {
+			datacontext = "[GetAutomatedSystemItem4('buildings', 'productionmethods', 'closebuildings', 'subsidizebuildings')]"
+			blockoverride "glow_anim_automation_visible" { visible = "[AutomatedMultiSystemItem.IsEnabled]" }
+		}
+	}
+}
+
+select_menu_left = {
+	blockoverride "menu_setup" { name = "location_production_select_location" }
+	blockoverride "close_on_action" { on_action = "[LocationProductionSelectLocation.OnClose]" }
+	blockoverride "select_header_text" { text = "SELECT_LOCATION" }
+	blockoverride "select_content" { fo_survey_prod_select_body = {} }
+}

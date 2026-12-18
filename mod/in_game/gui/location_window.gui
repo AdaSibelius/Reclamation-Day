@@ -1,0 +1,70 @@
+﻿# Explicit override of vanilla location_window.gui -> USGS / C.A.M.P. Topographical Survey Card.
+# External vanilla compat types live in fo_survey_compat.gui, z_fo_survey_types.gui, and fo_survey_cards.gui.
+
+fo_paper_lateralview = {
+	name = "location_window"
+	widgetid = "location_window"
+
+	widget = {
+		visible = "[TutorialIsRunning]"
+		widget = {
+			widgetid = "location_window_player_capital"
+			visible = "[ObjectsEqual(Player.GetCapital.Self, LocationView.GetLocation.Self)]"
+		}
+	}
+
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/survey/fo_survey_canvas.dds" }
+	blockoverride "fo_paper_masthead" { fo_survey_masthead = {} }
+	blockoverride "fo_paper_header_well" { fo_survey_telemetry_bar = {} }
+	blockoverride "fo_paper_tabs" { fo_survey_tabs = {} }
+
+	blockoverride "fo_paper_body_scrollarea" {
+		vbox = {
+			using = layoutpolicy_expanding
+			datacontext = "[LocationView.GetLocation]"
+
+			fo_survey_tab_infrastructure = { visible = "[LocationView.Vars.NotExistOrHasValue('tab', 'infrastructure')]" }
+			fo_survey_tab_goods = { visible = "[LocationView.Vars.HasValue('tab', 'goods')]" }
+			fo_survey_tab_military = { visible = "[LocationView.Vars.HasValue('tab', 'military')]" }
+			fo_survey_tab_demography = { visible = "[LocationView.Vars.HasValue('tab', 'demography')]" }
+		}
+	}
+
+	blockoverride "fo_paper_topbuttons_extra" {
+		button_minimize = {
+			parentanchor = left|top position = { 46 12 } size = { 24 24 }
+			visible = "[And3(Not(LocationView.Vars.Exists('edit_name')), LocationView.GetRenameUIClickAction.IsVisible, LocationView.GetLocation.GetOwner.IsPlayer)]"
+			blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/rename_new.dds" texture_density = 2 }
+			action_tooltip = { title = "RENAME_LOCATION" on_action = "[LocationView.PerformRename]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+		button_pin = {
+			parentanchor = right|top position = { -76 12 } size = { 24 24 }
+			visible = "[And(IsPlayerValid, Not(LocationView.Vars.Exists('edit_name')))]"
+			datacontext = "[LocationView.GetLocation]"
+			action_tooltip = { title = "[SelectLocalization(IsLocationFaved(Location.Self), 'UNPIN_OUTLINER', 'PIN_OUTLINER')]" on_action = "[ToggleLocationFav(Location.Self)]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+			down = "[IsLocationFaved(Location.Self)]"
+		}
+		button_minimize = {
+			parentanchor = right|top position = { -46 12 } size = { 24 24 }
+			blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/goto.dds" texture_density = 2 }
+			action_tooltip = { title = "GO_TO_LOCATION" on_action = "[PanToLocation(LocationView.GetLocation)]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+			using = snd_UI_backward
+		}
+	}
+}
+
+select_menu_left = {
+	blockoverride "menu_setup" { name = "location_view_select_province" }
+	blockoverride "close_on_action" { on_action = "[LocationViewSelectProvince.OnClose]" }
+	blockoverride "select_header_text" { text = "SELECT_PROVINCE_HEADER" }
+	blockoverride "select_content" { fo_survey_select_province_body = {} }
+}
+
+select_menu_left = {
+	blockoverride "menu_setup" { name = "location_view_building_queue" }
+	blockoverride "select_menu_header_widget" { fo_survey_building_queue_hdr = {} }
+	blockoverride "select_content" { fo_survey_building_queue_body = {} }
+}

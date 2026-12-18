@@ -1,0 +1,231 @@
+﻿# USGS / C.A.M.P. Topographical Survey — Infrastructure Tab (Default).
+
+types FoSurveyInfraTypes {
+	type fo_survey_infra_building_row = widget {
+		layoutpolicy_horizontal = expanding size = { -1 42 } visible = "[LocationBuildingItem.IsBuildingForPopType(PopType.Self)]"
+		datacontext = "[LocationBuildingItem.GetBuilding]" datacontext = "[LocationBuildingItem.GetBuilding.GetType]"
+		background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			size = { 100% 100% } margin = { 6 3 } spacing = 6
+			widget = {
+				size = { 26 26 }
+				icon = { size = { 24 24 } parentanchor = center texture = "[GetBuildingIcon(BuildingType.Self)]" }
+				icon = { visible = "[LocationBuildingItem.IsLackingInput]" parentanchor = bottom|left size = { 11 11 } using = warning_icon_texture }
+				icon = { visible = "[And(Not(Building.IsOpen), Not(LocationBuildingItem.IsLackingInput))]" parentanchor = bottom|left size = { 11 11 } texture = "gfx/interface/icons/flat_icons/lock.dds" }
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 2
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					button = {
+						layoutpolicy_horizontal = expanding size = { -1 18 } enabled = "[And(LocationBuildingItem.IsPlayerBuilding, Not(BuildingType.OnlyEstatesCanBuild))]"
+						action_tooltip = { click_type = left click_mode = single title = "OPEN_PROD_METHOD_BUILDING_ITEM_LOCATION" enabled = "[LocationBuildingItem.IsPlayerBuilding]" on_action = "[LocationBuildingItem.OpenBuildingView]" }
+						action_tooltip = { click_type = right click_mode = single title = "BUILD_BUILDING_FROM_LOCATION" on_action = "[SelectLocationToBuildDefault(BuildingType.Self)]" }
+						action_tooltip = { click_type = left click_mode = single click_modifier = alt title = "[SelectLocalization(IsAutoExpand(Building.Self), 'TOGGLE_AUTO_EXPAND_ON', 'TOGGLE_AUTO_EXPAND_OFF')]" visible = "[BuildingType.IsMultipleLevels]" on_action = "[ToggleAutoExpandBuilding(Building.Self)]" description = "[GetAutoExpandBuildingsAutomationWarning]" }
+						tooltipwidget = { using = Building_tooltip }
+						text_single = { size = { 100% 100% } autoresize = no align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[BuildingType.GetNameWithNoTooltip]" }
+					}
+					fo_survey_owner_badges = {}
+					text_single = { autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono" raw_text = "LV [LocationBuildingItem.GetLevel]" }
+					text_single = { visible = "[Building.IsUnderConstruction]" autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono" raw_text = "+[Building.GetLevelsUnderConstruction|0]" }
+					text_single = { visible = "[And(Building.CanPlayerUpgrade, Building.IsPlayerUpgrading)]" autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_crimson_mono" raw_text = "-[Building.GetLevelsUnderUpgrade|0]" }
+				}
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 6 visible = "[LocationBuildingItem.IsBuilding]"
+					fo_survey_bar_sage = { size = { 96 8 } value = "[FixedPointToFloat(Building.GetWorkerEfficiency)]" min = 0 max = 1 }
+					text_single = { autoresize = yes align = left|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted" raw_text = "[Building.GetEmploymentSize]/[Building.GetMaxWorkersRequired]" }
+					expand = {}
+					text_single = { visible = "[And(BuildingType.IsProducing, GreaterThanOrEqualTo_CFixedPoint(Building.GetProfit, '(CFixedPoint)0'))]" autoresize = yes align = right|nobaseline fontsize = 9 default_format = "#fo_ink_sage_mono" raw_text = "+[Building.GetProfit|2]" }
+					text_single = { visible = "[And(BuildingType.IsProducing, LessThan_CFixedPoint(Building.GetProfit, '(CFixedPoint)0'))]" autoresize = yes align = right|nobaseline fontsize = 9 default_format = "#fo_ink_crimson_mono" raw_text = "[Building.GetProfit|2]" }
+				}
+			}
+			hbox = {
+				spacing = 2
+				fo_survey_nav_chip = {
+					size = { 22 22 } enabled = "[Or(And(Not(LocationBuildingItem.IsBuildingUnderConstruction), LocationBuildingItem.CanDestroy), And(LocationBuildingItem.IsBuildingUnderConstruction, LocationBuildingItem.CanDequeue))]"
+					action_tooltip = { click_mode = confirm click_type = left title = "L_DESTROY_BUILDING_ACTION" visible = "[Not(LocationBuildingItem.IsBuildingUnderConstruction)]" enabled = "[LocationBuildingItem.CanDestroy]" description = "[LocationBuildingItem.CanDestroyDesc]" confirmation = "[LocationBuildingItem.CanDestroyDesc]" on_action = "[LocationBuildingItem.Destroy]" on_action = "[PlayAudioEffect('UI_action_building_destroy')]" }
+					action_tooltip = { click_mode = single click_type = left title = "DEQUEUE_BUILDING_ACTION" visible = "[LocationBuildingItem.IsBuildingUnderConstruction]" enabled = "[LocationBuildingItem.CanDequeue]" description = "[LocationBuildingItem.CanDequeueDesc]" on_action = "[LocationBuildingItem.Dequeue]" }
+					tooltipwidget = { using = destroy_building_in_location_tt }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_crimson_mono" raw_text = "-" }
+				}
+				fo_survey_nav_chip = {
+					size = { 22 22 } visible = "[And3(Not(Building.CanPlayerUpgrade), Or(Not(BuildingType.IsForeign), LocationBuildingItem.IsPlayerBuilding), Not(BuildingType.OnlyEstatesCanBuild))]" enabled = "[LocationBuildingItem.CanExpandBuilding]"
+					action_tooltip = { click_mode = single click_type = left click_modifier = default title = "CONSTRUCT_BUILDING_BUTTON" description = "[LocationBuildingItem.GetExpandBuildingInfo]" enabled = "[LocationBuildingItem.CanExpandBuilding]" on_action = "[LocationBuildingItem.ExpandBuilding]" }
+					action_tooltip = { click_mode = single click_type = left click_modifier = ctrl title = "BUILDING_IN_LOCATION_ACTION_CTRL" description = "[LocationBuildingItem.GetExpandBuildingInfo]" enabled = "[LocationBuildingItem.CanExpandBuilding]" on_action = "[ExpandBuildingCtrl(Building.Self)]" }
+					action_tooltip = { click_mode = single click_type = left click_modifier = shift title = "BUILDING_IN_LOCATION_ACTION_SHIFT" description = "[LocationBuildingItem.GetExpandBuildingInfo]" enabled = "[LocationBuildingItem.CanExpandBuilding]" on_action = "[ExpandBuildingShift(Building.Self)]" }
+					tooltipwidget = { using = construct_building_in_location_tt }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_sage_mono" raw_text = "+" }
+				}
+				fo_survey_nav_chip = {
+					size = { 22 22 } visible = "[And3(Building.CanPlayerUpgrade, Or(Not(BuildingType.IsForeign), LocationBuildingItem.IsPlayerBuilding), Not(BuildingType.OnlyEstatesCanBuild))]"
+					datacontext = "[BuildingType.GetNextReplacementBuilding(Player.Self)]" enabled = "[CanUpgradeToBuilding(BuildingType.Self, Location.Self)]"
+					action_tooltip = { click_mode = single click_type = left click_modifier = default title = "UPGRADE_BUILDING_ACTION" enabled = "[CanUpgradeToBuilding(BuildingType.Self, Location.Self)]" description = "[CanUpgradeToBuildingInfo(BuildingType.Self, Location.Self)]" cost = "[GetBuildOrExpandBuildingCostValue(BuildingType.Self, Location.Self)]" on_action = "[UpgradeBuildingDefault(BuildingType.Self, Location.Self)]" }
+					tooltipwidget = { using = construct_building_in_location_tt }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono" raw_text = "^" }
+				}
+			}
+		}
+	}
+
+	type fo_survey_queue_pill = fo_survey_nav_chip {
+		size = { 58 22 } block "q_vis" {} block "q_ctx" {} tooltipwidget = { using = Construction_tooltip }
+		hbox = { margin = { 4 0 } spacing = 3 text_single = { autoresize = yes align = left|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted" block "q_tag" { raw_text = "" } } expand = {} text_single = { autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono" block "q_cnt" { raw_text = "" } } }
+	}
+
+	type fo_survey_tab_infrastructure = scrollarea {
+		using = layoutpolicy_expanding
+		scrollbarpolicy_horizontal = always_off autoresizeviewport = yes
+		viewportwidget = { widget = { scissor = yes } }
+		scrollbar_vertical = { using = fo_paper_scrollbar_vertical }
+
+		scrollwidget = {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 6 margin = { 0 2 } margin_right = 12
+				datacontext = "[LocationView.GetLocation]"
+
+				fo_survey_section_hdr = { blockoverride "hdr_text" { text = "fo_survey_hdr_infra_metrics" } }
+				hbox = {
+					layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 6
+					background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+					fo_survey_kpi = {
+						tooltipwidget = { using = location_tax_base_tooltip } blockoverride "kpi_label" { text = "fo_survey_lbl_tax_base" }
+						blockoverride "kpi_value_slot" {
+							text_single = { visible = "[HasLocationTaxBaseIntelOn(Location.Self)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[Location.GetTotalPossibleTaxBase|2]" }
+							text_single = { visible = "[Not(HasLocationTaxBaseIntelOn(Location.Self))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+						}
+					}
+					fo_survey_kpi = {
+						tooltipwidget = { using = location_tax_base_tooltip } blockoverride "kpi_label" { text = "fo_survey_lbl_income" }
+						blockoverride "kpi_value_slot" {
+							text_single = { visible = "[HasLocationTaxBaseIntelOn(Location.Self)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "[Location.GetTotalIncome|2]" }
+							text_single = { visible = "[Not(HasLocationTaxBaseIntelOn(Location.Self))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+						}
+					}
+					fo_survey_kpi = {
+						tooltipwidget = { using = location_development_tooltip } blockoverride "kpi_label" { text = "fo_survey_lbl_dev" }
+						blockoverride "kpi_value_slot" {
+							button = {
+								layoutpolicy_horizontal = expanding size = { -1 18 } enabled = "[And(IsCabinetActionAllowed('develop_province'), Location.GetOwner.IsPlayer)]"
+								action_tooltip = { click_type = left click_mode = single title = "develop_province" on_action = "[ShowSelectCabinetToDevelopProvince(Location.GetProvince)]" enabled = "[And(IsCabinetActionAllowed('develop_province'), Location.GetOwner.IsPlayer)]" conditions = "[GetCabinetActionTooltip('develop_province')]" }
+								text_single = { visible = "[HasDevelopmentIntelOn(Location.Self)]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[Location.GetDevelopment|2]" }
+								text_single = { visible = "[Not(HasDevelopmentIntelOn(Location.Self))]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+							}
+						}
+					}
+					fo_survey_kpi = {
+						tooltipwidget = { using = location_prosperity_tooltip } blockoverride "kpi_label" { text = "fo_survey_lbl_prosperity" }
+						blockoverride "kpi_value_slot" {
+							text_single = { visible = "[And(HasProsperityIntelOn(Location.Self), Not(LessThan_CFixedPoint(Location.GetProsperity, '(CFixedPoint)0')))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "[Location.GetProsperity|1%]" }
+							text_single = { visible = "[And(HasProsperityIntelOn(Location.Self), LessThan_CFixedPoint(Location.GetProsperity, '(CFixedPoint)0'))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "[Location.GetProsperity|1%]" }
+							text_single = { visible = "[Not(HasProsperityIntelOn(Location.Self))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+						}
+					}
+					fo_survey_kpi = { tooltipwidget = { using = institution_in_location_tooltip } blockoverride "kpi_label" { text = "fo_survey_lbl_inst" } blockoverride "kpi_val" { raw_text = "[Location.GetNumofInstitutionsEmbraced]/[Location.GetNumofInstitutionsKnown]" } }
+					vbox = { size = { 44 32 } spacing = 1 text_single = { autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_survey_lbl_slots" } location_building_levels_piechart = { size = { 20 20 } } }
+				}
+
+				fo_survey_section_hdr = { blockoverride "hdr_text" { text = "fo_survey_hdr_rgo_roads" } }
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 6
+					button = {
+						name = "location_rgo" visible = "[Location.HasRawMaterial]" layoutpolicy_horizontal = expanding size = { -1 44 } enabled = "[Or(LocationView.CanUpgradeRGO, LocationView.CanReduceRGO)]"
+						background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+						tooltipwidget = { using = location_rgo_button_tooltip }
+						action_tooltip = { click_type = left click_mode = single title = "LOCATION_VIEW_EXPAND_RGO_TITLE" cost = "[LocationView.GetRGOCost]" visible = "[LocationView.ShowUpgradeRGO]" enabled = "[LocationView.CanUpgradeRGO]" description = "[LocationView.GetUpgradeRGOTooltip]" on_action = "[LocationView.UpgradeRGO]" }
+						action_tooltip = { click_type = right click_mode = single title = "LOCATION_VIEW_UNQUEUE_RGO_TITLE" visible = "[And(LocationView.ShowReduceRGO, Location.IsMaxRGOWorkersUnderConstruction)]" enabled = "[LocationView.CanReduceRGO]" description = "[LocationView.GetReduceRGOTooltip]" on_action = "[LocationView.ReduceRGO]" }
+						action_tooltip = { click_type = right click_mode = confirm title = "LOCATION_VIEW_REDUCE_RGO_TITLE" visible = "[And(LocationView.ShowReduceRGO, Not(Location.IsMaxRGOWorkersUnderConstruction))]" enabled = "[LocationView.CanReduceRGO]" description = "[LocationView.GetReduceRGOTooltip]" on_action = "[LocationView.ReduceRGO]" }
+						action_tooltip = { click_type = left click_mode = single click_modifier = alt title = "[SelectLocalization(IsAutoExpandRGO(Location.Self), 'TOGGLE_AUTO_EXPAND_RGO_ON', 'TOGGLE_AUTO_EXPAND_RGO_OFF')]" on_action = "[ToggleAutoExpandRGO(Location.Self)]" description = "[GetAutoExpandRGOAutomationWarning]" }
+						hbox = {
+							size = { 100% 100% } margin = { 8 4 } spacing = 6
+							icon = { size = { 26 26 } texture = "[GetGoodsIcon(Location.GetRawMaterial)]" }
+							vbox = {
+								layoutpolicy_horizontal = expanding spacing = 2
+								hbox = {
+									layoutpolicy_horizontal = expanding spacing = 4
+									text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Location.GetRawMaterial.GetNameWithNoTooltip]" }
+									text_single = { visible = "[HasRgoWorkersIntelOn(Location.Self)]" autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "[Location.GetMaxRGOWorkers|0]/[Location.GetMaximumMaxRGOWorkersValueForUI|0]" }
+									text_single = { visible = "[And(HasRgoWorkersIntelOn(Location.Self), Location.IsMaxRGOWorkersUnderConstruction)]" autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono" raw_text = "+[Location.GetMaxRGOWorkersUnderConstruction|0]" }
+								}
+								fo_survey_bar_sage = { visible = "[And(HasRgoWorkersIntelOn(Location.Self), GreaterThan_CFixedPoint(Location.GetMaxRGOWorkers, '(CFixedPoint)0'))]" layoutpolicy_horizontal = expanding size = { -1 8 } value = "[Divide_CFixedPoint(Location.GetEffectiveRGOWorkers, Location.GetMaxRGOWorkers)]" min = 0 max = 1 }
+							}
+						}
+					}
+					fo_paper_action_btn = { name = "location_road" size = { 104 44 } tooltipwidget = { BasicFunctionalTooltip = {} } action_tooltip = { click_type = left click_mode = single title = "LOC_OPEN_ROADS" on_action = "[ShowRoadBuilder(LocationView.GetLocation)]" } action_tooltip = { visible = "[Not(And(Location.IsCapital, Location.GetOwner.IsPlayer))]" click_type = right click_mode = confirm conditions = "LOC_CANNOT_BUILD_ROAD_TO_CAPITAL" title = "LOC_BUILD_ROAD_TO_CAPITAL" enabled = "[LocationView.IsBuildRoadToCapitalEnabled]" on_action = "[LocationView.BuildRoadToCapital]" } blockoverride "fo_paper_action_text" { text = "fo_survey_lbl_roads" fontsize = 11 } }
+					fo_paper_action_btn = { size = { 104 44 } visible = "[Location.HasOwner]" tooltipwidget = { BasicFunctionalTooltip = {} } action_tooltip = { click_type = left click_mode = single title = "MANAGE_LOCATION_BUILDINGS" on_action = "[ShowLocationProductionView(Location.GetId, '(bool)no')]" on_action = "[OpenLateralViewWithParams('location_production', 'display = lists')]" } blockoverride "fo_paper_action_text" { text = "fo_survey_lbl_manage" fontsize = 10 } }
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					visible = "[And(Location.GetOwner.IsPlayer, Or(Not(IsDataModelEmpty(Location.GetCivilConstructions)), GreaterThan_int32(LocationView.GetConstructionQueueCount('(int32)3'), '(int32)0')))]"
+					fo_survey_section_hdr = { blockoverride "hdr_text" { text = "fo_survey_hdr_constructions" } }
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 4
+						fo_survey_queue_pill = { blockoverride "q_vis" { visible = "[GreaterThan_int32(LocationView.GetConstructionQueueCount('(int32)3'), '(int32)0')]" } blockoverride "q_ctx" { datacontext = "[LocationView.GetFirstConstructionInQueue('(int32)3')]" action_tooltip = { click_type = left click_mode = single title = "LOCATION_BUILDING_QUEUE_OPEN" on_action = "[LocationView.OpenConstructionQueue('(int32)3', PdxGuiWidget.Self)]" } } blockoverride "q_tag" { text = "fo_survey_q_bld" } blockoverride "q_cnt" { raw_text = "[LocationView.GetConstructionQueueCount('(int32)3')]" } }
+						fo_survey_queue_pill = { blockoverride "q_vis" { visible = "[GreaterThan_int32(LocationView.GetConstructionQueueCount('(int32)4'), '(int32)0')]" } blockoverride "q_ctx" { datacontext = "[LocationView.GetFirstConstructionInQueue('(int32)4')]" action_tooltip = { click_type = left click_mode = single title = "LOCATION_BUILDING_QUEUE_OPEN" on_action = "[LocationView.OpenConstructionQueue('(int32)4', PdxGuiWidget.Self)]" } } blockoverride "q_tag" { text = "fo_survey_q_for" } blockoverride "q_cnt" { raw_text = "[LocationView.GetConstructionQueueCount('(int32)4')]" } }
+						fo_survey_queue_pill = { blockoverride "q_vis" { visible = "[GreaterThan_int32(LocationView.GetConstructionQueueCount('(int32)6'), '(int32)0')]" } blockoverride "q_ctx" { datacontext = "[LocationView.GetFirstConstructionInQueue('(int32)6')]" action_tooltip = { click_type = left click_mode = single title = "LOCATION_BUILDING_QUEUE_OPEN" on_action = "[LocationView.OpenConstructionQueue('(int32)6', PdxGuiWidget.Self)]" } } blockoverride "q_tag" { text = "fo_survey_q_est" } blockoverride "q_cnt" { raw_text = "[LocationView.GetConstructionQueueCount('(int32)6')]" } }
+						fo_survey_queue_pill = { blockoverride "q_vis" { visible = "[GreaterThan_int32(LocationView.GetConstructionQueueCount('(int32)1'), '(int32)0')]" } blockoverride "q_ctx" { datacontext = "[LocationView.GetFirstConstructionInQueue('(int32)1')]" action_tooltip = { click_type = left click_mode = single title = "LOCATION_BUILDING_QUEUE_OPEN" on_action = "[LocationView.OpenConstructionQueue('(int32)1', PdxGuiWidget.Self)]" } } blockoverride "q_tag" { text = "fo_survey_q_reg" } blockoverride "q_cnt" { raw_text = "[LocationView.GetConstructionQueueCount('(int32)1')]" } }
+						fo_survey_queue_pill = { blockoverride "q_vis" { visible = "[GreaterThan_int32(LocationView.GetConstructionQueueCount('(int32)2'), '(int32)0')]" } blockoverride "q_ctx" { datacontext = "[LocationView.GetFirstConstructionInQueue('(int32)2')]" action_tooltip = { click_type = left click_mode = single title = "LOCATION_BUILDING_QUEUE_OPEN" on_action = "[LocationView.OpenConstructionQueue('(int32)2', PdxGuiWidget.Self)]" } } blockoverride "q_tag" { text = "fo_survey_q_nav" } blockoverride "q_cnt" { raw_text = "[LocationView.GetConstructionQueueCount('(int32)2')]" } }
+						expand = {}
+					}
+					vbox = {
+						layoutpolicy_horizontal = expanding spacing = 2 datamodel = "[Location.GetCivilConstructions]"
+						item = {
+							button = {
+								layoutpolicy_horizontal = expanding size = { -1 26 } tooltipwidget = { using = Construction_tooltip }
+								background = { texture = "gfx/interface/fo_ui/survey/fo_survey_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+								action_tooltip = { click_type = right click_mode = single title = "CANCEL_CONSTRUCTION" on_action = "[ShowConstructionCancellationDialog(Construction.Self, '(bool)no')]" }
+								hbox = {
+									size = { 100% 100% } margin = { 6 0 } spacing = 6
+									icon = { size = { 18 18 } texture = "[GetConstructionIcon(Construction.Self)]" }
+									text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal" text = "[Construction.GetShortName]" }
+									fo_survey_bar_sage = { size = { 70 8 } value = "[Construction.GetProgress]" min = 0 max = 100 }
+									text_single = { visible = "[Not(Construction.IsStalled)]" autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono" text = "CONSTRUCTION_DURATION_DAYS" }
+									text_single = { visible = "[Construction.IsStalled]" autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_crimson_mono" raw_text = "STALLED" }
+								}
+							}
+						}
+					}
+				}
+
+				fo_survey_section_hdr = { blockoverride "hdr_text" { text = "fo_survey_hdr_buildings" } }
+				vbox = {
+					name = "location_buildings" layoutpolicy_horizontal = expanding spacing = 5
+					datamodel = "[LocationView.GetPopTypes]"
+					item = {
+						vbox = {
+							layoutpolicy_horizontal = expanding spacing = 3 visible = "[ShowBuildingCardForLocation(LocationView.GetLocation, PopType.Self)]"
+							hbox = {
+								layoutpolicy_horizontal = expanding margin = { 6 3 } spacing = 6
+								background = { texture = "gfx/interface/fo_ui/survey/fo_survey_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+								icon = { size = { 18 18 } texture = "[GetGraphicalCultureTextureForCountryPopType(PopType.Self, Location.GetOwner.Self)]" }
+								text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[PopType.GetNameWithNoTooltip]" }
+								text_single = { visible = "[LocationView.GetPopTypeItem(PopType.Self).HasPop]" autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[Location.GetExpectedUnEmployed(PopType.Self)] / [Location.GetTotalPopTypeSize(PopType.Self)]" }
+								fo_survey_nav_chip = {
+									size = { 20 20 } tooltipwidget = { datacontext = "[LocationView.GetLocation]" using = locationview_employed_tt }
+									action_tooltip = { click_type = left click_mode = single title = "MANAGE_BUILDINGS_POP_TYPE" on_action = "[ShowLocationProductionViewForPopType(LocationView.GetLocation.GetId, PopType.GetKey)]" }
+									text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "+" }
+								}
+							}
+							vbox = { layoutpolicy_horizontal = expanding spacing = 3 datamodel = "[LocationView.GetLocationBuildings(PopType.Self)]" item = { fo_survey_infra_building_row = {} } }
+						}
+					}
+				}
+
+				fo_survey_section_hdr = { visible = "[Location.HasOwner]" blockoverride "hdr_text" { text = "fo_survey_hdr_market" } }
+				button = {
+					visible = "[Location.HasOwner]" datacontext = "[Location.GetMarket]" layoutpolicy_horizontal = expanding size = { -1 34 }
+					background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+					tooltipwidget = { using = location_market_tooltip }
+					action_tooltip = { click_type = left click_mode = single title = "OPEN_MARKET" on_action = "[ShowMarket(Market.Self)]" }
+					hbox = {
+						size = { 100% 100% } margin = { 8 0 } spacing = 8
+						icon = { size = { 20 20 } texture = "gfx/interface/icons/location_icons/market.dds" }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Market.GetNameWithNoTooltip]" }
+						text_single = { autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "[Location.GetMarketAccess|0%]" }
+					}
+				}
+				expand = {}
+			}
+		}
+	}
+}

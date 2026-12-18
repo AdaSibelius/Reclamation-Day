@@ -1,0 +1,168 @@
+﻿# USGS / C.A.M.P. Topographical Survey — Demography, Pop Classes, Culture & Ideology Tab.
+
+template culture_breakdown_tooltip {
+	tooltipwidget = {
+		ContextualTooltipType = {
+			blockoverride "title_icon" { icon = { using = tooltip_title_icon_size using = culture_icon } }
+			blockoverride "title_text" { text = "POP_CULTURE_OF_ITEM" }
+			blockoverride "concept_link" { text = [culture|E] }
+			blockoverride "tooltip_content" {
+				TooltipStringPairList = { textcontext = "[LocationView.GetLocation.GetPopsCultureInfo(PopCultureItem.GetCulture)]" }
+				TooltipBlockList = { visible = "[Not(StringIsEmpty(LocationView.GetLocation.GetMonthlyChangeBreakdownForCulture(PopCultureItem.GetCulture)))]" textcontext = "[LocationView.GetLocation.GetMonthlyChangeBreakdownForCulture(PopCultureItem.GetCulture)]" }
+				TooltipBlockList = { visible = "[Not(StringIsEmpty(LocationView.GetLocation.GetAssimilateInfoForCulture(PopCultureItem.GetCulture)))]" blockoverride "block_scrollarea" { maximumsize = { -1 220 } } textcontext = "[LocationView.GetLocation.GetAssimilateInfoForCulture(PopCultureItem.GetCulture)]" }
+			}
+		}
+	}
+}
+
+template religion_breakdown_tooltip {
+	tooltipwidget = {
+		ContextualTooltipType = {
+			blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[GetReligionIcon(PopReligionItem.GetReligion.Self)]" } }
+			blockoverride "title_text" { text = "POP_RELIGION_OF_ITEM" }
+			blockoverride "concept_link" { text = [religion|E] }
+			blockoverride "tooltip_content" {
+				TooltipStringPairList = { visible = "[Not(StringIsEmpty(LocationView.GetLocation.GetMonthlyChangeBreakdownForReligion(PopReligionItem.GetReligion)))]" textcontext = "[LocationView.GetLocation.GetMonthlyChangeBreakdownForReligion(PopReligionItem.GetReligion)]" }
+				TooltipBlockList = { visible = "[Not(StringIsEmpty(LocationView.GetLocation.GetConvertInfoForReligion(PopReligionItem.GetReligion)))]" textcontext = "[LocationView.GetLocation.GetConvertInfoForReligion(PopReligionItem.GetReligion)]" }
+			}
+		}
+	}
+}
+
+types FoSurveyDemographyTypes {
+	type fo_survey_tab_demography = scrollarea {
+		using = layoutpolicy_expanding
+		scrollbarpolicy_horizontal = always_off autoresizeviewport = yes
+		viewportwidget = { widget = { scissor = yes } }
+		scrollbar_vertical = { using = fo_paper_scrollbar_vertical }
+
+		scrollwidget = {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 6 margin = { 0 2 } margin_right = 12
+				datacontext = "[LocationView.GetLocation]"
+
+				fo_survey_section_hdr = { blockoverride "hdr_text" { text = "fo_survey_hdr_pop_census" } }
+				hbox = {
+					layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 6
+					background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+					fo_survey_kpi = {
+						tooltipwidget = { using = population_location_tooltip } blockoverride "kpi_label" { text = "fo_survey_lbl_pop_total" }
+						blockoverride "kpi_value_slot" {
+							text_single = { visible = "[HasPopBreakdownIntelOn(Location.Self)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono" text = "[Location.GetTotalPopulation]" }
+							text_single = { visible = "[Not(HasPopBreakdownIntelOn(Location.Self))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+						}
+					}
+					icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+
+					fo_survey_kpi = {
+						tooltipwidget = { using = yearly_pop_growth_tooltip } blockoverride "kpi_label" { text = "fo_survey_lbl_growth" }
+						blockoverride "kpi_value_slot" {
+							text_single = { visible = "[And(HasPopBreakdownIntelOn(Location.Self), Not(LessThan_CFixedPoint(Location.GetPopGrowth, '(CFixedPoint)0')))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "[Location.GetPopGrowth|2%]" }
+							text_single = { visible = "[And(HasPopBreakdownIntelOn(Location.Self), LessThan_CFixedPoint(Location.GetPopGrowth, '(CFixedPoint)0'))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "[Location.GetPopGrowth|2%]" }
+							text_single = { visible = "[Not(HasPopBreakdownIntelOn(Location.Self))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+						}
+					}
+					icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+
+					fo_survey_kpi = {
+						tooltipwidget = { using = AverageSatisfaction_tooltip } blockoverride "kpi_label" { text = "fo_survey_lbl_sat" }
+						blockoverride "kpi_value_slot" {
+							button = {
+								layoutpolicy_horizontal = expanding size = { -1 18 }
+								action_tooltip = { click_type = left click_mode = single title = "OPEN_PEOPLE_VIEW" on_action = "[ShowCountryPeopleViewWithLocation(Location.GetId, '(bool)yes')]" }
+								text_single = { visible = "[And(HasPopBreakdownIntelOn(Location.Self), GreaterThanOrEqualTo_CFixedPoint(Location.GetAverageSatisfaction, '(CFixedPoint)0.5'))]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "[Location.GetAverageSatisfaction|0%]" }
+								text_single = { visible = "[And(HasPopBreakdownIntelOn(Location.Self), LessThan_CFixedPoint(Location.GetAverageSatisfaction, '(CFixedPoint)0.5'))]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "[Location.GetAverageSatisfaction|0%]" }
+								text_single = { visible = "[Not(HasPopBreakdownIntelOn(Location.Self))]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+							}
+						}
+					}
+					icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+
+					fo_survey_kpi = {
+						tooltipwidget = { using = MigrationAttraction_tooltip } blockoverride "kpi_label" { text = "fo_survey_lbl_migr" }
+						blockoverride "kpi_value_slot" {
+							text_single = { visible = "[HasMigrationIntelOn(Location.Self)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 11 default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } text = "[Location.GetLocalMigrationAttraction]" }
+							text_single = { visible = "[Not(HasMigrationIntelOn(Location.Self))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+						}
+					}
+				}
+
+				fo_survey_section_hdr = {
+					blockoverride "hdr_text" { text = "fo_survey_hdr_pop_classes" }
+					blockoverride "hdr_right" { text_single = { autoresize = yes align = right|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted" tooltipwidget = { using = location_promotion_tooltip } raw_text = "PROMO: [Location.GetPromote]" } }
+				}
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 3 datamodel = "[LocationView.GetPops]"
+					item = {
+						button = {
+							layoutpolicy_horizontal = expanding size = { -1 30 }
+							datacontext = "[LocationPopItem.GetType]" datacontext = "[LocationPopItem.GetLocation]"
+							tooltipwidget = { using = LocationPopItem_Breakdown }
+							action_tooltip = { click_type = left click_mode = single title = "OPEN_POP_TYPE_PEOPLE_VIEW" on_action = "[ShowCountryPeopleViewWithPopFilter(PopType.Self, '(bool)yes')]" on_action = "[ShowCountryPeopleViewWithLocation(Location.GetId, '(bool)no')]" }
+							background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+							hbox = {
+								size = { 100% 100% } margin = { 6 0 } spacing = 6
+								icon = { size = { 18 18 } texture = "[GetGraphicalCultureTextureForLocationPopType(Location.Self, LocationPopItem.GetType)]" }
+								text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[LocationPopItem.GetType.GetNameWithNoTooltip]" }
+								text_single = { visible = "[And(GreaterThan_CFixedPoint(LocationPopItem.GetSize, '(CFixedPoint)0'), HasPopBreakdownIntelOn(Location.Self))]" size = { 48 18 } autoresize = no align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" tooltipwidget = { using = LocationPopItem_PowerTooltip } raw_text = "PP:[LocationPopItem.GetPoliticalPower|0]" }
+								text_single = { visible = "[And(GreaterThan_CFixedPoint(LocationPopItem.GetSize, '(CFixedPoint)0'), HasLiteracyIntelOn(Location.Self))]" size = { 48 18 } autoresize = no align = right|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono" datacontext = "[LocationPopItem.GetPop]" tooltipwidget = { using = PopLiteracyLocation_tooltip } raw_text = "LIT:[LocationPopItem.GetLiteracy|0]" }
+								text_single = { visible = "[HasPopBreakdownIntelOn(Location.Self)]" size = { 64 18 } autoresize = no align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono" text = "[LocationPopItem.GetTotalSize]" }
+								text_single = { visible = "[Not(HasPopBreakdownIntelOn(Location.Self))]" size = { 64 18 } autoresize = no align = right|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+							}
+						}
+					}
+				}
+
+				fo_survey_section_hdr = { blockoverride "hdr_text" { text = "fo_survey_hdr_cultures" } }
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 3 datamodel = "[LocationView.GetProvinceCultures]"
+					item = {
+						button = {
+							layoutpolicy_horizontal = expanding size = { -1 28 }
+							using = culture_breakdown_tooltip
+							action_tooltip = { click_type = left click_mode = single title = "OPEN_CULTURE_SOCIETY_VIEW" on_action = "[ShowCountryPeopleViewWithCulture(PopCultureItem.GetCulture.Self)]" }
+							background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+							hbox = {
+								size = { 100% 100% } margin = { 6 0 } spacing = 6
+								icon = { size = { 10 18 } texture = "gfx/interface/component_tiles/bookmark_white.dds" tintcolor = "[PopCultureItem.GetColor]" }
+								text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[PopCultureItem.GetNameWithNoTooltip]" }
+								text_single = { size = { 68 18 } autoresize = no align = center|nobaseline elide = right fontsize = 9 default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.290 0.275 0.243 1.0 } datacontext = "[PopCultureItem.GetCulture]" tooltipwidget = { using = CultureStatusLocationTooltip } text = "[LocationView.GetLocation.GetCultureStatusShortLabelForLocation(PopCultureItem.GetCulture)]" }
+								icon = { visible = "[LocationView.GetLocation.IsAssimilatingToCulture(PopCultureItem.GetCulture)]" size = { 16 16 } texture = "gfx/interface/icons/location_icons/monthly_assimilation.dds" }
+								text_single = { visible = "[HasPopBreakdownIntelOn(Location.Self)]" size = { 56 18 } autoresize = no align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono" text = "[PopCultureItem.GetAbsoluteSize]" }
+								text_single = { visible = "[HasPopBreakdownIntelOn(Location.Self)]" size = { 48 18 } autoresize = no align = right|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono" raw_text = "[PopCultureItem.GetPercentage|1%]" }
+								text_single = { visible = "[Not(HasPopBreakdownIntelOn(Location.Self))]" size = { 64 18 } autoresize = no align = right|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+							}
+						}
+					}
+				}
+
+				fo_survey_section_hdr = { blockoverride "hdr_text" { text = "fo_survey_hdr_ideologies" } }
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 3 datamodel = "[LocationView.GetProvinceReligions]"
+					item = {
+						button = {
+							layoutpolicy_horizontal = expanding size = { -1 28 }
+							using = religion_breakdown_tooltip
+							action_tooltip = { click_type = left click_mode = single title = "OPEN_RELIGION_SOCIETY_VIEW" on_action = "[ShowCountryPeopleViewWithReligion(PopReligionItem.GetReligion.Self)]" }
+							background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+							hbox = {
+								size = { 100% 100% } margin = { 6 0 } spacing = 6
+								icon = { size = { 10 18 } texture = "gfx/interface/component_tiles/bookmark_white.dds" tintcolor = "[PopReligionItem.GetColor]" }
+								text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[PopReligionItem.GetNameWithNoTooltip]" }
+								text_single = { visible = "[EqualTo_int32(LocationView.GetLocation.GetReligionStatusInt(PopReligionItem.GetReligion), '(int32)2')]" autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_sage_mono" text = "fo_survey_rel_primary" }
+								text_single = { visible = "[EqualTo_int32(LocationView.GetLocation.GetReligionStatusInt(PopReligionItem.GetReligion), '(int32)1')]" autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_survey_rel_heretic" }
+								text_single = { visible = "[EqualTo_int32(LocationView.GetLocation.GetReligionStatusInt(PopReligionItem.GetReligion), '(int32)0')]" autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_crimson_mono" text = "fo_survey_rel_heathen" }
+								icon = { visible = "[LocationView.GetLocation.IsConvertingToReligion(PopReligionItem.GetReligion)]" size = { 16 16 } texture = "gfx/interface/icons/location_icons/monthly_conversion.dds" }
+								text_single = { visible = "[HasPopBreakdownIntelOn(Location.Self)]" size = { 56 18 } autoresize = no align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono" text = "[PopReligionItem.GetAbsoluteSize]" }
+								text_single = { visible = "[HasPopBreakdownIntelOn(Location.Self)]" size = { 48 18 } autoresize = no align = right|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono" raw_text = "[PopReligionItem.GetPercentage|1%]" }
+								text_single = { visible = "[Not(HasPopBreakdownIntelOn(Location.Self))]" size = { 64 18 } autoresize = no align = right|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+							}
+						}
+					}
+				}
+				expand = {}
+			}
+		}
+	}
+}

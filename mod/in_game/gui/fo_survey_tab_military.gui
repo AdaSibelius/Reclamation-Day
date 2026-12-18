@@ -1,0 +1,231 @@
+﻿# USGS / C.A.M.P. Topographical Survey — Military, Fortifications & Levies Tab.
+
+types FoSurveyMilitaryTypes {
+	type fo_survey_mil_build_chip = button {
+		size = { 76 24 }
+		datacontext = "[ConstructionItem.GetConstruction]"
+		tooltipwidget = { using = Construction_tooltip }
+		background = { texture = "gfx/interface/fo_ui/survey/fo_survey_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+		hbox = {
+			size = { 100% 100% } margin = { 4 0 } spacing = 3
+			icon = { size = { 16 16 } texture = "[GetConstructionIcon(Construction.Self)]" }
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = right|nobaseline fontsize = 9 default_format = "#fo_ink_mono" text = "CONSTRUCTION_DURATION_DAYS" }
+		}
+	}
+
+	type fo_survey_tab_military = scrollarea {
+		using = layoutpolicy_expanding
+		scrollbarpolicy_horizontal = always_off autoresizeviewport = yes
+		viewportwidget = { widget = { scissor = yes } }
+		scrollbar_vertical = { using = fo_paper_scrollbar_vertical }
+
+		scrollwidget = {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 6 margin = { 0 2 } margin_right = 12
+				datacontext = "[LocationView.GetLocation]"
+
+				fo_survey_section_hdr = { blockoverride "hdr_text" { text = "fo_survey_hdr_mil_status" } }
+				hbox = {
+					layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 6
+					background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+					fo_survey_kpi = {
+						onmousehierarchyenter = "[LocationView.EnableZocNeighboursHighlight(PdxGuiWidget.AccessSelf)]"
+						tooltipwidget = { using = Garrison_tooltip }
+						blockoverride "kpi_label" { text = "fo_survey_lbl_fort" }
+						blockoverride "kpi_value_slot" {
+							button = {
+								layoutpolicy_horizontal = expanding size = { -1 18 } enabled = "[LocationView.IsShowFortsEnabled]"
+								action_tooltip = { click_type = left click_mode = single title = "GARRISON_TOOLTIP_LEFT_CLICK" on_action = "[LocationView.ShowForts]" enabled = "[LocationView.IsShowFortsEnabled]" }
+								text_single = { visible = "[HasFortLevelIntelOn(Location.Self)]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono" raw_text = "[Location.GetFortLevel]" }
+								text_single = { visible = "[Not(HasFortLevelIntelOn(Location.Self))]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+							}
+						}
+					}
+					icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+
+					fo_survey_kpi = {
+						tooltipwidget = { using = Garrison_tooltip }
+						blockoverride "kpi_label" { text = "fo_survey_lbl_garrison" }
+						blockoverride "kpi_value_slot" {
+							vbox = {
+								layoutpolicy_horizontal = expanding spacing = 2
+								text_single = { visible = "[HasGarrisonIntelOn(Location.Self)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } align = center|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono" raw_text = "[Location.GetGarrison]/[Location.GetMaxGarrison]" }
+								text_single = { visible = "[Not(HasGarrisonIntelOn(Location.Self))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } align = center|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+								fo_survey_bar_sage = { visible = "[HasGarrisonIntelOn(Location.Self)]" layoutpolicy_horizontal = expanding size = { -1 6 } value = "[FixedPointToFloat(Location.GetGarrisonPercentage)]" min = 0 max = 1 }
+							}
+						}
+					}
+					icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+
+					fo_survey_kpi = {
+						tooltipwidget = { using = supply_limit_tooltip }
+						blockoverride "kpi_label" { text = "fo_survey_lbl_supply" }
+						blockoverride "kpi_value_slot" {
+							text_single = { visible = "[And(HasSupplyLimitIntelOn(Location.Self), Not(GreaterThan_CFixedPoint(Location.GetUsedSupply, Location.GetSupplyLimit)))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 11 default_format = "#fo_ink_sage_mono" raw_text = "[Location.GetUsedSupply|1]/[Location.GetSupplyLimit|1]" }
+							text_single = { visible = "[And(HasSupplyLimitIntelOn(Location.Self), GreaterThan_CFixedPoint(Location.GetUsedSupply, Location.GetSupplyLimit))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "[Location.GetUsedSupply|1]/[Location.GetSupplyLimit|1]" }
+							text_single = { visible = "[Not(HasSupplyLimitIntelOn(Location.Self))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+						}
+					}
+					icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+
+					fo_survey_kpi = {
+						tooltipwidget = { using = location_warscore_tooltip }
+						blockoverride "kpi_label" { text = "fo_survey_lbl_warscore" }
+						blockoverride "kpi_value_slot" {
+							text_single = { visible = "[HasWarWorthIntelOn(Location.Self)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono" raw_text = "[Location.GetWarWorth|2]" }
+							text_single = { visible = "[Not(HasWarWorthIntelOn(Location.Self))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_survey_fog" }
+						}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					visible = "[Or3(Location.HasCombat, Location.HasSiege, Location.IsOccupied)]"
+					battle_goto_widget = { visible = "[Location.HasCombat]" datacontext = "[Location.GetCombat]" }
+					vbox = {
+						visible = "[Location.HasSiege]" datacontext = "[Location.GetSiege]" layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 4
+						background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+						hbox = {
+							layoutpolicy_horizontal = expanding spacing = 6
+							fo_survey_coa_plate = { visible = "[Siege.GetBesieger.IsValid]" datacontext = "[Siege.GetBesieger]" blockoverride "coa_size" { size = { 30 20 } } blockoverride "coa_btn_size" { size = { 26 16 } } }
+							text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "SIEGE  [Siege.GetFallChance|1%]" tooltipwidget = { using = SiegeOutcome_tooltip } }
+							fo_survey_bar_red = { size = { 90 8 } value = "[Siege.GetSiegePhaseProgress]" min = 0 max = 100 tooltipwidget = { using = SiegePhase_tooltip } }
+							garrison_sortie_button = {}
+						}
+					}
+					fo_paper_action_btn = {
+						visible = "[And4(Location.IsOccupied, Not(Location.HasSiege), Not(IsLateralViewOpened('select_interaction_target')), Or(Location.GetController.IsPlayer, Location.GetController.GetDiplomacy.IsSubjectOf(GetPlayer)))]"
+						size = { -1 30 } enabled = "[Location.CanTransferOccupation]"
+						action_tooltip = { click_type = left click_mode = single title = "TRANFER_OCC_TITLE_ACTION" enabled = "[Location.CanTransferOccupation]" on_action = "[ShowTransferOccupation(Location.Self)]" }
+						action_tooltip = { click_type = right click_mode = single title = "TRANFER_OCC_PROVINCE_TITLE_ACTION" enabled = "[Location.CanTransferOccupation]" on_action = "[ShowTransferProvinceOccupation(Location.Self)]" }
+						blockoverride "fo_paper_action_text" { text = "TRANFER_OCC_TITLE_ACTION" fontsize = 11 }
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					visible = "[Or3(Location.HasOwner, LocationView.HasBuildingBasedOwners, LocationView.HasPopBasedOwners)]"
+					fo_survey_section_hdr = { blockoverride "hdr_text" { text = "fo_survey_hdr_mil_claims" } }
+					hbox = {
+						layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 6
+						background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+						button = {
+							size = { 24 24 } visible = "[Location.HasOwner]" tooltipwidget = { using = location_core_tooltip }
+							enabled = "[And(Not(Location.IsOccupied), And(Location.GetOwner.IsPlayer, Not(Location.IsIntegrated)))]"
+							action_tooltip = { click_type = left click_mode = single title = "AUTOMATED_SYSTEM_CABINETMEMBERS_CLICK" on_action = "[OpenLateralViewWithParams('government', 'tabcontent = cabinet')]" }
+							icon = { parentanchor = center size = { 20 20 } texture = "[GetIntegrationLevelIcon(Location.GetIntegrationLevel)]" }
+						}
+						text_single = { visible = "[And(Location.HasOwner, Location.IsCurrentlyBeingIntegrated)]" autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono" raw_text = "[Location.GetIntegrationProgressFloat|0]%" }
+						hbox = {
+							spacing = 3 visible = "[Not(IsDataModelEmpty(Location.GetCores))]"
+							datamodel = "[DataModelFirst(Location.GetCores, '(int32)6')]"
+							item = { fo_survey_coa_plate = { blockoverride "coa_size" { size = { 28 19 } } blockoverride "coa_btn_size" { size = { 24 15 } } } }
+						}
+						expand = {}
+						hbox = {
+							spacing = 3 visible = "[LocationView.HasBuildingBasedOwners]"
+							datamodel = "[DataModelFirst(LocationView.GetBuildingBasedOwners, '(int32)4')]"
+							item = { fo_survey_coa_plate = { blockoverride "coa_size" { size = { 28 19 } } blockoverride "coa_btn_size" { size = { 24 15 } } } }
+						}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4 visible = "[Location.HasOwner]"
+					fo_survey_section_hdr = { blockoverride "hdr_text" { text = "fo_survey_hdr_mil_army" } }
+					vbox = {
+						layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 6
+						background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+						hbox = {
+							layoutpolicy_horizontal = expanding spacing = 8
+							fo_survey_kpi = {
+								tooltip = "[Location.GetModifierValueAndPercentWithCountryPercent('local_manpower', 'local_manpower_modifier', 'global_manpower_modifier')]" tagtooltip_enabled = yes
+								blockoverride "kpi_label" { text = "fo_survey_lbl_manpower" }
+								blockoverride "kpi_val" { raw_text = "[Location.GetModifierValueWithCountryPercentAndLocalPercentNoFormat('local_manpower', 'local_manpower_modifier', 'global_manpower_modifier')]" }
+							}
+							icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+							fo_survey_kpi = {
+								tooltipwidget = { using = location_army_levy_tt }
+								blockoverride "kpi_label" { text = "fo_survey_lbl_levies" }
+								blockoverride "kpi_val" { raw_text = "[GetTotalArmyLevySize(Location.Self)]" }
+							}
+							icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+							fo_survey_kpi = {
+								tooltip = "[Location.GetModifierValue('max_regiments_trained_at_same_time')]" tagtooltip_enabled = yes
+								blockoverride "kpi_label" { text = "fo_survey_lbl_slots" }
+								blockoverride "kpi_val" { raw_text = "[Location.GetRoundedModifierValue('max_regiments_trained_at_same_time')|0]" }
+							}
+						}
+						hbox = {
+							layoutpolicy_horizontal = expanding spacing = 4
+							fo_paper_action_btn = {
+								size = { -1 28 } enabled = "[CanRaiseArmyLevies(LocationView.GetLocation)]"
+								action_tooltip = { title = "RAISE_ARMY_LEVIES_TT" enabled = "[CanRaiseArmyLevies(LocationView.GetLocation)]" on_action = "[RaiseArmyLevies(LocationView.GetLocation)]" }
+								blockoverride "fo_paper_action_tooltip" { tooltipwidget = { SimpleContextualTooltipType = { blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/unit_category/army_levies.dds" } } blockoverride "concept_link" { text = [levy|E] } lowpriotextcontext = "[LocationView.GetRaiseArmyLeviesTooltip]" } } }
+								blockoverride "fo_paper_action_text" { text = "fo_survey_btn_raise_army" fontsize = 10 }
+							}
+							fo_paper_action_btn = {
+								size = { -1 28 } enabled = "[LocationView.CanBuildArmy]"
+								action_tooltip = { title = "[LocationView.CanBuildArmyTT]" enabled = "[LocationView.CanBuildArmy]" description = "[SelectLocalization(LocationView.CanBuildArmy, 'LOCATION_VIEW_ARMY_BUILDER_CLICK', LocationView.CanBuildArmyTT)]" on_action = "[ShowArmyBuilderViewWithLocation(Location.GetId)]" }
+								blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = LocationRegularsTooltip } }
+								blockoverride "fo_paper_action_text" { text = "fo_survey_btn_recruit_army" fontsize = 10 }
+							}
+							fo_paper_action_btn = {
+								size = { -1 28 } enabled = "[LocationView.CanBuildArmy]"
+								action_tooltip = { title = "[SelectLocalization(LocationView.CanBuildArmy, 'CONSTRUCTION_MERCENARY_SIDEMENU_ARMY', LocationView.CanBuildArmyTT)]" enabled = "[LocationView.CanBuildArmy]" on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = hiring | unit_type = army')]" }
+								blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = LocationMercenariesTooltip } }
+								blockoverride "fo_paper_action_text" { text = "fo_survey_btn_mercs" fontsize = 10 }
+							}
+						}
+						hbox = {
+							layoutpolicy_horizontal = expanding spacing = 4 visible = "[Not(IsDataModelEmpty(LocationView.GetInProgressArmyConstructions))]"
+							datamodel = "[DataModelFirst(LocationView.GetInProgressArmyConstructions, '(int32)6')]"
+							item = { fo_survey_mil_build_chip = { visible = "[GreaterThan_int32(ConstructionItem.GetPos, LocationView.GetNumTotalArmyStaticButtons)]" } }
+							expand = {}
+						}
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4 visible = "[And(Location.IsCoastal, Location.HasOwner)]"
+					fo_survey_section_hdr = { blockoverride "hdr_text" { text = "fo_survey_hdr_mil_navy" } }
+					vbox = {
+						layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 6
+						background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+						hbox = {
+							layoutpolicy_horizontal = expanding spacing = 8
+							fo_survey_kpi = {
+								tooltip = "[Location.GetModifierValueAndPercentWithCountryPercent('local_sailors', 'local_sailors_modifier', 'global_sailors_modifier')]" tagtooltip_enabled = yes
+								blockoverride "kpi_label" { text = "fo_survey_lbl_sailors" }
+								blockoverride "kpi_val" { raw_text = "[Location.GetModifierValueWithCountryPercentAndLocalPercentNoFormat('local_sailors', 'local_sailors_modifier', 'global_sailors_modifier')]" }
+							}
+							icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+							fo_survey_kpi = {
+								tooltipwidget = { using = location_navy_levy_tt }
+								blockoverride "kpi_label" { text = "fo_survey_lbl_levies" }
+								blockoverride "kpi_val" { raw_text = "[GetTotalNavyLevySize(Location.Self)]" }
+							}
+						}
+						hbox = {
+							layoutpolicy_horizontal = expanding spacing = 4
+							fo_paper_action_btn = {
+								size = { -1 28 } enabled = "[CanRaiseNavyLevies(LocationView.GetLocation)]"
+								action_tooltip = { title = "RAISE_NAVY_LEVIES_TT" enabled = "[CanRaiseNavyLevies(LocationView.GetLocation)]" on_action = "[RaiseNavyLevies(LocationView.GetLocation)]" }
+								blockoverride "fo_paper_action_tooltip" { tooltipwidget = { SimpleContextualTooltipType = { blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/unit_category/navy_levies.dds" } } blockoverride "concept_link" { text = [levy|E] } lowpriotextcontext = "[LocationView.GetRaiseNavyLeviesTooltip]" } } }
+								blockoverride "fo_paper_action_text" { text = "fo_survey_btn_raise_navy" fontsize = 10 }
+							}
+							fo_paper_action_btn = {
+								size = { -1 28 } enabled = "[LocationView.CanBuildNavy]"
+								action_tooltip = { title = "[LocationView.CanBuildNavyTT]" enabled = "[LocationView.CanBuildNavy]" on_action = "[ShowNavyBuilderViewWithLocation(Location.GetId)]" }
+								blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = LocationShipsTooltip } }
+								blockoverride "fo_paper_action_text" { text = "fo_survey_btn_recruit_navy" fontsize = 10 }
+							}
+						}
+					}
+				}
+				expand = {}
+			}
+		}
+	}
+}

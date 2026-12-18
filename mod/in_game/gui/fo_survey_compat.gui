@@ -1,0 +1,220 @@
+﻿# Preserves vanilla external types & templates from location_window.gui for 16+ external consumers.
+
+template icon_gold_texture_alt {
+	modify_texture = { using = overlay_window_texture blend_mode = overlay alpha = 0.4 }
+	modify_texture = { using = color_new_gold_texture }
+	modify_texture = { using = color_black_texture blend_mode = multiply alpha = 0.1 }
+	modify_texture = { texture = "gfx/interface/buttons/buttons_texture.dds" texture_density = 2 blend_mode = overlay alpha = 0 }
+}
+
+template card_button_alt_frame {
+	using = header_button_texture
+}
+
+template location_side_color {
+	modify_texture = { visible = "[Location.GetController.IsPlayer]" using = color_market_green_texture texture_density = 2 }
+	modify_texture = { visible = "[Location.GetController.IsAllied]" using = color_market_blue_texture texture_density = 2 }
+	modify_texture = { visible = "[Player.IsEnemy(Location.GetController.Self)]" using = color_market_red_texture texture_density = 2 }
+	modify_texture = { visible = "[Location.GetController.IsNeutral]" using = color_market_grey_texture texture_density = 2 }
+	modify_texture = { visible = "[Location.GetController.IsNeutral]" using = color_white_texture texture_density = 2 alpha = 0.1 }
+}
+
+template location_background {
+	background = {
+		texture = "[GetGraphicalCultureTexture('top_header_bg')]"
+		texture_density = 2 spriteType = corneredtiled spriteborder = { 0 0 } alpha = 0.6
+	}
+	background = { visible = "[Location.GetOwner.IsPlayer]" using = color_society_texture alpha = 0.8 }
+	background = { visible = "[Location.GetOwner.IsAllied]" using = color_diplomacy_texture alpha = 0.8 }
+	background = { visible = "[GetPlayer.IsEnemy(Location.GetOwner.Self)]" using = color_military_texture alpha = 0.8 }
+	background = {
+		visible = "[And4(Not(Location.GetOwner.IsPlayer), Not(GetPlayer.IsEnemy(Location.GetOwner.Self)), Not(Location.GetOwner.IsAllied), IsInDiplomaticRange(Location.GetOwner.Self))]"
+		using = color_bg_brown_texture alpha = 0.8
+	}
+	background = {
+		visible = "[Not(IsInDiplomaticRange(Location.GetOwner.Self))]"
+		using = color_grey_texture alpha = 0.8
+		modify_texture = { using = color_black_texture alpha = 0.4 blend_mode = multiply }
+	}
+}
+
+template siege_fall_chance_info {
+	hbox = {
+		spacing = 4
+		tooltipwidget = {
+			container = {
+				container = { using = SiegePhase_tooltip visible = "[Siege.IsSiege]" }
+				container = { using = Occupation_tooltip visible = "[Not(Siege.IsSiege)]" }
+			}
+		}
+		text_single = {
+			visible = "[And(Siege.IsSiege, Not(Siege.GetWar.IsPlayerInWar))]"
+			text = "[Siege.GetFallChance|2%]" align = nobaseline
+			tooltipwidget = { using = SiegeOutcome_tooltip }
+		}
+		text_single = {
+			visible = "[And3(Siege.IsSiege, Siege.GetWar.IsPlayerInWar, Or(Siege.GetBesieger.IsPlayer, Siege.GetBesieger.IsAllied))]"
+			text = "[Siege.GetFallChance|2%G]" align = nobaseline
+			tooltipwidget = { using = SiegeOutcome_tooltip }
+		}
+		text_single = {
+			visible = "[And3(Siege.IsSiege, Siege.GetWar.IsPlayerInWar, Not(Or(Siege.GetBesieger.IsPlayer, Siege.GetBesieger.IsAllied)))]"
+			text = "[Siege.GetFallChance|2%R]" align = nobaseline
+			tooltipwidget = { using = SiegeOutcome_tooltip }
+		}
+		piechart = {
+			size = { 20 20 } visible = "[Not(Siege.GetLocation.HasCombat)]"
+			using = bg_circle using = piechart_angles using = bg_circle_piechart
+			icon = {
+				size = { 70% 70% } parentanchor = center tooltipwidget = { using = SiegeOutcome_tooltip }
+				siege_icon = { parentanchor = center }
+				icon = {
+					size = { 70% 70% } parentanchor = center
+					visible = "[Or(Siege.IsTooFewMen, Siege.GetLocation.HasCombat)]"
+					texture = "gfx/interface/icons/flat_icons/disable_icon.dds" using = color_red
+				}
+			}
+			pieslice_no_highlight = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Siege.GetSiegePhaseProgress]" color = { 0.01 0.6 0.9 1 } }
+			pieslice_no_highlight = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Subtract_float('(float)100.0', Siege.GetSiegePhaseProgress)]" color = { 0.0 0.1 0.1 1 } }
+		}
+		piechart = {
+			size = { 20 20 } visible = "[Siege.GetLocation.HasCombat]"
+			using = bg_circle using = piechart_angles using = bg_circle_piechart
+			icon = {
+				size = { 70% 70% } parentanchor = center tooltipwidget = { using = SiegeOutcome_tooltip }
+				siege_icon = { parentanchor = center }
+				icon = {
+					size = { 70% 70% } parentanchor = center
+					visible = "[Or(Siege.IsTooFewMen, Siege.GetLocation.HasCombat)]"
+					texture = "gfx/interface/icons/flat_icons/disable_icon.dds" using = color_red
+				}
+			}
+			pieslice_no_highlight = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Siege.GetSiegePhaseProgress]" color = { 0.5 0.5 0.5 1 } }
+			pieslice_no_highlight = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Subtract_float('(float)100.0', Siege.GetSiegePhaseProgress)]" color = { 0.0 0.1 0.1 1 } }
+		}
+	}
+}
+
+template location_fort_status {
+	hbox = {
+		block "location_fort_status_icons_margins" {}
+		spacing = 2
+		hbox = {
+			visible = "[Not(Location.HasFort)]"
+			block "location_fort_status_no_fort_margins" {}
+			icon = {
+				visible = "[Not(Location.HasFort)]"
+				block "location_fort_status_icon_layout" { size = { 21 21 } }
+				alwaystransparent = yes texture = "gfx/interface/icons/flat_icons/no_fort.dds"
+			}
+		}
+		hbox = {
+			visible = "[And(Location.HasFort, HasGarrisonIntelOn(Location.Self))]"
+			block "location_fort_status_piechart_margins" {}
+			piechart = {
+				visible = "[And(Location.HasFort, HasGarrisonIntelOn(Location.Self))]"
+				block "location_fort_status_piechart_layout" { size = { 21 21 } }
+				alwaystransparent = yes using = bg_circle_piechart
+				pieslice_no_highlight = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80_green.dds" value = "[FixedPointToFloat(Location.GetGarrisonPercentage)]" color = { 1 1 1 1 } alwaystransparent = yes }
+				pieslice_no_highlight = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80_red.dds" value = "[Subtract_float('(float)1.0', FixedPointToFloat(Location.GetGarrisonPercentage))]" color = { 1 1 1 1 } alwaystransparent = yes }
+				icon = { size = { 62% 62% } parentanchor = center texture = "[GetConceptTexture('fort')]" texture_density = 2 }
+			}
+		}
+		hbox = {
+			visible = "[And(Location.HasFort, Not(HasGarrisonIntelOn(Location.Self)))]"
+			block "location_fort_status_fort_icon_margins" {}
+			icon = {
+				visible = "[And(Location.HasFort, Not(HasGarrisonIntelOn(Location.Self)))]"
+				block "location_fort_status_icon_layout" { size = { 21 21 } }
+				alwaystransparent = yes texture = "[GetConceptTexture('fort')]"
+			}
+		}
+		text_single = {
+			visible = "[And(Location.HasSiege, GreaterThan_int32(Location.GetFortLevel, '(int32)0'))]"
+			text = "[Location.GetRomanFortLevel]" size = { 20 20 } autoresize = no align = center
+		}
+	}
+	text_single = {
+		margin_left = 5
+		visible = "[And(Not(Location.HasSiege), HasFortLevelIntelOn(Location.Self))]"
+		text = "[SelectLocalization(GreaterThan_int32(Location.GetFortLevel, '(int32)0'), 'FORT_LOCATION_LEVEL', 'NO_FORT_LOCATION_LEVEL')]"
+		block "location_fort_status_label_format" {}
+		layoutpolicy_horizontal = expanding size = { -1 20 } autoresize = no align = left|nobaseline
+	}
+	text_single = {
+		margin_left = 5
+		visible = "[And(Not(Location.HasSiege), Not(HasFortLevelIntelOn(Location.Self)))]"
+		layoutpolicy_horizontal = expanding size = { -1 20 } autoresize = no align = left|nobaseline
+		tagtooltip_enabled = yes text = "INTEL_FOG_LOC_FORT_LEVEL_UNKNOWN"
+		block "location_fort_status_label_format" {}
+	}
+	expand = {}
+	hbox = {
+		visible = "[Location.HasSiege]" spacing = 4
+		country_flag_small = { visible = "[Location.GetSiege.GetBesieger.IsValid]" size = { 36 24 } datacontext = "[Location.GetSiege.GetBesieger]" }
+		hbox = { datacontext = "[Location.GetSiege]" using = siege_fall_chance_info }
+	}
+	block "location_fort_status_extra" {}
+}
+
+types FoSurveyCompatTypes {
+	type card_button_alt = button {
+		background = { using = color_dark_brown_texture }
+		using = card_button_alt_frame
+		using = button_common_template
+		blockoverride "button_text_properties" { default_format = "#color_white" using = Font_Type_Headers }
+	}
+
+	type flags_with_limit = hbox {
+		hbox = {
+			spacing = 2
+			block "flags_with_limit_datamodel" { datamodel = "[DataModelFirst(Location.GetCores,'(int32)2')]" }
+			item = { hbox = { country_flag_small = {} } }
+		}
+		text_single = {
+			margin = { 5 5 } using = Font_Type_Headers align = nobaseline
+			block "flags_with_limit_text" { raw_text = "+[Subtract_int32(GetDataModelSize(Location.GetCores), '(int32)2')]" }
+			block "flags_with_limit_visible_extra" { visible = "[GreaterThan_int32(GetDataModelSize(Location.GetCores), '(int32)2')]" }
+			using = bg_number_container_bckg
+			block "flags_with_limit_tooltip_extra" { tooltipwidget = { using = location_core_tooltip } }
+			blockoverride "number_container_alpha" { alpha = 0.5 }
+			blockoverride "number_container_color" { modify_texture = { using = color_bg_blue_texture blend_mode = multiply } }
+		}
+	}
+
+	type garrison_sortie_button = header_action_button_left_uber {
+		blockoverride "icon_texture" { texture = "gfx/interface/buttons/flats/garrison.dds" }
+		blockoverride "button_icon_stretch_sprite" {}
+		blockoverride "header_button_frame_inner" { visible = no }
+		blockoverride "header_button_icon_size" { size = { 25 25 } }
+		blockoverride "header_button_text_layout" {}
+		size = { 25 25 }
+		visible = "[PdxGuiWidget.IsUberButtonVisible]"
+		enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+		scripted_action_tooltip = {
+			click_type = left click_mode = confirm action_name = "garrison_sortie" actor = "[GetPlayer]"
+			parameter = { parameter_name = "target" parameter_value = "[Siege.MakeScope]" }
+		}
+	}
+
+	type location_building_levels_piechart = widget {
+		size = { 30 30 }
+		piechart = {
+			visible = "[Not(Location.HasTooManyBuildingLevel)]"
+			size = { 100% 100% } parentanchor = center
+			tooltipwidget = { using = LocationBuildingLevels_tooltip }
+			using = piechart_angles using = bg_circle using = bg_circle_piechart
+			pieslice_no_highlight = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Location.GetBuildingLevelsPercentage]" color = { 1 1 1 1 } }
+			pieslice_no_highlight = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80_green.dds" value = "[Subtract_float('(float)100.0', Location.GetBuildingLevelsPercentage)]" color = { 1 1 1 1 } }
+			icon = { size = { 59% 59% } parentanchor = center texture = "[GetConceptTexture('supported_building_levels')]" }
+		}
+		piechart = {
+			visible = "[Location.HasTooManyBuildingLevel]"
+			size = { 100% 100% } parentanchor = center
+			tooltipwidget = { using = LocationBuildingLevels_tooltip }
+			using = piechart_angles using = bg_circle using = bg_circle_piechart
+			pieslice_no_highlight = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80_red.dds" value = 100 color = { 1 1 1 1 } }
+			icon = { size = { 59% 59% } parentanchor = center texture = "[GetConceptTexture('supported_building_levels')]" }
+		}
+	}
+}
