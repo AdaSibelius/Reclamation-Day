@@ -1,0 +1,228 @@
+﻿# USGS / C.A.M.P. Topographical Survey Card masthead, breadcrumb, pinned telemetry & 4-tab strip.
+
+types FoSurveyHeaderTypes {
+	type fo_survey_nav_chip = button {
+		size = { 24 24 }
+		texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds"
+		texture_density = 1 spriteType = Corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+		using = button_common_properties_template
+		block "chip_setup" {}
+	}
+
+	type fo_survey_masthead = vbox {
+		layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
+		datacontext = "[LocationView.GetLocation]"
+
+		text_single = {
+			layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 9
+			default_format = "#fo_ink_sage_mono" text = "fo_survey_kicker"
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 68 0 } spacing = 6
+			visible = "[Not(LocationView.Vars.Exists('edit_name'))]"
+
+			button = {
+				size = { 24 24 }
+				visible = "[Location.HasOwner]"
+				enabled = "[Or(Location.CanUpgradeRank, Location.CanDowngradeRank)]"
+				action_tooltip = { click_type = left click_mode = confirm visible = "[Or(Location.GetOwner.IsPlayer, Location.GetOwner.GetDiplomacy.IsSubjectOf(GetPlayer))]" enabled = "[Location.CanUpgradeRank]" title = "[Location.GetUpgradeRankName]" cost = "[Location.GetUpgradeRankPrice]" description = "[Location.GetUpgradeRankDescription]" effects = "[Location.GetUpgradeRankEffects]" conditions = "[Location.GetUpgradeRankConditions]" on_action = "[UpgradeLocationRank(Location.Self)]" }
+				action_tooltip = { click_type = right click_mode = single cursor = "location_menu" title = "CLICK_ACTION_LOCATION_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+				tooltipwidget = { using = location_rank_tooltip }
+				contextmenu_widget = {
+					LocationContextMenu = {
+						blockoverride "location_contextmenu_post_entries" {
+							ContextMenuEntry = {
+								datacontext = "[LocationView.GetRenameUIClickAction]" visible = "[UIClickAction.IsVisible]"
+								blockoverride "onclick" { onclick = "[LocationView.PerformRename]" enabled = "[UIClickAction.IsEnabled]" tooltip = "[UIClickAction.GetDescription]" }
+								blockoverride "entry_icon_texture" { texture = "gfx/interface/icons/flat_icons/geopolitics/location.dds" }
+								blockoverride "entry_text" { text = "[UIClickAction.GetName]" }
+							}
+						}
+					}
+				}
+				icon = { parentanchor = center size = { 22 22 } texture = "[Location.GetRankIcon]" }
+			}
+
+			button = {
+				layoutpolicy_horizontal = expanding size = { -1 26 }
+				action_tooltip = { click_type = right click_mode = single cursor = "location_menu" title = "CLICK_ACTION_LOCATION_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+				tooltipwidget = { using = location_tooltip_alt }
+				contextmenu_widget = { LocationContextMenu = {} }
+				text_single = {
+					size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 20 elide = right
+					default_format = "#fo_ink_display" text = "[Location.GetNameWithNoTooltip]"
+				}
+			}
+
+			widget = { size = { 24 24 } visible = "[Location.HasOwner]" }
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 68 0 }
+			visible = "[LocationView.Vars.Exists('edit_name')]"
+			editbox = {
+				name = "location_name" layoutpolicy_horizontal = expanding size = { -1 26 }
+				default_format = "#fo_ink_charcoal_bold" fontsize = 15 align = center|nobaseline
+				background = { texture = "gfx/interface/fo_ui/survey/fo_survey_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+				text = "[Location.GetNameWithNoTooltip]"
+				oneditingfinished_with_changes = "[LocationView.RenameLocation]"
+				oneditingfinished = "[LocationView.Vars.Clear('edit_name')]"
+				focus_on_visible = yes focuspolicy = all alwaystransparent = no maxcharacters = 32 multiline = no
+			}
+		}
+
+		icon = { layoutpolicy_horizontal = expanding size = { -1 8 } texture = "gfx/interface/fo_ui/survey/fo_survey_contour_strip.dds" }
+
+		widget = {
+			name = "location_main_content"
+			layoutpolicy_horizontal = expanding size = { -1 46 }
+			background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+			hbox = {
+				size = { 100% 100% } margin = { 6 4 } spacing = 8
+
+				fo_survey_coa_plate = {
+					visible = "[Location.HasOwner]" datacontext = "[Location.GetOwner]"
+					blockoverride "coa_size" { size = { 44 30 } } blockoverride "coa_btn_size" { size = { 38 25 } }
+				}
+				widget = {
+					visible = "[Not(Location.HasOwner)]" size = { 76 26 }
+					background = { texture = "gfx/interface/fo_ui/survey/fo_survey_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_survey_unclaimed" }
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 2
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 4
+						button = {
+							size = { 16 16 } visible = "[And3(Location.GetOwner.IsPlayer, Not(Location.IsProvinceCapital), Not(Location.GetProvince.GetCapital.IsCapital))]"
+							enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+							scripted_action_tooltip = { click_type = left click_mode = confirm action_name = "set_province_capital" actor = "[LocationView.GetPlayer]" parameter = { parameter_name = "target" parameter_value = "[LocationView.GetLocation]" } }
+							tooltipwidget = { ContextualTooltipType = { blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/location_icons/province_capital.dds" } } blockoverride "title_text" { text = "set_province_capital" } blockoverride "concept_link" { text = "[province_capital|e]" } blockoverride "tooltip_content" { TooltipTextBlock = { blockoverride "text" { text = "set_province_capital_desc" } } TooltipTextBlock = { visible = "[Not(StringIsEmpty(UIAction.GetEffects))]" blockoverride "text" { text = "[UIAction.GetEffects]" } } } } }
+							icon = { parentanchor = center size = { 14 14 } using = province_texture }
+						}
+						icon = { size = { 16 16 } visible = "[Location.IsProvinceCapital]" texture = "gfx/interface/icons/location_icons/province_capital.dds" }
+						text_single = {
+							visible = "[Location.HasOwner]" datacontext = "[Location.GetProvince]"
+							onmousehierarchyenter = "[PdxGuiWidget.SetHighlightProvince(Location.GetProvince)]"
+							tooltipwidget = { using = province_tooltip }
+							layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 11
+							default_format = "#fo_ink_charcoal_bold" raw_text = "[Province.GetNameWithNoTooltip]  /  [Location.GetArea.GetNameWithNoTooltip]"
+						}
+						text_single = {
+							visible = "[Not(Location.HasOwner)]" datacontext = "[Location.GetProvinceDefinition]"
+							tooltipwidget = { using = ProvinceDefinition_tooltip }
+							layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 11
+							default_format = "#fo_ink_muted" raw_text = "[ProvinceDefinition.GetNameWithNoTooltip]  /  [Location.GetArea.GetNameWithNoTooltip]"
+						}
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 4
+						icon = { size = { 18 18 } datacontext = "[Location.GetTopography]" texture = "[GetTopographyIcon(Location.GetTopography)]" tooltipwidget = { using = Topography_tooltip } }
+						icon = { size = { 18 18 } datacontext = "[Location.GetClimate]" texture = "[GetClimateIcon(Location.GetClimate)]" tooltipwidget = { using = Climate_tooltip } }
+						icon = { size = { 18 18 } datacontext = "[Location.GetVegetation]" texture = "[GetVegetationIcon(Location.GetVegetation)]" tooltipwidget = { using = Vegetation_tooltip } }
+						icon = { size = { 18 18 } visible = "[Not(Location.IsCoastal)]" texture = "gfx/interface/icons/location_icons/inland.dds" tooltipwidget = { using = Inland_tooltip } }
+						icon = { size = { 18 18 } visible = "[Location.IsCoastal]" texture = "gfx/interface/icons/location_icons/coastal.dds" tooltipwidget = { using = HarborCapacity_tooltip } }
+						icon = { size = { 18 18 } visible = "[Location.HasRiver]" texture = "[GetConceptTexture('river')]" tooltipwidget = { using = RiverModifier_tooltip } }
+						icon = { size = { 18 18 } visible = "[And(LocationView.ShowDisease, HasDiseaseIntelOn(Location.Self))]" texture = "[GetDiseaseIcon(LocationView.GetHigherPresenceDisease)]" tooltipwidget = { using = location_disease_tooltip } }
+						button = {
+							visible = "[Location.IsOccupied]" size = { 72 16 }
+							enabled = "[Location.CanTransferOccupation]"
+							action_tooltip = { click_type = left click_mode = single title = "TRANFER_OCC_TITLE_ACTION" enabled = "[Location.CanTransferOccupation]" on_action = "[ShowTransferOccupation(Location.Self)]" }
+							tooltipwidget = { SimpleContextualTooltipType = { blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/flat_icons/declare_war/transfer_occupation.dds" } } lowpriotextcontext = "[Location.GetTransferOccupationTooltip]" } }
+							text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9 default_format = "#fo_ink_crimson_mono" text = "fo_survey_occupied" }
+						}
+						expand = {}
+					}
+				}
+
+				hbox = {
+					spacing = 2
+					fo_survey_nav_chip = {
+						enabled = "[CanSelectPrevRelevantLocation(Location.Self)]" tooltipwidget = { BasicFunctionalTooltip = {} }
+						action_tooltip = { click_type = left click_mode = single enabled = "[CanSelectPrevRelevantLocation(Location.Self)]" title = "SCROLL_UP_LOCATION_FILTER" on_action = "[ShowLocation(GetPrevRelevantLocation(Location.Self).Self)]" }
+						text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "<" }
+					}
+					fo_survey_nav_chip = {
+						size = { 34 24 } tooltipwidget = { BasicFunctionalTooltip = {} }
+						action_tooltip = { click_type = left click_mode = single title = "TOGGLE_LOCATION_SELECTION" on_action = "[LocationView.ToggleLocationViewSelectProvince(PdxGuiWidget.FindParent('location_main_content').Self)]" }
+						text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9 default_format = "#fo_ink_sage_mono" raw_text = "LIST" }
+					}
+					fo_survey_nav_chip = {
+						enabled = "[CanSelectNextRelevantLocation(Location.Self)]" tooltipwidget = { BasicFunctionalTooltip = {} }
+						action_tooltip = { click_type = left click_mode = single enabled = "[CanSelectNextRelevantLocation(Location.Self)]" title = "SCROLL_DOWN_LOCATION_FILTER" on_action = "[ShowLocation(GetNextRelevantLocation(Location.Self).Self)]" }
+						text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = ">" }
+					}
+				}
+			}
+		}
+	}
+
+	type fo_survey_telemetry_bar = hbox {
+		layoutpolicy_horizontal = expanding margin = { 8 5 } spacing = 6
+		datacontext = "[LocationView.GetLocation]"
+		background = { texture = "gfx/interface/fo_ui/survey/fo_survey_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		fo_survey_kpi = {
+			tooltipwidget = { using = location_control_tooltip } blockoverride "kpi_label" { text = "fo_survey_kpi_control" }
+			blockoverride "kpi_value_slot" {
+				button = {
+					visible = "[Location.HasOwner]" layoutpolicy_horizontal = expanding size = { -1 18 } enabled = "[And(IsCabinetActionAllowed('increase_control_province'), Location.GetOwner.IsPlayer)]"
+					action_tooltip = { click_type = left click_mode = single title = "increase_control_province" on_action = "[ShowSelectCabinetToIncreaseControl(Location.GetProvince)]" enabled = "[And(IsCabinetActionAllowed('increase_control_province'), Location.GetOwner.IsPlayer)]" conditions = "[GetCabinetActionTooltip('increase_control_province')]" }
+					text_single = { visible = "[GreaterThanOrEqualTo_CFixedPoint(Location.GetControl, '(CFixedPoint)0.75')]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_sage_mono" raw_text = "[Location.GetControl|0%]" }
+					text_single = { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(Location.GetControl, '(CFixedPoint)0.35'), LessThan_CFixedPoint(Location.GetControl, '(CFixedPoint)0.75'))]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono" raw_text = "[Location.GetControl|0%]" }
+					text_single = { visible = "[LessThan_CFixedPoint(Location.GetControl, '(CFixedPoint)0.35')]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_crimson_mono" raw_text = "[Location.GetControl|0%]" }
+				}
+				text_single = { visible = "[Not(Location.HasOwner)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono_muted" text = "fo_survey_na" }
+			}
+		}
+		icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		fo_survey_kpi = {
+			tooltipwidget = { using = LocationProximity_tooltip } blockoverride "kpi_label" { text = "fo_survey_kpi_proximity" }
+			blockoverride "kpi_value_slot" {
+				text_single = { visible = "[And(Location.HasOwner, GreaterThanOrEqualTo_CFixedPoint(Location.GetProximityToOwnerCapitalCapped, '(CFixedPoint)50'))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_sage_mono" raw_text = "[Location.GetProximityToOwnerCapitalCapped|0%]" }
+				text_single = { visible = "[And(Location.HasOwner, LessThan_CFixedPoint(Location.GetProximityToOwnerCapitalCapped, '(CFixedPoint)50'))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono" raw_text = "[Location.GetProximityToOwnerCapitalCapped|0%]" }
+				text_single = { visible = "[Not(Location.HasOwner)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono_muted" text = "fo_survey_na" }
+			}
+		}
+		icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		fo_survey_kpi = {
+			tooltipwidget = { using = AverageSatisfaction_tooltip } blockoverride "kpi_label" { text = "fo_survey_kpi_unrest" }
+			blockoverride "kpi_value_slot" {
+				text_single = { visible = "[And(Location.HasOwner, GreaterThan_CFixedPoint(Location.GetProvince.GetLargestRebelProgress, '(CFixedPoint)0'))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_crimson_mono" raw_text = "[Location.GetProvince.GetLargestRebelProgress|0%]" }
+				text_single = { visible = "[And(Location.HasOwner, Not(GreaterThan_CFixedPoint(Location.GetProvince.GetLargestRebelProgress, '(CFixedPoint)0')))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_sage_mono" raw_text = "0%" }
+				text_single = { visible = "[Not(Location.HasOwner)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono_muted" text = "fo_survey_na" }
+			}
+		}
+		icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+		fo_survey_kpi = {
+			tooltipwidget = { using = location_food_tooltip } blockoverride "kpi_label" { text = "fo_survey_kpi_food" }
+			blockoverride "kpi_value_slot" {
+				button = {
+					layoutpolicy_horizontal = expanding size = { -1 18 } enabled = "[Location.GetOwner.IsPlayer]"
+					action_tooltip = { click_type = left click_mode = single title = "SHOW_PROVINCE_FOOD" on_action = "[ShowFoodProductionViewWithProvince(Location.GetProvince, '(bool)yes')]" enabled = "[Location.GetOwner.IsPlayer]" }
+					text_single = { visible = "[GreaterThan_CFixedPoint(Location.GetFoodsOutput, '(CFixedPoint)0')]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_sage_mono" raw_text = "+[Location.GetFoodsOutput|2]" }
+					text_single = { visible = "[EqualTo_CFixedPoint(Location.GetFoodsOutput, '(CFixedPoint)0')]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_mono" raw_text = "0.00" }
+					text_single = { visible = "[LessThan_CFixedPoint(Location.GetFoodsOutput, '(CFixedPoint)0')]" size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_crimson_mono" raw_text = "[Location.GetFoodsOutput|2]" }
+				}
+			}
+		}
+	}
+
+	type fo_survey_tab_item = fo_paper_tab_btn {
+		layoutpolicy_horizontal = expanding size = { -1 28 }
+		blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/survey/fo_survey_tab_btn.dds" }
+		blockoverride "fo_paper_tab_format" { default_format = "#fo_ink_sage_mono" fontsize = 10 }
+	}
+
+	type fo_survey_tabs = hbox {
+		layoutpolicy_horizontal = expanding layoutpolicy_vertical = fixed spacing = 3
+		fo_survey_tab_item = { tooltipwidget = { using = TabInfrastructureTooltip } action_tooltip = { title = "OPEN_TAB" on_action = "[LocationView.Vars.Set('tab', 'infrastructure')]" } down = "[LocationView.Vars.NotExistOrHasValue('tab', 'infrastructure')]" blockoverride "fo_paper_tab_text" { text = "LOC_VIEW_INFRASTRUCTURE_TAB" } }
+		fo_survey_tab_item = { tooltipwidget = { using = SubTabGoodsTooltip } action_tooltip = { title = "OPEN_TAB" on_action = "[LocationView.Vars.Set('tab', 'goods')]" } down = "[LocationView.Vars.HasValue('tab', 'goods')]" blockoverride "fo_paper_tab_text" { text = "LOC_VIEW_GOODS_TAB" } }
+		fo_survey_tab_item = { tooltipwidget = { using = SubTabMilitaryTooltip } action_tooltip = { title = "OPEN_TAB" on_action = "[LocationView.Vars.Set('tab', 'military')]" } down = "[LocationView.Vars.HasValue('tab', 'military')]" blockoverride "fo_paper_tab_text" { text = "LOC_VIEW_MILITARY_TAB" } }
+		fo_survey_tab_item = { tooltipwidget = { using = TabDemographicsTooltip } action_tooltip = { title = "OPEN_TAB" on_action = "[LocationView.Vars.Set('tab', 'demography')]" } down = "[LocationView.Vars.HasValue('tab', 'demography')]" blockoverride "fo_paper_tab_text" { text = "LOC_VIEW_DEMOGRAPHICS_TAB" } }
+	}
+}

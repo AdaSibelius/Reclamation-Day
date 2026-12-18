@@ -1,0 +1,243 @@
+﻿# Popup drawers (location_view_select_province, location_view_building_queue, location_production_select_location).
+
+template fo_survey_select_hdr_content {
+	hbox = {
+		layoutpolicy_horizontal = expanding layoutpolicy_vertical = expanding
+		hbox = {
+			layoutpolicy_horizontal = expanding layoutstretchfactor_horizontal = 1
+			subheader_unified_icon = {
+				visible = "[Location.HasOwner]" datacontext = "[Location.GetProvince]"
+				margin = { 0 0 } maximumsize = { 165 -1 } layoutpolicy_horizontal = expanding
+				tooltipwidget = { using = province_tooltip }
+				blockoverride "subheader_unified_icon_texture" { using = province_texture }
+				blockoverride "subheader_unified_top_text" { text = "game_concept_province" align = nobaseline }
+				blockoverride "subheader_unified_text_maxsize" { maximumsize = { 125 20 } }
+				blockoverride "subheader_unified_bottom_text" { text = "[Province.GetNameWithNoTooltip]" align = nobaseline }
+				blockoverride "subheader_unified_icon_post" { expand = {} }
+			}
+			subheader_unified_icon = {
+				visible = "[Not(Location.HasOwner)]" datacontext = "[Location.GetProvinceDefinition]"
+				margin = { 0 0 } maximumsize = { 165 -1 } layoutpolicy_horizontal = expanding
+				tooltipwidget = { using = ProvinceDefinition_tooltip }
+				blockoverride "subheader_unified_icon_texture" { using = province_texture }
+				blockoverride "subheader_unified_top_text" { text = "game_concept_province" align = nobaseline }
+				blockoverride "subheader_unified_text_maxsize" { maximumsize = { 125 20 } }
+				blockoverride "subheader_unified_bottom_text" { text = "[ProvinceDefinition.GetNameWithNoTooltip]" align = nobaseline }
+				blockoverride "subheader_unified_icon_post" { expand = {} }
+			}
+			expand = {}
+		}
+		widget = {
+			visible = "[Location.HasOwner]" size = { 36 24 }
+			button = {
+				size = { 100% 100% } datacontext = "[GetCountryCoatOfArms(Location.GetOwner.Self)]"
+				texture = "[CoatOfArmsWrapper.GetTexture('(int32)144','(int32)96')]"
+				frame = "[CoatOfArmsWrapper.GetFrame('(int32)144','(int32)96')]"
+				framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)144','(int32)96','(float)0.5')]"
+				texture_density = 2 tooltipwidget = { datacontext = "[Location.GetOwner]" using = CountryTooltip }
+			}
+		}
+		hbox = {
+			datacontext = "[Location.GetProvince]" layoutpolicy_horizontal = expanding layoutstretchfactor_horizontal = 1
+			expand = {}
+			subheader_unified_icon = {
+				visible = "[Location.HasOwner]" blockoverride "mirror_layout" { righttoleft = yes }
+				expand = {} margin = { 0 0 } maximumsize = { 165 -1 } layoutpolicy_horizontal = expanding
+				tooltipwidget = { using = province_food_tooltip }
+				blockoverride "subheader_unified_icon_texture" {
+					piechart = {
+						size = { 30 30 } using = bg_circle using = bg_circle_piechart using = piechart_angles
+						pieslice_no_highlight = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80_green.dds" value = "[FixedPointToFloat(Province.GetFoodCapacityPercent)]" color = { 1 1 1 1 } }
+						pieslice_no_highlight = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80_red.dds" value = "[Subtract_float('(float)100.0', FixedPointToFloat(Province.GetFoodCapacityPercent))]" color = { 1 1 1 1 } }
+						icon = { size = { 71% 71% } texture = "gfx/interface/icons/unit_view/food.dds" parentanchor = vcenter|hcenter }
+					}
+				}
+				blockoverride "subheader_unified_text_maxsize" { maximumsize = { 125 20 } }
+				blockoverride "subheader_unified_top_text" { text = "game_concept_provincial_food" align = right|nobaseline }
+				blockoverride "unified_icon_bottom_content" {
+					spacing = 5
+					text_single = { raw_text = "[Add_float(FixedPointToFloat(Province.GetFoodFromMarket), FixedPointToFloat(Province.GetMonthlyFood))|+=2]" align = right|nobaseline minimumsize = { -1 20 } maximumsize = { 45 20 } fontsize = 13 }
+				}
+			}
+		}
+	}
+}
+
+types FoSurveyPopupTypes {
+	type construction_queue_card = hbox {
+		using = layoutpolicy_expanding margin = { 0 3 } tagtooltip_enabled = yes tooltip = "[Construction.GetShortName]"
+		hbox = {
+			using = layoutpolicy_expanding spacing = 4
+			background = {
+				using = bg_map_banner_texture
+				block "queue_card_tint" { modify_texture = { visible = "[Construction.HasConstructionTint]" texture = "[GetConstructionTintTexture(Construction.Self)]" blend_mode = normal } }
+			}
+			widget = {
+				size = { 34 34 } ignore_layout = yes parentanchor = left|vcenter position = { 2 0 }
+				piechart = {
+					visible = "[Construction.IsBeingBuilt]" parentanchor = center size = { 100% 100% } using = bg_circle_piechart using = piechart_angles
+					pieslice_no_highlight = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Construction.GetProgress]" color = { 0.01 0.6 0.9 1 } alwaystransparent = yes }
+					pieslice_no_highlight = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Construction.GetInverseProgress]" color = { 0.0 0.1 0.1 1 } alwaystransparent = yes }
+				}
+				icon = {
+					parentanchor = center size = { 70% 70% } texture = "[GetConstructionIcon(Construction.Self)]" texture_density = 2
+					tooltipwidget = {
+						container = {
+							alwaystransparent = no datacontext = "[Construction.GetBuilding.GetType]" datacontext = "[Construction.GetLocation.GetRawMaterial]"
+							container = { visible = "[Construction.IsBuilding]" using = BuildingType_tooltip }
+							container = { visible = "[Construction.IsRGO]" using = Goods_tooltip }
+						}
+					}
+				}
+				icon = { visible = "[Construction.IsStalled]" size = { 50% 50% } parentanchor = vcenter|hcenter using = icon_locked using = overlay_color_red }
+			}
+			text_single = { margin_left = 40 layoutpolicy_horizontal = expanding align = nobaseline default_format = "#yellow_titles" fontsize = 13 tagtooltip_enabled = yes text = "[Construction.GetShortName]" }
+			text_single = { visible = "[And(Not(Construction.IsStalled), Construction.IsBeingBuilt)]" align = nobaseline text = "CONSTRUCTION_DURATION_DAYS" }
+			text_single = { visible = "[And(Construction.IsStalled, Construction.IsBeingBuilt)]" maximumsize = { 100 -1 } align = nobaseline text = "CONSTRUCTION_INFO_STALLED_SHORT" }
+			widget = {
+				size = { 32 28 }
+				widget = {
+					visible = "[Construction.IsBuiltByEstate]" parentanchor = center size = { 22 22 } alwaystransparent = no datacontext = "[Construction.GetEstateType]" tooltipwidget = { using = EstateType_tooltip }
+					background = { texture = "gfx/interface/component_decoration/flag_frames/frame_1.dds" texture_density = 2 }
+					icon = { parentanchor = center size = { 20 20 } texture = "[GetEstateIcon(Construction.GetEstateType)]" }
+				}
+				country_flag_small = { visible = "[And(Not(Construction.IsBuiltByEstate), Construction.GetBuilding.GetType.IsForeign)]" parentanchor = center datacontext = "[Construction.GetBuilding.GetOwner]" size = { 31 20 } }
+				button_square_plus = {
+					visible = "[And(Not(Construction.IsBuiltByEstate), Not(Construction.GetBuilding.GetType.IsForeign))]" parentanchor = center size = { 18 18 }
+					enabled = "[LocationViewBuildingQueue.Parent.CanCancelConstruction(Construction.Self)]"
+					action_tooltip = { click_type = left click_mode = single title = "LOCATION_BUILDING_QUEUE_CANCEL" enabled = "[LocationViewBuildingQueue.Parent.CanCancelConstruction(Construction.Self)]" description = "[LocationViewBuildingQueue.Parent.GetCancelConstructionDesc(Construction.Self)]" on_action = "[LocationViewBuildingQueue.Parent.CancelConstruction(Construction.Self)]" }
+					blockoverride "plusminus_icon" { texture = "gfx/interface/buttons/flats/clean_text.dds" }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+				}
+			}
+		}
+	}
+
+	type fo_survey_select_province_body = vbox {
+		layoutpolicy_horizontal = expanding spacing = 10
+		select_menu_header = { blockoverride "select_menu_header_extra" { datacontext = "[LocationViewSelectProvince.Parent.GetLocation]" using = fo_survey_select_hdr_content } }
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 10 datacontext = "[LocationViewSelectProvince.Parent.GetLocation.GetProvince]" visible = "[LocationViewSelectProvince.Parent.GetLocation.HasOwner]"
+			datamodel = "[Province.GetLocations]"
+			item = { widget = { size = { 511 70 } hbox = { using = bg_market_card using = bg_market_card_frame location_card = {} } } }
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 10 datacontext = "[LocationViewSelectProvince.Parent.GetLocation.GetProvinceDefinition]" visible = "[Not(LocationViewSelectProvince.Parent.GetLocation.HasOwner)]"
+			datamodel = "[ProvinceDefinition.GetLocations]"
+			item = { widget = { size = { 511 70 } hbox = { using = bg_market_card using = bg_market_card_frame location_card = {} } } }
+		}
+	}
+
+	type fo_survey_prod_select_body = vbox {
+		layoutpolicy_horizontal = expanding spacing = 10
+		select_menu_header = { blockoverride "select_menu_header_extra" { datacontext = "[LocationProductionSelectLocation.Parent.GetSelectedLocation]" using = fo_survey_select_hdr_content } }
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 10 datacontext = "[LocationProductionSelectLocation.Parent.GetSelectedLocation.GetProvince]" visible = "[LocationProductionSelectLocation.Parent.GetSelectedLocation.HasOwner]"
+			datamodel = "[Province.GetLocations]"
+			item = {
+				widget = {
+					size = { 511 70 }
+					hbox = {
+						using = bg_market_card using = bg_market_card_frame
+						location_card = {
+							blockoverride "location_card_main_action_button" {
+								action_tooltip = { click_type = left click_mode = single title = "SHOW_LOCATION_PRODUCTION" on_action = "[ShowLocationProductionView(Location.GetId, '(bool)no')]" }
+								action_tooltip = { click_type = right click_mode = single cursor = "location_menu" title = "CLICK_ACTION_LOCATION_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+								onmousehierarchyenter = "[PdxGuiWidget.SetHighlightLocation(Location.Self)]"
+								tooltipwidget = { using = location_tooltip_alt } contextmenu_widget = { LocationContextMenu = {} }
+							}
+						}
+					}
+				}
+			}
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 10 datacontext = "[LocationProductionSelectLocation.Parent.GetSelectedLocation.GetProvinceDefinition]" visible = "[Not(LocationProductionSelectLocation.Parent.GetSelectedLocation.HasOwner)]"
+			datamodel = "[ProvinceDefinition.GetLocations]"
+			item = {
+				widget = {
+					size = { 511 70 }
+					hbox = {
+						using = bg_market_card using = bg_market_card_frame
+						location_card = {
+							blockoverride "location_card_main_action_button" {
+								action_tooltip = { click_type = left click_mode = single title = "SHOW_LOCATION_PRODUCTION" on_action = "[ShowLocationProductionView(Location.GetId, '(bool)no')]" }
+								action_tooltip = { click_type = right click_mode = single cursor = "location_menu" title = "CLICK_ACTION_LOCATION_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+								onmousehierarchyenter = "[PdxGuiWidget.SetHighlightLocation(Location.Self)]"
+								tooltipwidget = { using = location_tooltip_alt } contextmenu_widget = { LocationContextMenu = {} }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type fo_survey_building_queue_hdr = hbox {
+		layoutpolicy_horizontal = expanding using = bg_card_header_01_production using = bg_cabinet_card_frame margin = { 20 10 } spacing = 6
+		datacontext = "[LocationViewBuildingQueue.Parent.GetLocation]"
+		icon = { size = { 28 28 } texture = "[LocationViewBuildingQueue.Parent.GetActiveQueueIcon]" }
+		text_single = { layoutpolicy_horizontal = expanding using = Font_Type_Headers align = nobaseline raw_text = "[LocationViewBuildingQueue.Parent.GetActiveQueueTitle]" }
+		widget = { size = { 25 25 } button_close_alt = {} blockoverride "close_on_action" { on_action = "[LocationViewBuildingQueue.Parent.CloseBuildingQueueMenu]" } }
+	}
+
+	type fo_survey_building_queue_body = vbox {
+		layoutpolicy_horizontal = expanding spacing = 6
+		hbox = {
+			margin = { 4 6 } spacing = 4 datacontext = "[LocationViewBuildingQueue.Parent.GetActiveQueueParallelModifier]"
+			icon = { size = { 24 24 } texture = "[ModifierType.GetIcon]" }
+			text_single = { layoutpolicy_vertical = expanding minimumsize = { 70 -1 } maximumsize = { 320 -1 } using = Font_Type_Headers autoresize = yes align = nobaseline default_format = "#l" text = "LOCATION_BUILDING_QUEUE_PARALLEL" tagtooltip_enabled = yes tooltip = "[LocationViewBuildingQueue.Parent.GetActiveQueueParallelTooltip]" }
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 6 visible = "[Not(IsDataModelEmpty(LocationViewBuildingQueue.Parent.GetBuildingQueueFixed))]"
+			datamodel = "[LocationViewBuildingQueue.Parent.GetBuildingQueueFixed]"
+			item = {
+				hbox = {
+					minimumsize = { 320 38 } layoutpolicy_horizontal = expanding margin = { 5 0 } spacing = 2 datacontext = "[LocationBuildingItem.GetConstruction]"
+					widget = { size = { 16 1 } }
+					vbox = {
+						spacing = 1
+						button_square_plus = { size = { 18 18 } enabled = no tooltip_enabled = no blockoverride "plusminus_icon" { texture = "gfx/interface/buttons/flats/button_simple_down.dds" mirror = vertical } }
+						button_square_plus = { size = { 18 18 } enabled = no tooltip_enabled = no blockoverride "plusminus_icon" { texture = "gfx/interface/buttons/flats/button_simple_down.dds" } }
+					}
+					construction_queue_card = { blockoverride "queue_card_tint" { modify_texture = { texture = "gfx/interface/colors/military.dds" blend_mode = normal } } }
+				}
+			}
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 6 datamodel = "[LocationViewBuildingQueue.Parent.GetBuildingQueue]"
+			item = {
+				hbox = {
+					using = wood_square_tile using = bg_loans_card_frame using = bg_listbase_template
+					background = {
+						using = bg_map_banner_texture margin = { -4 -3 }
+						block "queue_card_tint" {
+							modify_texture = { visible = "[Construction.HasConstructionTint]" texture = "[GetConstructionTintTexture(Construction.Self)]" blend_mode = normal }
+							modify_texture = { using = color_black_texture blend_mode = multiply alpha = 0.3 }
+						}
+					}
+					minimumsize = { 320 46 } layoutpolicy_horizontal = expanding margin = { 5 0 } spacing = 2 datacontext = "[LocationBuildingItem.GetConstruction]"
+					text_single = { minimumsize = { 16 -1 } align = center|nobaseline default_format = "#subtle_name" raw_text = "[Add_int32(PdxGuiWidget.AccessParent.GetIndexInDataModel, '(int32)1')]" }
+					vbox = {
+						spacing = 1
+						button_square_plus = {
+							size = { 18 18 } enabled = "[LocationViewBuildingQueue.Parent.CanMoveConstructionUp(Construction.Self)]"
+							action_tooltip = { title = "LOCATION_BUILDING_QUEUE_MOVE_UP" on_action = "[LocationViewBuildingQueue.Parent.MoveConstructionUp(Construction.Self)]" }
+							action_tooltip = { click_modifier = shift title = "LOCATION_BUILDING_QUEUE_MOVE_TOP" on_action = "[LocationViewBuildingQueue.Parent.MoveConstructionToTop(Construction.Self)]" }
+							blockoverride "plusminus_icon" { texture = "gfx/interface/buttons/flats/button_simple_down.dds" mirror = vertical }
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+						}
+						button_square_plus = {
+							size = { 18 18 } enabled = "[LocationViewBuildingQueue.Parent.CanMoveConstructionDown(Construction.Self)]"
+							action_tooltip = { title = "LOCATION_BUILDING_QUEUE_MOVE_DOWN" on_action = "[LocationViewBuildingQueue.Parent.MoveConstructionDown(Construction.Self)]" }
+							action_tooltip = { click_modifier = shift title = "LOCATION_BUILDING_QUEUE_MOVE_BOTTOM" on_action = "[LocationViewBuildingQueue.Parent.MoveConstructionToBottom(Construction.Self)]" }
+							blockoverride "plusminus_icon" { texture = "gfx/interface/buttons/flats/button_simple_down.dds" }
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+						}
+					}
+					construction_queue_card = {}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,176 @@
+﻿# USGS / C.A.M.P. Topographical Survey — Goods & Production Output Tab.
+
+types FoSurveyGoodsTypes {
+	type fo_survey_good_bld_chip = button {
+		size = { 84 20 }
+		background = { texture = "gfx/interface/fo_ui/survey/fo_survey_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+		block "chip_body" {}
+	}
+
+	type fo_survey_good_row = widget {
+		size = { 100% 56 }
+		widget = {
+			size = { 100% 52 } parentanchor = bottom
+			background = { texture = "gfx/interface/fo_ui/survey/fo_survey_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+			hbox = {
+				size = { 100% 100% } margin = { 6 4 } spacing = 6
+				button = {
+					size = { 34 34 }
+					datacontext = "[LocationGoodItem.GetGoods]" datacontext = "[LocationView.GetLocation.GetOwner]" datacontext = "[LocationView.GetLocation.GetMarket]"
+					onmousehierarchyenter = "[PdxGuiWidget.SetHighlightGoods(LocationGoodItem.GetGoods)]"
+					tooltipwidget = { using = SpecificGoodsMarket_tooltip }
+					action_tooltip = { click_type = left click_mode = single title = "OPEN_GOOD_PANEL" on_action = "[ShowGoods(LocationGoodItem.GetGoods)]" }
+					action_tooltip = { click_type = right click_mode = single title = "GOODS_MARKET_CTXMENU_OPEN" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+					contextmenu_widget = { GoodsMarketContextMenu = {} }
+					icon = { parentanchor = center size = { 28 28 } texture = "[GetGoodsIcon(LocationGoodItem.GetGoods)]" }
+					sort_by_small_highlight = { name = "name" }
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 2
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 4
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[LocationGoodItem.GetGoods.GetNameWithNoTooltip]" }
+						text_single = {
+							size = { 54 18 } autoresize = no align = right|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono"
+							raw_text = "[LocationGoodItem.GetProductionEfficiency|1%]" tooltipwidget = { using = location_good_production_efficiency_tooltip }
+							sort_by_small_highlight = { name = "production_efficiency" }
+						}
+						text_single = {
+							size = { 52 18 } autoresize = no align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono"
+							raw_text = "[LocationGoodItem.GetTotalOutput|2]" tooltipwidget = { using = location_good_output_tooltip }
+							sort_by_small_highlight = { name = "volume_goods" }
+						}
+						text_single = {
+							size = { 46 18 } autoresize = no align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted"
+							datacontext = "[LocationGoodItem.GetGoods]" datacontext = "[LocationView.GetLocation]" datacontext = "[LocationView.GetLocation.GetMarket]" datacontext = "[Market.GetMarketEntry(Goods.Self)]"
+							raw_text = "[Market.GetPrice(Goods.Self)|2]" tooltipwidget = { using = goods_market_price_tooltip }
+							sort_by_small_highlight = { name = "market_price" }
+						}
+						text_single = {
+							size = { 52 18 } autoresize = no align = right|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono"
+							raw_text = "[LocationGoodItem.GetTotalIncome|2]" tooltipwidget = { using = location_good_income_tooltip }
+							sort_by_small_highlight = { name = "income" }
+						}
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 4
+						hbox = {
+							spacing = 3 datamodel = "[DataModelFirst(LocationGoodItem.GetBuildings, '(int32)3')]"
+							item = {
+								hbox = {
+									fo_survey_good_bld_chip = {
+										visible = "[LocationBuildingItem.IsRGO]"
+										tooltipwidget = { datacontext = "[LocationView.GetLocation]" using = location_rgo_button_tooltip }
+										action_tooltip = { click_type = left click_mode = single title = "LOCATION_VIEW_EXPAND_RGO_TITLE" enabled = "[LocationView.CanUpgradeRGO]" on_action = "[LocationView.UpgradeRGO]" }
+										hbox = {
+											size = { 100% 100% } margin = { 4 0 } spacing = 3
+											icon = { size = { 14 14 } texture = "[GetGoodsIcon(LocationView.GetLocation.GetRawMaterial)]" }
+											text_single = { autoresize = yes align = left|nobaseline fontsize = 9 default_format = "#fo_ink_sage_mono" text = "fo_survey_badge_rgo" }
+											text_single = { autoresize = yes align = right|nobaseline fontsize = 9 default_format = "#fo_ink_mono" raw_text = "[LocationView.GetLocation.GetMaxRGOWorkers|0]" }
+										}
+									}
+									fo_survey_good_bld_chip = {
+										visible = "[LocationBuildingItem.IsPotentialBuilding]"
+										datacontext = "[LocationBuildingItem.GetBuildingType]"
+										tooltipwidget = { using = BuildingType_tooltip }
+										action_tooltip = { click_type = left click_mode = single title = "BUILD_BUILDING_FROM_LOCATION" on_action = "[SelectLocationToBuildWithLocation(LocationBuildingItem.GetBuildingType, LocationView.GetLocation.GetId, '(bool)no')]" }
+										hbox = {
+											size = { 100% 100% } margin = { 4 0 } spacing = 3
+											icon = { size = { 14 14 } texture = "[GetBuildingIcon(LocationBuildingItem.GetBuildingType)]" }
+											text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 9 default_format = "#fo_ink_mono_muted" text = "[LocationBuildingItem.GetBuildingType.GetNameWithNoTooltip]" }
+										}
+									}
+									fo_survey_good_bld_chip = {
+										visible = "[And(Not(LocationBuildingItem.IsRGO), Not(LocationBuildingItem.IsPotentialBuilding))]"
+										datacontext = "[LocationBuildingItem.GetBuilding]" datacontext = "[LocationBuildingItem.GetBuilding.GetType]"
+										enabled = "[LocationBuildingItem.IsPlayerBuilding]"
+										tooltipwidget = { using = Building_tooltip }
+										action_tooltip = { click_type = left click_mode = single title = "OPEN_PROD_METHOD_BUILDING_ITEM_LOCATION" enabled = "[LocationBuildingItem.IsPlayerBuilding]" on_action = "[LocationBuildingItem.OpenBuildingView]" }
+										hbox = {
+											size = { 100% 100% } margin = { 4 0 } spacing = 3
+											icon = { size = { 14 14 } texture = "[GetBuildingIcon(BuildingType.Self)]" }
+											text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 9 default_format = "#fo_ink_charcoal" text = "[BuildingType.GetNameWithNoTooltip]" }
+											text_single = { autoresize = yes align = right|nobaseline fontsize = 9 default_format = "#fo_ink_sage_mono" raw_text = "[LocationBuildingItem.GetLevel]" }
+										}
+									}
+								}
+							}
+						}
+						text_single = {
+							visible = "[GreaterThan_int32(GetDataModelSize(LocationGoodItem.GetBuildings), '(int32)3')]"
+							autoresize = yes align = left|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted"
+							raw_text = "+[Subtract_int32(GetDataModelSize(LocationGoodItem.GetBuildings), '(int32)3')]"
+						}
+						expand = {}
+						text_single = {
+							autoresize = yes align = right|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted"
+							raw_text = "W:[LocationGoodItem.GetTotalWealth|2]" tooltipwidget = { using = location_good_wealth_tooltip }
+							sort_by_small_highlight = { name = "wealth" }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type fo_survey_tab_goods = vbox {
+		using = layoutpolicy_expanding spacing = 6
+		datacontext = "[LocationView.GetLocation]"
+
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 8 5 } spacing = 8
+			background = { texture = "gfx/interface/fo_ui/survey/fo_survey_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			button = {
+				visible = "[Location.HasRawMaterial]" layoutpolicy_horizontal = expanding size = { -1 22 }
+				tooltipwidget = { using = SpecificGoodsMarket_tooltip datacontext = "[Location.GetRawMaterial]" datacontext = "[Location.GetMarket]" }
+				action_tooltip = { click_type = left click_mode = single title = "OPEN_GOOD_PANEL" on_action = "[ShowGoods(Location.GetRawMaterial)]" }
+				hbox = {
+					size = { 100% 100% } spacing = 5
+					icon = { size = { 18 18 } texture = "[GetGoodsIcon(Location.GetRawMaterial)]" }
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[Location.GetRawMaterial.GetNameWithNoTooltip]" }
+					text_single = { visible = "[HasRgoWorkersIntelOn(Location.Self)]" autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono" raw_text = "RGO [Location.GetEffectiveRGOWorkers|0]/[Location.GetMaxRGOWorkers|0]" }
+				}
+			}
+			icon = { size = { 1 18 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+			button = {
+				visible = "[Location.HasOwner]" datacontext = "[Location.GetMarket]" layoutpolicy_horizontal = expanding size = { -1 22 }
+				tooltipwidget = { using = location_market_tooltip }
+				action_tooltip = { click_type = left click_mode = single title = "OPEN_MARKET" on_action = "[ShowMarket(Market.Self)]" }
+				hbox = {
+					size = { 100% 100% } spacing = 5
+					icon = { size = { 16 16 } texture = "gfx/interface/icons/location_icons/market.dds" }
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal" text = "[Market.GetNameWithNoTooltip]" }
+					text_single = { autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_sage_mono" raw_text = "[Location.GetMarketAccess|0%]" }
+				}
+			}
+		}
+
+		fo_survey_section_hdr = { blockoverride "hdr_text" { text = "fo_survey_hdr_goods" } }
+
+		filtered_sorted_list = {
+			using = layoutpolicy_expanding
+			datacontext = "[LocationView.GetLocationGoodsSortSearch]"
+			blockoverride "scroll_list_setup" { using = layoutpolicy_expanding scrollbarpolicy_horizontal = always_off autoresizeviewport = yes viewportwidget = { widget = { scissor = yes } } scrollbar_vertical = { using = fo_paper_scrollbar_vertical } }
+			blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(LocationView.GetLocationGoodsItems)]" default_format = "#fo_ink_muted" }
+			blockoverride "scroll_list_is_empty_text" { text = "LOC_VIEW_GOODS_SCROLL_LIST_EMPTY" }
+			blockoverride "sort_buttons_filtered_list" {
+				sort_by_key_button = { name = "name" using = layoutpolicy_expanding }
+				sort_by_key_button = { name = "production_efficiency" layoutpolicy_vertical = expanding size = { 60 -1 } blockoverride "sort_by_key_button_texture" { texture = "gfx/interface/icons/sort/production_efficiency.dds" } }
+				sort_by_key_button = { name = "volume_goods" layoutpolicy_vertical = expanding size = { 54 -1 } }
+				sort_by_key_button = { name = "market_price" layoutpolicy_vertical = expanding size = { 48 -1 } }
+				sort_by_key_button = { name = "wealth" layoutpolicy_vertical = expanding size = { 44 -1 } }
+				sort_by_key_button = { name = "income" layoutpolicy_vertical = expanding size = { 54 -1 } }
+			}
+			blockoverride "scroll_list_layout" {
+				fixedgridbox = {
+					addcolumn = 100% addrow = 56
+					datamodel = "[LocationView.GetLocationGoodsItems]"
+					item = { fo_survey_good_row = {} }
+				}
+			}
+		}
+	}
+}
