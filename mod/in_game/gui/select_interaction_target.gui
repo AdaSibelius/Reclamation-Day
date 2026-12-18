@@ -1,0 +1,112 @@
+﻿# Explicit override of vanilla select_interaction_target.gui (670L) -> Med-Tek / Warm-Paper Selection View.
+# Compat templates and warm-paper filter strips live in fo_gov_select_compat.gui.
+
+template fo_select_interaction_target_shell {
+	blockoverride "fo_paper_bg_block" {
+		background = { visible = "[Or(SelectInteractionTargetView.IsCharacter, SelectInteractionTargetView.IsCabinetAction)]" texture = "gfx/interface/fo_ui/gov/fo_medtek_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+		background = { visible = "[Not(Or(SelectInteractionTargetView.IsCharacter, SelectInteractionTargetView.IsCabinetAction))]" texture = "gfx/interface/fo_ui/paper/fo_paper_bg.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+	}
+
+		blockoverride "fo_paper_masthead" {
+			vbox = {
+				layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 4
+				hbox = {
+					visible = "[Or(SelectInteractionTargetView.IsCharacter, SelectInteractionTargetView.IsCabinetAction)]"
+					layoutpolicy_horizontal = expanding margin_left = 28 margin_right = 34 spacing = 6
+					icon = { size = { 24 24 } texture = "gfx/interface/fo_ui/paper/fo_medtek_logo.dds" texture_density = 1 }
+					vbox = {
+						layoutpolicy_horizontal = expanding spacing = 1
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 15 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_medtek" text = "fo_gov_medtek_title" }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 11 } align = left|nobaseline elide = right fontsize = 8 fontsize_min = 7 default_format = "#fo_ink_mono_muted" text = "fo_gov_medtek_subtitle" }
+					}
+					fo_medtek_stamp = { blockoverride "fo_stamp_text" { text = "fo_gov_stamp_cabinet" } }
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding margin = { 34 0 } autoresize = yes align = center|nobaseline
+					fontsize = 18 default_format = "#fo_ink_display_white" fonttintcolor = { 0.110 0.106 0.098 1.0 }
+					text = "[SelectInteractionTargetView.GetTitle]"
+				}
+				icon = { visible = "[Or(SelectInteractionTargetView.IsCharacter, SelectInteractionTargetView.IsCabinetAction)]" layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/gov/fo_medtek_rule.dds" }
+				icon = { visible = "[Not(Or(SelectInteractionTargetView.IsCharacter, SelectInteractionTargetView.IsCabinetAction))]" layoutpolicy_horizontal = expanding size = { -1 5 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_double.dds" }
+			}
+		}
+
+		blockoverride "fo_paper_subheader" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				subheader_A = {
+					visible = "[SelectInteractionTargetView.IsTopVisible]"
+					blockoverride "left_1liner_text_visible" { visible = "[Not(SelectInteractionTargetView.IsLeftMultiline)]" }
+					blockoverride "left_1liner_text" { text = "[SelectInteractionTargetView.GetTopLeftTitle]" }
+					blockoverride "left_2liner_text_1_visible" { visible = "[SelectInteractionTargetView.IsLeftMultiline]" }
+					blockoverride "left_2liner_text_1" { text = "[SelectInteractionTargetView.GetTopLeftTitle]" }
+					blockoverride "left_2liner_text_2_visible" { visible = "[SelectInteractionTargetView.IsLeftMultiline]" }
+					blockoverride "left_2liner_text_2" { text = "[SelectInteractionTargetView.GetTopLeftDesc]" }
+					blockoverride "left_icon_visible" { visible = yes }
+					blockoverride "left_icon_gfx" { texture = "[SelectInteractionTargetView.GetTopLeftTexture]" texture_density = 2 }
+					blockoverride "right_icon_visible" { visible = yes }
+					blockoverride "right_icon_gfx" { texture = "[SelectInteractionTargetView.GetTopRightTexture]" texture_density = 2 }
+					blockoverride "right_1liner_text_visible" { visible = "[Not(SelectInteractionTargetView.IsRightMultiline)]" }
+					blockoverride "right_1liner_text" { text = "[SelectInteractionTargetView.GetTopRightTitle]" }
+					blockoverride "right_2liner_text_1_visible" { visible = "[SelectInteractionTargetView.IsRightMultiline]" }
+					blockoverride "right_2liner_text_1" { text = "[SelectInteractionTargetView.GetTopRightTitle]" }
+					blockoverride "right_2liner_text_2_visible" { visible = "[SelectInteractionTargetView.IsRightMultiline]" }
+					blockoverride "right_2liner_text_2" { text = "[SelectInteractionTargetView.GetTopRightDesc]" }
+				}
+				vbox = { layoutpolicy_vertical = fixed layoutpolicy_horizontal = expanding name = "top_widget_container" }
+			}
+		}
+
+		blockoverride "fo_paper_body_scrollarea" {
+			vbox = {
+				using = layoutpolicy_expanding spacing = 4
+
+				vbox = {
+					layoutpolicy_vertical = expanding layoutpolicy_horizontal = expanding
+					visible = "[SelectInteractionTargetView.IsValue]"
+					select_value_widget = { datacontext = "[SelectInteractionTargetView.GetCurrentValueGlue]" }
+					expand = {}
+				}
+
+				fo_paper_filtered_list = {
+					using = layoutpolicy_expanding allow_outside = yes
+					visible = "[Not(SelectInteractionTargetView.IsValue)]"
+					datacontext = "[SelectInteractionTargetView.GetTargetObjectSortSearch]"
+
+					blockoverride "subheader_upper_divider" { using = fo_select_target_cabinet_filters }
+					blockoverride "searchbar_extra_pre_content" { using = fo_select_target_estate_filters }
+					blockoverride "scroll_list_is_empty" { visible = "[Not(GreaterThan_int32(GetDataModelSize(SelectInteractionTargetView.GetTargetObjects), '(int32)0'))]" }
+					blockoverride "scroll_list_is_empty_text" { text = "[SelectInteractionTargetView.GetNoneAvailableTextOnlyHeader]" }
+
+					blockoverride "sort_buttons_filtered_list" {
+						datamodel = "[FilteredSortedList.GetSortKeys]"
+						item = { sort_by_key_button = { blockoverride "sort_by_key_button_datacontext" {} size = "[SortKey.GetSize]" visible = "[SortKey.IsVisible]" } }
+					}
+
+					blockoverride "scroll_list_layout" {
+						table = {
+							name = "selection_table" size = { 540 100% } margin = { 0 5 } margin_left = 4 spacing = 6
+							even_row_widget = { interaction_target_table_entry = { size = { -1 30 } } }
+							odd_row_widget = { interaction_target_table_entry = { size = { -1 30 } } }
+						}
+					}
+				}
+			}
+		}
+
+		blockoverride "fo_paper_footer" {
+			vbox = { layoutpolicy_vertical = fixed layoutpolicy_horizontal = expanding name = "bottom_widget_container" }
+		}
+}
+
+fo_paper_lateralview = {
+	name = "select_interaction_target_left"
+	using = fo_select_interaction_target_shell
+	blockoverride "snd_panel_default" { soundeffect = "UI_panelAux_selectInteractionTarget_show" }
+}
+
+fo_paper_lateralview = {
+	name = "select_interaction_target_right"
+	using = fo_select_interaction_target_shell
+	blockoverride "snd_panel_default" { soundeffect = "UI_panelAux_selectInteractionTarget_show" }
+}

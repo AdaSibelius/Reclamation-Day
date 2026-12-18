@@ -33,6 +33,8 @@ export const DOCUMENTED_OVERRIDE_FILES = new Set([
   'mod/in_game/gui/laws_lateralview.gui',
   'mod/in_game/gui/societal_values_lateralview.gui',
   'mod/in_game/gui/z_fo_medtek_cabinet_cards.gui',
+  'mod/in_game/gui/z_fo_medtek_select_character.gui',
+  'mod/in_game/gui/select_interaction_target.gui',
   'mod/in_game/gui/z_fo_gov_types.gui',
   'mod/in_game/gui/trade_overview.gui',
   'mod/in_game/gui/selected_market_view.gui',

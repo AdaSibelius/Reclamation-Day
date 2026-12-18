@@ -187,3 +187,5 @@ types FoMedtekCabinetCardsOverride {
 		}
 	}
 }
+
+template cabinet_card_header_content {}

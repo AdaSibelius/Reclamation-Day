@@ -1,0 +1,134 @@
+﻿# Compatibility types & warm-paper filter strips for `select_interaction_target.gui`.
+
+template flexible_interaction_target_entry_setup {
+	set_parent_size_to_minimum = yes
+	minimumsize = { 530 -1 }
+	maximumsize = { 530 -1 }
+}
+
+template select_interaction_target_map_tooltip {
+	container = {
+		visible = "[IsSelectInteractionTargetValid]"
+		ContextualTooltipType = {
+			datacontext = "[GetLastSelectInteractionTargetGlue(Location.Self)]"
+			blockoverride "title_text" { text = "[SelectInteractionTargetGlue.GetUIActionTitle]" }
+			blockoverride "title_icon_texture" { texture = "[SelectInteractionTargetGlue.GetObject.GetIconTexture]" }
+			blockoverride "concept_link" { text = "[SelectInteractionTargetGlue.GetObject.GetGameConceptName|e]" }
+			blockoverride "tooltip_content" {
+				TooltipContentSection = {
+					visible = "[LastSelectInteractionTargetGlueWasTarget(Location.Self)]"
+					using = action_tooltip_inner_content_select_interaction_target_map
+					TooltipScrolledStringPairList = {
+						ontextcontextchanged = "[SetStringPairListWithTitleFromTextContext(PdxGuiWidget.AccessSelf)]"
+						visible = "[SelectInteractionTargetGlue.GetParentView.RequiresAcceptance]"
+						blockoverride "block_scrollarea" { maximumsize = { -1 200 } }
+						textcontext = "[SelectInteractionTargetGlue.GetUIActionAcceptance]"
+					}
+					TooltipTextBlock = { visible = "[SelectInteractionTargetGlue.GetParentView.RequiresAcceptance]" blockoverride "text" { text = "GOOD_BAD_RATIO_T" } }
+					TooltipTableHeader = {
+						visible = "[SelectInteractionTargetGlue.GetParentView.RequiresAcceptance]"
+						blockoverride "tableheader_text" { raw_text = "[SelectLocalization( SelectInteractionTargetGlue.GetUIActionWillAIAccept, '@trigger_yes!', '@trigger_no!' )]  [SelectLocalization( SelectInteractionTargetGlue.GetUIActionWillAIAccept, 'DIPLOMACY_WILL_ACCEPT', 'DIPLOMACY_WILL_NOT_ACCEPT' )]" }
+					}
+				}
+				TooltipContentSection = {
+					visible = "[Not(LastSelectInteractionTargetGlueWasTarget(Location.Self))]"
+					TooltipTextBlock = { blockoverride "text" { text = "INVALID_TARGET" } }
+				}
+			}
+		}
+	}
+}
+
+types SelectInteractionTargetTypes {
+	type interaction_target_table_entry = widget {
+		tooltipmeta = { texture = "[SelectInteractionTargetGlue.GetObject.GetIconTexture]" game_concept = "[SelectInteractionTargetGlue.GetObject.GetGameConceptName|e]" }
+
+		card_list_button = {
+			ignore_layout = yes size = { 100% 100% }
+			visible = "[Not(SelectInteractionTargetView.HasSelectTarget)]"
+			using = select_interaction_target_action_provider
+			using = snd_UI_confirm
+			onmousehierarchyenter = "[SelectInteractionTargetGlue.OnMouseEnter(PdxGuiWidget.AccessSelf, SelectInteractionTargetGlue.GetObject)]"
+			onmousehierarchyleave = "[SelectInteractionTargetGlue.OnMouseLeave(PdxGuiWidget.AccessSelf)]"
+			onpressed = "[SelectInteractionTargetGlue.OnMouseDown]"
+			onreleased = "[SelectInteractionTargetGlue.OnMouseUp]"
+			onrightpressed = "[SelectInteractionTargetGlue.OnMouseDown]"
+			onrightreleased = "[SelectInteractionTargetGlue.OnMouseUp]"
+
+			icon = { visible = "[And(SelectInteractionTargetGlue.IsHovered, Not(SelectInteractionTargetGlue.IsDown))]" size = { 100% 100% } using = color_white_texture alpha = 0.1 }
+			icon = { visible = "[SelectInteractionTargetGlue.IsDown]" size = { 100% 100% } using = color_black_texture alpha = 0.2 }
+			icon = { visible = "[Or(SelectInteractionTargetGlue.IsAlreadySelected, SelectInteractionTargetGlue.IsCurrentlySelected)]" size = { 100% 100% } using = color_black_texture alpha = 0.5 }
+		}
+	}
+}
+
+template fo_select_target_estate_filters {
+	hbox = {
+		visible = "[SelectInteractionTargetView.IsCharacter]"
+		layoutpolicy_horizontal = expanding spacing = 4 margin = { 2 2 }
+		datacontext = "[SelectInteractionTargetView.GetTargetObjectSortSearch.GetSearchBar]"
+		datamodel = "[Player.GetGovernment.GetEstates]"
+		item = {
+			fo_medtek_flat_btn = {
+				visible = "[Not(StringIsEmpty(GetCharacterEstateSearchFilterKey(Estate.GetType)))]"
+				layoutpolicy_horizontal = expanding size = { -1 30 }
+				down = "[SearchBar.IsFilterEnabledByKey(GetCharacterEstateSearchFilterKey(Estate.GetType))]"
+				action_tooltip = { click_type = left click_mode = single title = "[Estate.GetType.GetName]" on_action = "[SearchBar.ToggleFilterByKey(GetCharacterEstateSearchFilterKey(Estate.GetType))]" }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+				blockoverride "fo_btn_content" { icon = { parentanchor = center size = { 22 22 } texture = "[GetEstateIcon(Estate.GetType)]" } }
+			}
+		}
+	}
+}
+
+template fo_select_target_cabinet_filters {
+	hbox = {
+		visible = "[SelectInteractionTargetView.IsCabinetAction]"
+		layoutpolicy_horizontal = expanding spacing = 4 margin = { 2 2 }
+		fo_medtek_flat_btn = {
+			layoutpolicy_horizontal = expanding size = { -1 30 }
+			down = "[SelectInteractionTargetView.IsAbilityFilterActive('adm')]"
+			action_tooltip = { click_type = left title = "SELECT_INTERACTION_TARGET_ADM_CABINET_ACTION" on_action = "[SelectInteractionTargetView.ToggleCabinetActionAbilityFilter('adm')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+			blockoverride "fo_btn_content" {
+				hbox = {
+					margin = { 6 0 } spacing = 4
+					icon = { size = { 16 16 } using = icon_adm_alt }
+					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_adm" }
+					expand = {}
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_charcoal_bold" datacontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('cabinet').GetCabinet]" raw_text = "[Cabinet.GetEffectiveSkillByAbilityType('adm')|2%+=]" }
+				}
+			}
+		}
+		fo_medtek_flat_btn = {
+			layoutpolicy_horizontal = expanding size = { -1 30 }
+			down = "[SelectInteractionTargetView.IsAbilityFilterActive('dip')]"
+			action_tooltip = { click_type = left title = "SELECT_INTERACTION_TARGET_DIP_CABINET_ACTION" on_action = "[SelectInteractionTargetView.ToggleCabinetActionAbilityFilter('dip')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+			blockoverride "fo_btn_content" {
+				hbox = {
+					margin = { 6 0 } spacing = 4
+					icon = { size = { 16 16 } using = icon_dip_alt }
+					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_dip" }
+					expand = {}
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_charcoal_bold" datacontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('cabinet').GetCabinet]" raw_text = "[Cabinet.GetEffectiveSkillByAbilityType('dip')|2%+=]" }
+				}
+			}
+		}
+		fo_medtek_flat_btn = {
+			layoutpolicy_horizontal = expanding size = { -1 30 }
+			down = "[SelectInteractionTargetView.IsAbilityFilterActive('mil')]"
+			action_tooltip = { click_type = left title = "SELECT_INTERACTION_TARGET_MIL_CABINET_ACTION" on_action = "[SelectInteractionTargetView.ToggleCabinetActionAbilityFilter('mil')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+			blockoverride "fo_btn_content" {
+				hbox = {
+					margin = { 6 0 } spacing = 4
+					icon = { size = { 16 16 } using = icon_mil_alt }
+					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "fo_gov_lbl_mil" }
+					expand = {}
+					text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_charcoal_bold" datacontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('cabinet').GetCabinet]" raw_text = "[Cabinet.GetEffectiveSkillByAbilityType('mil')|2%+=]" }
+				}
+			}
+		}
+	}
+}

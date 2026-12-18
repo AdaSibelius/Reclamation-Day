@@ -1,0 +1,92 @@
+﻿# Targeted Med-Tek warm-ivory override of `character_info` (`attribute_columns/character.gui`).
+# Preserves `select_portrait` (Stage 2 CRT portrait frames) and all external block names untouched.
+
+types FoMedtekSelectCharacterOverride {
+	type character_info = clickable_header_card {
+		size = { -1 72 }
+		datacontext = "[InteractionTarget.GetCharacter]"
+		background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+
+		blockoverride "header_bg" {
+			background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_section_band.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 3 } }
+		}
+
+		blockoverride "header_content" {
+			datacontext = "[InteractionTarget.GetCharacter]"
+
+			block "ui_action_setup" {
+				tooltipmeta = { texture = "gfx/interface/icons/character_roles/adult.dds" }
+				using = select_interaction_target_action_provider
+			}
+
+			block "header_content_layout" {
+				hbox = {
+					using = layoutpolicy_expanding margin = { 10 0 } spacing = 6
+					visible = "[InteractionTarget.GetCharacter.IsValid]"
+					widget = { size = { 70 -1 } }
+					character_role_icon = { blockoverride "icon_size" { size = { 22 22 } } datacontext = "[InteractionTarget.GetCharacter.GetRoleMask]" }
+					text_single = {
+						using = layoutpolicy_expanding autoresize = no size = { -1 22 } align = left|nobaseline elide = right fontsize = 12
+						default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.110 0.106 0.098 1.0 }
+						raw_text = "[InteractionTarget.GetCharacter.GetNameToFitWithNoTooltip('(int32)-1', '(bool)yes')], [InteractionTarget.GetCharacter.GetAgeInYears]"
+						sort_by_left_fade_highlight = { name = "name" }
+						sort_by_right_fade_highlight = { name = "age" }
+					}
+					block "header_acceptance_icon" {}
+				}
+				hbox = {
+					using = layoutpolicy_expanding margin = { 10 0 } spacing = 6
+					visible = "[Not(InteractionTarget.GetCharacter.IsValid)]"
+					widget = { size = { 70 -1 } }
+					widget = { size = { 22 22 } }
+					text_single = {
+						using = layoutpolicy_expanding autoresize = no size = { -1 22 } align = left|nobaseline elide = right fontsize = 12
+						default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.110 0.106 0.098 1.0 }
+						block "no_character_text" { text = "[InteractionTarget.GetCharacter.GetNameToFitWithNoTooltip('(int32)30', '(bool)yes')], [InteractionTarget.GetCharacter.GetAgeInYears]" }
+						sort_by_left_fade_highlight = { name = "name" }
+						sort_by_right_fade_highlight = { name = "age" }
+					}
+				}
+			}
+		}
+
+		blockoverride "bottom_content" {
+			hbox = {
+				datacontext = "[InteractionTarget.GetCharacter]" margin = { 10 0 } spacing = 8
+				widget = { size = { 70 -1 } }
+
+				block "abilities_area" {
+					hbox = {
+						name = "ability" visible = "[Character.ShowsStats]" spacing = 8
+						tagtooltip_enabled = yes tooltip = "[Character.GetAbilityTooltip]"
+						using = bg_sort_by_highlight
+						hbox = { spacing = 3 icon = { size = { 16 16 } using = icon_adm_alt } text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Character.GetAbility('adm')]" } }
+						hbox = { spacing = 3 icon = { size = { 16 16 } using = icon_dip_alt } text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Character.GetAbility('dip')]" } }
+						hbox = { spacing = 3 icon = { size = { 16 16 } using = icon_mil_alt } text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Character.GetAbility('mil')]" } }
+					}
+				}
+
+				block "extra_info_line_2" {
+					widget = {
+						using = layoutpolicy_expanding
+						hbox = {
+							spacing = 4
+							datamodel = "[InteractionTarget.GetCharacter.GetTraits]"
+							item = { widget = { size = { 26 26 } icon = { size = { 100% 100% } using = trait_item blockoverride "trait_item_size" { size = { 26 26 } } } } }
+							expand = {}
+						}
+					}
+				}
+			}
+		}
+
+		block "portraits" {
+			select_portrait = {
+				blockoverride "portrait_datacontext" { datacontext = "[InteractionTarget.GetCharacter]" }
+				parentanchor = vcenter position = { -2 0 }
+				blockoverride "character_portrait_visible" { visible = yes }
+				blockoverride "character_portrait_ani_visible" { visible = no }
+			}
+		}
+	}
+}

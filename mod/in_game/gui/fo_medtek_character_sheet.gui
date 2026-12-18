@@ -54,7 +54,7 @@ template fo_medtek_char_hero_panel {
 					framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)72','(int32)48','(float)0.5')]"
 					texture_density = 2
 				}
-				text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_muted" text = "[CharacterLateralview.GetCharacter.GetRoleMask.GetRolesName]" }
+				text_single = { autoresize = yes fontsize = 11 default_format = "#fo_slocum_cat_white" fonttintcolor = { 0.157 0.294 0.333 1.0 } text = "[CharacterLateralview.GetCharacter.GetRoleMask.GetRolesName]" }
 				expand = {}
 				text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_navy_mono" raw_text = "[Character.GetAge]Y" tooltipwidget = { using = AgeAndSex_tooltip } }
 				gender_icon = { blockoverride "gender_icon_size" { size = { 15 15 } } blockoverride "tooltip_override" {} tooltipwidget = { using = AgeAndSex_tooltip } }
