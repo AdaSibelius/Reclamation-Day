@@ -1,0 +1,68 @@
+﻿# Reclamation Day — Starter Fallout Institutions (1 per Age)
+# Replaces vanilla common/institution entries whose deleted age_1..age_6 references leave null age pointers.
+
+fo_inst_salvage_guilds = {
+	age = fo_age_1_scavengers
+
+	can_spawn = {
+		has_owner = yes
+	}
+	promote_chance = {
+		add = {
+			value = 1
+		}
+	}
+
+	spread_from_friendly_coast_border_location = institution_base_spread_from_friendly_neighbor_with_early
+	spread_from_any_coast_border_location = institution_base_spread_from_neighbor_with_early
+	spread_from_any_import = institution_trade_spread_value_early
+	spread_from_any_export = institution_trade_spread_value_early
+	spread_scale_on_control_if_owner_embraced = 2
+	spread_embraced_to_capital = institution_total_embraced_to_capital_early
+	spread_to_market_member = institution_spread_to_market_member_early
+	spread_to_market_center = institution_spread_to_market_center
+}
+
+fo_inst_regional_trade = {
+	age = fo_age_2_reclamation
+
+	can_spawn = {
+		has_owner = yes
+	}
+	promote_chance = {
+		add = {
+			value = 1
+		}
+	}
+
+	spread_from_friendly_coast_border_location = institution_base_spread_from_friendly_neighbor_with_early
+	spread_from_any_coast_border_location = institution_base_spread_from_neighbor_with_early
+	spread_from_any_import = institution_trade_spread_value_early
+	spread_from_any_export = institution_trade_spread_value_early
+	spread_scale_on_control_if_owner_embraced = 2
+	spread_embraced_to_capital = institution_total_embraced_to_capital_early
+	spread_to_market_member = institution_spread_to_market_member_early
+	spread_to_market_center = institution_spread_to_market_center
+}
+
+fo_inst_industrial_revival = {
+	age = fo_age_3_reconstruction
+
+	can_spawn = {
+		has_owner = yes
+	}
+	promote_chance = {
+		add = {
+			value = 1
+		}
+	}
+
+	spread_from_friendly_coast_border_location = institution_base_spread_from_friendly_neighbor_with_early
+	spread_from_any_coast_border_location = institution_base_spread_from_neighbor_with_early
+	spread_from_any_import = institution_trade_spread_value_early
+	spread_from_any_export = institution_trade_spread_value_early
+	spread_scale_on_control_if_owner_embraced = 2
+	spread_embraced_to_capital = institution_total_embraced_to_capital_early
+	spread_to_market_member = institution_spread_to_market_member_early
+	spread_to_market_center = institution_spread_to_market_center
+}

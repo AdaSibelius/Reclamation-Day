@@ -46,35 +46,6 @@ types FoHudLeftPanelOverride {
 			}
 		}
 
-		# Compact Flag Mount
-		widget = {
-			position = { 76 -26 }
-			size = { 66 44 }
-			allow_outside = yes
-
-			background = {
-				texture = "gfx/interface/fo_ui/hud/fo_hud_well.dds"
-				texture_density = 1
-				spriteType = corneredtiled
-				spriteBorder = { 4 4 }
-			}
-
-			flag_3d_animated = {
-				visible = "[And(IsPlayerValid, Not(TutorialHasVar('intro_hide_ui_2')))]"
-				size = { 60 40 }
-				parentanchor = center
-				datacontext = "[InGameTopbar.GetPlayer]"
-				blockoverride "click_properties" {
-					on_input_action_shortcut = "[PanToCountry(Country.Self)]"
-					input_action = "go_to_capital"
-				}
-				blockoverride "click_action" {
-					title = "OPEN_COUNTRY_PANEL"
-					on_action = "[ShowForeignCountry(Country.Self)]"
-				}
-			}
-		}
-
 		# Top-Left Ruler Portrait (reuses z_fo_character_frames.gui CRT aperture + sibling 2D overlay)
 		widget = {
 			visible = "[And(IsPlayerValid, Not(TutorialHasVar('intro_hide_ui_2')))]"

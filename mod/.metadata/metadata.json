@@ -15,6 +15,7 @@
       "common/situations",
       "common/advances",
       "common/diseases",
+      "common/institution",
       "events"
     ]
   }

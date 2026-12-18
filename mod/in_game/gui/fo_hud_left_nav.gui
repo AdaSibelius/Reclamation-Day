@@ -62,9 +62,31 @@ types FoHudLeftNav {
 
 				hbox = {
 					visible = "[Not(IsObservingWithoutSelectedCountry)]"
-					margin_left = 148
+					margin_left = 82
 					margin_right = 10
-					spacing = 8
+					spacing = 10
+
+					# Flush Riveted Enamel Faction ID Plate (flat non-waving CoA)
+					widget = {
+						visible = "[And(IsPlayerValid, Not(TutorialHasVar('intro_hide_ui_2')))]"
+						size = { 66 46 }
+						datacontext = "[InGameTopbar.GetPlayer]"
+						background = { texture = "gfx/interface/fo_ui/hud/fo_hud_flag_plate.dds" texture_density = 1 }
+
+						button = {
+							parentanchor = center
+							size = { 60 40 }
+							datacontext = "[GetCountryCoatOfArms(Country.Self)]"
+							texture = "[CoatOfArmsWrapper.GetTexture('(int32)144','(int32)96')]"
+							frame = "[CoatOfArmsWrapper.GetFrame('(int32)144','(int32)96')]"
+							framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)144','(int32)96','(float)0.5')]"
+							texture_density = 2
+							on_input_action_shortcut = "[PanToCountry(Country.Self)]"
+							input_action = "go_to_capital"
+							action_tooltip = { title = "OPEN_COUNTRY_PANEL" on_action = "[ShowForeignCountry(Country.Self)]" }
+							tooltipwidget = { using = CountryTooltip }
+						}
+					}
 
 					hbox = {
 						spacing = 4

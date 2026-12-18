@@ -170,7 +170,7 @@ types FoHudTopbarPrimitives {
 
 template fo_hud_estates_strip {
 	hbox = {
-		margin_left = 150
+		margin_left = 82
 		margin_right = 4
 		spacing = 2
 		visible = "[Country.Exists]"

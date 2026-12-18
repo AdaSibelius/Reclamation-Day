@@ -143,10 +143,23 @@ function makeSpeedPip(): Uint8Array {
   return buf;
 }
 
+function makeFlagPlate(): Uint8Array {
+  const w = 66;
+  const h = 46;
+  const buf = makeFramedPlate(w, h, C.well, 1, C.trim);
+  strokeBox(buf, w, h, 1, 1, w - 2, h - 2, 1, C.brass);
+  strokeBox(buf, w, h, 2, 2, w - 4, h - 4, 1, C.trim);
+  for (const [rx, ry] of [[1, 1], [w - 3, 1], [1, h - 3], [w - 3, h - 3]] as const) {
+    rect(buf, w, h, rx, ry, 2, 2, C.brassHi);
+  }
+  return buf;
+}
+
 function main(): void {
   emit('fo_hud_console_bar.dds', 64, 40, makeConsoleBar());
   emit('fo_hud_bezel_plate.dds', 64, 64, makeBezelPlate());
   emit('fo_hud_well.dds', 64, 36, makeWell());
+  emit('fo_hud_flag_plate.dds', 66, 46, makeFlagPlate());
   emit('fo_hud_ivory_meter.dds', 64, 22, makeIvoryMeter());
   emit('fo_hud_date_drums.dds', 152, 30, makeDateDrums());
   emit('fo_hud_lamp_amber.dds', 12, 12, makeLamp(C.amber, C.amberGlow, C.brassDark));
