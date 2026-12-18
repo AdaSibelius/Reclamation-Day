@@ -1,0 +1,172 @@
+﻿# Explicit override of vanilla government_lateralview.gui (5,338L) -> RobCo UOS Governance & Cabinet Terminal.
+# External compat types/templates live in fo_crt_gov_compat.gui and z_fo_crt_gov_types.gui.
+
+template fo_crt_gov_ruler_header {
+	vbox = {
+		layoutpolicy_horizontal = expanding spacing = 5 datacontext = "[Player]"
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+
+			fo_crt_flat_btn = {
+				size = { 165 30 } datacontext = "[Country.GetCapital]" tooltipwidget = { using = location_tooltip_alt }
+				contextmenu_widget = { LocationContextMenu = {} } onmousehierarchyenter = "[PdxGuiWidget.SetHighlightLocation(Location.Self)]"
+				action_tooltip = { click_type = left click_mode = single title = "MOVE_CAPITAL" visible = "[Not(Player.IsMovingCapital)]" enabled = "[GovernmentView.CanMoveCapital]" description = "[GovernmentView.CanMoveCapitalDesc]" conditions = "[GovernmentView.CanMoveCapitalConditions]" on_action = "[GovernmentView.MoveCapital]" cost = "[GovernmentView.GetMoveCapitalCost]" }
+				action_tooltip = { click_type = left click_mode = single title = "CANCEL_MOVE_CAPITAL" visible = "[Player.IsMovingCapital]" enabled = "[GovernmentView.CanCancelMoveCapital]" description = "[GovernmentView.CanCancelMoveCapitalTT]" on_action = "[GovernmentView.CancelMoveCapital]" }
+				action_tooltip = { click_type = right click_mode = single cursor = "location_menu" title = "CLICK_ACTION_LOCATION_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+				blockoverride "fo_crt_flat_btn_content" {
+					hbox = {
+						margin = { 6 2 } spacing = 5
+						icon = { size = { 18 18 } texture = "[Country.GetCapital.GetRankIcon]" texture_density = 2 }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_phosphor_mint" text = "[Country.GetCapital.GetNameWithNoTooltip]" }
+					}
+				}
+			}
+
+			expand = {}
+
+			hbox = {
+				name = "govinfo_intro" widgetid = "govinfo_intro" spacing = 4
+				icon = { size = { 26 26 } texture = "[GetGovernmentTypeIcon(Country.GetGovernment.GetGovernmentType)]" texture_density = 2 datacontext = "[Country.GetGovernment.GetGovernmentType]" tooltipwidget = { using = GovernmentType_tooltip blockoverride "title_icon_texture" { texture = "[GetGovernmentTypeIcon(Country.GetGovernment.GetGovernmentType)]" } } }
+				icon = { size = { 26 26 } texture = "[GetCountryTypeIcon(Country.Self)]" texture_density = 2 tooltipwidget = { using = CountryType_tooltip } }
+				icon = { size = { 26 26 } texture = "[GetCountryRankIcon(Country.GetRank)]" texture_density = 2 datacontext = "[Country.GetRank]" tooltipwidget = { using = CountryRank_tooltip } }
+			}
+
+			expand = {}
+
+			fo_crt_flat_btn = {
+				size = { 130 30 } tooltipwidget = { BasicFunctionalTooltip = {} }
+				action_tooltip = { title = "COUNTRY_MODIFIERS_SIDEMENU" on_action = "[LeftView.ToggleSelectPlayerModifiersMenu(PdxGuiWidget.Self)]" }
+				blockoverride "fo_crt_flat_btn_content" {
+					hbox = {
+						margin = { 6 2 } spacing = 5
+						icon = { size = { 18 18 } texture = "gfx/interface/icons/modifiers/_default.dds" }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = right|nobaseline fontsize = 11 default_format = "#fo_phosphor" text = "MODIFIERS_TEXT" }
+					}
+				}
+			}
+		}
+
+		hbox = {
+			name = "ruler_container" layoutpolicy_horizontal = expanding spacing = 8
+			datacontext = "[Player.GetGovernment.GetRulerOrRegent]"
+
+			character_frame_medium = {
+				blockoverride "character_frame_size" { size = { 78 92 } }
+				blockoverride "portrait_datacontext" { datacontext = "[Player.GetGovernment.GetRulerOrRegent]" }
+				blockoverride "character_frame_estate_visible" { visible = no }
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 5
+					textbox = { visible = "[Player.GetGovernment.HasRulerOrRegent]" raw_text = "#fo_phosphor_white [Character.GetNameToFitWithNoTooltip('(int32)22', '(bool)yes')]#!" font = FoTerminalFont fontsize = 13 default_format = "#fo_phosphor_white" fonttintcolor = { 0.722 1.0 0.808 1.0 } elide = right maximumsize = { 210 -1 } autoresize = yes }
+					text_single = { visible = "[Player.GetGovernment.HasRulerOrRegent]" autoresize = yes fontsize = 11 default_format = "#fo_phosphor" raw_text = "[Character.GetAge]" tooltipwidget = { using = AgeAndSex_tooltip } }
+					gender_icon = { visible = "[Player.GetGovernment.HasRulerOrRegent]" blockoverride "gender_icon_size" { size = { 15 15 } } blockoverride "tooltip_override" {} }
+					dynasty_shield_mid = { visible = "[And(Player.GetGovernment.HasRulerOrRegent, Character.HasDynasty)]" datacontext = "[Character.GetDynasty]" }
+					button = {
+						size = { 20 20 } visible = "[Country.GetGovernment.HasActiveRegent]" texture = "gfx/interface/icons/character_roles/regent.dds" texture_density = 2
+						tooltipwidget = { using = CurrentRegencyTooltip }
+						action_tooltip = { click_type = left click_mode = confirm title = "[Player.GetExtendRegencyInfo]" on_action = "[ExtendRegency(Player.Self)]" enabled = "[Player.CanExtendRegency]" }
+					}
+					button = {
+						size = { 20 20 } visible = "[And3(Player.GetGovernment.HasRulerOrRegent, Character.HasUnit, Character.GetUnitPointer.IsArmy)]"
+						enabled = "[Character.HasUnit]" datacontext = "[Character.GetUnitPointer]" texture = "gfx/interface/icons/character_roles/general.dds" texture_density = 2
+						action_tooltip = { title = "SELECT_UNIT_TT" on_action = "[SelectUnitAndPan(Character.GetUnitPointer)]" } tooltipwidget = { using = Unit_tooltip }
+					}
+					button = {
+						size = { 20 20 } visible = "[And3(Player.GetGovernment.HasRulerOrRegent, Character.HasUnit, Not(Character.GetUnitPointer.IsArmy))]"
+						enabled = "[Character.HasUnit]" datacontext = "[Character.GetUnitPointer]" texture = "gfx/interface/icons/character_roles/admiral.dds" texture_density = 2
+						action_tooltip = { title = "SELECT_UNIT_TT" on_action = "[SelectUnitAndPan(Character.GetUnitPointer)]" } tooltipwidget = { using = Unit_tooltip }
+					}
+					expand = {}
+				}
+
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 10 visible = "[And(Player.GetGovernment.HasRulerOrRegent, Character.ShowsStats)]"
+					tagtooltip_enabled = yes tooltip = "[Character.GetAbilityTooltip]"
+					hbox = { spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_phosphor_muted" text = "fo_crt_lbl_adm" } text_single = { autoresize = yes fontsize = 13 default_format = "#fo_phosphor_mint" text = "[Character.GetAbility('adm')]" } }
+					hbox = { spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_phosphor_muted" text = "fo_crt_lbl_dip" } text_single = { autoresize = yes fontsize = 13 default_format = "#fo_phosphor_mint" text = "[Character.GetAbility('dip')]" } }
+					hbox = { spacing = 3 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_phosphor_muted" text = "fo_crt_lbl_mil" } text_single = { autoresize = yes fontsize = 13 default_format = "#fo_phosphor_mint" text = "[Character.GetAbility('mil')]" } }
+					expand = {}
+				}
+
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					hbox = { visible = "[Or(Not(Character.IsRegent), Not(Player.GetGovernment.HasRuler))]" spacing = 3 datamodel = "[GovernmentView.GetTraits]" using = ruler_trait_item blockoverride "trait_item_size" { size = { 22 22 } } }
+					OneOrSeveralTimedModifiers = { datacontext = "[Player.GetTimedModifierOwner]" }
+					HegemoyBanner = { datacontext = "[Player]" }
+					expand = {}
+				}
+			}
+
+			hbox = {
+				spacing = 6
+				vbox = {
+					visible = "[Player.GetDiplomacy.GetOverlord.IsValid]" spacing = 2
+					character_frame_small = { blockoverride "character_frame_size" { size = { 44 52 } } blockoverride "portrait_datacontext" { datacontext = "[Player.GetDiplomacy.GetOverlord.GetGovernment.GetRulerOrRegent]" } blockoverride "character_frame_estate_visible" { visible = no } blockoverride "dynasty_shield" {} }
+					button = {
+						size = { 30 18 } tooltipwidget = { using = SubjectLoyalty_tooltip } onclick = "[OpenDiplomacy(Player.GetDiplomacy.GetOverlord.Self)]"
+						icon = { size = { 27 18 } parentanchor = center datacontext = "[GetCountryCoatOfArms(Player.GetDiplomacy.GetOverlord)]" texture = "[CoatOfArmsWrapper.GetTexture('(int32)72','(int32)48')]" frame = "[CoatOfArmsWrapper.GetFrame('(int32)72','(int32)48')]" framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)72','(int32)48','(float)0.5')]" texture_density = 2 }
+					}
+				}
+				vbox = {
+					visible = "[Country.GetGovernment.CareAboutProducingHeirs]" spacing = 2
+					character_frame_small = { blockoverride "character_frame_size" { size = { 44 52 } } blockoverride "portrait_datacontext" { datacontext = "[Country.GetGovernment.GetRulerConsort]" } blockoverride "character_frame_estate_visible" { visible = no } blockoverride "dynasty_shield" {} }
+					fo_crt_flat_btn = {
+						size = { 44 18 } action_tooltip = { title = "CONSORT_SIDEMENU" on_action = "[ShowConsortSelection(Player.GetGovernment.GetRuler)]" } tooltipwidget = { BasicFunctionalTooltip = {} }
+						blockoverride "fo_crt_flat_btn_content" { icon = { parentanchor = center size = { 13 13 } texture = "gfx/interface/buttons/flats/consort.dds" } }
+					}
+				}
+				vbox = {
+					spacing = 2 datacontext = "[GovernmentView.GetHeirSelection]"
+					character_frame_small = { blockoverride "character_frame_size" { size = { 44 52 } } blockoverride "portrait_datacontext" { datacontext = "[GovernmentView.GetPlayer.GetGovernment.GetHeir]" } blockoverride "character_frame_estate_visible" { visible = no } blockoverride "dynasty_shield" {} }
+					fo_crt_flat_btn = {
+						size = { 44 18 } enabled = "[Not(HeirSelectionCandidate.GetHeirSelection.IsLocked(GovernmentView.GetPlayer.Self))]" tooltipwidget = { using = HeirSelectionCandidate_tooltip }
+						action_tooltip = { click_type = left conditions = "[MakeItFail(HeirSelectionCandidate.GetHeirSelection.GetLockedReasonTooltip(GovernmentView.GetPlayer.Self))]" title = "NEW_SUCCESSION_LAW" enabled = "[Not(HeirSelectionCandidate.GetHeirSelection.IsLocked(GovernmentView.GetPlayer.Self))]" on_action = "[ShowSelectSuccessionLaw]" }
+						blockoverride "fo_crt_flat_btn_content" {
+							hbox = { spacing = 2 margin = { 3 0 } text_single = { visible = "[HeirSelectionCandidate.GetHeirSelection.ShouldShowCandidates]" autoresize = yes fontsize = 10 default_format = "#fo_phosphor_mint" text = "[GovernmentView.GetHeirSelection.GetHeirCandidatesCount]" } icon = { size = { 12 12 } texture = "gfx/interface/buttons/flats/heir.dds" } }
+						}
+					}
+					fo_crt_flat_btn = {
+						visible = "[PdxGuiWidget.IsUberButtonVisible]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]" size = { 44 18 }
+						scripted_action_tooltip = { click_type = left click_mode = confirm action_name = "favor_heir" actor = "[GovernmentView.GetPlayer]" }
+						tooltipwidget = { using = favor_heir_tooltip blockoverride "tooltip_content" { using = action_tooltip_inner_content } }
+						blockoverride "fo_crt_flat_btn_content" { icon = { parentanchor = center size = { 13 13 } texture = "gfx/interface/icons/character_interactions/favor_heir.dds" } }
+					}
+				}
+			}
+		}
+	}
+}
+
+fo_crt_lateralview = {
+	name = "government_lateralview"
+	widgetid = "government_lateralview"
+
+	blockoverride "fo_crt_topbuttons_extra" {
+		button_automation_shortcut = { parentanchor = left|top position = { 54 20 } size = { 24 24 } action_tooltip = { title = "OPEN_AUTOMATION_PANEL_FILTER" on_action = "[OpenLateralViewWithFilter('automation', 'automation_filter_government')]" } tooltipwidget = { BasicFunctionalTooltip = {} } }
+		button_round_shortcut = { parentanchor = right|top position = { -54 20 } size = { 24 24 } visible = "[IsInmersionModeDisabled]" enabled = "[HasDHEEvents(Player.Self)]" blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/rulinghistory.dds" texture_density = 2 } action_tooltip = { enabled = "[HasDHEEvents(Player.Self)]" title = "DHE_HISTORICAL_EVENTS_BUTTON" on_action = "[ShowDHEHistoryForCountry(Player.Self)]" } }
+		button_round_shortcut = { parentanchor = right|top position = { -82 20 } size = { 24 24 } blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/historical_events.dds" texture_density = 2 } action_tooltip = { title = "RULING_HISTORY" on_action = "[ShowRulingHistoryForCountry(Player.Self)]" } }
+	}
+
+	blockoverride "fo_crt_kicker" { text = "fo_crt_gov_kicker" }
+	blockoverride "fo_crt_title_slot" { text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 17 default_format = "#fo_phosphor_header" raw_text = "> [Localize('GOV_TAB')]" } }
+	blockoverride "fo_crt_main_tabs" { using = fo_crt_gov_main_tabs }
+	blockoverride "fo_crt_subheader" { using = fo_crt_gov_ruler_header }
+	blockoverride "fo_crt_lower_tabs" { using = fo_crt_gov_lower_tabs }
+
+	blockoverride "fo_crt_body_content" {
+		using = fo_crt_gov_estates_area
+		using = fo_crt_gov_parliament_area
+		using = fo_crt_gov_cabinet_area
+	}
+
+	blockoverride "fo_crt_overlays" {
+		AutomatedSection = { visible = "[GovernmentView.IsLowerTabEstates]" datacontext = "[GetAutomatedSystemItem('estates')]" blockoverride "glow_anim_automation_visible" { visible = "[AutomatedSystemsItem.IsEnabled]" } }
+		AutomatedSection = { visible = "[GovernmentView.IsLowerTabCabinet]" datacontext = "[GetAutomatedSystemItem2('cabinetmembers', 'cabinet')]" blockoverride "glow_anim_automation_visible" { visible = "[AutomatedMultiSystemItem.IsEnabled]" } }
+		AutomatedSection = { visible = "[GovernmentView.IsLowerTabParliament]" datacontext = "[GetAutomatedSystemItem('parliament')]" blockoverride "glow_anim_automation_visible" { visible = "[AutomatedSystemsItem.IsEnabled]" } }
+	}
+}

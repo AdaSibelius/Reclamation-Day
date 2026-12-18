@@ -1,0 +1,125 @@
+﻿# Reusable RobCo CRT court & dynasty personnel rows for character/court/dynasty views.
+
+types FoCrtCourtRowTypes {
+	type fo_crt_person_row = widget {
+		layoutpolicy_horizontal = expanding
+		size = { -1 62 }
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 4
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 8
+				margin = { 2 2 }
+
+				character_frame_small = {
+					blockoverride "character_frame_size" { size = { 46 54 } }
+					blockoverride "portrait_datacontext" {}
+					blockoverride "character_portrait_visible" { visible = yes }
+					blockoverride "character_portrait_ani_visible" { visible = no }
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 2
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 6
+
+						textbox = {
+							raw_text = "#fo_phosphor_white [Character.GetNameWithNoTooltip]#!"
+							font = FoTerminalFont
+							fontsize = 12
+							default_format = "#fo_phosphor_white"
+							fonttintcolor = { 0.722 1.0 0.808 1.0 }
+							align = left|nobaseline
+							elide = right
+							maximumsize = { 290 -1 }
+							autoresize = yes
+						}
+
+						expand = {}
+
+						text_single = {
+							autoresize = yes
+							align = right|nobaseline
+							fontsize = 11
+							default_format = "#fo_phosphor"
+							raw_text = "[Character.GetAge]Y"
+							tooltipwidget = { using = AgeAndSex_tooltip }
+						}
+
+						gender_icon = {
+							blockoverride "gender_icon_size" { size = { 16 16 } }
+							blockoverride "tooltip_override" {}
+						}
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 8
+
+						text_single = {
+							autoresize = yes
+							align = left|nobaseline
+							fontsize = 11
+							default_format = "#fo_phosphor_muted"
+							text = "[Character.GetRoleName]"
+						}
+
+						expand = {}
+
+						hbox = {
+							visible = "[Character.ShowsStats]"
+							spacing = 6
+							tagtooltip_enabled = yes
+							tooltip = "[Character.GetAbilityTooltip]"
+
+							text_single = {
+								autoresize = yes
+								fontsize = 11
+								default_format = "#fo_phosphor"
+								raw_text = "A:[Character.GetAbility('adm')]"
+							}
+							text_single = {
+								autoresize = yes
+								fontsize = 11
+								default_format = "#fo_phosphor"
+								raw_text = "D:[Character.GetAbility('dip')]"
+							}
+							text_single = {
+								autoresize = yes
+								fontsize = 11
+								default_format = "#fo_phosphor"
+								raw_text = "M:[Character.GetAbility('mil')]"
+							}
+						}
+					}
+				}
+
+				block "fo_crt_person_row_extra" {}
+			}
+
+			using = fo_crt_rule
+		}
+	}
+
+	type fo_crt_person_chip = widget {
+		size = { 46 54 }
+		visible = "[Character.IsValid]"
+
+		character_frame_small = {
+			blockoverride "character_frame_size" { size = { 42 50 } }
+			blockoverride "character_frame_estate_visible" { visible = no }
+			blockoverride "portrait_datacontext" {}
+			blockoverride "character_portrait_visible" { visible = yes }
+			blockoverride "character_portrait_ani_visible" { visible = no }
+			blockoverride "portrait_position" { position = { 0 0 } }
+		}
+
+		block "fo_crt_person_chip_badge" {}
+	}
+}

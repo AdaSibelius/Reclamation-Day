@@ -1,0 +1,232 @@
+﻿# Preserves vanilla Government external templates & compat primitives for laws, bureaucracies, values, town_rights, and select_interaction_cards.
+
+template government_main_tabs {
+	button_main_tab_alt = {
+		widget = { visible = "[Not(IsLateralViewOpened('government'))]" size = { 100% 100% } name = "tab_country" }
+		using = layoutpolicy_expanding
+		tooltipwidget = { using = TabCountryTooltip }
+		down = "[IsLateralViewOpened('government')]"
+		datacontext = "[GetAutomatedSystemItem4('estates', 'parliament', 'cabinetmembers', 'cabinet')]"
+		using = multi_automated_tab
+		blockoverride "on_action_left" { on_action = "[OpenLateralView('government')]" }
+		blockoverride "on_action_right_title" { title = "TOGGLE_COUNTRY_AUTOMATION" }
+		blockoverride "text" { text = "COUNTRY_TEXT" }
+	}
+	button_main_tab_alt = {
+		widget = { visible = "[Not(IsLateralViewOpened('laws'))]" size = { 100% 100% } name = "laws_tab" }
+		using = layoutpolicy_expanding
+		tooltipwidget = { using = SubTabPoliticsTooltip }
+		down = "[IsLateralViewOpened('laws')]"
+		datacontext = "[GetAutomatedSystemItem('laws')]"
+		using = automated_tab
+		blockoverride "on_action_left" { on_action = "[OpenLateralView('laws')]" }
+		blockoverride "text" { text = "SUBTAB_GOVERNMENT_POLITICS" }
+	}
+	button_main_tab_alt = {
+		widget = { visible = "[Not(IsLateralViewOpened('bureaucracies'))]" size = { 100% 100% } name = "tab_bureaucracies" }
+		using = layoutpolicy_expanding
+		tooltipwidget = { using = TabBureaucraciesTooltip }
+		visible = "[PlayerHasBureaucracies]"
+		down = "[IsLateralViewOpened('bureaucracies')]"
+		datacontext = "[GetAutomatedSystemItem('bureaucracy')]"
+		using = automated_tab
+		blockoverride "on_action_left" { on_action = "[OpenLateralView('bureaucracies')]" }
+		blockoverride "text" { text = "BUREAUCRACIES_TEXT" }
+	}
+	button_main_tab_alt = {
+		widget = { visible = "[Not(IsLateralViewOpened('societal_values'))]" size = { 100% 100% } name = "tab_values" }
+		using = layoutpolicy_expanding
+		blockoverride "tab_text" { text = "SUBTAB_GOVERNMENT_VALUES" }
+		tooltipwidget = { using = SubTabValuesTooltip }
+		action_tooltip = { title = "OPEN_TAB" on_action = "[OpenLateralView('societal_values')]" }
+		down = "[IsLateralViewOpened('societal_values')]"
+	}
+}
+
+template government_topbuttons_extra {
+	widget = {
+		parentanchor = vcenter size = { 40 40 } position = { 30 0 }
+		button_automation_shortcut = {
+			parentanchor = vcenter size = { 25 25 }
+			action_tooltip = { title = "OPEN_AUTOMATION_PANEL_FILTER" on_action = "[OpenLateralViewWithFilter('automation', 'automation_filter_government')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+	}
+	widget = {
+		parentanchor = vcenter size = { 40 40 } position = { 60 0 }
+		button_round_shortcut = {
+			parentanchor = vcenter size = { 25 25 }
+			visible = "[IsInmersionModeDisabled]"
+			enabled = "[HasDHEEvents(Player.Self)]"
+			blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/rulinghistory.dds" texture_density = 2 }
+			action_tooltip = { enabled = "[HasDHEEvents(Player.Self)]" title = "DHE_HISTORICAL_EVENTS_BUTTON" on_action = "[ShowDHEHistoryForCountry(Player.Self)]" }
+		}
+	}
+	widget = {
+		parentanchor = vcenter size = { 40 40 } position = { 90 0 }
+		button_round_shortcut = {
+			parentanchor = vcenter size = { 25 25 }
+			blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/historical_events.dds" texture_density = 2 }
+			action_tooltip = { title = "RULING_HISTORY" on_action = "[ShowRulingHistoryForCountry(Player.Self)]" }
+		}
+	}
+}
+
+template ruler_trait_item {
+	item = {
+		vbox = {
+			widget = {
+				visible = "[Not(RulerTraitEntry.HasTrait)]"
+				block "trait_item_size" { size = { 16 16 } }
+				piechart = {
+					size = { 100% 100% } parentanchor = center using = piechart_angles
+					tooltipwidget = {
+						SimpleContextualTooltipType = {
+							blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/character_roles/ruler.dds" } }
+							lowpriotextcontext = "[RulerTraitEntry.GetProgressInfo]"
+						}
+					}
+					icon = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" size = { 97% 97% } parentanchor = center color = { 0 0 0 1 } }
+					pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[RulerTraitEntry.GetProgressToNextTrait]" using = color_value_progress_blue }
+					pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Subtract_float('(float)100.0', RulerTraitEntry.GetProgressToNextTrait)]" using = color_value_progress_gray }
+					using = bg_circle_piechart
+				}
+				icon = { size = { 70% 70% } parentanchor = center texture = "gfx/interface/icons/ruler_default.dds" texture_density = 2 using = bg_trait_frame }
+			}
+			icon = {
+				visible = "[RulerTraitEntry.HasTrait]"
+				block "trait_item_size" { size = { 16 16 } }
+				datacontext = "[RulerTraitEntry.GetTrait]"
+				using = trait_item
+			}
+		}
+	}
+}
+
+template fo_compat_law_item_hbox {
+	hbox = {
+		margin = { 4 0 } spacing = 10 layoutpolicy_horizontal = expanding
+		law_item_icon = {}
+		vbox = {
+			layoutpolicy_horizontal = expanding ignoreinvisible = yes
+			text_single = { layoutpolicy_horizontal = expanding using = Font_Size_Small align = nobaseline|left default_format = "#yellow_titles" block "law_title" {} }
+			text_single = { layoutpolicy_horizontal = expanding align = nobaseline|left fontsize = 13 block "law_policy" {} }
+			text_single = { layoutpolicy_horizontal = expanding align = nobaseline|left fontsize = 13 block "law_no_policy" {} }
+		}
+		hbox = {
+			text_single = {
+				size = { 24 24 } autoresize = no align = center|nobaseline
+				block "law_policy_level" {}
+				using = bg_circle_piechart
+				blockoverride "frame_color" {
+					modify_texture = { using = color_new_gold_texture blend_mode = multiply }
+					modify_texture = { using = color_new_gold_texture blend_mode = add alpha = 0.4 }
+				}
+				blockoverride "inside_color" {
+					modify_texture = { using = color_dark_brown_texture blend_mode = multiply }
+					alpha = 0.9
+				}
+			}
+		}
+		icon = {
+			size = { 30 30 }
+			block "law_unique_icon_visible" { visible = no }
+			texture = "gfx/interface/icons/flat_icons/unique_laws.dds"
+			tooltipwidget = {
+				ContextualTooltipType = {
+					datacontext = "[Player.GetGovernment.GetPolicyForLaw(Law.Self)]"
+					blockoverride "title_text" { datacontext = "[Player]" text = "UNIQUE_POLICY_TITLE" }
+					blockoverride "title_icon" { icon = { size = { 40 40 } texture = "gfx/interface/icons/flat_icons/unique_laws.dds" } }
+					blockoverride "concept_link" { text = [policy|E] }
+					blockoverride "tooltip_content" { TooltipTextBlock = { blockoverride "text" { text = "UNIQUE_POLICY_DESC" } } }
+				}
+			}
+		}
+		hbox = {
+			block "law_list_item_government_visible" { visible = yes }
+			widget = {
+				size = { 30 30 } using = bg_circle visible = "[Player.GetGovernment.ShouldDisplayProgressForLaw(Law.Self)]"
+				piechart = {
+					size = { 100% 100% } parentanchor = center using = piechart_angles
+					icon = { parentanchor = center size = { 70% 70% } texture = "gfx/interface/icons/situations/_default.dds" texture_density = 2 }
+					pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[FixedPointToFloat(Player.GetGovernment.GetPolicyProgressForLaw(Law.Self))]" using = color_value_progress_blue }
+					pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Subtract_float('(float)100.0', FixedPointToFloat(Player.GetGovernment.GetPolicyProgressForLaw(Law.Self)))]" using = color_value_progress_gray }
+				}
+			}
+		}
+		hbox = {
+			block "law_list_item_io_visible" { visible = no }
+			widget = {
+				size = { 31 31 } using = bg_circle visible = "[ResolutionGlue.GetOwner.ShouldDisplayProgressForLaw(ResolutionGlue.GetTarget('target').GetLaw.Self)]"
+				piechart = {
+					size = { 100% 100% } parentanchor = center using = piechart_angles
+					icon = { parentanchor = center size = { 70% 70% } texture = "gfx/interface/icons/situations/_default.dds" texture_density = 2 }
+					pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[FixedPointToFloat(ResolutionGlue.GetOwner.GetPolicyProgressForLaw(ResolutionGlue.GetTarget('target').GetLaw.Self))]" using = color_value_progress_blue }
+					pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Subtract_float('(float)100.0', FixedPointToFloat(ResolutionGlue.GetOwner.GetPolicyProgressForLaw(ResolutionGlue.GetTarget('target').GetLaw.Self)))]" using = color_value_progress_gray }
+				}
+			}
+			widget = {
+				size = { 31 31 } using = bg_circle visible = "[Or(ResolutionGlue.EnactResolutionIsActive, ResolutionGlue.RepealResolutionIsActive)]"
+				piechart = {
+					size = { 100% 100% } using = piechart_angles parentanchor = center
+					icon = { visible = "[Not(ResolutionGlue.HasCountryVotedFromPointer(Player.Self))]" parentanchor = center size = { 70% 70% } texture = "gfx/interface/icons/international_organizations/law_voting.dds" texture_density = 2 }
+					icon = { visible = "[ResolutionGlue.HasCountryVotedFromPointer(Player.Self)]" parentanchor = center size = { 70% 70% } texture = "gfx/interface/icons/international_organizations/law_voting_yes.dds" texture_density = 2 }
+					pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[FixedPointToFloat(ResolutionGlue.GetProgressToDeadline)]" using = color_value_progress_blue }
+					pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" value = "[Subtract_float('(float)100.0', FixedPointToFloat(ResolutionGlue.GetProgressToDeadline))]" using = color_value_progress_gray }
+					datacontext = "[ResolutionGlue.GetVoteToEnactAction]"
+					tooltipwidget = { using = international_organization_resolution_voting_tooltip }
+				}
+			}
+		}
+	}
+}
+
+types FoCrtGovCompatBaseTypes {
+	type estate_decor = widget {
+		ignore_layout = yes layoutpolicy_horizontal = expanding size = { 100% 100% }
+		icon = {
+			block "decor_size" { size = { 25 40 } }
+			parentanchor = left
+			block "decor_position_left" { position = { -15 0 } }
+			block "decor_texture_left" { texture = "gfx/interface/component_tiles/estates/estates_frame_decor_crown.dds" }
+			texture_density = 2 using = non_clickable_color_gold_texture
+		}
+		icon = {
+			block "decor_size" { size = { 25 40 } }
+			parentanchor = right
+			block "decor_position_right" { position = { 15 0 } }
+			block "decor_texture_right" { texture = "gfx/interface/component_tiles/estates/estates_frame_decor_crown.dds" }
+			texture_density = 2 mirror = horizontal using = non_clickable_color_gold_texture
+		}
+	}
+
+	type estate_card_background = widget {
+		layoutpolicy_horizontal = expanding size = { 100% 100% } ignore_layout = yes
+		icon = { size = { 5 75 } parentanchor = left position = { -5 20 } texture = "gfx/interface/component_tiles/estates/hanging_cloth_sides.dds" texture_density = 2 color = "[Estate.GetType.GetMapColor]" }
+		icon = { size = { 5 75 } parentanchor = right position = { 5 20 } texture = "gfx/interface/component_tiles/estates/hanging_cloth_sides.dds" texture_density = 2 mirror = horizontal color = "[Estate.GetType.GetMapColor]" }
+	}
+
+	type estate_add_reform_button = icon {
+		size = { 32 45 } using = color_mid_blue_texture texture_density = 2 using = overlay_texture_overlay
+		icon = {
+			block "estate_add_reform_button_icon_size" { size = { 80% 60% } }
+			parentanchor = center texture = "gfx/interface/buttons/estate_privileges/ep_plus.dds" texture_density = 2
+			modify_texture = { using = color_new_gold_texture blend_mode = add }
+		}
+		block "estate_add_reform_button" {
+			card_header_button_04 = {
+				size = { 100% 100% } tooltipwidget = { BasicFunctionalTooltip = {} }
+				action_tooltip = {
+					click_type = left click_mode = single title = "REFORMS_SIDEMENU" on_action = "[ShowGovernmentReformsLateralView]"
+					enabled = "[GreaterThan_int32(Subtract_int32(GovernmentView.GetPossibleReformsAmount, GovernmentView.GetImplementedReforms), '(int32)0')]"
+					conditions = "[MakeItFailLoc('REFORMS_AT_MAXIMUM_CAPACITY')]"
+				}
+				action_tooltip = {
+					click_type = left click_mode = single click_modifier = ctrl title = "REFORMS_SIDEMENU_FULLSCREEN" on_action = "[ShowGovernmentReformsPerAgeLateralView]"
+					enabled = "[GreaterThan_int32(Subtract_int32(GovernmentView.GetPossibleReformsAmount, GovernmentView.GetImplementedReforms), '(int32)0')]"
+					conditions = "[MakeItFailLoc('REFORMS_AT_MAXIMUM_CAPACITY')]"
+				}
+			}
+		}
+	}
+}

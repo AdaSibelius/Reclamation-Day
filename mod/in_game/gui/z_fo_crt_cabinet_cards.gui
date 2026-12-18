@@ -1,0 +1,178 @@
+﻿# Targeted additive override of `cabinet_card` and `cabinet_character_button` from `shared/cabinet_cards.gui`.
+# Leaves `shared/cabinet_cards.gui`, `cabinet_item_advisor_action_provider`, and `cabinet_card_header_content` untouched.
+
+types FoCrtCabinetCardsOverride {
+	type cabinet_card = widget {
+		block "cabinet_card_size" { size = { 465 120 } }
+		layoutpolicy_vertical = expanding
+
+		background = { using = color_white_texture color = { 0.020 0.047 0.027 1.0 } }
+
+		vbox = {
+			layoutpolicy_horizontal = expanding layoutpolicy_vertical = expanding spacing = 4
+
+			widget = {
+				layoutpolicy_horizontal = expanding size = { -1 36 }
+
+				button = {
+					layoutpolicy_horizontal = expanding size = { 100% 36 }
+					texture = "gfx/interface/fo_ui/crt/fo_crt_btn_flat.dds" texture_density = 1
+					spriteType = Corneredstretched spriteborder = { 4 4 } frame_grid = { 4 1 }
+					using = button_common_properties_template
+
+					block "cabinet_action_tt" {
+						button_tooltip_override = { title = "CABINET_ACTION_SIDEMENU" }
+						tooltipwidget = { using = action_tooltip_pop_out }
+						action_tooltip = { click_type = left click_mode = single title = "CABINET_ACTION_SIDEMENU" on_action = "[CabinetItem.SelectCabinetAction]" }
+						action_tooltip = {
+							click_type = right click_mode = single
+							conditions = "[MakeItFailIfLoc(Not(CabinetItem.IsChangeCabinetActionTargetEnabled), 'CANNOT_CABINET_ACTION_SIDEMENU_RMB')]"
+							title = "CABINET_ACTION_SIDEMENU_RMB"
+							visible = "[CabinetItem.IsChangeCabinetActionTargetVisible]"
+							enabled = "[CabinetItem.IsChangeCabinetActionTargetEnabled]"
+							on_action = "[CabinetItem.ChangeCabinetActionTarget]"
+						}
+					}
+
+					using = cabinet_card_header_content
+				}
+
+				block "header_content_empty" {}
+			}
+
+			hbox = {
+				visible = "[Not(LateralView.Vars.Exists('cabinet_compacted'))]"
+				layoutpolicy_horizontal = expanding layoutpolicy_vertical = expanding spacing = 8 margin = { 4 2 }
+
+				widget = {
+					visible = "[Not(Cabinet.IsCharacterSet)]" size = { 62 72 }
+					block "no_advisor_portrait" {
+						portrait_standard_head_button = {
+							parentanchor = hcenter|bottom size = { 55 70 } position = { 0 6 }
+							block "cabinet_char_action" {}
+							datacontext = "[Cabinet.GetCharacter]"
+							blockoverride "character_tooltip" { tooltipwidget = { using = appoint_cabinet_member } }
+							blockoverride "portrait_click" { using = cabinet_item_advisor_action_provider }
+							blockoverride "character_contextmenu" {}
+							blockoverride "rightclick" {}
+							blockoverride "hover" {}
+						}
+					}
+				}
+
+				widget = {
+					visible = "[Cabinet.IsCharacterSet]" size = { 68 72 } allow_outside = yes
+					character_frame_small = {
+						parentanchor = center
+						blockoverride "character_frame_size" { size = { 58 68 } }
+						blockoverride "portrait_datacontext" { datacontext = "[Cabinet.GetCharacter]" }
+						blockoverride "character_portrait_visible" { visible = yes }
+						blockoverride "character_portrait_ani_visible" { visible = no }
+					}
+					widget = {
+						ignore_layout = yes parentanchor = hcenter|top position = { 0 -6 }
+						visible = "[Cabinet.GetCharacter.IsHeadOfCabinet]"
+						tooltip = "[head_of_the_cabinet|e]" tagtooltip_enabled = yes size = { 18 18 }
+						icon = { size = { 100% 100% } parentanchor = center texture = "gfx/interface/icons/character_roles/head_of_cabinet.dds" }
+					}
+				}
+
+				vbox = {
+					block "char_abilities_visible" { visible = no }
+					layoutpolicy_vertical = expanding spacing = 2
+					tagtooltip_enabled = yes datacontext = "[Cabinet.GetCharacter]" tooltip = "[Character.GetAbilityTooltip]"
+					hbox = { spacing = 4 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_phosphor_muted" text = "fo_crt_lbl_adm" } text_single = { visible = "[And(Or(Cabinet.IsActive, Cabinet.IsCharacterSet), Cabinet.GetCharacter.ShowsStats)]" autoresize = yes fontsize = 12 default_format = "#fo_phosphor_mint" text = "[Cabinet.GetCharacter.GetAbility('adm')]" } }
+					hbox = { spacing = 4 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_phosphor_muted" text = "fo_crt_lbl_dip" } text_single = { visible = "[And(Or(Cabinet.IsActive, Cabinet.IsCharacterSet), Cabinet.GetCharacter.ShowsStats)]" autoresize = yes fontsize = 12 default_format = "#fo_phosphor_mint" text = "[Cabinet.GetCharacter.GetAbility('dip')]" } }
+					hbox = { spacing = 4 text_single = { autoresize = yes fontsize = 10 default_format = "#fo_phosphor_muted" text = "fo_crt_lbl_mil" } text_single = { visible = "[And(Or(Cabinet.IsActive, Cabinet.IsCharacterSet), Cabinet.GetCharacter.ShowsStats)]" autoresize = yes fontsize = 12 default_format = "#fo_phosphor_mint" text = "[Cabinet.GetCharacter.GetAbility('mil')]" } }
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding layoutpolicy_vertical = expanding spacing = 3
+
+					text_single = { visible = "[Not(Cabinet.IsCharacterSet)]" layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_phosphor_mint" text = "fo_crt_empty_seat" }
+					text_single = { visible = "[Not(Cabinet.IsActive)]" layoutpolicy_horizontal = expanding autoresize = yes align = left|nobaseline fontsize = 11 default_format = "#fo_phosphor" text = "fo_crt_no_directive" }
+
+					vbox = {
+						visible = "[Cabinet.IsActive]" layoutpolicy_horizontal = expanding spacing = 3
+						datacontext = "[Cabinet]" tooltipwidget = { using = action_progress_tooltip }
+
+						progressbar = {
+							visible = "[Cabinet.HasCabinetProgress]" layoutpolicy_horizontal = expanding size = { -1 10 }
+							value = "[FixedPointToFloat(Cabinet.GetActionNumProgress)]" min = 0 max = 100
+							texture_density = 1 spriteType = Corneredtiled spriteborder = { 2 2 }
+							noprogresstexture = "gfx/interface/fo_ui/crt/fo_crt_bar_track.dds"
+							progresstexture = "gfx/interface/fo_ui/crt/fo_crt_bar_fill.dds"
+						}
+						text_multi = { layoutpolicy_horizontal = expanding autoresize = yes multiline = yes max_width = 250 align = left|nobaseline fontsize = 11 default_format = "#fo_phosphor" text = "[Cabinet.GetActionProgressLongWordier]" }
+					}
+
+					datacontext = "[GetQuickCabinetCardModifier(GetPlayer.Self, Cabinet.Self).GetCabinetCardModifier]"
+					hbox = {
+						visible = "[Not(IsDataModelEmpty(CabinetCardModifier.GetEntries))]"
+						layoutpolicy_horizontal = expanding spacing = 6
+						hbox = {
+							spacing = 6 datamodel = "[DataModelFirst(CabinetCardModifier.GetEntries, '(int32)3')]"
+							item = {
+								hbox = {
+									spacing = 3 tooltipwidget = { using = effective_skill_tooltip }
+									text_single = { autoresize = yes fontsize = 10 default_format = "#fo_phosphor_muted" text = "[CabinetCardModifierEntry.GetKey]" }
+									text_single = { autoresize = yes fontsize = 11 default_format = "#fo_phosphor_mint" text = "[CabinetCardModifierEntry.GetValue]" }
+								}
+							}
+						}
+						text_single = {
+							visible = "[GreaterThan_int32(CabinetCardModifier.GetNumEntries, '(int32)3')]"
+							autoresize = yes fontsize = 11 default_format = "#fo_phosphor_mint"
+							raw_text = "+[Subtract_int32(CabinetCardModifier.GetNumEntries, '(int32)3')]"
+							datacontext = "[Cabinet]" tooltipwidget = { using = extra_modifiers_tooltip }
+						}
+						expand = {}
+					}
+					expand = {}
+				}
+			}
+		}
+	}
+
+	type cabinet_character_button = button {
+		layoutpolicy_horizontal = expanding size = { -1 30 }
+		texture = "gfx/interface/fo_ui/crt/fo_crt_btn_flat.dds" texture_density = 1
+		spriteType = Corneredstretched spriteborder = { 4 4 } frame_grid = { 4 1 }
+		using = button_common_properties_template using = button_action
+
+		hbox = {
+			margin = { 8 2 } spacing = 6
+
+			text_single = {
+				visible = "[Not(Cabinet.IsCharacterSet)]"
+				layoutpolicy_horizontal = expanding autoresize = no size = { -1 24 }
+				align = left|nobaseline fontsize = 12 default_format = "#fo_phosphor_mint"
+				raw_text = "+ [Localize('ADD_CABINET_CHARACTER')]"
+			}
+
+			icon = {
+				visible = "[And(Cabinet.IsCharacterSet, LateralView.Vars.Exists('cabinet_compacted'))]" size = { 22 22 }
+				texture = "[GetEstateIcon(Cabinet.GetCharacter.GetEstateType)]"
+				datacontext = "[Cabinet.GetCharacter.GetCourtCountry.GetGovernment.GetEstate(Cabinet.GetCharacter.GetEstateType)]"
+				datacontext = "[Cabinet.GetCharacter.GetCourtCountry]" tooltipwidget = { using = Estate_tooltip }
+			}
+
+			text_single = { visible = "[And(Cabinet.IsCharacterSet, Cabinet.GetCharacter.IsHeadOfCabinet)]" autoresize = yes fontsize = 10 default_format = "#fo_phosphor_mint" text = "fo_crt_lbl_head_of_cabinet" }
+
+			textbox = {
+				visible = "[Cabinet.IsCharacterSet]"
+				raw_text = "#fo_phosphor_white [Cabinet.GetCharacter.GetNameToFitWithNoTooltip(Select_int32(LateralView.Vars.Exists('cabinet_compacted'), '(int32)20', '(int32)-1'), '(bool)no')], [Cabinet.GetCharacter.GetAgeInYears]#!"
+				font = FoTerminalFont fontsize = 12 default_format = "#fo_phosphor_white" fonttintcolor = { 0.722 1.0 0.808 1.0 }
+				align = left|nobaseline elide = right maximumsize = { 260 -1 } autoresize = yes
+			}
+
+			expand = {}
+
+			hbox = {
+				visible = "[Cabinet.IsCharacterSet]" spacing = 3
+				datamodel = "[Cabinet.GetCharacter.GetTraitsByCategory('cabinet')]"
+				item = { widget = { size = { 22 22 } using = trait_item blockoverride "trait_item_size" { size = { 22 22 } } } }
+			}
+		}
+	}
+}
