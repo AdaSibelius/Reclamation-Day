@@ -188,16 +188,19 @@ types FoWhitespringForeignTypes {
 						fo_whitespring_stat_cell = {
 							tooltipwidget = { using = towns_or_cities_tooltip }
 							blockoverride "fo_ws_stat_label" { text = "game_concept_locations" }
+							blockoverride "fo_ws_stat_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.102 0.180 0.298 1.0 } }
 							blockoverride "fo_ws_stat_val" { text = "[Country.GetOwnedLocationCount|L]" }
 						}
 						icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 						fo_whitespring_stat_cell = {
 							blockoverride "fo_ws_stat_label" { text = "game_concept_population" }
+							blockoverride "fo_ws_stat_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.102 0.180 0.298 1.0 } }
 							blockoverride "fo_ws_stat_val" { raw_text = "[Select_CString(HasTotalPopulationIntelOn(Country.Self), Country.GetTotalPopulation, Localize('INTEL_FOG_TOTAL_POPULATION_UNKNOWN'))]" }
 						}
 						icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 						fo_whitespring_stat_cell = {
 							blockoverride "fo_ws_stat_label" { text = "game_concept_institutions" }
+							blockoverride "fo_ws_stat_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.102 0.180 0.298 1.0 } }
 							blockoverride "fo_ws_stat_val" { raw_text = "[Country.GetInstitutionEmbracedCount]/[Country.GetInstitutionActiveCount]" }
 						}
 					}

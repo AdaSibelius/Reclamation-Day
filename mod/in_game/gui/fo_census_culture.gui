@@ -9,8 +9,8 @@ types CultureOverview {
 			icon = { size = { 28 28 } texture = "gfx/interface/icons/culture/primary_culture.dds" }
 			vbox = {
 				layoutpolicy_horizontal = expanding spacing = 1
-				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_cobalt_mono" text = "fo_census_culture_hdr" }
-				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 13 default_format = "#fo_ink_charcoal_bold" text = "[CountryCultureLateralView.GetCulture.GetNameWithNoTooltip]" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } align = left|nobaseline fontsize = 10 default_format = "#fo_ink_cobalt_mono" text = "fo_census_culture_hdr" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right align = left|nobaseline fontsize = 13 default_format = "#fo_ink_charcoal_bold" text = "[CountryCultureLateralView.GetCulture.GetNameWithNoTooltip]" }
 			}
 			text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_cobalt_mono" raw_text = "[CountryCultureLateralView.GetCountry.GetTotalCultureCapacityUsed|2]/[CountryCultureLateralView.GetCountry.GetCulturalCapacity|2]" }
 		}
@@ -69,9 +69,9 @@ types CultureOverview {
 							margin = { 8 2 } spacing = 6
 							vbox = {
 								layoutpolicy_horizontal = expanding spacing = 1
-								text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[ImportantCultureItem.GetCulture.GetNameWithNoTooltip]" }
+								text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[ImportantCultureItem.GetCulture.GetNameWithNoTooltip]" }
 								text_single = {
-									autoresize = yes fontsize = 10 default_format = "#fo_ink_muted"
+									layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } elide = right align = left|nobaseline fontsize = 10 default_format = "#fo_ink_muted"
 									raw_text = "[Select_CString(ImportantCultureItem.IsPrimary, Localize('game_concept_primary_culture'), Select_CString(ImportantCultureItem.IsAccepted, Localize('game_concept_accepted_culture'), Select_CString(ImportantCultureItem.IsTolerated, Localize('game_concept_tolerated_culture'), Localize('game_concept_non_accepted_culture'))))]"
 								}
 							}

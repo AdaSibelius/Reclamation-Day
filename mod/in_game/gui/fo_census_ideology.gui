@@ -9,8 +9,8 @@ types FoCensusIdeologyTypes {
 			icon = { size = { 28 28 } texture = "[GetReligionIcon(CountryReligionLateralView.GetReligion)]" }
 			vbox = {
 				layoutpolicy_horizontal = expanding spacing = 1
-				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_cobalt_mono" text = "fo_census_ideology_hdr" }
-				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 13 default_format = "#fo_ink_charcoal_bold" text = "[CountryReligionLateralView.GetReligion.GetNameWithNoTooltip]" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } align = left|nobaseline fontsize = 10 default_format = "#fo_ink_cobalt_mono" text = "fo_census_ideology_hdr" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right align = left|nobaseline fontsize = 13 default_format = "#fo_ink_charcoal_bold" text = "[CountryReligionLateralView.GetReligion.GetNameWithNoTooltip]" }
 			}
 			text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_cobalt_mono" text = "[CountryReligionLateralView.GetCountry.GetReligiousUnity|2%]" }
 		}
@@ -122,8 +122,8 @@ types FoCensusIdeologyTypes {
 								icon = { size = { 24 24 } texture = "[GetReligionIcon(ImportantReligionItem.GetReligion.Self)]" }
 								vbox = {
 									layoutpolicy_horizontal = expanding spacing = 1
-									text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[ImportantReligionItem.GetReligion.GetNameWithNoTooltip]" }
-									text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_muted" text = "[ImportantReligionItem.GetReligion.GetGroup.GetName]" }
+									text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[ImportantReligionItem.GetReligion.GetNameWithNoTooltip]" }
+									text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } elide = right align = left|nobaseline fontsize = 10 default_format = "#fo_ink_muted" text = "[ImportantReligionItem.GetReligion.GetGroup.GetName]" }
 								}
 								text_single = {
 									visible = "[Not(ImportantReligionItem.IsPercentSizeAlmostZero)]"

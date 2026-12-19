@@ -38,7 +38,8 @@ types FoWhitespringHeaderTypes {
 	}
 
 	type fo_whitespring_stat_cell = vbox {
-		layoutpolicy_horizontal = expanding spacing = 1 margin = { 4 2 }
+		block "fo_ws_cell_layout" { layoutpolicy_horizontal = expanding }
+		spacing = 1 margin = { 4 2 }
 		text_single = {
 			layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } elide = right
 			align = center|nobaseline fontsize = 9 default_format = "#fo_ink_muted" block "fo_ws_stat_label" { raw_text = "" }
@@ -160,7 +161,7 @@ types FoWhitespringHeaderTypes {
 			background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
 
 			fo_whitespring_stat_cell = {
-				size = { 74 -1 } layoutpolicy_horizontal = fixed
+				blockoverride "fo_ws_cell_layout" { layoutpolicy_horizontal = fixed minimumsize = { 70 36 } maximumsize = { 70 -1 } }
 				tooltipwidget = { SimpleContextualStringPairTooltipType = { blockoverride "concept_link" { text = "[opinion|e]" } lowpriotextcontext = "[Country.GetDiplomacy.GetOpinionDescription(GetPlayer)]" } }
 				blockoverride "fo_ws_stat_label" { text = "fo_whitespring_telemetry_opinion" }
 				blockoverride "fo_ws_stat_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.102 0.180 0.298 1.0 } }
@@ -168,7 +169,7 @@ types FoWhitespringHeaderTypes {
 			}
 			icon = { size = { 1 30 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 			fo_whitespring_stat_cell = {
-				size = { 70 -1 } layoutpolicy_horizontal = fixed
+				blockoverride "fo_ws_cell_layout" { layoutpolicy_horizontal = fixed minimumsize = { 66 36 } maximumsize = { 66 -1 } }
 				tooltipwidget = { SimpleContextualStringPairTooltipType = { blockoverride "concept_link" { text = "[trust|e]" } lowpriotextcontext = "[Country.GetDiplomacy.GetTrustDescription(GetPlayer)]" } }
 				blockoverride "fo_ws_stat_label" { text = "fo_whitespring_telemetry_trust" }
 				blockoverride "fo_ws_stat_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.102 0.180 0.298 1.0 } }
@@ -176,14 +177,16 @@ types FoWhitespringHeaderTypes {
 			}
 			icon = { size = { 1 30 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 			fo_whitespring_stat_cell = {
-				size = { 80 -1 } layoutpolicy_horizontal = fixed tooltipwidget = { using = AntagonismTooltip }
+				blockoverride "fo_ws_cell_layout" { layoutpolicy_horizontal = fixed minimumsize = { 80 36 } maximumsize = { 80 -1 } }
+				tooltipwidget = { using = AntagonismTooltip }
 				blockoverride "fo_ws_stat_label" { text = "fo_whitespring_telemetry_antagonism" }
 				blockoverride "fo_ws_stat_fmt" { default_format = "#fo_ink_crimson_mono" }
 				blockoverride "fo_ws_stat_val" { raw_text = "[ForeignCountryView.GetCountry.GetDiplomacy.GetAntagonismTowards(ForeignCountryView.GetPlayer)|2]" }
 			}
 			icon = { size = { 1 30 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 			fo_whitespring_stat_cell = {
-				size = { 74 -1 } layoutpolicy_horizontal = fixed tooltipwidget = { using = foreign_wars_list_tooltip }
+				blockoverride "fo_ws_cell_layout" { layoutpolicy_horizontal = fixed minimumsize = { 76 36 } maximumsize = { 76 -1 } }
+				tooltipwidget = { using = foreign_wars_list_tooltip }
 				blockoverride "fo_ws_stat_label" { text = "fo_whitespring_telemetry_wars" }
 				blockoverride "fo_ws_stat_fmt" { default_format = "#fo_ink_crimson_mono" }
 				blockoverride "fo_ws_stat_val" { raw_text = "[GetDataModelSize(ForeignCountryView.GetWars)]" }
