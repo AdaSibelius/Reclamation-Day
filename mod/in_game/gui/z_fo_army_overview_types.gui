@@ -40,7 +40,7 @@ types FoArmyOverviewTypes {
 				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono" text = "[Unit.GetVisualStrength]" }
 				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[Unit.GetLocation.GetNameWithNoTooltip]" }
 				expand = {}
-				text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_army_mono" raw_text = "[Unit.GetMoralePercent|0%]" tooltipwidget = { using = UnitMorale_tooltip } }
+				text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_army_mono" raw_text = "[Unit.GetMoralePercent|0%/]" tooltipwidget = { using = UnitMorale_tooltip } }
 			}
 		}
 	}

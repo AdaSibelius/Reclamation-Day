@@ -79,9 +79,17 @@ types FoSelectInteractionTargetTypes {
 					blockoverride "scroll_list_is_empty" { visible = "[Not(GreaterThan_int32(GetDataModelSize(SelectInteractionTargetView.GetTargetObjects), '(int32)0'))]" }
 					blockoverride "scroll_list_is_empty_text" { text = "[SelectInteractionTargetView.GetNoneAvailableTextOnlyHeader]" }
 
+					blockoverride "fo_paper_sort_hdr_bg" { background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } }
 					blockoverride "sort_buttons_filtered_list" {
 						datamodel = "[FilteredSortedList.GetSortKeys]"
-						item = { sort_by_key_button = { blockoverride "sort_by_key_button_datacontext" {} size = "[SortKey.GetSize]" visible = "[SortKey.IsVisible]" } }
+						item = {
+							fo_paper_sort_btn = {
+								size = "[SortKey.GetSize]" visible = "[SortKey.IsVisible]"
+								blockoverride "fo_sort_datacontext" {}
+								blockoverride "fo_sort_bg" { background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } } }
+								blockoverride "fo_sort_active_bar" { texture = "gfx/interface/fo_ui/gov/fo_medtek_rule.dds" }
+							}
+						}
 					}
 
 					blockoverride "scroll_list_layout" {

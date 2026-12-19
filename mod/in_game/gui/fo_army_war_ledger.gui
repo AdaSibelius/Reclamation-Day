@@ -17,12 +17,12 @@ types FoArmyWarLedgerTypes {
 						layoutpolicy_horizontal = expanding spacing = 8
 						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_army_mono" text = "fo_army_lbl_attackers" }
 						expand = {}
-						text_single = { autoresize = yes fontsize = 13 default_format = "#fo_ink_display" raw_text = "[WarLateralView.GetWarScore|+=1%]" tooltipwidget = { using = WarScore_tooltip } }
+						text_single = { autoresize = yes fontsize = 13 default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } raw_text = "[WarLateralView.GetWarScore|+=1%/]" tooltipwidget = { using = WarScore_tooltip } }
 						expand = {}
 						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_crimson_mono" text = "fo_army_lbl_defenders" }
 					}
 					fo_army_bar_olive = { layoutpolicy_horizontal = expanding size = { -1 12 } min = 0 max = 200 value = "[Add_float('(float)100.0', FixedPointToFloat(WarLateralView.GetWarScore))]" tooltipwidget = { using = WarScore_tooltip } }
-					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[WarLateralView.GetWar.GetWarGoal.GetName]" }
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = center|nobaseline fontsize = 10 default_format = "#fo_slocum_ink_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } text = "[WarLateralView.GetWar.GetWarGoal.GetName]" }
 				}
 				country_flag_small = { datacontext = "[WarLateralView.GetDefenderLeader]" size = { 54 36 } }
 			}
@@ -30,17 +30,112 @@ types FoArmyWarLedgerTypes {
 
 		hbox = {
 			layoutpolicy_horizontal = expanding spacing = 6
-			fo_paper_action_btn = {
-				size = { -1 30 } enabled = "[WarLateralView.GetEnforceAttackerPeace.IsEnabled]"
-				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetEnforceAttackerPeace.GetTitle]" }
-				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "ENFORCE_PEACE" enabled = "[WarLateralView.GetEnforceAttackerPeace.IsEnabled]" on_action = "[WarLateralView.GetEnforceAttackerPeace.OnClick]" } }
-				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = enforce_peace_tooltip } }
+			visible = "[And(WarLateralView.IsPlayerInWar, Not(WarLateralView.GetWar.IsCivilWar))]"
+			widget = {
+				size = { 30 30 }
+				visible = "[WarLateralView.IsWhitePeaceVisible]"
+				using = white_peace_tooltip
+				background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+				icon = { parentanchor = center size = { 22 22 } texture = "gfx/interface/icons/alerts_icons/alert_they_can_white_peace.dds" }
+			}
+			widget = {
+				size = { 30 30 }
+				visible = "[WarLateralView.IsEnforcePeaceVisible]"
+				using = enforce_peace_tooltip
+				background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+				icon = { parentanchor = center size = { 22 22 } texture = "gfx/interface/icons/alerts_icons/wargoal_accepted.dds" }
 			}
 			fo_paper_action_btn = {
-				size = { -1 30 } enabled = "[WarLateralView.GetEnforceDefenderPeace.IsEnabled]"
+				size = { -1 30 } enabled = "[WarLateralView.TogglePeaceViewEnabled]"
+				blockoverride "fo_paper_action_align" { align = center|nobaseline }
+				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
+				blockoverride "fo_paper_action_left" { icon = { size = { 16 16 } texture = "gfx/interface/icons/flat_icons/war_view/offer_peace_button.dds" tintcolor = { 0.110 0.106 0.098 1.0 } state = { name = hover duration = 0.03 alpha = 0 } state = { name = unhover duration = 0.03 alpha = 1 } } }
+				blockoverride "fo_paper_action_left_hover" { icon = { size = { 16 16 } texture = "gfx/interface/icons/flat_icons/war_view/offer_peace_button.dds" tintcolor = { 0.918 0.890 0.824 1.0 } alpha = 0 state = { name = hover duration = 0.03 alpha = 1 } state = { name = unhover duration = 0.03 alpha = 0 } } }
+				blockoverride "fo_paper_action_text" { text = "PEACETITLE" }
+				blockoverride "fo_paper_action_setup" {
+					action_tooltip = {
+						title = "PEACETITLE" click_type = left click_mode = single
+						conditions = "[WarLateralView.TogglePeaceViewTooltip]"
+						enabled = "[WarLateralView.TogglePeaceViewEnabled]"
+						on_action = "[WarLateralView.ShowPeaceOfferLateralView]"
+					}
+				}
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = sue_for_peace_action_tooltip } }
+			}
+			fo_paper_action_btn = {
+				size = { -1 30 } visible = "[WarLateralView.IsDefenderUnconditionalSurrenderVisible]"
+				enabled = "[WarLateralView.GetDefenderUnconditionalSurrender.IsEnabled]"
+				datacontext = "[WarLateralView.GetDefenderUnconditionalSurrender]"
+				blockoverride "fo_paper_action_align" { align = center|nobaseline }
+				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
+				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetDefenderUnconditionalSurrender.GetTitle]" }
+				blockoverride "fo_paper_action_setup" {
+					action_tooltip = {
+						click_type = left click_mode = confirm
+						title = "[WarLateralView.GetDefenderUnconditionalSurrender.GetTitle]"
+						on_action = "[WarLateralView.GetDefenderUnconditionalSurrender.OnClick]"
+						visible = "[WarLateralView.IsDefenderUnconditionalSurrenderVisible]"
+						enabled = "[WarLateralView.GetDefenderUnconditionalSurrender.IsEnabled]"
+						conditions = "[WarLateralView.GetDefenderUnconditionalSurrender.GetTooltip]"
+					}
+				}
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = diplomatic_action_tooltip } }
+			}
+			fo_paper_action_btn = {
+				size = { -1 30 } visible = "[WarLateralView.IsAttackerUnconditionalSurrenderVisible]"
+				enabled = "[WarLateralView.GetAttackerUnconditionalSurrender.IsEnabled]"
+				datacontext = "[WarLateralView.GetAttackerUnconditionalSurrender]"
+				blockoverride "fo_paper_action_align" { align = center|nobaseline }
+				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
+				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetAttackerUnconditionalSurrender.GetTitle]" }
+				blockoverride "fo_paper_action_setup" {
+					action_tooltip = {
+						click_type = left click_mode = confirm
+						title = "[WarLateralView.GetAttackerUnconditionalSurrender.GetTitle]"
+						on_action = "[WarLateralView.GetAttackerUnconditionalSurrender.OnClick]"
+						visible = "[WarLateralView.IsAttackerUnconditionalSurrenderVisible]"
+						enabled = "[WarLateralView.GetAttackerUnconditionalSurrender.IsEnabled]"
+						conditions = "[WarLateralView.GetAttackerUnconditionalSurrender.GetTooltip]"
+					}
+				}
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = diplomatic_action_tooltip } }
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			visible = "[And(Not(WarLateralView.IsPlayerInWar), Or3(Player.IsGreatPower, Player.GetDiplomacy.IsRival(WarLateralView.GetEnemyLeader), Player.GetDiplomacy.IsRival(WarLateralView.GetFriendlyLeader)))]"
+			fo_paper_action_btn = {
+				size = { -1 30 } visible = "[Player.IsGreatPower]" enabled = "[WarLateralView.GetEnforceAttackerPeace.IsEnabled]"
+				blockoverride "fo_paper_action_align" { align = center|nobaseline }
+				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
+				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetEnforceAttackerPeace.GetTitle]" }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "[WarLateralView.GetEnforceAttackerPeace.GetTooltip]" enabled = "[WarLateralView.GetEnforceAttackerPeace.IsEnabled]" on_action = "[WarLateralView.GetEnforceAttackerPeace.OnClick]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+			fo_paper_action_btn = {
+				size = { -1 30 } visible = "[Player.IsGreatPower]" enabled = "[WarLateralView.GetEnforceDefenderPeace.IsEnabled]"
+				blockoverride "fo_paper_action_align" { align = center|nobaseline }
+				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
 				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetEnforceDefenderPeace.GetTitle]" }
-				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "ENFORCE_PEACE" enabled = "[WarLateralView.GetEnforceDefenderPeace.IsEnabled]" on_action = "[WarLateralView.GetEnforceDefenderPeace.OnClick]" } }
-				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = enforce_peace_tooltip } }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "[WarLateralView.GetEnforceDefenderPeace.GetTooltip]" enabled = "[WarLateralView.GetEnforceDefenderPeace.IsEnabled]" on_action = "[WarLateralView.GetEnforceDefenderPeace.OnClick]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+			fo_paper_action_btn = {
+				size = { -1 30 } visible = "[Player.GetDiplomacy.IsRival(WarLateralView.GetEnemyLeader)]" enabled = "[WarLateralView.GetInterveneInAttackerWar.IsEnabled]"
+				blockoverride "fo_paper_action_align" { align = center|nobaseline }
+				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
+				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetInterveneInAttackerWar.GetTitle]" }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "[WarLateralView.GetInterveneInAttackerWar.GetTooltip]" enabled = "[WarLateralView.GetInterveneInAttackerWar.IsEnabled]" on_action = "[WarLateralView.GetInterveneInAttackerWar.OnClick]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+			fo_paper_action_btn = {
+				size = { -1 30 } visible = "[Player.GetDiplomacy.IsRival(WarLateralView.GetFriendlyLeader)]" enabled = "[WarLateralView.GetInterveneInDefenderWar.IsEnabled]"
+				blockoverride "fo_paper_action_align" { align = center|nobaseline }
+				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
+				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetInterveneInDefenderWar.GetTitle]" }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "[WarLateralView.GetInterveneInDefenderWar.GetTooltip]" enabled = "[WarLateralView.GetInterveneInDefenderWar.IsEnabled]" on_action = "[WarLateralView.GetInterveneInDefenderWar.OnClick]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
 			}
 		}
 	}
@@ -54,6 +149,18 @@ types FoArmyWarLedgerTypes {
 			fo_paper_filtered_list = {
 				datacontext = "[WarLateralView.GetAttackerParticipantsFlattenedSortSearch]"
 				using = layoutpolicy_expanding
+				blockoverride "fo_paper_sort_hdr_bg" { background = { texture = "gfx/interface/fo_ui/army/fo_army_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } }
+				blockoverride "sort_buttons_filtered_list" {
+					datamodel = "[FilteredSortedList.GetSortKeys]"
+					item = {
+						fo_paper_sort_btn = {
+							using = layoutpolicy_expanding
+							blockoverride "fo_sort_datacontext" {}
+							blockoverride "fo_sort_bg" { background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } } }
+							blockoverride "fo_sort_active_bar" { texture = "gfx/interface/fo_ui/army/fo_army_bar_olive.dds" }
+						}
+					}
+				}
 				blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(WarLateralView.GetAttackerParticipantsFlattened)]" }
 				blockoverride "scroll_list_is_empty_text" { text = "WAR_SCROLL_LIST_EMPTY" }
 				blockoverride "scroll_list_layout" {
@@ -76,6 +183,18 @@ types FoArmyWarLedgerTypes {
 			fo_paper_filtered_list = {
 				datacontext = "[WarLateralView.GetDefenderParticipantsFlattenedSortSearch]"
 				using = layoutpolicy_expanding
+				blockoverride "fo_paper_sort_hdr_bg" { background = { texture = "gfx/interface/fo_ui/army/fo_army_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } }
+				blockoverride "sort_buttons_filtered_list" {
+					datamodel = "[FilteredSortedList.GetSortKeys]"
+					item = {
+						fo_paper_sort_btn = {
+							using = layoutpolicy_expanding
+							blockoverride "fo_sort_datacontext" {}
+							blockoverride "fo_sort_bg" { background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } } }
+							blockoverride "fo_sort_active_bar" { texture = "gfx/interface/fo_ui/army/fo_army_bar_olive.dds" }
+						}
+					}
+				}
 				blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(WarLateralView.GetDefenderParticipantsFlattened)]" }
 				blockoverride "scroll_list_is_empty_text" { text = "WAR_SCROLL_LIST_EMPTY" }
 				blockoverride "scroll_list_layout" {

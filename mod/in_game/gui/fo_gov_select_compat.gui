@@ -75,7 +75,7 @@ template fo_select_target_estate_filters {
 				down = "[SearchBar.IsFilterEnabledByKey(GetCharacterEstateSearchFilterKey(Estate.GetType))]"
 				action_tooltip = { click_type = left click_mode = single title = "[Estate.GetType.GetName]" on_action = "[SearchBar.ToggleFilterByKey(GetCharacterEstateSearchFilterKey(Estate.GetType))]" }
 				tooltipwidget = { BasicFunctionalTooltip = {} }
-				blockoverride "fo_btn_content" { icon = { parentanchor = center size = { 22 22 } texture = "[GetEstateIcon(Estate.GetType)]" } }
+				blockoverride "fo_btn_content" { icon = { parentanchor = center size = { 22 22 } texture = "[GetEstateIcon(Estate.GetType)]" tintcolor = { 0.110 0.106 0.098 1.0 } } }
 			}
 		}
 	}

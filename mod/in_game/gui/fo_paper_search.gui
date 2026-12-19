@@ -209,7 +209,7 @@
 				size = { 16 16 }
 				texture = "[SortKey.GetIcon]" texture_density = 2
 				tintcolor = { 0.110 0.106 0.098 1.0 }
-				alpha = "[Select_float(SortKey.IsSortedBy, '(float)1.0', '(float)0.68')]"
+				alpha = "[Select_float(SortKey.IsSortedBy, '(float)1.0', '(float)0.82')]"
 			}
 			text_single = {
 				visible = "[And(SortKey.IsSortedBy, Not(SortKey.IsSortedInDescending))]"

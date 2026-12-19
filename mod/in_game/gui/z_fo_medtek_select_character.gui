@@ -11,6 +11,15 @@ types FoMedtekSelectCharacterOverride {
 			background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_section_band.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 3 } }
 		}
 
+		blockoverride "header_button" {
+			button = {
+				size = { 100% 100% }
+				texture = "gfx/interface/fo_ui/gov/fo_medtek_section_band.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 6 3 }
+				effectname = "NoHighlight"
+				block "header_content" {}
+			}
+		}
+
 		blockoverride "header_content" {
 			datacontext = "[InteractionTarget.GetCharacter]"
 

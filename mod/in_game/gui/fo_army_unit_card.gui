@@ -56,7 +56,7 @@ types FoArmyUnitCardTypes {
 						layoutpolicy_horizontal = expanding spacing = 10
 						text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_mono" text = "[Unit.GetVisualStrength]" }
 						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[Location.GetNameWithNoTooltip]" }
-						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_army_mono" raw_text = "[Unit.GetMoralePercent|0%]" tooltipwidget = { using = UnitMorale_tooltip } }
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_army_mono" raw_text = "[Unit.GetMoralePercent|0%/]" tooltipwidget = { using = UnitMorale_tooltip } }
 						expand = {}
 					}
 					fo_army_bar_olive = { layoutpolicy_horizontal = expanding size = { -1 7 } max = 100 value = "[Unit.GetMoralePercent]" }
@@ -104,9 +104,9 @@ types FoArmyUnitCardTypes {
 					hbox = {
 						size = { 100% 100% } margin = { 8 0 } spacing = 6
 						unit_category_secondary_icon = { size = { 16 16 } }
-						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal" text = "[SubUnit.GetName]" }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal" text = "[SubUnit.GetNameWithNoTooltip]" }
 						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono" text = "[SubUnit.GetStrength]" }
-						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_army_mono" raw_text = "[SubUnit.GetMoralePercent|0%]" tooltipwidget = { using = subunit_morale_tooltip } }
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_army_mono" raw_text = "[SubUnit.GetMoralePercent|0%/]" tooltipwidget = { using = subunit_morale_tooltip } }
 					}
 				}
 			}
