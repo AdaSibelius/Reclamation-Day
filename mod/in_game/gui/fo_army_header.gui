@@ -4,10 +4,13 @@ types FoArmyHeaderTypes {
 	type fo_army_masthead = vbox {
 		layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
 		text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_army_mono" block "army_kicker" { text = "fo_army_kicker_overview" } }
-		widget = {
-			layoutpolicy_horizontal = expanding size = { -1 30 } margin = { 34 0 }
-			background = { texture = "gfx/interface/fo_ui/army/fo_army_clip_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
-			text_single = { size = { 100% 100% } margin = { 8 0 } autoresize = no align = center|nobaseline fontsize = 18 elide = right default_format = "#fo_ink_display_white" block "army_title" { text = "MILITARY_TAB" } }
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 34 0 }
+			widget = {
+				layoutpolicy_horizontal = expanding size = { -1 30 }
+				background = { texture = "gfx/interface/fo_ui/army/fo_army_clip_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+				text_single = { size = { 100% 100% } margin = { 8 0 } autoresize = no align = center|nobaseline fontsize = 18 elide = right default_format = "#fo_ink_display_white" block "army_title" { text = "MILITARY_TAB" } }
+			}
 		}
 	}
 
