@@ -1,0 +1,81 @@
+### Reclamation Day — Poseidon Energy Technical Map Typography (UTF-8 without BOM)
+### Replaces vanilla CormorantGaramond medieval serif map labels with mid-century condensed technical sans
+
+fontfiles = {
+	name = "FoMapFontStandard"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_polish" "l_braz_por" "l_turkish" }
+		files = {
+			"fonts/NotoSansMono/NotoSansMono_Condensed-SemiBold.ttf"
+			"fonts/NotoSans/NotoSans-SemiBold.ttf"
+			"fonts/NotoSansSC/NotoSansSC-SemiBold.ttf"
+			"fonts/NotoSansJP/NotoSansJP-SemiBold.ttf"
+			"fonts/NotoSansKR/NotoSansKR-SemiBold.ttf"
+		}
+	}
+
+	group = {
+		languages = { "l_simp_chinese" }
+		files = {
+			"fonts/NotoSansSC/NotoSansSC-SemiBold.ttf"
+			"fonts/NotoSansMono/NotoSansMono_Condensed-SemiBold.ttf"
+			"fonts/NotoSansJP/NotoSansJP-SemiBold.ttf"
+			"fonts/NotoSansKR/NotoSansKR-SemiBold.ttf"
+		}
+	}
+
+	group = {
+		languages = { "l_korean" }
+		files = {
+			"fonts/NotoSansKR/NotoSansKR-SemiBold.ttf"
+			"fonts/NotoSansMono/NotoSansMono_Condensed-SemiBold.ttf"
+			"fonts/NotoSansSC/NotoSansSC-SemiBold.ttf"
+			"fonts/NotoSansJP/NotoSansJP-SemiBold.ttf"
+		}
+	}
+
+	group = {
+		languages = { "l_japanese" }
+		files = {
+			"fonts/NotoSansJP/NotoSansJP-SemiBold.ttf"
+			"fonts/NotoSansMono/NotoSansMono_Condensed-SemiBold.ttf"
+			"fonts/NotoSansSC/NotoSansSC-SemiBold.ttf"
+			"fonts/NotoSansKR/NotoSansKR-SemiBold.ttf"
+		}
+	}
+}
+
+fontfiles = {
+	name = "FoMapFontNumbersFiles"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_simp_chinese" "l_korean" "l_japanese" "l_polish" "l_braz_por" "l_turkish" }
+		files = {
+			"fonts/NotoSansMono/NotoSansMono_Condensed-Medium.ttf"
+			"fonts/NotoSansSC/NotoSansSC-Regular.ttf"
+			"fonts/NotoSansJP/NotoSansJP-Regular.ttf"
+			"fonts/NotoSansKR/NotoSansKR-Regular.ttf"
+		}
+	}
+}
+
+font = {
+	name = "FoMapFont"
+
+	fontstyle = {
+		style = regular
+		fontfiles = "FoMapFontStandard"
+	}
+}
+
+font = {
+	name = "FoMapFontNumbers"
+
+	fontstyle = {
+		style = regular
+		fontfiles = "FoMapFontNumbersFiles"
+	}
+}

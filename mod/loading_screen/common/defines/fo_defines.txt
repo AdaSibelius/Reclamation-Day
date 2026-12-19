@@ -1,5 +1,37 @@
-﻿# Phase 1 additive defines override — tests EU5 native 2102.10.23 calendar handling
+﻿# Reclamation Day — Additive Defines (UTF-8 with BOM)
 NGame = {
 	START_DATE = "2102.10.23"
 	END_DATE = "2402.10.23"
+}
+
+# Poseidon Energy Service / Utility Flat Paper World-Map Skin
+NGraphics = {
+	# Default to flat paper drafting map across all zoom levels for UI unification & CrossOver FPS
+	FLAT_MAP_ZOOM_STEP = 0
+	FLAT_MAP_ZOOM_STEP_FORCE = 0
+
+	# Clean technical coastline & zero-grunge matte drafting-paper grain
+	FLAT_MAP_SDF_NOISE_STRENGTH = 0.0004
+	FLAT_MAP_DETAIL_TILES = 28
+	FLAT_MAP_DETAIL_COAST_TILES = 240
+	FLAT_MAP_DETAIL_REMAP = { 0.0 1.0 0.88 0.98 }
+
+	# Toned drafting-paper land (~#C8C2B2, 1-2 steps darker/cooler than #D6D0C2-#DFDACB UI panels)
+	FLAT_MAP_COLOR_LAND_HSV = { 0.121 0.11 0.74 }
+
+	# Muted Prussian / slate-blue water (~#23415C) with crisp coastal shelf tint (both Blue & Brown modes)
+	FLAT_MAP_COLOR_WATER_BLUE_HSV = { 0.579 0.62 0.37 }
+	FLAT_MAP_COLOR_COAST_BLUE_HSV = { 0.575 0.48 0.48 }
+	FLAT_MAP_COLOR_DETAIL_BLUE_HSV = { 0.585 0.68 0.25 }
+	FLAT_MAP_COLOR_WATER_BROWN_HSV = { 0.579 0.62 0.37 }
+	FLAT_MAP_COLOR_COAST_BROWN_HSV = { 0.575 0.48 0.48 }
+	FLAT_MAP_COLOR_DETAIL_BROWN_HSV = { 0.585 0.68 0.25 }
+
+	# Suppress noisy vanilla medieval terrain tint modulation over procedural contours
+	FLAT_MAP_MATERIAL_COLOR_STRENGTH = 0.0
+}
+
+NMapName = {
+	NAME_FONT_NAME = { "FoMapFont" "FoMapFontNumbers" "MapFontConsole" }
+	MAX_OPACITY = 0.92
 }

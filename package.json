@@ -12,6 +12,7 @@
     "fetch:lore": "node tools/fetch-lore.ts",
     "map:preview": "node tools/render-region-map.ts",
     "build:map": "node tools/build-map.ts",
+    "build:poseidon-map": "node tools/build-poseidon-map.ts",
     "sim:balance": "node tools/sim-balance.ts",
     "check:telemetry": "node tools/parse-telemetry.ts",
     "verify": "npm run typecheck && npm run check:syntax && npm run check:boundaries && npm run check:refs",
