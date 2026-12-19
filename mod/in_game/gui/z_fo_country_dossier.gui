@@ -54,7 +54,7 @@ types SubheaderTypes {
 				default_format = "#fo_ink_navy_mono"
 				text = "fo_whitespring_brief_hdr"
 			}
-			icon = { layoutpolicy_horizontal = expanding size = { -1 6 } texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_seal_rule.dds" }
+			icon = { layoutpolicy_horizontal = expanding size = { -1 8 } texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_seal_rule.dds" texture_density = 1 }
 			text_multi = {
 				autoresize = yes
 				layoutpolicy_horizontal = expanding

@@ -6,71 +6,80 @@ types FoWhitespringHeaderTypes {
 		layoutpolicy_vertical = preferred
 		spacing = 3
 
+		# Row 1: Kicker cleared inside Back/Gear (left) and Close/Goto (right)
 		text_single = {
-			layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 10
-			default_format = "#fo_ink_navy_mono"
-			block "fo_ws_kicker" { text = "fo_whitespring_kicker" }
+			layoutpolicy_horizontal = expanding margin = { 62 0 } autoresize = yes align = center|nobaseline fontsize = 10
+			default_format = "#fo_ink_navy_mono" block "fo_ws_kicker" { text = "fo_whitespring_kicker" }
 		}
-		text_single = {
-			layoutpolicy_horizontal = expanding margin = { 80 0 } autoresize = yes align = center|nobaseline fontsize = 21
-			default_format = "#fo_ink_display"
-			block "fo_ws_title" { text = "DIPLOMACY_TAB" }
+
+		# Row 2: Centered flat Congressional Seal + Title (safe of top corner buttons)
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 62 0 } spacing = 8
+			expand = {}
+			icon = { size = { 26 26 } texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_seal.dds" texture_density = 1 }
+			text_single = { autoresize = yes align = center|nobaseline fontsize = 21 default_format = "#fo_ink_display" block "fo_ws_title" { text = "DIPLOMACY_TAB" } }
+			expand = {}
 		}
-		icon = { layoutpolicy_horizontal = expanding size = { -1 8 } texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_seal_rule.dds" }
+
+		# Navy + muted brass double rule
+		icon = { layoutpolicy_horizontal = expanding size = { -1 8 } texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_seal_rule.dds" texture_density = 1 }
+
+		# Row 3: Ref serial (brass mono) + right-aligned crimson classification stamp
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 2 0 } spacing = 6
+			text_single = { autoresize = yes align = left|nobaseline fontsize = 9 default_format = "#fo_ink_brass_mono" text = "fo_whitespring_ref_tag" }
+			expand = {}
+			hbox = {
+				margin = { 8 2 }
+				background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_stamp_box.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+				text_single = { autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_crimson_mono" block "fo_ws_stamp" { text = "fo_whitespring_stamp_dip" } }
+			}
+		}
 	}
 
 	type fo_whitespring_stat_cell = vbox {
-		layoutpolicy_horizontal = expanding
-		spacing = 1
-		margin = { 4 2 }
-
+		layoutpolicy_horizontal = expanding spacing = 1 margin = { 4 2 }
 		text_single = {
 			layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } elide = right
-			align = center|nobaseline fontsize = 9 default_format = "#fo_ink_muted"
-			block "fo_ws_stat_label" { raw_text = "" }
+			align = center|nobaseline fontsize = 9 default_format = "#fo_ink_muted" block "fo_ws_stat_label" { raw_text = "" }
 		}
-		text_single = {
-			layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right
-			align = center|nobaseline fontsize = 12
-			block "fo_ws_stat_fmt" { default_format = "#fo_ink_navy_mono" }
-			block "fo_ws_stat_val" { raw_text = "" }
+		block "fo_ws_stat_val_widget" {
+			text_single = {
+				layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right
+				align = center|nobaseline fontsize = 12
+				block "fo_ws_stat_fmt" { default_format = "#fo_ink_navy_mono" }
+				block "fo_ws_stat_val" { raw_text = "" }
+			}
 		}
 	}
 
 	type fo_whitespring_diplo_telemetry = vbox {
-		layoutpolicy_horizontal = expanding
-		margin = { 8 5 }
-		spacing = 4
+		layoutpolicy_horizontal = expanding margin = { 8 5 } spacing = 4
 		background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
 
 		hbox = {
-			layoutpolicy_horizontal = expanding
-			spacing = 4
-
+			layoutpolicy_horizontal = expanding spacing = 4
 			fo_whitespring_stat_cell = {
-				datacontext = "[Player]"
-				tooltipwidget = { using = DiplomaticCapacity_tooltip }
+				datacontext = "[Player]" tooltipwidget = { using = DiplomaticCapacity_tooltip }
 				blockoverride "fo_ws_stat_label" { text = "game_concept_diplomatic_capacity" }
 				blockoverride "fo_ws_stat_val" { raw_text = "[DiplomacyLateralView.GetPlayer.GetDiplomacy.GetUsedDiplomaticCapacity|2] / [DiplomacyLateralView.GetPlayer.GetDiplomacy.GetMaxCapacity|2]" }
 			}
 			icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 			fo_whitespring_stat_cell = {
-				datacontext = "[Player]"
-				tooltipwidget = { using = diplomatic_reputation_tooltip }
+				datacontext = "[Player]" tooltipwidget = { using = diplomatic_reputation_tooltip }
 				blockoverride "fo_ws_stat_label" { text = "game_concept_diplomatic_reputation" }
+				blockoverride "fo_ws_stat_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.102 0.180 0.298 1.0 } }
 				blockoverride "fo_ws_stat_val" { text = "[DiplomacyLateralView.GetPlayer.GetModifierValueNoFormat('diplomatic_reputation')]" }
 			}
 			icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 			fo_whitespring_stat_cell = {
-				datacontext = "[Player]"
-				tooltipwidget = { using = power_projection_tooltip }
+				datacontext = "[Player]" tooltipwidget = { using = power_projection_tooltip }
 				blockoverride "fo_ws_stat_label" { text = "game_concept_power_projection" }
 				blockoverride "fo_ws_stat_val" { text = "[Country.GetPowerProjection|1]" }
 			}
 			icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 			fo_whitespring_stat_cell = {
-				datacontext = "[Player]"
-				tooltipwidget = { using = diplomatic_range_tooltip }
+				datacontext = "[Player]" tooltipwidget = { using = diplomatic_range_tooltip }
 				blockoverride "fo_ws_stat_label" { text = "game_concept_diplomatic_range" }
 				blockoverride "fo_ws_stat_val" { text = "[DiplomacyLateralView.GetDiplomaticRange]" }
 			}
@@ -78,55 +87,51 @@ types FoWhitespringHeaderTypes {
 	}
 
 	type fo_whitespring_foreign_telemetry = vbox {
-		layoutpolicy_horizontal = expanding
-		spacing = 4
-		datacontext = "[ForeignCountryView.GetCountry]"
+		layoutpolicy_horizontal = expanding spacing = 4 datacontext = "[ForeignCountryView.GetCountry]"
 
-		# Country identity bar + select country button + flat CoA
+		# Country identity bar + select country button + flat CoA + stamped attitude badge
 		hbox = {
-			layoutpolicy_horizontal = expanding
-			name = "foreign_country_main_content"
-			margin = { 8 6 } spacing = 8
+			layoutpolicy_horizontal = expanding name = "foreign_country_main_content" margin = { 8 6 } spacing = 8
 			background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
 
-			country_flag_mid = {
-				size = { 62 42 }
-				datacontext = "[ForeignCountryView.GetCountry]"
-			}
+			country_flag_mid = { size = { 62 42 } datacontext = "[ForeignCountryView.GetCountry]" }
 
 			vbox = {
-				layoutpolicy_horizontal = expanding spacing = 2
+				layoutpolicy_horizontal = expanding spacing = 3
 				text_single = {
 					layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } elide = right
 					fontsize = 15 default_format = "#fo_ink_charcoal_bold"
-					text = "[ForeignCountryView.GetCountry.GetLongNameWithNoTooltip]"
-					tooltipwidget = { using = CountryTooltip }
+					text = "[ForeignCountryView.GetCountry.GetLongNameWithNoTooltip]" tooltipwidget = { using = CountryTooltip }
 				}
 				hbox = {
 					layoutpolicy_horizontal = expanding spacing = 6
 					text_single = {
 						autoresize = yes fontsize = 10 default_format = "#fo_ink_muted"
-						datacontext = "[Country.GetGovernment.GetGovernmentType]"
-						tooltipwidget = { using = GovernmentType_tooltip }
+						datacontext = "[Country.GetGovernment.GetGovernmentType]" tooltipwidget = { using = GovernmentType_tooltip }
 						text = "[GovernmentType.GetNameWithNoTooltip]"
 					}
 					text_single = {
 						autoresize = yes fontsize = 10 default_format = "#fo_ink_navy_mono"
-						datacontext = "[Country.GetRank]"
-						tooltipwidget = { using = CountryRank_tooltip }
+						datacontext = "[Country.GetRank]" tooltipwidget = { using = CountryRank_tooltip }
 						text = "[CountryRank.GetNameWithNoTooltip]"
 					}
+					# Flat stamped Attitude pill (eliminates pale yellow-on-cream contrast leak)
 					hbox = {
 						visible = "[And3(IsPlayerValid, Not(Country.HasHumanController), Not(Country.IsLocalPlayer))]"
-						spacing = 3 tooltipwidget = { using = AiDisposition_tooltip }
-						icon = { size = { 14 14 } texture = "[GetAiDispositionIcon(Country.Self)]" }
-						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_charcoal_bold" text = "[Country.GetDispositionToPlayer|L]" }
+						margin = { 6 2 } spacing = 4 tooltipwidget = { using = AiDisposition_tooltip }
+						background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_stamp_box.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+						icon = { size = { 13 13 } texture = "[GetAiDispositionIcon(Country.Self)]" }
+						text_single = {
+							autoresize = yes align = left|nobaseline fontsize = 9
+							default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.549 0.149 0.149 1.0 }
+							text = "[Country.GetDispositionToPlayer|L]"
+						}
 					}
 					expand = {}
 				}
 			}
 
-			# Ruler Stage 2 CRT portrait aperture
+			# Ruler Stage 2 CRT portrait aperture (untouched)
 			character_frame_small = {
 				visible = "[Country.GetGovernment.HasRulerOrRegent]"
 				blockoverride "portrait_datacontext" { datacontext = "[Country.GetGovernment.GetRulerOrRegent]" }
@@ -136,8 +141,7 @@ types FoWhitespringHeaderTypes {
 			}
 
 			button = {
-				size = { 26 26 }
-				texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds"
+				size = { 26 26 } texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds"
 				texture_density = 1 spriteType = Corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
 				using = button_common_properties_template
 				action_tooltip = {
@@ -149,56 +153,54 @@ types FoWhitespringHeaderTypes {
 			}
 		}
 
-		# Pinned Diplomatic Telemetry Strip (Opinion / Trust / Antagonism / Active Wars / Relative Strength)
+		# Pinned Diplomatic Telemetry Strip (flat ink + widened REL. STRENGTH cell)
 		hbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[And(Not(ForeignCountryView.IsViewingPlayerCountry), Country.Exists)]"
+			layoutpolicy_horizontal = expanding visible = "[And(Not(ForeignCountryView.IsViewingPlayerCountry), Country.Exists)]"
 			margin = { 6 4 } spacing = 2
 			background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
 
 			fo_whitespring_stat_cell = {
-				tooltipwidget = {
-					SimpleContextualStringPairTooltipType = {
-						blockoverride "concept_link" { text = "[opinion|e]" }
-						lowpriotextcontext = "[Country.GetDiplomacy.GetOpinionDescription(GetPlayer)]"
-					}
-				}
+				size = { 74 -1 } layoutpolicy_horizontal = fixed
+				tooltipwidget = { SimpleContextualStringPairTooltipType = { blockoverride "concept_link" { text = "[opinion|e]" } lowpriotextcontext = "[Country.GetDiplomacy.GetOpinionDescription(GetPlayer)]" } }
 				blockoverride "fo_ws_stat_label" { text = "fo_whitespring_telemetry_opinion" }
+				blockoverride "fo_ws_stat_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.102 0.180 0.298 1.0 } }
 				blockoverride "fo_ws_stat_val" { raw_text = "[Country.GetDiplomacy.GetOpinionOf(GetPlayer)|+=]" }
 			}
-			icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+			icon = { size = { 1 30 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 			fo_whitespring_stat_cell = {
-				tooltipwidget = {
-					SimpleContextualStringPairTooltipType = {
-						blockoverride "concept_link" { text = "[trust|e]" }
-						lowpriotextcontext = "[Country.GetDiplomacy.GetTrustDescription(GetPlayer)]"
-					}
-				}
+				size = { 70 -1 } layoutpolicy_horizontal = fixed
+				tooltipwidget = { SimpleContextualStringPairTooltipType = { blockoverride "concept_link" { text = "[trust|e]" } lowpriotextcontext = "[Country.GetDiplomacy.GetTrustDescription(GetPlayer)]" } }
 				blockoverride "fo_ws_stat_label" { text = "fo_whitespring_telemetry_trust" }
+				blockoverride "fo_ws_stat_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.102 0.180 0.298 1.0 } }
 				blockoverride "fo_ws_stat_val" { raw_text = "[Country.GetDiplomacy.GetTrustTowardsString(GetPlayer)]" }
 			}
-			icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+			icon = { size = { 1 30 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 			fo_whitespring_stat_cell = {
-				tooltipwidget = { using = AntagonismTooltip }
+				size = { 80 -1 } layoutpolicy_horizontal = fixed tooltipwidget = { using = AntagonismTooltip }
 				blockoverride "fo_ws_stat_label" { text = "fo_whitespring_telemetry_antagonism" }
 				blockoverride "fo_ws_stat_fmt" { default_format = "#fo_ink_crimson_mono" }
 				blockoverride "fo_ws_stat_val" { raw_text = "[ForeignCountryView.GetCountry.GetDiplomacy.GetAntagonismTowards(ForeignCountryView.GetPlayer)|2]" }
 			}
-			icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+			icon = { size = { 1 30 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 			fo_whitespring_stat_cell = {
-				tooltipwidget = { using = foreign_wars_list_tooltip }
+				size = { 74 -1 } layoutpolicy_horizontal = fixed tooltipwidget = { using = foreign_wars_list_tooltip }
 				blockoverride "fo_ws_stat_label" { text = "fo_whitespring_telemetry_wars" }
 				blockoverride "fo_ws_stat_fmt" { default_format = "#fo_ink_crimson_mono" }
 				blockoverride "fo_ws_stat_val" { raw_text = "[GetDataModelSize(ForeignCountryView.GetWars)]" }
 			}
-			icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+			icon = { size = { 1 30 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 			fo_whitespring_stat_cell = {
 				datacontext = "[ForeignCountryView.GetRelativePowerTooltipGlue]"
 				datacontext = "[RelativePowerTooltipGlue.GetCountry]"
 				tooltipwidget = { using = RelativePower_tooltip_country }
 				blockoverride "fo_ws_stat_label" { text = "fo_whitespring_telemetry_strength" }
-				blockoverride "fo_ws_stat_fmt" { default_format = "#fo_ink_charcoal_bold" }
-				blockoverride "fo_ws_stat_val" { text = "[ForeignCountryView.GetRelativePowerDescription]" }
+				blockoverride "fo_ws_stat_val_widget" {
+					text_multi = {
+						layoutpolicy_horizontal = expanding autoresize = no size = { -1 26 }
+						align = center|vcenter fontsize = 10 default_format = "#fo_ink_charcoal_bold"
+						text = "[ForeignCountryView.GetRelativePowerDescription]"
+					}
+				}
 			}
 		}
 	}

@@ -31,9 +31,9 @@ function emit(name: string, w: number, h: number, rgba: Uint8Array): void {
   writeDds(OUT_DIR, name, w, h, rgba, TAG);
 }
 
-/** Flat stepped clipped top-left corner + cobalt header band + 8 Hollerith punch slots (zero GUI rotation). */
+/** Flat stepped clipped top-left corner + clean cobalt header band (punch slots live in separate unstretched sprite). */
 function makeCardTop(): Uint8Array {
-  const w = 256;
+  const w = 128;
   const h = 28;
   const buf = makeBuf(w, h, C.cobalt);
   rect(buf, w, h, 0, 0, w, 1, C.ink);
@@ -49,23 +49,27 @@ function makeCardTop(): Uint8Array {
     rect(buf, w, h, 0, y, clearW, 1, CLEAR_RGBA);
     rect(buf, w, h, clearW, y, 1, 1, C.ink);
   }
+  return buf;
+}
 
-  // 8 evenly spaced rectangular Hollerith punch-index slots along right rail
-  for (let i = 0; i < 8; i++) {
-    const sx = w - 14 - i * 11;
-    rect(buf, w, h, sx, 9, 6, 10, C.manila);
-    strokeBox(buf, w, h, sx, 9, 6, 10, 1, C.ink);
+/** Non-stretched 7-slot Hollerith punch-index strip placed inside the header clear of text and window buttons. */
+function makePunchHoles(): Uint8Array {
+  const w = 74;
+  const h = 14;
+  const buf = makeBuf(w, h, CLEAR_RGBA);
+  for (let i = 0; i < 7; i++) {
+    const sx = 2 + i * 10;
+    rect(buf, w, h, sx, 2, 6, 10, C.manila);
+    strokeBox(buf, w, h, sx, 2, 6, 10, 1, C.ink);
   }
   return buf;
 }
 
+/** Clean flat cobalt + ink double hairline rule (replaces stretched oval tile). */
 function makePunchRule(): Uint8Array {
   const buf = makeBuf(64, 8, C.manila);
-  rect(buf, 64, 8, 0, 2, 64, 4, C.cobalt);
-  for (let x = 2; x < 64; x += 8) {
-    rect(buf, 64, 8, x, 3, 4, 2, C.manila);
-  }
-  rect(buf, 64, 8, 0, 7, 64, 1, C.ink);
+  rect(buf, 64, 8, 0, 1, 64, 2, C.cobalt);
+  rect(buf, 64, 8, 0, 5, 64, 1, C.ink);
   return buf;
 }
 
@@ -79,7 +83,8 @@ function makeBar(fill: Rgba): Uint8Array {
 function main(): void {
   emit('fo_census_canvas.dds', 64, 64, makeFramedPlate(64, 64, C.manila, 2, C.ink, 3, C.cobalt));
   emit('fo_census_inset.dds', 64, 64, makeFramedPlate(64, 64, C.inset, 1, C.cobalt));
-  emit('fo_census_card_top.dds', 256, 28, makeCardTop());
+  emit('fo_census_card_top.dds', 128, 28, makeCardTop());
+  emit('fo_census_punch_holes.dds', 74, 14, makePunchHoles());
   emit('fo_census_punch_rule.dds', 64, 8, makePunchRule());
   emit('fo_census_alert_card.dds', 64, 64, makeFramedPlate(64, 64, C.alertTint, 2, C.crimson));
   emit('fo_census_bar_cobalt.dds', 64, 12, makeBar(C.cobalt));

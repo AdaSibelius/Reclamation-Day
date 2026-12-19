@@ -18,6 +18,7 @@ fo_paper_lateralview = {
 		fo_whitespring_masthead = {
 			blockoverride "fo_ws_kicker" { text = "fo_whitespring_macro_kicker" }
 			blockoverride "fo_ws_title" { text = "DIPLOMACY_TAB" }
+			blockoverride "fo_ws_stamp" { text = "fo_whitespring_stamp_desk" }
 		}
 	}
 

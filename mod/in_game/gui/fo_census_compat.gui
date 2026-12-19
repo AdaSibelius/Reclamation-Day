@@ -99,20 +99,21 @@ template character_entry {
 
 template pop_entry {
 	widget = {
-		layoutpolicy_horizontal = expanding size = { -1 44 }
+		layoutpolicy_horizontal = expanding size = { 100% 44 }
 		background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
 		hbox = {
+			size = { 100% 100% }
 			margin = { 8 2 } spacing = 6
 			icon = { size = { 22 22 } texture = "[GetPopIcon(PeoplePopItem.GetPop.GetType)]" }
 			vbox = {
-				layoutpolicy_horizontal = expanding spacing = 1
-				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[PeoplePopItem.GetPop.GetType.GetNameWithNoTooltip]" }
-				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } elide = right fontsize = 10 default_format = "#fo_ink_muted" raw_text = "[PeoplePopItem.GetPop.GetCulture.GetNameWithNoTooltip] / [PeoplePopItem.GetPop.GetReligion.GetNameWithNoTooltip]" }
+				layoutpolicy_horizontal = expanding minimumsize = { 160 -1 } spacing = 1
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } elide = right align = left|nobaseline fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[PeoplePopItem.GetPop.GetType.GetNameWithNoTooltip]" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } elide = right align = left|nobaseline fontsize = 10 default_format = "#fo_ink_muted" raw_text = "[PeoplePopItem.GetPop.GetCulture.GetNameWithNoTooltip] / [PeoplePopItem.GetPop.GetReligion.GetNameWithNoTooltip]" }
 			}
-			text_single = { autoresize = no size = { 56 18 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_cobalt_mono" text = "[PeoplePopItem.GetPop.GetSize]" }
+			text_single = { autoresize = no size = { 48 18 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_cobalt_mono" text = "[PeoplePopItem.GetPop.GetSize]" }
 			text_single = { autoresize = no size = { 84 18 } elide = right align = right|nobaseline fontsize = 10 default_format = "#fo_ink_charcoal" text = "[PeoplePopItem.GetPop.GetLocation.GetNameWithNoTooltip]" }
-			text_single = { autoresize = no size = { 46 18 } align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[PeoplePopItem.GetLiteracy|1]%" }
-			text_single = { autoresize = no size = { 44 18 } align = right|nobaseline fontsize = 10 default_format = "#fo_ink_cobalt_mono" raw_text = "[Multiply_float(FixedPointToFloat(PeoplePopItem.GetPop.GetSatisfaction), '(float)100')|0]%" }
+			text_single = { autoresize = no size = { 44 18 } align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[PeoplePopItem.GetLiteracy|1]%" }
+			text_single = { autoresize = no size = { 40 18 } align = right|nobaseline fontsize = 10 default_format = "#fo_ink_cobalt_mono" raw_text = "[Multiply_float(FixedPointToFloat(PeoplePopItem.GetPop.GetSatisfaction), '(float)100')|0]%" }
 		}
 	}
 }

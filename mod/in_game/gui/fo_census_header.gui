@@ -6,31 +6,44 @@ types FoCensusHeaderTypes {
 		layoutpolicy_vertical = preferred
 		spacing = 3
 
-		# Flat stepped clipped-corner + punched index-hole header strip (baked in DDS)
+		# Flat stepped clipped-corner cobalt header strip (clears Back/Gear left & Close right)
 		widget = {
 			layoutpolicy_horizontal = expanding
 			size = { -1 28 }
-			icon = { size = { 100% 100% } texture = "gfx/interface/fo_ui/census/fo_census_card_top.dds" texture_density = 1 spriteType = corneredstretched spriteBorder = { 12 4 } }
 			hbox = {
-				margin_left = 14 margin_right = 104
-				text_single = {
-					layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } elide = right
-					align = left|nobaseline fontsize = 10 default_format = "#fo_ink_mono_inverted"
-					block "fo_census_kicker" { text = "fo_census_kicker" }
-				}
-				text_single = {
-					autoresize = yes align = right|nobaseline fontsize = 9 default_format = "#fo_ink_mono_inverted"
-					text = "fo_census_form_code"
+				size = { 100% 100% }
+				margin_left = 60 margin_right = 34
+				widget = {
+					layoutpolicy_horizontal = expanding
+					size = { -1 28 }
+					icon = { size = { 100% 100% } texture = "gfx/interface/fo_ui/census/fo_census_card_top.dds" texture_density = 1 spriteType = corneredstretched spriteBorder = { 12 4 } }
+					hbox = {
+						size = { 100% 100% }
+						margin_left = 12 margin_right = 6 spacing = 8
+						text_single = {
+							layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } elide = right
+							align = left|nobaseline fontsize = 9 default_format = "#fo_ink_mono_inverted"
+							block "fo_census_kicker" { text = "fo_census_kicker" }
+						}
+						# Unstretched 7-slot Hollerith punch strip separated cleanly from text
+						icon = { size = { 74 14 } texture = "gfx/interface/fo_ui/census/fo_census_punch_holes.dds" texture_density = 1 }
+					}
 				}
 			}
 		}
 
 		text_single = {
-			layoutpolicy_horizontal = expanding margin = { 80 0 } autoresize = yes align = center|nobaseline fontsize = 21
+			layoutpolicy_horizontal = expanding margin = { 62 0 } autoresize = yes align = center|nobaseline fontsize = 21
 			default_format = "#fo_ink_display"
 			block "fo_census_title" { text = "SUBTAB_GOVERNMENT_SOCIETY" }
 		}
-		icon = { layoutpolicy_horizontal = expanding size = { -1 8 } texture = "gfx/interface/fo_ui/census/fo_census_punch_rule.dds" }
+		# Clean flat cobalt + ink double hairline rule (replaces stretched oval tile)
+		icon = { layoutpolicy_horizontal = expanding size = { -1 8 } texture = "gfx/interface/fo_ui/census/fo_census_punch_rule.dds" texture_density = 1 }
+		text_single = {
+			layoutpolicy_horizontal = expanding margin = { 2 0 } autoresize = yes
+			align = right|nobaseline fontsize = 9 default_format = "#fo_ink_cobalt_mono"
+			text = "fo_census_form_code"
+		}
 	}
 
 	type fo_census_stat_cell = vbox {

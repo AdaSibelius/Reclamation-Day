@@ -127,7 +127,8 @@ types FoCensusIdeologyTypes {
 								}
 								text_single = {
 									visible = "[Not(ImportantReligionItem.IsPercentSizeAlmostZero)]"
-									autoresize = no size = { 64 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_cobalt_mono"
+									autoresize = no size = { 64 20 } align = right|nobaseline fontsize = 11
+									default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.204 0.329 0.431 1.0 }
 									text = "[ImportantReligionItem.GetPercentSize|<2%Y]"
 								}
 								text_single = {

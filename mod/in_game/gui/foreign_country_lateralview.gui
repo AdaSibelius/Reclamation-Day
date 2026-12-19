@@ -30,6 +30,7 @@ fo_paper_lateralview = {
 		fo_whitespring_masthead = {
 			blockoverride "fo_ws_kicker" { text = "fo_whitespring_foreign_kicker" }
 			blockoverride "fo_ws_title" { text = "[ForeignCountryView.GetCountry.GetNameWithNoTooltip]" }
+			blockoverride "fo_ws_stamp" { text = "fo_whitespring_stamp_intel" }
 		}
 	}
 

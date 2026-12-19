@@ -128,8 +128,8 @@ types DiplomaticActions {
 						expand = {}
 					}
 				}
-				text_single = { autoresize = no size = { 54 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_navy_mono" raw_text = "[GetTheirOpinionPlayer(Country.Self)|+=0]" }
-				text_single = { autoresize = no size = { 46 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "[Country.GetDiplomacy.GetTrustTowardsString(GetPlayer)]" }
+				text_single = { autoresize = no size = { 54 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.102 0.180 0.298 1.0 } raw_text = "[GetTheirOpinionPlayer(Country.Self)|+=0]" }
+				text_single = { autoresize = no size = { 46 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.290 0.275 0.243 1.0 } raw_text = "[Country.GetDiplomacy.GetTrustTowardsString(GetPlayer)]" }
 				text_single = { autoresize = no size = { 42 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" text = "[Country.GetDiplomaticCurrency('favors')]" }
 				text_single = { autoresize = no size = { 42 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "[Country.GetDiplomaticCurrency('spy_network')]" }
 				block "great_power_sort_highlight" {}
@@ -150,7 +150,7 @@ types DiplomaticActions {
 			layoutpolicy_horizontal = expanding spacing = 5
 			text_single = {
 				block "ongoing_diplomatic_actions_card_empty" { visible = "[Not(DiplomacyMacrobuilderLateralView.HasOngoingRelations)]" }
-				autoresize = yes fontsize = 11 default_format = "#fo_ink_muted" text = "NO_ONGOING_DIPLOMACY"
+				autoresize = yes fontsize = 11 default_format = "#fo_ink_muted" text = "fo_whitespring_no_ongoing"
 			}
 			hbox = {
 				spacing = 4
@@ -163,6 +163,7 @@ types DiplomaticActions {
 
 	type diplomatic_actions_content = fo_paper_filtered_list {
 		block "diplomatic_actions_content_datacontext" { datacontext = "[DiplomacyMacrobuilderLateralView.GetDiploCategoriesSortSearch]" }
+		blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
 		blockoverride "scroll_list_is_empty" {
 			block "diplomatic_actions_content_empty_visible" { visible = "[IsDataModelEmpty(DiplomacyMacrobuilderLateralView.GetCategoryItems)]" }
 		}

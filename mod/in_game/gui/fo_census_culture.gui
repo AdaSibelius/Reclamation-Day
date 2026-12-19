@@ -76,7 +76,8 @@ types CultureOverview {
 								}
 							}
 							text_single = {
-								autoresize = no size = { 66 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_cobalt_mono"
+								autoresize = no size = { 66 20 } align = right|nobaseline fontsize = 11
+								default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.204 0.329 0.431 1.0 }
 								text = "[ImportantCultureItem.GetPercentSize|<2%Y]"
 							}
 							text_single = { autoresize = no size = { 38 20 } align = center|nobaseline fontsize = 11 text = "[ImportantCultureItem.GetOurOpinionIcon]" tooltipwidget = { SimpleContextualStringPairTooltipType = { lowpriotextcontext = "[ImportantCultureItem.GetOurOpinionTooltip]" } } }

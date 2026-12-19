@@ -13,13 +13,13 @@ types FoCensusHazardTypes {
 			fo_census_stat_cell = {
 				tooltipwidget = { using = rebel_growth_tooltip }
 				blockoverride "fo_census_stat_label" { text = "MODIFIER_TYPE_NAME_monthly_rebel_growth" }
-				blockoverride "fo_census_stat_fmt" { default_format = "#fo_ink_crimson_mono" }
+				blockoverride "fo_census_stat_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.549 0.149 0.149 1.0 } }
 				blockoverride "fo_census_stat_val" { raw_text = "[Player.GetModifierValueNoFormat('monthly_rebel_growth')]" }
 			}
 			icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 			fo_census_stat_cell = {
 				blockoverride "fo_census_stat_label" { text = "fo_census_total_deaths" }
-				blockoverride "fo_census_stat_fmt" { default_format = "#fo_ink_crimson_mono" }
+				blockoverride "fo_census_stat_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.549 0.149 0.149 1.0 } }
 				blockoverride "fo_census_stat_val" { text = "[CountryTurmoilsLateralView.GetTotalDeathsLabel]" }
 			}
 			icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
@@ -78,8 +78,8 @@ types FoCensusHazardTypes {
 									layoutpolicy_horizontal = expanding spacing = 6
 									text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 12 default_format = "#fo_ink_crimson" text = "[PeopleRebelItem.GetRebel.GetNameWithNoTooltip]" }
 									text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[PeopleRebelItem.GetRebel.GetPopulationSupportTotal|V]" }
-									text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_crimson_mono" text = "[PeopleRebelItem.GetRebel.GetProgress|2%R]" }
-									text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_crimson_mono" text = "[PeopleRebelItem.GetRebel.GetMonthlyChange|-=2%]" }
+									text_single = { autoresize = yes fontsize = 11 default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.549 0.149 0.149 1.0 } text = "[PeopleRebelItem.GetRebel.GetProgress|2%R]" }
+									text_single = { autoresize = yes fontsize = 10 default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.549 0.149 0.149 1.0 } text = "[PeopleRebelItem.GetRebel.GetMonthlyChange|-=2%]" }
 								}
 								hbox = {
 									layoutpolicy_horizontal = expanding spacing = 6
