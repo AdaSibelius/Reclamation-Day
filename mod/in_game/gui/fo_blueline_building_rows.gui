@@ -22,21 +22,21 @@ types FoBluelineBuildingRows {
 				}
 				hbox = {
 					layoutpolicy_horizontal = expanding spacing = 6
-					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[BuildingItem.GetMinIncome|+=2] - [BuildingItem.GetMaxIncome|+=2]" tooltipwidget = { using = BuildingType_income_tooltip } }
-					icon = { size = { 13 13 } visible = "[BuildingItem.HasBuildingsLackingInput]" texture = "gfx/interface/icons/flat_icons/warning.dds" tooltipwidget = { SimpleContextualTooltipType = { blockoverride "title_text" { text = "fo_blueline_lbl_missing" } textcontext = "[BuildingItem.GetBuildingsInputGoodsInformation]" } } }
+					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[BuildingItem.GetMinIncome|2] - [BuildingItem.GetMaxIncome|2]" tooltipwidget = { using = BuildingType_income_tooltip } }
+					icon = { size = { 13 13 } visible = "[BuildingItem.HasBuildingsLackingInput]" using = warning_icon_texture tooltipwidget = { SimpleContextualTooltipType = { blockoverride "title_text" { text = "fo_blueline_lbl_missing" } textcontext = "[BuildingItem.GetBuildingsInputGoodsInformation]" } } }
 					text_single = { visible = "[BuildingItem.HasBuildingsLackingInput]" autoresize = yes fontsize = 9 default_format = "#fo_ink_crimson_mono" text = "fo_blueline_lbl_missing" }
 					expand = {}
 				}
 			}
 			text_single = {
 				autoresize = no size = { 58 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono"
-				visible = "[Not(GreaterThan_int32(BuildingItem.GetTotalLevelsUnderConstruction, '(int32)0'))]"
-				text = "[BuildingItem.GetTotalLevel|0]" tooltipwidget = { using = BuildingType_tooltip }
+				visible = "[Not(BuildingItem.AreBuildingsUnderConstruction)]"
+				raw_text = "[BuildingItem.GetTotalLevel|0]" tooltipwidget = { using = BuildingType_tooltip }
 			}
 			text_single = {
 				autoresize = no size = { 58 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_blueline_mono"
-				visible = "[GreaterThan_int32(BuildingItem.GetTotalLevelsUnderConstruction, '(int32)0')]"
-				raw_text = "[BuildingItem.GetTotalLevel|0]([BuildingItem.GetTotalLevelsUnderConstruction|0+=])"
+				visible = "[BuildingItem.AreBuildingsUnderConstruction]"
+				raw_text = "[BuildingItem.GetTotalLevel|0] (+[BuildingItem.GetTotalLevelsUnderConstruction|0])"
 			}
 			hbox = {
 				spacing = 2
@@ -82,7 +82,8 @@ types FoBluelineBuildingRows {
 				item = {
 					hbox = {
 						layoutpolicy_horizontal = expanding spacing = 6
-						datacontext = "[Building.GetType]"
+						datacontext = "[BuildingCandidate.GetBuilding]"
+						datacontext = "[BuildingCandidate.GetBuilding.GetType]"
 						icon = { size = { 22 22 } texture = "[GetBuildingIcon(Building.GetType)]" tooltipwidget = { using = Building_tooltip } }
 						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal" text = "[Building.GetName]" }
 						fo_blueline_owner_badges = {}
@@ -136,9 +137,13 @@ types FoBluelineBuildingRows {
 		}
 		blockoverride "scroll_list_layout" {
 			vbox = {
-				layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
-				datamodel = "[ProductionView.GetBuildingItems]"
-				item = { fo_blueline_bldg_row_core = {} }
+				layoutpolicy_horizontal = expanding
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
+					datamodel = "[ProductionView.GetBuildingItems]"
+					item = { fo_blueline_bldg_row_core = {} }
+				}
+				expand = {}
 			}
 		}
 	}
@@ -157,9 +162,13 @@ types FoBluelineBuildingRows {
 		}
 		blockoverride "scroll_list_layout" {
 			vbox = {
-				layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
-				datamodel = "[ProductionView.GetBuildingTypeCategories]"
-				item = { fo_blueline_category_block = {} }
+				layoutpolicy_horizontal = expanding
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
+					datamodel = "[ProductionView.GetBuildingTypeCategories]"
+					item = { fo_blueline_category_block = {} }
+				}
+				expand = {}
 			}
 		}
 	}
@@ -180,9 +189,13 @@ types FoBluelineBuildingRows {
 		blockoverride "scroll_list_is_empty_text" { text = "LOCATIONS_SCROLL_LIST_EMPTY" }
 		blockoverride "scroll_list_layout" {
 			vbox = {
-				layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
-				datamodel = "[ProductionView.GetForeignBuildingLocations]"
-				item = { fo_blueline_foreign_loc_block = {} }
+				layoutpolicy_horizontal = expanding
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
+					datamodel = "[ProductionView.GetForeignBuildingLocations]"
+					item = { fo_blueline_foreign_loc_block = {} }
+				}
+				expand = {}
 			}
 		}
 	}
@@ -201,9 +214,13 @@ types FoBluelineBuildingRows {
 		}
 		blockoverride "scroll_list_layout" {
 			vbox = {
-				layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
-				datamodel = "[ProductionView.GetEstateBuildingLocations]"
-				item = { fo_blueline_foreign_loc_block = {} }
+				layoutpolicy_horizontal = expanding
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
+					datamodel = "[ProductionView.GetEstateBuildingLocations]"
+					item = { fo_blueline_foreign_loc_block = {} }
+				}
+				expand = {}
 			}
 		}
 	}

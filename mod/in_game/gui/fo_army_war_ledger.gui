@@ -58,9 +58,13 @@ types FoArmyWarLedgerTypes {
 				blockoverride "scroll_list_is_empty_text" { text = "WAR_SCROLL_LIST_EMPTY" }
 				blockoverride "scroll_list_layout" {
 					vbox = {
-						layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
-						datamodel = "[WarLateralView.GetAttackerParticipantsFlattened]"
-						item = { war_participant_item = {} }
+						layoutpolicy_horizontal = expanding
+						vbox = {
+							layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+							datamodel = "[WarLateralView.GetAttackerParticipantsFlattened]"
+							item = { war_participant_item = {} }
+						}
+						expand = {}
 					}
 				}
 			}
@@ -76,9 +80,13 @@ types FoArmyWarLedgerTypes {
 				blockoverride "scroll_list_is_empty_text" { text = "WAR_SCROLL_LIST_EMPTY" }
 				blockoverride "scroll_list_layout" {
 					vbox = {
-						layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
-						datamodel = "[WarLateralView.GetDefenderParticipantsFlattened]"
-						item = { war_participant_item = {} }
+						layoutpolicy_horizontal = expanding
+						vbox = {
+							layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+							datamodel = "[WarLateralView.GetDefenderParticipantsFlattened]"
+							item = { war_participant_item = {} }
+						}
+						expand = {}
 					}
 				}
 			}

@@ -73,9 +73,9 @@ types FoArmyOverviewTypes {
 		texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 }
 		enabled = "[Or3(And(UnitActionItem.HasSingleLeftAction, UnitActionItem.CanSingleLeftClick), UnitActionItem.CanHoldLeftClick, UnitActionItem.CanHoldRightClick)]"
 		tooltipwidget = { using = UnitAction_tooltip }
-		action_tooltip = { click_type = left click_mode = single enabled = "[UnitActionItem.CanSingleLeftClick]" on_action = "[UnitActionItem.SingleLeftClick]" }
-		action_tooltip = { click_type = left click_mode = hold enabled = "[UnitActionItem.CanHoldLeftClick]" on_action = "[UnitActionItem.HoldLeftClick]" }
-		action_tooltip = { click_type = right click_mode = hold enabled = "[UnitActionItem.CanHoldRightClick]" on_action = "[UnitActionItem.HoldRightClick]" }
+		action_tooltip = { click_type = left click_mode = single visible = "[UnitActionItem.HasSingleLeftAction]" title = "[UnitActionItem.GetName]" enabled = "[UnitActionItem.CanSingleLeftClick]" on_action = "[UnitActionItem.SingleLeftClick]" }
+		action_tooltip = { click_type = left click_mode = confirm visible = "[UnitActionItem.HasHoldLeftAction]" title = "[UnitActionItem.GetName]" enabled = "[UnitActionItem.CanHoldLeftClick]" on_action = "[UnitActionItem.HoldLeftClick]" }
+		action_tooltip = { click_type = right click_mode = confirm visible = "[UnitActionItem.HasHoldRightAction]" title = "[UnitActionItem.GetSecondaryName]" enabled = "[UnitActionItem.CanHoldRightClick]" on_action = "[UnitActionItem.HoldRightClick]" }
 		icon = { parentanchor = center size = { 22 22 } texture = "[UnitActionItem.GetTexture]" }
 	}
 
@@ -89,7 +89,7 @@ types FoArmyOverviewTypes {
 			icon = { size = { 20 20 } visible = "[UnitTemplate.IsArmy]" using = army_strength_texture }
 			icon = { size = { 20 20 } visible = "[Not(UnitTemplate.IsArmy)]" using = navy_strength_texture }
 			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[UnitTemplate.GetName]" }
-			icon = { size = { 14 14 } visible = "[UnitTemplate.HasObsoleteUnits]" texture = "gfx/interface/icons/flat_icons/warning.dds" tooltipwidget = { SimpleContextualTooltipType = { lowpriotextcontext = "OBSOLETE_UNITS_TEMPLATE_TT" } } }
+			icon = { size = { 14 14 } visible = "[UnitTemplate.HasObsoleteUnits]" using = warning_icon_texture tooltipwidget = { SimpleContextualTooltipType = { lowpriotextcontext = "OBSOLETE_UNITS_TEMPLATE_TT" } } }
 		}
 	}
 
@@ -101,7 +101,7 @@ types FoArmyOverviewTypes {
 			size = { 100% 100% } margin = { 8 0 } spacing = 6
 			country_flag_small = { size = { 28 19 } }
 			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[Country.GetNameWithNoTooltip]" }
-			text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[Country.GetWarExhaustion|1]" tooltipwidget = { using = WarExhaustionTooltip } }
+			text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[WarLateralViewParticipant.GetCountry.GetFixedPointCurrencyValue('war_exhaustion')|0]" tooltipwidget = { using = WarExhaustionTooltip } }
 			text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_army_mono" raw_text = "[Country.GetTotalStrength|0]" }
 		}
 	}

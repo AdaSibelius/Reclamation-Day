@@ -34,7 +34,7 @@ select_menu_left = {
 					tooltipwidget = { BasicFunctionalTooltip = {} }
 					down = "[BuildLocationSelectMarket.Parent.Vars.Exists('inrange_markets')]"
 				}
-				text_single = { align = nobaseline fontsize = 12 default_format = "#fo_ink_charcoal" text = "INRANGE_MARKETS" }
+				text_single = { align = nobaseline fontsize = 12 default_format = "#fo_ink_hud_ivory" text = "INRANGE_MARKETS" }
 			}
 		}
 		vbox = {

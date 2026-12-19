@@ -51,8 +51,16 @@ types FoWestTekQueueTypes {
 				}
 
 				hbox = {
-					layoutpolicy_horizontal = expanding spacing = 10
-					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "SPD [Player.GetDoubleModifierValueNoFormat('research_speed','research_speed_modifier')]" tooltipwidget = { using = research_speed_tooltip_technology_view } }
+					layoutpolicy_horizontal = expanding spacing = 8
+					hbox = {
+						spacing = 4
+						text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_westtek_lbl_speed" }
+						widget = {
+							size = { 58 18 }
+							background = { texture = "gfx/interface/fo_ui/westtek/fo_westtek_pill_dark.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+							text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_inverted" text = "[Player.GetDoubleModifierValueNoFormat('research_speed','research_speed_modifier')]" tooltipwidget = { using = research_speed_tooltip_technology_view } }
+						}
+					}
 					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "LIT [Player.GetAverageLiteracy|2]" tooltipwidget = { using = AverageLiteracy_tooltip } }
 					expand = {}
 				}

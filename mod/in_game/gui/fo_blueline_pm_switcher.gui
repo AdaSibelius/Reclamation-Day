@@ -147,7 +147,7 @@ types FoBluelinePMSwitcher {
 										}
 										icon = {
 											size = { 16 16 } visible = "[Not(ProductionMethod.IsAvailable(Building.Self))]"
-											texture = "gfx/interface/icons/flat_icons/warning.dds"
+											using = warning_icon_texture
 											tooltipwidget = { SimpleContextualTooltipType = { blockoverride "title_text" { text = "fo_blueline_lbl_missing" } lowpriotextcontext = "[ProductionMethod.GetAvailableInfo(Building.Self)]" } }
 										}
 										text_single = {

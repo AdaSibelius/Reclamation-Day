@@ -5,7 +5,6 @@ import {
   makeFramedPlate,
   px,
   rect,
-  strokeBox,
   writeDds,
   type Rgba,
 } from './lib/ui-draw.ts';
@@ -30,9 +29,11 @@ function emit(name: string, w: number, h: number, rgba: Uint8Array): void {
 }
 
 function makeCanvas(): Uint8Array {
-  const buf = makeFramedPlate(64, 64, C.manila, 2, C.ink, 3, C.olive);
-  strokeBox(buf, 64, 64, 5, 5, 54, 54, 1, C.inset);
-  return buf;
+  return makeFramedPlate(64, 64, C.manila, 2, C.ink, 3, C.olive);
+}
+
+function makePillDark(): Uint8Array {
+  return makeFramedPlate(64, 24, [45, 52, 38, 255] as Rgba, 1, C.ink);
 }
 
 function makeClipHdr(): Uint8Array {
@@ -57,6 +58,7 @@ function main(): void {
   emit('fo_army_canvas.dds', 64, 64, makeCanvas());
   emit('fo_army_inset.dds', 64, 64, makeFramedPlate(64, 64, C.inset, 1, C.olive));
   emit('fo_army_clip_hdr.dds', 64, 32, makeClipHdr());
+  emit('fo_army_pill_dark.dds', 64, 24, makePillDark());
   emit('fo_army_bar_olive.dds', 64, 12, makeBar(C.olive));
   emit('fo_army_bar_red.dds', 64, 12, makeBar(C.crimson));
 

@@ -26,3 +26,6 @@
  fo_army_lbl_disband_levies: "DISBAND"
  fo_army_lbl_balance: "BALANCE"
  fo_army_lbl_split: "SPLIT"
+ fo_army_lbl_builder: "ARMY BUILDER"
+ fo_army_lbl_hire_mercs: "MERCENARIES"
+ fo_army_lbl_levy_tag: "(LEVY)"

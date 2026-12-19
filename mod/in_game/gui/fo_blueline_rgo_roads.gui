@@ -97,9 +97,13 @@ types FoBluelineRgoRoads {
 
 		blockoverride "scroll_list_layout" {
 			vbox = {
-				layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
-				datamodel = "[ExpandRawGoodsLateralView.GetRawGoodLocationItems]"
-				item = { fo_blueline_rgo_entry = {} }
+				layoutpolicy_horizontal = expanding
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+					datamodel = "[ExpandRawGoodsLateralView.GetRawGoodLocationItems]"
+					item = { fo_blueline_rgo_entry = {} }
+				}
+				expand = {}
 			}
 		}
 	}
@@ -166,25 +170,29 @@ types FoBluelineRgoRoads {
 			blockoverride "scroll_list_is_empty_text" { text = "ROADBUILDER_LIST_EMPTY" }
 			blockoverride "scroll_list_layout" {
 				vbox = {
-					layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
-					datamodel = "[RoadBuilder.GetRoadDestinationsItems]"
-					item = {
-						button = {
-							layoutpolicy_horizontal = expanding size = { -1 34 }
-							datacontext = "[RoadDestinationItem.GetLocation]"
-							texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 }
-							onmousehierarchyenter = "[RoadDestinationItem.OnMouseHierarchyEnter]"
-							action_tooltip = { click_type = left title = "BUILD_ROAD" enabled = "[RoadDestinationItem.CanBuildRoad]" on_action = "[RoadDestinationItem.BuildRoad]" }
-							tooltipwidget = { using = road_destination_entry_tooltip }
-							hbox = {
-								size = { 100% 100% } margin = { 8 0 } spacing = 6
-								text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Location.GetNameWithNoTooltip]" }
-								text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[Location.GetProximityToOwnerCapitalCapped|+1%]" }
-								text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[RoadDestinationItem.GetDistance]" }
-								text_single = { autoresize = no size = { 54 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_blueline_mono" raw_text = "[RoadDestinationItem.GetCost|2]" }
+					layoutpolicy_horizontal = expanding
+					vbox = {
+						layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+						datamodel = "[RoadBuilder.GetRoadDestinationsItems]"
+						item = {
+							button = {
+								layoutpolicy_horizontal = expanding size = { -1 34 }
+								datacontext = "[RoadDestinationItem.GetLocation]"
+								texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 }
+								onmousehierarchyenter = "[RoadDestinationItem.OnMouseHierarchyEnter]"
+								action_tooltip = { click_type = left title = "BUILD_ROAD" enabled = "[RoadDestinationItem.CanBuildRoad]" on_action = "[RoadDestinationItem.BuildRoad]" }
+								tooltipwidget = { using = road_destination_entry_tooltip }
+								hbox = {
+									size = { 100% 100% } margin = { 8 0 } spacing = 6
+									text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Location.GetNameWithNoTooltip]" }
+									text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[Location.GetProximityToOwnerCapitalCapped|+1%]" }
+									text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[RoadDestinationItem.GetDistance]" }
+									text_single = { autoresize = no size = { 54 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_blueline_mono" raw_text = "[RoadDestinationItem.GetCost|2]" }
+								}
 							}
 						}
 					}
+					expand = {}
 				}
 			}
 		}

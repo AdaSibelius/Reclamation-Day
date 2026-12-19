@@ -31,7 +31,7 @@ select_menu_left = {
 	blockoverride "select_content" {
 		select_menu_header = {
 			blockoverride "select_menu_header_extra" {
-				text_single = { align = nobaseline fontsize = 12 default_format = "#fo_ink_charcoal" text = "OWNED_UNITS_TT" }
+				text_single = { align = nobaseline fontsize = 12 default_format = "#fo_ink_hud_ivory" text = "OWNED_UNITS_TT" }
 			}
 		}
 		vbox = {

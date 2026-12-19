@@ -33,7 +33,7 @@ fo_paper_lateralview_full = {
 	blockoverride "fo_paper_body_scrollarea" {
 		widget = {
 			using = layoutpolicy_expanding
-			background = { texture = "gfx/interface/fo_ui/westtek/fo_westtek_mat.dds" texture_density = 1 spriteType = tiled }
+			background = { texture = "gfx/interface/fo_ui/westtek/fo_westtek_mat.dds" texture_density = 1 spriteType = Corneredtiled spriteBorder = { 0 0 } }
 
 			zoomarea = {
 				name = "graph_zoomarea" # Required C++ name

@@ -52,25 +52,25 @@ types FoBluelineMarketCard {
 				datacontext = "[GetMarketCountryNeeds(Player.Self, Market.Self)]"
 				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "VAL [Market.GetTotalValueTraded|1]" block "value_sort_highlight" {} tooltipwidget = { using = Market_tooltip } }
 				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono" raw_text = "([Market.GetMerchantRanking(Player.Self)|0])" block "merchant_power_sort_highlight" {} }
-				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_blueline_mono" text = "[Market.GetMonthlyFoodBalance|0+=]" block "food_balance_sort_highlight" {} tooltipwidget = { using = Market_food_change_tooltip } }
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_blueline_mono" raw_text = "[Market.GetMonthlyFoodBalance|0]" block "food_balance_sort_highlight" {} tooltipwidget = { using = Market_food_change_tooltip } }
 				block "food_stockpile_sort_highlight" {}
 				expand = {}
 				button = {
 					name = "buildings_market_card_button" size = { 22 20 } tooltipwidget = { using = Market_tooltip }
 					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
 					action_tooltip = { title = "OPEN_PRODUCTION" on_action = "[SetUIFocusMarket(Market.Self)]" on_action = "[OpenLateralView('production')]" }
-					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/icons/flat_icons/building_panel/build.dds" }
+					icon = { parentanchor = center size = { 14 14 } texture = "[GetConceptTexture('buildings')]" }
 				}
 				button = {
 					name = "goods_market_card_button" size = { 22 20 } tooltipwidget = { using = Market_tooltip }
 					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
 					action_tooltip = { title = "EXPAND_RAW_GOODS_TEXT" on_action = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, '', '(bool)yes')]" }
-					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/icons/flat_icons/tabicons/goods_flat_icon.dds" }
+					icon = { parentanchor = center size = { 14 14 } texture = "[GetConceptTexture('goods')]" }
 				}
 				button = {
 					name = "food_needs_button" size = { 22 20 } using = food_needs_button_action
 					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
-					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/icons/flat_icons/food.dds" }
+					icon = { parentanchor = center size = { 14 14 } texture = "[GetConceptTexture('food')]" }
 				}
 				button = {
 					name = "trade_capacity_button" size = { 22 20 } using = trade_capacity_button_action

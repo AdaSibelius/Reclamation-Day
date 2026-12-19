@@ -5,7 +5,6 @@ import {
   makeFramedPlate,
   px,
   rect,
-  strokeBox,
   writeDds,
   type Rgba,
 } from './lib/ui-draw.ts';
@@ -40,9 +39,7 @@ function makeCanvas(): Uint8Array {
 }
 
 function makeInset(): Uint8Array {
-  const buf = makeFramedPlate(64, 64, C.inset, 1, C.blue);
-  strokeBox(buf, 64, 64, 2, 2, 60, 60, 1, C.grid);
-  return buf;
+  return makeFramedPlate(64, 64, C.inset, 1, C.blue);
 }
 
 function makeTitleblock(): Uint8Array {

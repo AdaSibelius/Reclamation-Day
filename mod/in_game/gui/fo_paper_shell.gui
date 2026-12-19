@@ -53,7 +53,7 @@ types fo_paper_shell_types {
 
 		button = {
 			parentanchor = right|top
-			position = { -12 10 }
+			block "fo_paper_close_pos" { position = { -12 10 } }
 			size = { 28 28 }
 			texture = "gfx/interface/fo_ui/paper/fo_paper_btn_close.dds"
 			texture_density = 1 frame_grid = { 4 1 }
@@ -217,7 +217,7 @@ types fo_paper_shell_types {
 
 				vbox = {
 					using = layoutpolicy_expanding
-					block "fo_paper_outer_margin" { margin = { 16 10 } }
+					block "fo_paper_outer_margin" { margin_left = 16 margin_right = 48 margin_top = 10 margin_bottom = 10 }
 					spacing = 6
 
 					block "fo_paper_masthead" {}
@@ -228,7 +228,11 @@ types fo_paper_shell_types {
 				}
 
 				block "fo_paper_overlays" {}
-				block "fo_paper_topbuttons_slot" { fo_paper_topbuttons = {} }
+				block "fo_paper_topbuttons_slot" {
+					fo_paper_topbuttons = {
+						blockoverride "fo_paper_close_pos" { position = { -48 10 } }
+					}
+				}
 			}
 		}
 	}

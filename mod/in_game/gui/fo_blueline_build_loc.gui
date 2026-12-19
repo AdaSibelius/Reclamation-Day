@@ -21,7 +21,7 @@ types FoBluelineBuildLoc {
 				hbox = {
 					layoutpolicy_horizontal = expanding spacing = 4
 					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Location.GetNameWithNoTooltip]" }
-					icon = { size = { 13 13 } visible = "[LessThan_CFixedPoint(Building.GetInputGoodsAccess,'(CFixedPoint)1.0')]" texture = "gfx/interface/icons/flat_icons/warning.dds" tooltipwidget = { using = Building_tooltip } }
+					icon = { size = { 13 13 } visible = "[LessThan_CFixedPoint(Building.GetInputGoodsAccess,'(CFixedPoint)1.0')]" using = warning_icon_texture tooltipwidget = { using = Building_tooltip } }
 					text_single = { visible = "[DataModelHasItems(Location.GetCivilConstructions)]" autoresize = yes fontsize = 10 default_format = "#fo_ink_blueline_mono" raw_text = "(+[GetDataModelSize(Location.GetCivilConstructions)])" }
 				}
 				hbox = {
@@ -114,9 +114,13 @@ types FoBluelineBuildLoc {
 
 		blockoverride "scroll_list_layout" {
 			vbox = {
-				layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
-				datamodel = "[BuildInLocationLateralView.GetItems]"
-				item = { fo_blueline_build_loc_entry = {} }
+				layoutpolicy_horizontal = expanding
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+					datamodel = "[BuildInLocationLateralView.GetItems]"
+					item = { fo_blueline_build_loc_entry = {} }
+				}
+				expand = {}
 			}
 		}
 	}

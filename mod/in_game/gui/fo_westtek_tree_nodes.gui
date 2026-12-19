@@ -95,7 +95,7 @@ types AdvancesTreeView {
 							icon = { layoutpolicy_horizontal = expanding size = { -1 1 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_muted.dds" }
 
 							vbox = {
-								using = layoutpolicy_expanding spacing = 2
+								layoutpolicy_horizontal = expanding spacing = 3
 								datamodel = "[AdvanceNode.GetItem.GetAdvanceEffectItemsNoTooltip]"
 								item = {
 									text_single = {
@@ -103,8 +103,9 @@ types AdvancesTreeView {
 										text = "[AdvanceEffectItem.GetTitleEffect]"
 									}
 								}
-								expand = {}
 							}
+
+							expand = {}
 
 							fo_paper_bar = {
 								visible = "[AdvanceNode.GetItem.IsCurrentResearch]"

@@ -5,9 +5,9 @@ types FoWestTekAgesTypes {
 		layoutpolicy_horizontal = expanding size = { -1 46 }
 		datacontext = "[AdvanceItem.GetAdvance]"
 		datacontext = "[Advance.GetDefinition]"
-		background = { visible = "[AdvanceItem.IsResearched]" texture = "gfx/interface/fo_ui/westtek/fo_westtek_node_done.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
-		background = { visible = "[AdvanceItem.IsCurrentResearch]" texture = "gfx/interface/fo_ui/westtek/fo_westtek_node_active.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
-		background = { visible = "[And(Not(AdvanceItem.IsResearched), Not(AdvanceItem.IsCurrentResearch))]" texture = "gfx/interface/fo_ui/westtek/fo_westtek_node_avail.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		background = { visible = "[AdvanceItem.IsResearched]" texture = "gfx/interface/fo_ui/westtek/fo_westtek_node_done.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+		background = { visible = "[AdvanceItem.IsCurrentResearch]" texture = "gfx/interface/fo_ui/westtek/fo_westtek_node_active.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
+		background = { visible = "[And(Not(AdvanceItem.IsResearched), Not(AdvanceItem.IsCurrentResearch))]" texture = "gfx/interface/fo_ui/westtek/fo_westtek_node_avail.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
 
 		button = {
 			size = { 100% 100% }
@@ -70,11 +70,15 @@ types FoWestTekAgesTypes {
 		blockoverride "scroll_list_is_empty_text" { text = "ADVANCES_SCROLL_LIST_EMPTY" }
 		blockoverride "scroll_list_layout" {
 			vbox = {
-				layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
-				datamodel = "[AdvancesLateralView.GetAllAdvances]"
-				item = {
-					fo_westtek_advance_row = { datacontext = "[AdvanceNode.GetItem]" }
+				layoutpolicy_horizontal = expanding
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
+					datamodel = "[AdvancesLateralView.GetAllAdvances]"
+					item = {
+						fo_westtek_advance_row = { datacontext = "[AdvanceNode.GetItem]" }
+					}
 				}
+				expand = {}
 			}
 		}
 	}
@@ -85,28 +89,32 @@ types FoWestTekAgesTypes {
 		datamodel = "[AdvancesLateralView.GetAges]"
 		item = {
 			widget = {
-				layoutpolicy_horizontal = expanding size = { -1 72 }
-				background = { texture = "gfx/interface/fo_ui/westtek/fo_westtek_node_avail.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+				layoutpolicy_horizontal = expanding size = { -1 70 }
+				background = { texture = "gfx/interface/fo_ui/westtek/fo_westtek_node_avail.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
 				button = {
 					size = { 100% 100% }
 					tooltipwidget = { using = Age_tooltip }
 					action_tooltip = { title = "OPEN_ADVANCES_TREE" on_action = "[OpenSelectedAgeTechnology(Age.Self)]" }
 					hbox = {
 						size = { 100% 100% } margin = { 10 6 } spacing = 10
-						icon = { size = { 34 34 } texture = "[GetAgeIcon(Age.Self)]" }
+						icon = { size = { 38 38 } texture = "[GetAgeIcon(Age.Self)]" }
 						vbox = {
 							layoutpolicy_horizontal = expanding spacing = 2
-							text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 14 default_format = "#fo_ink_display" text = "[Age.GetNameWithNoTooltip]" }
+							text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 14 default_format = "#fo_ink_display" text = "[Age.GetNameWithNoTooltip]" }
 							hbox = {
-								layoutpolicy_horizontal = expanding spacing = 6
+								layoutpolicy_horizontal = expanding spacing = 8
 								datamodel = "[AdvancesLateralView.GetAgeInstitutionItems(Age.Self)]"
 								item = {
-									text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_westtek_mono" text = "[InstitutionItem.GetInstitution.GetNameWithNoTooltip]" tooltipwidget = { datacontext = "[InstitutionItem.GetInstitution]" using = Institution_tooltip } }
+									text_single = { autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_ink_westtek_mono" text = "[InstitutionItem.GetInstitution.GetNameWithNoTooltip]" tooltipwidget = { datacontext = "[InstitutionItem.GetInstitution]" using = Institution_tooltip } }
 								}
 								expand = {}
 							}
 						}
-						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[GetAgeEndingDate(Age.Self)]" }
+						widget = {
+							size = { 172 24 }
+							background = { texture = "gfx/interface/fo_ui/westtek/fo_westtek_pill_dark.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+							text_single = { size = { 100% 100% } margin = { 6 0 } autoresize = no align = center|nobaseline elide = right fontsize = 10 default_format = "#fo_ink_mono_inverted" text = "[GetAgeEndingDate(Age.Self)]" }
+						}
 					}
 				}
 			}
@@ -119,9 +127,13 @@ types FoWestTekAgesTypes {
 		using = layoutpolicy_expanding
 		blockoverride "scroll_list_layout" {
 			vbox = {
-				layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
-				datamodel = "[AdvancesLateralView.GetUniqueAdvances]"
-				item = { fo_westtek_advance_row = {} }
+				layoutpolicy_horizontal = expanding
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
+					datamodel = "[AdvancesLateralView.GetUniqueAdvances]"
+					item = { fo_westtek_advance_row = {} }
+				}
+				expand = {}
 			}
 		}
 	}
