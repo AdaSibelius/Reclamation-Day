@@ -1,0 +1,10 @@
+﻿# Explicit override of vanilla religion_lateral_view.gui (678L) -> Vault-Tec Census Ideologies.
+
+society_view = {
+	name = "religion_lateral_view"
+	widgetid = "religion_lateral_view"
+
+	blockoverride "lateral_view_content" {
+		fo_census_ideology_body = {}
+	}
+}

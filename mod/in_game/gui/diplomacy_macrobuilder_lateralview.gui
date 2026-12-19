@@ -1,0 +1,126 @@
+﻿# Explicit override of vanilla diplomacy_macrobuilder_lateralview.gui (2,444L) -> Whitespring Dispatch Desk.
+
+fo_paper_lateralview = {
+	name = "diplomacy_macrobuilder_lateralview"
+	widgetid = "diplomacy_macrobuilder_lateralview"
+	blockoverride "snd_panel_identifier" { soundeffect = "UI_panelAux_diplomacy_macrobuilder_show" }
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_canvas.dds" }
+
+	blockoverride "fo_paper_topbuttons_extra" {
+		button_automation_shortcut = {
+			parentanchor = left|top position = { 46 12 } size = { 24 24 }
+			action_tooltip = { title = "OPEN_AUTOMATION_PANEL_FILTER" on_action = "[OpenLateralViewWithFilter('automation', 'automation_filter_diplomacy')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+	}
+
+	blockoverride "fo_paper_masthead" {
+		fo_whitespring_masthead = {
+			blockoverride "fo_ws_kicker" { text = "fo_whitespring_macro_kicker" }
+			blockoverride "fo_ws_title" { text = "DIPLOMACY_TAB" }
+		}
+	}
+
+	blockoverride "fo_paper_tabs" {
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			using = diplomacy_main_tabs
+		}
+	}
+
+	blockoverride "fo_paper_body_scrollarea" {
+		vbox = {
+			using = layoutpolicy_expanding spacing = 6
+
+			# Target country filter bar
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				name = "diplomacy_macrobuilder_main_content"
+
+				hbox = {
+					visible = "[DiplomacyMacrobuilderLateralView.IsCountryFilterEnabled]"
+					layoutpolicy_horizontal = expanding spacing = 4 margin = { 6 4 }
+					datacontext = "[DiplomacyMacrobuilderLateralView.GetSelectedCountry]"
+					background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+					country_card = {
+						blockoverride "country_card_margins" { margin = { 0 2 } }
+						blockoverride "country_card_main_action" {
+							action_tooltip = {
+								visible = "[Country.IsValid]" click_type = left click_mode = single title = "COUNTRY_CLICK_TOOLTIP_LEFT_CLICK"
+								on_action = "[ShowForeignCountry(Country.Self)]" on_action = "[PanToCountry(Country.Self)]"
+							}
+						}
+					}
+					vbox = {
+						spacing = 3
+						button = {
+							size = { 24 24 }
+							texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds"
+							texture_density = 1 spriteType = Corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+							action_tooltip = {
+								click_type = left click_mode = single title = "TOGGLE_COUNTRY_SELECTION"
+								on_action = "[DiplomacyMacrobuilderLateralView.ToggleDiplomacyMacrobuilderSelectCountry(PdxGuiWidget.FindParent('diplomacy_macrobuilder_main_content').Self)]"
+							}
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+							icon = { parentanchor = center size = { 13 13 } texture = "gfx/interface/buttons/flats/filter.dds" tintcolor = { 0.110 0.106 0.098 1.0 } }
+						}
+						button = {
+							size = { 24 24 }
+							texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 }
+							action_tooltip = { click_type = left click_mode = single title = "REMOVE_COUNTRY_FILTER" on_action = "[DiplomacyMacrobuilderLateralView.RemoveCountryFilter]" }
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+							text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "X" }
+						}
+					}
+				}
+
+				fo_paper_action_btn = {
+					visible = "[Not(DiplomacyMacrobuilderLateralView.IsCountryFilterEnabled)]"
+					blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds" }
+					blockoverride "fo_paper_action_align" { align = center|nobaseline }
+					blockoverride "fo_paper_action_text" { text = "NOT_FILTERED_BY_COUNTRY" }
+					action_tooltip = {
+						click_type = left click_mode = single title = "TOGGLE_COUNTRY_SELECTION"
+						on_action = "[DiplomacyMacrobuilderLateralView.ToggleDiplomacyMacrobuilderSelectCountry(PdxGuiWidget.FindParent('diplomacy_macrobuilder_main_content').Self)]"
+					}
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+				}
+			}
+
+			ongoing_diplomatic_actions_card = {}
+			diplomatic_actions_content = {}
+		}
+	}
+}
+
+select_menu_left = {
+	datacontext = "[GetQuickVisibleCountries(Player.Self)]"
+	blockoverride "menu_setup" { name = "diplomacy_macrobuilder_select_country" }
+	blockoverride "close_on_action" { on_action = "[DiplomacyMacrobuilderSelectCountry.OnClose]" }
+	blockoverride "select_header_text" { text = "SELECT_COUNTRY" }
+	blockoverride "select_content" {
+		select_menu_header = {
+			blockoverride "select_menu_header_extra" {
+				text_single = { align = nobaseline fontsize = 11 default_format = "#fo_ink_muted" text = "VISIBLE_COUNTRIES_TT" }
+			}
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			datamodel = "[QuickVisibleCountries.GetVisibleCountries]"
+			item = {
+				widget = {
+					size = { 485 60 }
+					background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+					country_card = {
+						blockoverride "country_card_main_action" {
+							action_tooltip = {
+								visible = "[Country.IsValid]" click_type = left click_mode = single title = "SELECT_ACTIONS"
+								on_action = "[OpenDiplomacy(Country.Self)]"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

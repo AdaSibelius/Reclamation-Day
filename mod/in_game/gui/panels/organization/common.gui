@@ -1,0 +1,116 @@
+﻿# Explicit override of vanilla panels/organization/common.gui (1,558L) -> Whitespring Federal Charter.
+
+types OrganizationPanelCommon {
+	type organization_panel_default = vbox {
+		using = layoutpolicy_expanding spacing = 6
+		datacontext = "[InternationalOrganizationsView.GetInternationalOrganization]"
+
+		block "panel_content" {
+			fo_whitespring_masthead = {
+				blockoverride "fo_ws_kicker" { text = "fo_whitespring_io_kicker" }
+				blockoverride "fo_ws_title" { text = "[InternationalOrganization.GetNameWithNoTooltip]" }
+			}
+
+			fo_whitespring_io_topbar = {
+				block "header_title_tooltip" {}
+			}
+
+			block "ios_common_subheader" {
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					block "common_ios_subheader_properties" {}
+					block "common_ios_subheader_decor" {}
+					block "common_ios_subheader_left_data_properties" {}
+					block "organization_panel_left_header" {}
+					block "organization_panel_middle_botton" {}
+					block "common_ios_subheader_right_data_properties" {}
+					block "organization_panel_right_header" {}
+					fo_paper_action_btn = {
+						name = "common_ios_subheader_select_menu_button"
+						block "common_ios_subheader_select_menu_button" { visible = "[InternationalOrganizationsView.HasLaws]" }
+						blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds" }
+						action_tooltip = { click_type = left title = "LAWS" on_action = "[InternationalOrganizationsView.ToggleIoSubheaderSelectMenu(PdxGuiWidget.Self)]" }
+						blockoverride "fo_paper_action_text" { block "select_menu_button_text" { text = "LAWS" } }
+					}
+					block "organization_panel_extra_item" {}
+				}
+			}
+
+			fo_whitespring_io_tabs = {}
+
+			vbox = {
+				using = layoutpolicy_expanding
+				organization_panel_overview_area = {
+					block "organization_panel_overview_visible" { visible = "[InternationalOrganizationsView.Vars.NotExistOrHasValue('organizations', 'overview')]" }
+				}
+				organization_panel_members_area = {
+					block "organization_panel_members_visible" { visible = "[InternationalOrganizationsView.Vars.HasValue('organizations', 'members')]" }
+				}
+				organization_panel_laws_area = {
+					visible = "[InternationalOrganizationsView.Vars.HasValue('organizations', 'laws')]"
+				}
+				organization_panel_treasury_area = {
+					visible = "[InternationalOrganizationsView.Vars.HasValue('organizations', 'treasury')]"
+				}
+				vbox = {
+					using = layoutpolicy_expanding
+					block "organization_custom_content_visible" { visible = "[InternationalOrganizationsView.Vars.HasValue('organizations', 'custom')]" }
+					block "organization_custom_content" {}
+				}
+			}
+		}
+	}
+
+	type organization_panel = widget {
+		name = "organization_panel"
+		size = { 100% 100% }
+		alwaystransparent = no
+		filter_mouse = all
+		allow_outside = yes
+
+		fo_paper_lateralview = {
+			blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_canvas.dds" }
+			blockoverride "fo_paper_topbuttons_extra" {
+				button = {
+					parentanchor = left|top position = { 46 12 } size = { 24 24 }
+					datacontext = "[InternationalOrganizationsView.GetInternationalOrganization]"
+					visible = "[ShouldShowRulingHistoryForInternationalOrganization(InternationalOrganizationsView.GetInternationalOrganization.Self)]"
+					texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds"
+					texture_density = 1 spriteType = Corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					action_tooltip = { title = "RULING_HISTORY_INTERNATIONAL_ORGANIZATION_SIDEMENU" on_action = "[ShowRulingHistoryForInternationalOrganization(InternationalOrganizationsView.GetInternationalOrganization.Self)]" }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/buttons/flats/rulinghistory.dds" tintcolor = { 0.110 0.106 0.098 1.0 } }
+				}
+			}
+			blockoverride "fo_paper_masthead" {}
+			blockoverride "fo_paper_body_scrollarea" { organization_panel_default = {} }
+		}
+	}
+
+	type io_subheader_select_menu_left = select_menu_left {
+		blockoverride "menu_setup" { name = "io_subheader_select_menu" }
+		blockoverride "close_on_action" { on_action = "[IoSubheaderSelectMenu.OnClose]" }
+		blockoverride "select_header_text" { text = "LAWS" }
+		blockoverride "select_content" {
+			minimumsize = { 350 -1 } spacing = 4
+			datacontext = "[IoSubheaderSelectMenu.Parent]"
+			datamodel = "[InternationalOrganizationsView.GetAllLaws]"
+			item = {
+				widget = {
+					size = { 340 40 }
+					block "law_unique_flavor_visible" {}
+					block "io_subheader_policy_emperor_comfort" {}
+					background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+					hbox = {
+						margin = { 8 0 } spacing = 6
+						datacontext = "[ResolutionGlue.GetTarget('target').GetLaw]"
+						icon = { size = { 22 22 } texture = "[GetLawIcon(Law.Self)]" }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" block "law_title" { text = "[Law.GetNameWithNoTooltip]" } }
+					}
+				}
+			}
+		}
+	}
+}
+
+organization_panel = {}

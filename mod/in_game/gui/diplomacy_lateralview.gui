@@ -1,0 +1,40 @@
+﻿# Explicit override of vanilla diplomacy_lateralview.gui (4,711L) -> Whitespring Diplomatic Pouch.
+
+fo_paper_lateralview = {
+	name = "diplomacy_lateralview"
+	widgetid = "diplomacy_lateralview"
+
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_canvas.dds" }
+
+	blockoverride "fo_paper_topbuttons_extra" {
+		button_automation_shortcut = {
+			parentanchor = left|top
+			position = { 46 12 }
+			size = { 24 24 }
+			action_tooltip = { title = "OPEN_AUTOMATION_PANEL_FILTER" on_action = "[OpenLateralViewWithFilter('automation', 'automation_filter_diplomacy')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+	}
+
+	blockoverride "fo_paper_masthead" {
+		fo_whitespring_masthead = {
+			blockoverride "fo_ws_kicker" { text = "fo_whitespring_kicker" }
+			blockoverride "fo_ws_title" { text = "DIPLOMACY_TAB" }
+		}
+	}
+
+	blockoverride "fo_paper_tabs" {
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			using = diplomacy_main_tabs
+		}
+	}
+
+	blockoverride "fo_paper_subheader" {
+		fo_whitespring_diplo_telemetry = {}
+	}
+
+	blockoverride "fo_paper_body_scrollarea" {
+		fo_whitespring_relations_body = {}
+	}
+}

@@ -1,0 +1,30 @@
+﻿# Explicit override of vanilla society_lateral_view.gui (143L) -> Vault-Tec Demographic Census Shell.
+
+types SocietyOverview {
+	type society_view = fo_paper_lateralview {
+		blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/census/fo_census_canvas.dds" }
+
+		blockoverride "fo_paper_topbuttons_extra" {
+			button_automation_shortcut = {
+				parentanchor = left|top position = { 46 12 } size = { 24 24 }
+				action_tooltip = { title = "OPEN_AUTOMATION_PANEL_FILTER" on_action = "[OpenLateralViewWithFilter('automation', 'automation_filter_society')]" }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+		}
+
+		blockoverride "fo_paper_masthead" {
+			fo_census_masthead = {
+				blockoverride "fo_census_kicker" { text = "fo_census_kicker" }
+				blockoverride "fo_census_title" { text = "SUBTAB_GOVERNMENT_SOCIETY" }
+			}
+		}
+
+		blockoverride "fo_paper_tabs" {
+			fo_census_society_tabs = {}
+		}
+
+		blockoverride "fo_paper_body_scrollarea" {
+			block "lateral_view_content" {}
+		}
+	}
+}

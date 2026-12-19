@@ -1,0 +1,60 @@
+﻿# The Whitespring Congressional Diplomatic Pouch — IO Panel Shell & Thin Overrides
+
+types FoWhitespringIoShellTypes {
+	type fo_whitespring_io_topbar = hbox {
+		layoutpolicy_horizontal = expanding spacing = 6 margin = { 8 6 }
+		background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 4 } }
+		icon = { size = { 28 28 } texture = "[InternationalOrganization.GetIcon]" texture_density = 2 }
+		text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 24 } elide = right fontsize = 15 default_format = "#fo_ink_inverted" text = "[InternationalOrganization.GetNameWithNoTooltip]" }
+		button_pin = {
+			size = { 22 22 } visible = "[IsPlayerValid]"
+			action_tooltip = { title = "[SelectLocalization(IsIOFaved(InternationalOrganization.Self), 'UNPIN_OUTLINER', 'PIN_OUTLINER')]" on_action = "[ToggleIOFav(InternationalOrganization.Self)]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} } down = "[IsIOFaved(InternationalOrganization.Self)]"
+		}
+	}
+
+	type fo_whitespring_io_tabs = hbox {
+		layoutpolicy_horizontal = expanding spacing = 4
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding
+			block "organization_overview_tab_visible" {}
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { block "organization_overview_tab_text" { text = "OVERVIEW" } }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[InternationalOrganizationsView.Vars.Set('organizations', 'overview')]" }
+			down = "[InternationalOrganizationsView.Vars.NotExistOrHasValue('organizations', 'overview')]"
+		}
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding
+			block "organization_members_tab_visible" {}
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "MEMBERS" }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[InternationalOrganizationsView.Vars.Set('organizations', 'members')]" }
+			block "organization_members_tab_down" { down = "[InternationalOrganizationsView.Vars.HasValue('organizations', 'members')]" }
+		}
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding
+			block "organization_laws_tab_visible" { visible = "[InternationalOrganizationsView.HasLaws]" }
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { block "organization_laws_tab_text" { text = "LAWS" } }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[InternationalOrganizationsView.Vars.Set('organizations', 'laws')]" }
+			down = "[InternationalOrganizationsView.Vars.HasValue('organizations', 'laws')]"
+		}
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding
+			block "organization_treasury_tab_visible" { visible = "[InternationalOrganizationsView.GetInternationalOrganization.HasTreasury]" }
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "TREASURY" }
+			block "organization_treasury_tab_action_tooltip" { action_tooltip = { title = "OPEN_TAB" on_action = "[InternationalOrganizationsView.Vars.Set('organizations', 'treasury')]" } }
+			down = "[InternationalOrganizationsView.Vars.HasValue('organizations', 'treasury')]"
+		}
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding
+			block "organization_custom_tab_visible" { visible = no }
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { block "organization_custom_tab_text" { raw_text = "" } }
+			block "organization_custom_tab_tooltip" {}
+			block "organization_custom_tab_action_tooltip" { action_tooltip = { title = "OPEN_TAB" on_action = "[InternationalOrganizationsView.Vars.Set('organizations', 'custom')]" } }
+			down = "[InternationalOrganizationsView.Vars.HasValue('organizations', 'custom')]"
+		}
+	}
+}

@@ -1,0 +1,160 @@
+﻿# Vault-Tec Demographic Bureau Census Punch Card — Fallout Ideologies (Religion) Overview & Subtabs
+
+types FoCensusIdeologyTypes {
+	type religion_name_and_language = widget {
+		layoutpolicy_horizontal = expanding size = { -1 46 }
+		background = { texture = "gfx/interface/fo_ui/census/fo_census_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			margin = { 10 4 } spacing = 8
+			icon = { size = { 28 28 } texture = "[GetReligionIcon(CountryReligionLateralView.GetReligion)]" }
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 1
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_cobalt_mono" text = "fo_census_ideology_hdr" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 13 default_format = "#fo_ink_charcoal_bold" text = "[CountryReligionLateralView.GetReligion.GetNameWithNoTooltip]" }
+			}
+			text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_cobalt_mono" text = "[CountryReligionLateralView.GetCountry.GetReligiousUnity|2%]" }
+		}
+	}
+
+	type religion_overview = widget {
+		layoutpolicy_horizontal = expanding size = { -1 68 }
+		background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			margin = { 10 6 } spacing = 10
+			piechart = {
+				size = { 54 54 } using = piechart_angles
+				datamodel = "[CountryReligionLateralView.GetReligionPercentages]"
+				item = {
+					pieslice_no_highlight = {
+						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
+						value = "[PopReligionItem.GetPercentage]"
+						color = "[PopReligionItem.GetColor]"
+					}
+				}
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_muted" text = "game_concept_religious_unity" }
+				fo_paper_bar = {
+					layoutpolicy_horizontal = expanding size = { -1 12 }
+					blockoverride "fo_paper_bar_fill" { progresstexture = "gfx/interface/fo_ui/census/fo_census_bar_cobalt.dds" }
+					blockoverride "fo_paper_bar_max" { max = 1 }
+					blockoverride "fo_paper_bar_value" { value = "[FixedPointToFloat(CountryReligionLateralView.GetCountry.GetReligiousUnity)]" }
+				}
+			}
+		}
+	}
+
+	type fo_census_ideology_body = vbox {
+		using = layoutpolicy_expanding spacing = 6
+		religion_name_and_language = {}
+		religion_overview = {}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "DOCTRINE_SUBTAB" }
+				down = "[CountryReligionLateralView.Vars.NotExistOrHasValue('subtab', 'doctrine')]"
+				blockoverride "on_action_left" { on_action = "[CountryReligionLateralView.Vars.Set('subtab', 'doctrine')]" }
+				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryReligionLateralView.Vars.Set('subtab', 'doctrine')]" }
+			}
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "BREAKDOWN_SUBTAB" }
+				down = "[CountryReligionLateralView.Vars.HasValue('subtab', 'breakdown')]"
+				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryReligionLateralView.Vars.Set('subtab', 'breakdown')]" }
+			}
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "HOLY_SITES_SUBTAB" }
+				down = "[CountryReligionLateralView.Vars.HasValue('subtab', 'holy_sites')]"
+				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryReligionLateralView.Vars.Set('subtab', 'holy_sites')]" }
+			}
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding visible = "[GetPlayer.GetReligion.HasReligiousOrders]"
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "RELIGIOUS_ORDERS_SUBTAB" }
+				down = "[CountryReligionLateralView.Vars.HasValue('subtab', 'religious_orders')]"
+				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryReligionLateralView.Vars.Set('subtab', 'religious_orders')]" }
+			}
+		}
+
+		# DOCTRINE SUBTAB
+		vbox = {
+			visible = "[CountryReligionLateralView.Vars.NotExistOrHasValue('subtab', 'doctrine')]"
+			using = layoutpolicy_expanding spacing = 6
+			AutomatedSection = {
+				datacontext = "[GetAutomatedSystemItem('religiousdoctrines')]"
+				blockoverride "glow_anim_automation_visible" { visible = "[AutomatedSystemsItem.IsEnabled]" }
+			}
+			fo_paper_card = {
+				blockoverride "fo_paper_card_content" {
+					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_cobalt_mono" text = "fo_census_doctrine_hdr" }
+					text_multi = {
+						autoresize = yes layoutpolicy_horizontal = expanding max_width = 500 fontsize = 11
+						default_format = "#fo_ink_charcoal"
+						text = "[CountryReligionLateralView.GetReligion.GetDesc]"
+					}
+				}
+			}
+			religious_doctrine = {}
+		}
+
+		# BREAKDOWN SUBTAB (warm-paper replacement avoiding white-on-cream vanilla religious_breakdown)
+		vbox = {
+			visible = "[CountryReligionLateralView.Vars.HasValue('subtab', 'breakdown')]"
+			using = layoutpolicy_expanding spacing = 4
+			fo_paper_filtered_list = {
+				datacontext = "[CountryReligionLateralView.GetReligionSortSearch]"
+				blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(CountryReligionLateralView.GetImportantReligions)]" }
+				blockoverride "sort_buttons_filtered_list" {
+					fo_paper_sort_btn = { name = "name" using = layoutpolicy_expanding }
+					fo_paper_sort_btn = { name = "size" size = { 70 -1 } }
+					fo_paper_sort_btn = { name = "our" size = { 44 -1 } }
+					fo_paper_sort_btn = { name = "their" size = { 44 -1 } }
+					fo_paper_sort_btn = { name = "status" size = { 80 -1 } }
+				}
+				blockoverride "scroll_list_content" {
+					addcolumn = 100% addrow = 46 setitemsizefromcell = yes
+					datamodel = "[CountryReligionLateralView.GetImportantReligions]"
+					item = {
+						widget = {
+							margin_right = 12
+							datacontext = "[ImportantReligionItem.GetReligion]"
+							onmousehierarchyenter = "[PdxGuiWidget.SetHighlightReligion(Religion.Self)]"
+							background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+							hbox = {
+								margin = { 8 2 } spacing = 6
+								icon = { size = { 24 24 } texture = "[GetReligionIcon(ImportantReligionItem.GetReligion.Self)]" }
+								vbox = {
+									layoutpolicy_horizontal = expanding spacing = 1
+									text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[ImportantReligionItem.GetReligion.GetNameWithNoTooltip]" }
+									text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_muted" text = "[ImportantReligionItem.GetReligion.GetGroup.GetName]" }
+								}
+								text_single = {
+									visible = "[Not(ImportantReligionItem.IsPercentSizeAlmostZero)]"
+									autoresize = no size = { 64 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_cobalt_mono"
+									text = "[ImportantReligionItem.GetPercentSize|<2%Y]"
+								}
+								text_single = {
+									visible = "[ImportantReligionItem.IsPercentSizeAlmostZero]"
+									autoresize = no size = { 64 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted"
+									raw_text = "<0.01%"
+								}
+								text_single = { autoresize = no size = { 38 20 } align = center|nobaseline fontsize = 11 text = "[ImportantReligionItem.GetOurOpinionIcon]" }
+								text_single = { autoresize = no size = { 38 20 } align = center|nobaseline fontsize = 11 text = "[ImportantReligionItem.GetTheirOpinionIcon]" }
+							}
+						}
+					}
+				}
+			}
+		}
+
+		religious_holy_sites = { visible = "[CountryReligionLateralView.Vars.HasValue('subtab', 'holy_sites')]" using = layoutpolicy_expanding }
+		religious_orders_list = { visible = "[And(CountryReligionLateralView.Vars.HasValue('subtab', 'religious_orders'), GetPlayer.GetReligion.HasReligiousOrders)]" using = layoutpolicy_expanding }
+	}
+}

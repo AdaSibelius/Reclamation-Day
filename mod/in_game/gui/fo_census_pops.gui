@@ -1,0 +1,196 @@
+﻿# Vault-Tec Demographic Bureau Census Punch Card — Pops, Characters & Dynasties
+
+types FoCensusPopsTypes {
+	type fo_census_pops_body = vbox {
+		using = layoutpolicy_expanding spacing = 6
+
+		# Telemetry strip: Total Pop / Promotion / Demotion
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 8 5 } spacing = 4
+			datacontext = "[Player]"
+			background = { texture = "gfx/interface/fo_ui/census/fo_census_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+			fo_census_stat_cell = {
+				blockoverride "fo_census_stat_label" { text = "fo_census_total_pop" }
+				blockoverride "fo_census_stat_val" { raw_text = "[Player.GetTotalPopulationNoLink]" }
+			}
+			icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+			fo_census_stat_cell = {
+				tooltipwidget = { using = PopPromotionTooltip }
+				blockoverride "fo_census_stat_label" { text = "game_concept_promotion" }
+				blockoverride "fo_census_stat_val" { raw_text = "[Player.GetModifierValueNoFormat('global_pop_promotion_speed_modifier')]" }
+			}
+			icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+			fo_census_stat_cell = {
+				tooltipwidget = { using = PopPromotionTooltip }
+				blockoverride "fo_census_stat_label" { text = "game_concept_demotion" }
+				blockoverride "fo_census_stat_val" { raw_text = "[Player.GetModifierValueNoFormat('global_pop_demotion_speed_modifier')]" }
+			}
+		}
+
+		# Pop-Class Share Strip (Piechart)
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 8 5 } spacing = 10
+			background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			piechart = {
+				size = { 54 54 } using = piechart_angles
+				datamodel = "[CountryPeopleLateralView.GetPopsPiechartWidget.GetPopTypes]"
+				item = {
+					pieslice_no_highlight = {
+						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
+						value = "[PopTypeItem.GetPercentage]"
+						color = "[PopTypeItem.GetColor]"
+					}
+				}
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 2
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_cobalt_mono" text = "fo_census_pop_classes" }
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 6
+					datamodel = "[DataModelFirst(CountryPeopleLateralView.GetPopsPiechartWidget.GetPopTypes, '(int32)5')]"
+					item = {
+						hbox = {
+							spacing = 3
+							icon = { size = { 10 10 } texture = "gfx/interface/colors/white.dds" tintcolor = "[PopTypeItem.GetColor]" }
+							text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono" raw_text = "[PopTypeItem.GetPercentage|<1%]" }
+						}
+					}
+					expand = {}
+				}
+			}
+		}
+
+		# 3 Subtabs: Pops / Characters / Dynasties
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "POPS_SUBTAB" }
+				widget = { visible = "[Not(CountryPeopleLateralView.Vars.NotExistOrHasValue('subtab', 'pops'))]" size = { 100% 100% } name = "pops_subtab" }
+				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryPeopleLateralView.Vars.Set('subtab', 'pops')]" }
+				down = "[CountryPeopleLateralView.Vars.NotExistOrHasValue('subtab', 'pops')]"
+			}
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "CHARACTERS_SUBTAB" }
+				widget = { visible = "[Not(CountryPeopleLateralView.Vars.HasValue('subtab', 'characters'))]" size = { 100% 100% } name = "characters_subtab" }
+				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryPeopleLateralView.Vars.Set('subtab', 'characters')]" }
+				down = "[CountryPeopleLateralView.Vars.HasValue('subtab', 'characters')]"
+			}
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "DYNASTIES_SUBTAB" }
+				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryPeopleLateralView.Vars.Set('subtab', 'dynasties')]" }
+				down = "[CountryPeopleLateralView.Vars.HasValue('subtab', 'dynasties')]"
+			}
+		}
+
+		# POPS SUBTAB
+		vbox = {
+			widgetid = "people_pops_list_subtab"
+			visible = "[CountryPeopleLateralView.Vars.NotExistOrHasValue('subtab', 'pops')]"
+			using = layoutpolicy_expanding spacing = 4
+
+			fo_paper_filtered_list = {
+				datacontext = "[CountryPeopleLateralView.GetPopsSortSearch]"
+				blockoverride "searchbar_extra_pre_content" {
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 3
+						datacontext = "[CountryPeopleLateralView.GetPopsSortSearch.GetSearchBar]"
+						datamodel = "[GetPopTypes]"
+						item = {
+							button = {
+								layoutpolicy_horizontal = expanding size = { -1 26 }
+								texture = "gfx/interface/fo_ui/census/fo_census_action_btn.dds"
+								texture_density = 1 spriteType = Corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+								down = "[SearchBar.IsFilterEnabledByKey(GetPopTypeSearchFilterKey(PopType.Self))]"
+								action_tooltip = { title = "[PopType.GetName]" on_action = "[SearchBar.ToggleFilterByKey(GetPopTypeSearchFilterKey(PopType.Self))]" }
+								tooltipwidget = { BasicFunctionalTooltip = {} }
+								icon = { parentanchor = center size = { 16 16 } texture = "[GetPopIcon(PopType.Self)]" }
+							}
+						}
+					}
+				}
+				blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(CountryPeopleLateralView.GetPops)]" }
+				blockoverride "scroll_list_is_empty_text" { text = "POPS_LIST_EMPTY" }
+				blockoverride "sort_buttons_filtered_list" {
+					fo_paper_sort_btn = { name = "type" using = layoutpolicy_expanding }
+					fo_paper_sort_btn = { name = "size" size = { 52 -1 } }
+					fo_paper_sort_btn = { name = "employment" size = { 46 -1 } }
+					fo_paper_sort_btn = { name = "culture" size = { 66 -1 } }
+					fo_paper_sort_btn = { name = "religion" size = { 46 -1 } }
+					fo_paper_sort_btn = { name = "location" size = { 80 -1 } }
+					fo_paper_sort_btn = { name = "literacy" size = { 54 -1 } }
+					fo_paper_sort_btn = { name = "satisfaction" size = { 54 -1 } }
+				}
+				blockoverride "scroll_list_content" {
+					setitemsizefromcell = yes addcolumn = 100% addrow = 48
+					datamodel = "[CountryPeopleLateralView.GetPops]"
+					item = { widget = { margin_right = 12 using = pop_entry } }
+				}
+			}
+		}
+
+		# CHARACTERS SUBTAB (Med-Tek warm-paper rows + Stage 2 CRT portrait apertures)
+		vbox = {
+			widgetid = "people_character_list_subtab"
+			visible = "[CountryPeopleLateralView.Vars.HasValue('subtab', 'characters')]"
+			using = layoutpolicy_expanding spacing = 4
+
+			fo_paper_filtered_list = {
+				datacontext = "[CountryPeopleLateralView.GetCharactersSortSearch]"
+				blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(CountryPeopleLateralView.GetCharacters)]" }
+				blockoverride "scroll_list_is_empty_text" { text = "CHARACTERS_LIST_EMPTY" }
+				blockoverride "scroll_list_content" {
+					addcolumn = 100% addrow = 66 setitemsizefromcell = yes
+					datamodel = "[CountryPeopleLateralView.GetCharacters]"
+					item = {
+						widget = {
+							datacontext = "[CharacterItem.GetCharacter]"
+							margin_right = 12
+							fo_medtek_person_row = {}
+						}
+					}
+				}
+			}
+		}
+
+		# DYNASTIES SUBTAB
+		vbox = {
+			visible = "[CountryPeopleLateralView.Vars.HasValue('subtab', 'dynasties')]"
+			using = layoutpolicy_expanding spacing = 4
+
+			fo_paper_filtered_list = {
+				datacontext = "[CountryPeopleLateralView.GetDynastiesSortSearch]"
+				blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(CountryPeopleLateralView.GetDynasties)]" }
+				blockoverride "scroll_list_is_empty_text" { text = "DYNASTIES_LIST_EMPTY" }
+				blockoverride "scroll_list_content" {
+					datamodel = "[CountryPeopleLateralView.GetDynasties]"
+					addcolumn = 100% addrow = 50 datamodel_reuse_widgets = yes
+					item = {
+						widget = {
+							size = { 100% 46 }
+							button = {
+								size = { 98% 100% }
+								datacontext = "[PeopleDynastyItem.GetDynasty]"
+								background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+								tooltipwidget = { using = Dynasty_tooltip }
+								action_tooltip = { click_type = left click_mode = single title = "ITEM_SOCIETY_DYNASTY_ACTION_TOOLTIP" on_action = "[ShowDynasty(PeopleDynastyItem.GetDynasty.Self)]" }
+								hbox = {
+									margin = { 8 0 } spacing = 8
+									dynasty_shield_mid = { size = { 28 32 } }
+									text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[PeopleDynastyItem.GetDynasty.GetNameWithNoTooltip]" }
+									text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_cobalt_mono" text = "[GetDataModelSize(PeopleDynastyItem.GetDynasty.GetExistingCountries)]" }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

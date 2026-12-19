@@ -1,0 +1,199 @@
+﻿# Explicit override of DiplomaticActions (diplomacy_macrobuilder_lateralview.gui:317)
+# Flat Whitespring Federal Ivory action buttons with inline ACCEPT / REJECT indicators.
+
+types DiplomaticActions {
+	type ui_diplomatic_action_button = button {
+		layoutpolicy_horizontal = expanding size = { -1 30 }
+		texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds"
+		texture_density = 1 spriteType = Corneredtiled spriteborder = { 6 6 } framesize = { 128 34 }
+		using = button_common_properties_template
+		enabled = "[DiplomaticActionItem.IsEnabled]"
+		tooltipwidget = { using = diplomatic_action_tooltip }
+		action_tooltip = {
+			click_type = left click_mode = single title = "DIPLOMACY_MACROBUILDER_LATERAL_VIEW_SELECT_COUNTRY"
+			on_action = "[DiplomaticActionItem.OnClick]" conditions = "[DiplomaticActionItem.GetTooltip]"
+			enabled = "[DiplomaticActionItem.IsEnabled]"
+		}
+		block "diplo_action_side_size" {}
+		block "extra_icon" {}
+		hbox = {
+			margin = { 8 0 } spacing = 6
+			text_single = {
+				visible = "[And(DiplomaticActionItem.ShowExtraInfo, DiplomaticActionItem.HasPrice)]"
+				tooltip = "[DiplomaticActionItem.GetPriceInfo]"
+				autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted"
+				text = "[DiplomaticActionItem.GetPrice|0]"
+			}
+			text_single = {
+				visible = "[And(DiplomaticActionItem.ShowExtraInfo, DiplomaticActionItem.HasDiplomaticCurrency)]"
+				autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted"
+				text = "[DiplomaticActionItem.GetDiplomaticCurrency|0]"
+			}
+			text_single = {
+				layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } elide = right
+				align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold"
+				text = "[DiplomaticActionItem.GetTitle]"
+			}
+			# Inline acceptance pill (ACCEPT / REJECT) replacing opaque greyed-out buttons
+			widget = {
+				visible = "[DiplomaticActionItem.RequiresAcceptance]"
+				size = { 54 18 }
+				tooltip = "[DiplomaticActionItem.GetAcceptanceTooltip]"
+				background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 2 2 } }
+				text_single = {
+					visible = "[EqualTo_int32(DiplomaticActionItem.GetAcceptanceFrame, '(int32)1')]"
+					size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9
+					default_format = "#fo_ink_westtek_mono" text = "fo_whitespring_accept"
+				}
+				text_single = {
+					visible = "[Not(EqualTo_int32(DiplomaticActionItem.GetAcceptanceFrame, '(int32)1'))]"
+					size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9
+					default_format = "#fo_ink_crimson_mono" text = "fo_whitespring_reject"
+				}
+			}
+		}
+	}
+
+	type ui_diplomatic_action_button_red = ui_diplomatic_action_button {}
+
+	type diplomatic_actions = fixedgridbox {
+		addcolumn = 100% addrow = 32 datamodel_reuse_widgets = yes resizetofit = yes
+		visible = "[DataModelHasItems(DiplomaticActionCategory.GetActions)]"
+		datamodel = "[DiplomaticActionCategory.GetActions]"
+		item = {
+			widget = {
+				size = { 100% 30 }
+				ui_diplomatic_action_button = {
+					block "TotalMacrobuilderActionsVisible" {}
+				}
+			}
+		}
+	}
+
+	type country_rank_banner = widget {
+		block "country_rank_banner_size" { size = { 28 34 } }
+		datacontext = "[Country.GetRank]"
+		tooltipwidget = { using = CountryRank_tooltip }
+		background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+		icon = { parentanchor = center size = { 20 20 } texture = "[GetCountryRankIcon(CountryRank.Self)]" }
+	}
+
+	type country_card_right_buttons = hbox {
+		layoutpolicy_vertical = expanding spacing = 3 margin = { 4 4 }
+		block "country_filter_buttons" {}
+	}
+
+	type country_card = hbox {
+		using = layoutpolicy_expanding spacing = 6
+		block "country_card_margins" { margin = { 6 4 } }
+		datacontext = "[GetQuickTemporaryCountryRelations(Player.Self)]"
+
+		country_flag_mid = {
+			size = { 62 42 }
+			blockoverride "click" {
+				action_tooltip = { click_type = left click_mode = single title = "COUNTRY_CLICK_TOOLTIP_LEFT_CLICK" on_action = "[ShowForeignCountry(Country.Self)]" }
+			}
+		}
+
+		button = {
+			name = "country_button_intro"
+			using = layoutpolicy_expanding
+			background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+			block "country_card_main_action" {
+				action_tooltip = {
+					visible = "[Country.IsValid]" click_type = left click_mode = single title = "COUNTRY_CLICK_TOOLTIP_LEFT_CLICK"
+					on_action = "[OpenDiplomacy(Country.Self)]" on_action = "[PanToCountry(Country.Self)]"
+				}
+			}
+			action_tooltip = { visible = "[Country.IsValid]" click_type = right click_mode = single cursor = "country_menu" title = "CLICK_ACTION_COUNTRY_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+			contextmenu_enabled = "[Country.IsValid]"
+			contextmenu_widget = { CountryContextMenu = {} }
+			tooltipwidget = { using = CountryTooltip }
+
+			hbox = {
+				margin = { 8 2 } spacing = 6
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 1
+					hbox = {
+						spacing = 4
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Country.GetNameWithNoTooltip]" }
+						block "country_card_title_extra" {}
+						block "name_sort_highlight" {}
+					}
+					hbox = {
+						spacing = 8
+						block "country_card_topcontent_extra" {}
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_navy_mono" raw_text = "[Country.GetDiplomacy.GetOpinionOf(GetPlayer)|+=]" }
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_muted" raw_text = "[Country.GetRank.GetNameWithNoTooltip]" }
+						expand = {}
+					}
+				}
+				block "great_power_sort_highlight" {}
+				block "opinion_sort_highlight" {}
+				block "trust_sort_highlight" {}
+				block "favors_sort_highlight" {}
+				block "spy_network_sort_highlight" {}
+			}
+		}
+	}
+
+	type ongoing_diplomatic_actions_card = vbox {
+		layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 4
+		block "ongoing_diplomatic_actions_card_visibility" { visible = yes }
+		background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_navy_mono" text = "fo_whitespring_ongoing_hdr" }
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 5
+			text_single = {
+				block "ongoing_diplomatic_actions_card_empty" { visible = "[Not(DiplomacyMacrobuilderLateralView.HasOngoingRelations)]" }
+				autoresize = yes fontsize = 11 default_format = "#fo_ink_muted" text = "NO_ONGOING_DIPLOMACY"
+			}
+			hbox = {
+				spacing = 4
+				block "ongoing_diplomatic_actions_card_datamodel" { datamodel = "[DiplomacyMacrobuilderLateralView.GetOngoingRelationCountries]" }
+				item = { ongoing_relation_item = {} }
+			}
+			expand = {}
+		}
+	}
+
+	type diplomatic_actions_content = fo_paper_filtered_list {
+		block "diplomatic_actions_content_datacontext" { datacontext = "[DiplomacyMacrobuilderLateralView.GetDiploCategoriesSortSearch]" }
+		blockoverride "scroll_list_is_empty" {
+			block "diplomatic_actions_content_empty_visible" { visible = "[IsDataModelEmpty(DiplomacyMacrobuilderLateralView.GetCategoryItems)]" }
+		}
+		blockoverride "scroll_list_is_empty_text" { text = "DIPLOMACY_MACROBUILDER_LIST_EMPTY" }
+		blockoverride "scroll_list_layout" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 6 margin_right = 12
+				block "extra_diplo_macro_margin" {}
+				dynamicgridbox = {
+					layoutpolicy_horizontal = expanding datamodel_reuse_widgets = yes resizetofit = yes
+					block "diplomatic_actions_content_empty_datamodel" { datamodel = "[DiplomacyMacrobuilderLateralView.GetCategoryItems]" }
+					item = {
+						vbox = {
+							layoutpolicy_horizontal = expanding spacing = 3 margin_bottom = 4
+							button = {
+								layoutpolicy_horizontal = expanding
+								block "diplomatic_actions_content_items_size" { size = { -1 32 } }
+								texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_hdr.dds"
+								texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 4 }
+								action_tooltip = { click_type = left click_mode = single title = "DIPLOMACY_MACROBUILDER_LATERAL_VIEW_TOGGLE_TOOLTIP" enabled = "[DiplomaticActionCategory.HasActions]" on_action = "[DiplomaticActionCategory.OnClick]" }
+								action_tooltip = { click_type = right click_mode = single title = "TOGGLE_ALL_LIST" visible = "[FilteredSortedList.ToggleAllEnabled]" on_action = "[FilteredSortedList.ToggleAll]" }
+								enabled = "[Or(DiplomaticActionCategory.HasActions, FilteredSortedList.ToggleAllEnabled)]"
+								tooltipwidget = { BasicFunctionalTooltip = {} }
+								hbox = {
+									margin = { 10 0 } spacing = 6
+									text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = left|nobaseline fontsize = 12 default_format = "#fo_ink_inverted" text = "[DiplomaticActionCategory.GetName]" }
+									text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_mono_inverted" text = "[GetDataModelSize(DiplomaticActionCategory.GetActions)]" }
+								}
+							}
+							diplomatic_actions = { visible = "[DiplomaticActionCategory.IsExpanded]" }
+						}
+					}
+				}
+				expand = {}
+			}
+		}
+	}
+}

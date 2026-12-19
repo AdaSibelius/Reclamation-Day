@@ -1,0 +1,63 @@
+﻿# Vault-Tec Demographic Bureau Census Punch Card — Epidemiology & Diseases Registry
+
+types FoCensusDiseaseTypes {
+	type fo_census_diseases_body = vbox {
+		using = layoutpolicy_expanding spacing = 6
+
+		# Crimson Alert Summary Well: Total Deaths / Population vs Deaths / Disease Resistance
+		hbox = {
+			layoutpolicy_horizontal = expanding margin = { 8 6 } spacing = 6
+			background = { texture = "gfx/interface/fo_ui/census/fo_census_alert_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+			fo_census_stat_cell = {
+				blockoverride "fo_census_stat_label" { text = "fo_census_total_deaths" }
+				blockoverride "fo_census_stat_fmt" { default_format = "#fo_ink_crimson_mono" }
+				blockoverride "fo_census_stat_val" { text = "[DiseasesLateralView.GetTotalDeathsLabel]" }
+			}
+			icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 2
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } align = center|nobaseline fontsize = 9 default_format = "#fo_ink_muted" raw_text = "[Player.GetTotalPopulationNoLink]" }
+				fo_paper_bar = {
+					layoutpolicy_horizontal = expanding size = { -1 10 }
+					blockoverride "fo_paper_bar_fill" { progresstexture = "gfx/interface/fo_ui/census/fo_census_bar_cobalt.dds" }
+					blockoverride "fo_paper_bar_max" { max = "[Add_float(FixedPointToFloat(GetCountryPopulation(Player.Self)), FixedPointToFloat(DiseasesLateralView.GetTotalDeaths))]" }
+					blockoverride "fo_paper_bar_value" { value = "[FixedPointToFloat(GetCountryPopulation(Player.Self))]" }
+				}
+			}
+			icon = { size = { 1 28 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+			fo_census_stat_cell = {
+				blockoverride "fo_census_stat_label" { text = "fo_census_outbreak_alert" }
+				blockoverride "fo_census_stat_fmt" { default_format = "#fo_ink_crimson_mono" }
+				blockoverride "fo_census_stat_val" { raw_text = "[DiseasesLateralView.GetAmountAffectingDiseases]" }
+			}
+		}
+
+		fo_paper_action_btn = {
+			blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/census/fo_census_action_btn.dds" }
+			blockoverride "fo_paper_action_text" { text = "fo_census_resistance_btn" }
+			action_tooltip = { click_type = left title = "fo_census_resistance_btn" on_action = "[OpenLateralViewWithFilter('production', 'local_disease_resistance')]" }
+			blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+		}
+
+		fo_paper_filtered_list = {
+			datacontext = "[DiseasesLateralView.GetPossibleDiseasesSortSearch]"
+			blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(DiseasesLateralView.GetPossibleDiseases)]" }
+			blockoverride "scroll_list_content" {
+				addcolumn = 100% addrow = 54 setitemsizefromcell = yes
+				datamodel = "[DiseasesLateralView.GetPossibleDiseases]"
+				item = {
+					widget = {
+						margin_right = 12
+						button = {
+							size = { 100% 48 }
+							action_tooltip = { click_type = left title = "[PossibleDisease.GetName]" on_action = "[PossibleDisease.Toggle]" }
+							tooltipwidget = { using = disease_banner_tooltip }
+							using = disease_banner
+						}
+					}
+				}
+			}
+		}
+	}
+}

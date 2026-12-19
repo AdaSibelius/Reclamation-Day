@@ -1,0 +1,10 @@
+﻿# Explicit override of vanilla people_lateral_view.gui (2,665L) -> Vault-Tec Census Pops/Characters/Dynasties.
+
+society_view = {
+	name = "people_lateral_view"
+	widgetid = "people_lateral_view"
+
+	blockoverride "lateral_view_content" {
+		fo_census_pops_body = {}
+	}
+}

@@ -1,0 +1,215 @@
+﻿# Vault-Tec Demographic Bureau Census Punch Card — Externally Referenced Compat Types & Templates
+
+types SocietyView {
+	type CharacterNameDefault = hbox {
+		layoutpolicy_vertical = expanding
+		block "character_name_default_extra" {}
+		text_single = {
+			using = layoutpolicy_expanding align = left margin = { 8 2 }
+			block "charactername_size" { minimumsize = { 160 -1 } maximumsize = { 460 -1 } }
+			default_format = "#fo_ink_charcoal_bold"
+			block "character_name_text" { text = "[Character.GetNameToFit('(int32)-1', '(bool)yes')|U], [Character.GetAge|T]" }
+			block "name_highlight" { sort_by_left_fade_highlight = { name = "name" } }
+		}
+	}
+
+	type PresentMovements = icon {
+		texture = "gfx/interface/fo_ui/census/fo_census_alert_card.dds"
+		texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 }
+		size = { 56 36 }
+		visible = "[Player.HasAnyMovementPresent]"
+		hbox = {
+			margin = { 6 0 } spacing = 3
+			text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_crimson_mono" text = "[GetDataModelSize(GetAllMovements)]" }
+			icon = { size = { 18 18 } texture = "[GetConceptTexture('movements')]" }
+		}
+	}
+}
+
+template character_entry {
+	widget = {
+		size = { 100% 100% }
+		block "base_character_entry_datacontext" {}
+		background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			using = layoutpolicy_expanding margin = { 6 4 } spacing = 8
+
+			block "character_frame_small" {
+				character_frame_small = {
+					blockoverride "portrait_datacontext" { datacontext = "[Character]" }
+					blockoverride "character_portrait_visible" { visible = yes }
+					blockoverride "character_portrait_ani_visible" { visible = no }
+				}
+			}
+
+			vbox = {
+				using = layoutpolicy_expanding spacing = 2
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					block "character_tooltip" { tooltipwidget = { using = Character_tooltip } }
+					block "character_header_left_extra" {}
+					block "character_header_religion_icon" {
+						icon = {
+							visible = "[Character.IsValid]" size = { 18 18 }
+							block "character_getreligion_icon" { texture = "[GetReligionIcon(Character.GetReligion)]" }
+							tooltipwidget = { using = religion_tooltip } datacontext = "[Character.GetReligion]"
+						}
+					}
+					block "character_header_culture_icon" {}
+					text_single = {
+						layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } elide = right
+						fontsize = 12 default_format = "#fo_ink_charcoal_bold"
+						block "character_name_text" { text = "[Character.GetNameWithNoTooltip]" }
+					}
+					block "character_entry_name_sort_by_highlight" {}
+					block "character_button_pin" {}
+					block "character_right_icons" {}
+					block "character_role_icon_datacontext" {}
+				}
+				block "bottom_content_divider" {}
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 6
+					block "character_datacontext" {}
+					text_single = {
+						autoresize = yes fontsize = 10 default_format = "#fo_ink_muted"
+						text = "[Character.GetRoleName]"
+					}
+					hbox = {
+						block "character_abilities_visible" { visible = "[Character.ShowsStats]" }
+						spacing = 5
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_cobalt_mono" raw_text = "A:[Character.GetAbility('adm')]" }
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_cobalt_mono" raw_text = "D:[Character.GetAbility('dip')]" }
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_cobalt_mono" raw_text = "M:[Character.GetAbility('mil')]" }
+					}
+					block "artist_abilities_visible" {}
+					block "character_entry_bottom_traits" {
+						hbox = {
+							spacing = 2
+							block "character_gettraits_datamodel" { datamodel = "[Character.GetTraits]" }
+							item = { icon = { size = { 16 16 } texture = "[GetTraitIcon(Trait.Self)]" tooltipwidget = { using = Trait_tooltip } } }
+						}
+					}
+					block "bottom_content_expand" { expand = {} }
+					block "bottom_content_extra_right" {}
+				}
+			}
+		}
+	}
+}
+
+template pop_entry {
+	widget = {
+		layoutpolicy_horizontal = expanding size = { -1 44 }
+		background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+		hbox = {
+			margin = { 8 2 } spacing = 6
+			icon = { size = { 22 22 } texture = "[GetPopIcon(PeoplePopItem.GetPop.GetType)]" }
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 1
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[PeoplePopItem.GetPop.GetType.GetNameWithNoTooltip]" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } elide = right fontsize = 10 default_format = "#fo_ink_muted" raw_text = "[PeoplePopItem.GetPop.GetCulture.GetNameWithNoTooltip] / [PeoplePopItem.GetPop.GetReligion.GetNameWithNoTooltip]" }
+			}
+			text_single = { autoresize = no size = { 56 18 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_cobalt_mono" text = "[PeoplePopItem.GetPop.GetSize]" }
+			text_single = { autoresize = no size = { 84 18 } elide = right align = right|nobaseline fontsize = 10 default_format = "#fo_ink_charcoal" text = "[PeoplePopItem.GetPop.GetLocation.GetNameWithNoTooltip]" }
+			text_single = { autoresize = no size = { 46 18 } align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[PeoplePopItem.GetLiteracy|1]%" }
+			text_single = { autoresize = no size = { 44 18 } align = right|nobaseline fontsize = 10 default_format = "#fo_ink_cobalt_mono" raw_text = "[Multiply_float(FixedPointToFloat(PeoplePopItem.GetPop.GetSatisfaction), '(float)100')|0]%" }
+		}
+	}
+}
+
+template dynasty_country_list_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_text" { text = "[PeopleDynastyItem.GetDynasty.GetNameWithNoTooltip]" }
+		blockoverride "concept_link" { text = "[dynasty|e]" }
+		blockoverride "tooltip_content" {
+			TooltipListOfCountries = { blockoverride "datamodel" { datamodel = "[PeopleDynastyItem.GetDynasty.GetExistingCountries]" } }
+		}
+	}
+}
+
+template movement_entry_card {
+	widget = {
+		layoutpolicy_horizontal = expanding size = { -1 48 }
+		background = { texture = "gfx/interface/fo_ui/census/fo_census_alert_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			margin = { 8 4 } spacing = 8
+			icon = { size = { 24 24 } texture = "[GetConceptTexture('movements')]" }
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } elide = right fontsize = 12 default_format = "#fo_ink_crimson" text = "[PeopleMovementItem.GetName]" }
+			text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_crimson_mono" text = "[GetDataModelSize(PeopleMovementItem.GetOutbreaks)]" }
+		}
+	}
+}
+
+template movement_outbreaks_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_text" { text = "[PeopleMovementItem.GetName]" }
+		blockoverride "concept_link" { text = "[movements|e]" }
+		blockoverride "tooltip_content" {
+			TooltipStringPairList = { textcontext = "[PeopleMovementItem.GetName]" }
+		}
+	}
+}
+
+template environmental_movement_item {
+	widget = {
+		layoutpolicy_horizontal = expanding size = { -1 36 }
+		background = { texture = "gfx/interface/fo_ui/census/fo_census_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+		hbox = {
+			margin = { 8 2 } spacing = 6
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[PeopleMovementItem.GetName]" }
+		}
+	}
+}
+
+template disease_banner_small {
+	widget = {
+		size = { 34 34 }
+		background = { texture = "gfx/interface/fo_ui/census/fo_census_alert_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+		icon = { parentanchor = center size = { 22 22 } texture = "[GetDiseaseIcon(PossibleDisease.GetDisease)]" }
+	}
+}
+
+template disease_banner_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_text" { text = "[PossibleDisease.GetName]" }
+		blockoverride "concept_link" { text = "[disease|e]" }
+		blockoverride "tooltip_content" { TooltipTextBlock = { blockoverride "text" { text = "[PossibleDisease.GetDisease.GetDesc]" } } }
+	}
+}
+
+template disease_outbreak_item {
+	widget = {
+		layoutpolicy_horizontal = expanding size = { -1 40 }
+		background = { texture = "gfx/interface/fo_ui/census/fo_census_alert_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+		hbox = {
+			margin = { 8 2 } spacing = 6
+			icon = { size = { 20 20 } texture = "[GetDiseaseIcon(PossibleDisease.GetDisease)]" }
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 11 default_format = "#fo_ink_crimson" text = "[PossibleDisease.GetName]" }
+		}
+	}
+}
+
+template environmental_disease_item {
+	widget = {
+		layoutpolicy_horizontal = expanding size = { -1 36 }
+		background = { texture = "gfx/interface/fo_ui/census/fo_census_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+		hbox = {
+			margin = { 8 2 } spacing = 6
+			icon = { size = { 18 18 } texture = "[GetDiseaseIcon(PossibleDisease.GetDisease)]" }
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[PossibleDisease.GetName]" }
+		}
+	}
+}
+
+template disease_banner {
+	widget = {
+		layoutpolicy_horizontal = expanding size = { -1 48 }
+		background = { texture = "gfx/interface/fo_ui/census/fo_census_alert_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			margin = { 10 4 } spacing = 8
+			icon = { size = { 26 26 } texture = "[GetDiseaseIcon(PossibleDisease.GetDisease)]" }
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } elide = right fontsize = 13 default_format = "#fo_ink_crimson" text = "[PossibleDisease.GetName]" }
+			text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_crimson_mono" text = "[PossibleDisease.GetNumOutbreaks]" }
+		}
+	}
+}

@@ -1,0 +1,224 @@
+﻿# The Whitespring Congressional Diplomatic Pouch — Foreign Country Tabs & Subviews
+
+types FoWhitespringForeignTypes {
+	type fo_whitespring_foreign_body = vbox {
+		using = layoutpolicy_expanding
+		spacing = 6
+		datacontext = "[ForeignCountryView.GetCountry]"
+
+		# Tab Bar: Diplomacy / Country / Characters / Ruling History
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding visible = "[Country.Exists]"
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "DIPLOMACY_TEXT" }
+				tooltipwidget = { using = SubTabForeignDiplomacyTooltip }
+				action_tooltip = { title = "OPEN_TAB" on_action = "[ForeignCountryView.Vars.Set('foreign', 'diplomacy')]" }
+				down = "[ForeignCountryView.Vars.NotExistOrHasValue('foreign', 'diplomacy')]"
+			}
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding visible = "[Country.Exists]"
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "COUNTRY_TEXT" }
+				tooltipwidget = { using = SubTabForeignCountryTooltip }
+				action_tooltip = { title = "OPEN_TAB" on_action = "[ForeignCountryView.Vars.Set('foreign', 'country')]" }
+				down = "[ForeignCountryView.Vars.HasValue('foreign', 'country')]"
+			}
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding visible = "[Country.Exists]"
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "CHARACTERS_TEXT" }
+				tooltipwidget = { using = SubTabForeignCharactersTooltip }
+				action_tooltip = { title = "OPEN_TAB" on_action = "[ForeignCountryView.Vars.Set('foreign', 'characters')]" }
+				down = "[ForeignCountryView.Vars.HasValue('foreign', 'characters')]"
+			}
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding visible = "[Not(Country.Exists)]"
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "RULING_HISTORY_TEXT" }
+				action_tooltip = { title = "OPEN_TAB" on_action = "[ForeignCountryView.Vars.Set('foreign', 'ruling_history')]" }
+				down = "[Or(ForeignCountryView.Vars.NotExistOrHasValue('foreign', 'ruling_history'), Not(Country.Exists))]"
+			}
+		}
+
+		# RULING HISTORY (non-existing country)
+		vbox = {
+			using = layoutpolicy_expanding spacing = 6
+			visible = "[Or(ForeignCountryView.Vars.HasValue('foreign', 'ruling_history'), Not(Country.Exists))]"
+			subheader_culture_religion = { datacontext = "[ForeignCountryView.GetCountry]" }
+			fo_paper_filtered_list = {
+				datacontext = "[ForeignCountryView.GetRulerTermEntriesSortSearch]"
+				visible = "[ForeignCountryView.HasRulingHistory]"
+				blockoverride "sort_buttons_filtered_list" { using = ruling_history_sort_buttons_filtered_list }
+				blockoverride "scroll_list_content" {
+					using = ruling_history_scroll_list_content
+					datamodel = "[ForeignCountryView.GetRulerTermEntries]"
+				}
+			}
+		}
+
+		# OWN COUNTRY DIPLOMACY TAB
+		vbox = {
+			widgetid = "own_country_current_relations_subtab"
+			using = layoutpolicy_expanding spacing = 6
+			visible = "[And(ForeignCountryView.IsViewingPlayerCountry, ForeignCountryView.Vars.NotExistOrHasValue('foreign', 'diplomacy'))]"
+
+			fo_paper_action_btn = {
+				blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds" }
+				action_tooltip = { click_type = left click_mode = single title = "SELECT_ACTIONS" on_action = "[OpenLateralView('diplomacy_macrobuilder')]" }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+				blockoverride "fo_paper_action_text" { text = "SELECT_ACTIONS" }
+			}
+			fo_paper_filtered_list = {
+				widgetid = "own_country_current_relations_content"
+				datacontext = "[ForeignCountryView.GetDiplomaticRelationsSortSearch]"
+				blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(ForeignCountryView.GetDiplomaticRelations)]" }
+				blockoverride "scroll_list_is_empty_text" { text = "DIPLOMACY_LIST_EMPTY" }
+				blockoverride "scroll_list_layout" {
+					vbox = {
+						layoutpolicy_horizontal = expanding spacing = 6 margin_right = 12
+						ongoing_diplomatic_actions_card = {
+							visible = "[ForeignCountryView.HasOngoingRelations]"
+							blockoverride "ongoing_diplomatic_actions_card_visibility" { visible = "[ForeignCountryView.HasOngoingRelations]" }
+							blockoverride "ongoing_diplomatic_actions_card_empty" { visible = no }
+							blockoverride "ongoing_diplomatic_actions_card_datamodel" { datamodel = "[ForeignCountryView.GetOngoingRelationCountries]" }
+						}
+						vbox = {
+							layoutpolicy_horizontal = expanding spacing = 5
+							datamodel = "[ForeignCountryView.GetDiplomaticRelations]"
+							item = {
+								vbox = {
+									layoutpolicy_horizontal = expanding
+									datacontext = "[GetPlayer]"
+									relation_type_item_subject = { visible = "[RelationTypeItem.IsRelationType('vassalizing')]" }
+									relation_type_item_war = { visible = "[Or(RelationTypeItem.IsRelationType('war'), RelationTypeItem.IsRelationType('civil_war'))]" }
+									relation_type_item_casus_belli = { visible = "[RelationTypeItem.IsRelationType('casus_belli')]" }
+									relation_type_item_casus_belli_target = { visible = "[RelationTypeItem.IsRelationType('casus_belli_target')]" }
+									relation_type_item_truce_or_annul_treaties = { visible = "[Or(RelationTypeItem.IsRelationType('truce'), RelationTypeItem.IsRelationType('annul_treaties'))]" }
+									relation_type_item_annexation = { visible = "[RelationTypeItem.IsRelationType('annex')]" }
+									relation_type_item_annexation_target = { visible = "[RelationTypeItem.IsRelationType('annex_target')]" }
+									relation_type_item = {
+										visible = "[Not(Or(Or5(RelationTypeItem.IsRelationType('annex_target'), RelationTypeItem.IsRelationType('annex'), RelationTypeItem.IsRelationType('war'), RelationTypeItem.IsRelationType('civil_war'), RelationTypeItem.IsRelationType('vassalizing')), Or4(RelationTypeItem.IsRelationType('truce'), RelationTypeItem.IsRelationType('casus_belli'), RelationTypeItem.IsRelationType('casus_belli_target'), RelationTypeItem.IsRelationType('annul_treaties'))))]"
+									}
+								}
+							}
+						}
+						expand = {}
+					}
+				}
+			}
+		}
+
+		# FOREIGN COUNTRY DIPLOMACY TAB (Relations / Both / Actions)
+		vbox = {
+			using = layoutpolicy_expanding spacing = 6
+			visible = "[And3(Not(ForeignCountryView.IsViewingPlayerCountry), ForeignCountryView.Vars.NotExistOrHasValue('foreign', 'diplomacy'), Country.Exists)]"
+
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				visible = "[Not(IsObserving)]"
+				fo_paper_tab_btn = {
+					layoutpolicy_horizontal = expanding
+					blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+					blockoverride "fo_paper_tab_text" { text = "DIPLOMACY_RELATIONS_TAB" }
+					action_tooltip = { title = "OPEN_TAB" on_action = "[ForeignCountryView.Vars.Set('diplomacy', 'relations')]" }
+					down = "[ForeignCountryView.Vars.HasValue('diplomacy', 'relations')]"
+				}
+				fo_paper_tab_btn = {
+					layoutpolicy_horizontal = expanding
+					blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+					blockoverride "fo_paper_tab_text" { raw_text = "SPLIT" }
+					action_tooltip = { title = "OPEN_TAB" on_action = "[ForeignCountryView.Vars.Set('diplomacy', 'both')]" }
+					down = "[ForeignCountryView.Vars.NotExistOrHasValue('diplomacy', 'both')]"
+				}
+				fo_paper_tab_btn = {
+					layoutpolicy_horizontal = expanding
+					blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+					blockoverride "fo_paper_tab_text" { text = "DIPLOMACY_ACTIONS_TAB" }
+					action_tooltip = { title = "OPEN_TAB" on_action = "[ForeignCountryView.Vars.Set('diplomacy', 'actions')]" }
+					down = "[ForeignCountryView.Vars.HasValue('diplomacy', 'actions')]"
+				}
+			}
+
+			hbox = {
+				using = layoutpolicy_expanding spacing = 6
+				diplomatic_relations_content = {
+					visible = "[Or(IsObserving, Not(ForeignCountryView.Vars.HasValue('diplomacy', 'actions')))]"
+				}
+				diplomatic_actions_content = {
+					visible = "[And(Not(IsObserving), Not(ForeignCountryView.Vars.HasValue('diplomacy', 'relations')))]"
+					blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
+					blockoverride "diplomatic_actions_content_datacontext" { datacontext = "[ForeignCountryView.GetDiploCategoriesSortSearch]" }
+					blockoverride "diplomatic_actions_content_empty_visible" { visible = "[IsDataModelEmpty(ForeignCountryView.GetCategoryItems)]" }
+					blockoverride "diplomatic_actions_content_empty_datamodel" { datamodel = "[ForeignCountryView.GetCategoryItems]" }
+					blockoverride "diplomatic_actions_content_items_size" { size = { 248 36 } }
+					blockoverride "diplo_action_side_size" { size = { 34 20 } }
+					blockoverride "extra_diplo_macro_margin" {}
+				}
+			}
+		}
+
+		# COUNTRY OVERVIEW TAB (includes Whitespring Faction Intelligence Brief <TAG>_desc!)
+		scrollarea = {
+			using = layoutpolicy_expanding
+			visible = "[ForeignCountryView.Vars.HasValue('foreign', 'country')]"
+			scrollbarpolicy_horizontal = always_off autoresizeviewport = yes
+			viewportwidget = { widget = { scissor = yes } }
+			scrollbar_vertical = { using = fo_paper_scrollbar_vertical }
+
+			scrollwidget = {
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 8 margin_right = 12
+					subheader_culture_religion = { datacontext = "[ForeignCountryView.GetCountry]" }
+
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 6 margin = { 8 6 }
+						background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+						fo_whitespring_stat_cell = {
+							tooltipwidget = { using = towns_or_cities_tooltip }
+							blockoverride "fo_ws_stat_label" { text = "LOCATIONS_TEXT" }
+							blockoverride "fo_ws_stat_val" { text = "[Country.GetOwnedLocationCount|L]" }
+						}
+						icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+						fo_whitespring_stat_cell = {
+							blockoverride "fo_ws_stat_label" { text = "game_concept_population" }
+							blockoverride "fo_ws_stat_val" { raw_text = "[Select_CString(HasTotalPopulationIntelOn(Country.Self), Country.GetTotalPopulation, Localize('INTEL_FOG_TOTAL_POPULATION_UNKNOWN'))]" }
+						}
+						icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
+						fo_whitespring_stat_cell = {
+							blockoverride "fo_ws_stat_label" { text = "game_concept_institutions" }
+							blockoverride "fo_ws_stat_val" { raw_text = "[Country.GetInstitutionEmbracedCount]/[Country.GetInstitutionActiveCount]" }
+						}
+					}
+					expand = {}
+				}
+			}
+		}
+
+		# CHARACTERS TAB (Med-Tek warm-paper rows + Stage 2 CRT portrait apertures)
+		vbox = {
+			using = layoutpolicy_expanding spacing = 6
+			visible = "[ForeignCountryView.Vars.HasValue('foreign', 'characters')]"
+
+			fo_paper_filtered_list = {
+				datacontext = "[ForeignCountryView.GetCharactersSortSearch]"
+				blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(ForeignCountryView.GetCharacters)]" }
+				blockoverride "scroll_list_is_empty_text" { text = "CHARACTERS_LIST_EMPTY" }
+				blockoverride "scroll_list_content" {
+					addcolumn = 100% addrow = 66
+					datamodel = "[ForeignCountryView.GetCharacters]"
+					item = {
+						widget = {
+							datacontext = "[CharacterItem.GetCharacter]"
+							size = { 100% 62 }
+							fo_medtek_person_row = {}
+						}
+					}
+				}
+			}
+		}
+	}
+}

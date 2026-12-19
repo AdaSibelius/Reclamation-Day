@@ -1,0 +1,74 @@
+﻿# Explicit override of vanilla international_organizations_view.gui (306L) -> Whitespring Federal Charter.
+
+types InternationalOrganizations {
+	type law_card_header_at_io_policy_select = vbox {
+		layoutpolicy_horizontal = expanding
+		set_parent_size_to_minimum = yes
+		datacontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('target').GetLaw]"
+		datacontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('recipient').GetInternationalOrganization]"
+		spacing = 6
+
+		hbox = {
+			layoutpolicy_horizontal = expanding size = { 530 44 } spacing = 4 margin = { 4 2 }
+			background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+			button = {
+				size = { 26 36 }
+				texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds"
+				texture_density = 1 spriteType = Corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+				enabled = "[CanSelectInternationalOrganizationPolicyPrevLaw(Law.Self, InternationalOrganization.Self)]"
+				action_tooltip = { click_type = left click_mode = single title = "LAW_SELECT_POLICY_PREV_LAW" enabled = "[CanSelectInternationalOrganizationPolicyPrevLaw(Law.Self, InternationalOrganization.Self)]" on_action = "[SelectInternationalOrganizationPolicyPrevLaw(Law.Self, InternationalOrganization.Self)]" }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+				text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_navy_mono" raw_text = "<" }
+			}
+
+			button = {
+				layoutpolicy_horizontal = expanding size = { -1 38 }
+				enabled = yes tooltipwidget = { using = IO_Law_context_tooltip }
+				background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+				hbox = {
+					margin = { 8 0 } spacing = 8
+					icon = { size = { 24 24 } texture = "[GetLawIcon(Law.Self)]" }
+					vbox = {
+						layoutpolicy_horizontal = expanding spacing = 1
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Law.GetNameWithNoTooltip]" }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } elide = right fontsize = 10 default_format = "#fo_ink_muted" text = "[InternationalOrganization.GetPolicyForLaw(Law.Self).GetNameWithNoTooltip]" }
+					}
+				}
+			}
+		}
+
+		card_block_list = {
+			textcontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('recipient').GetInternationalOrganization.GetPolicyForLaw(Law.Self).GetEffectTextWithContextShort(SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('recipient').GetInternationalOrganization)]"
+			blockoverride "field_highlight" {}
+		}
+	}
+}
+
+widget = {
+	name = "international_organizations_view"
+	size = { 100% 100% }
+	alwaystransparent = no
+	filter_mouse = all
+	allow_outside = yes
+}
+
+template IO_Law_context_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_text" { text = "[Law.GetNameWithNoTooltip]" }
+		blockoverride "concept_link" { text = [law|E] }
+		blockoverride "tooltip_content" {
+			TooltipStringPairList = {
+				blockoverride "block_title" { text = "LAW_TOOLTIP_CURRENT_POLICY" }
+				textcontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('recipient').GetInternationalOrganization.GetPolicyForLaw(Law.Self).GetEffectTextWithContext(SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('recipient').GetInternationalOrganization)]"
+			}
+			TooltipScrolledRowList = {
+				ontextcontextchanged = "[SetRowListWithTitleFromTextContext(PdxGuiWidget.AccessSelf)]"
+				blockoverride "block_scrollarea" { maximumsize = { -1 420 } }
+				blockoverride "block_title" { datacontext = "[Law]" text = "LAW_TOOLTIP_POSSIBLE_POLICIES" }
+				textcontext = "[Law.GetTooltipWithIOContext(SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('recipient').GetInternationalOrganization.Self)]"
+			}
+			TooltipFlavorTextBlock = { blockoverride "text" { text = "[Law.GetDesc]" } }
+		}
+	}
+}

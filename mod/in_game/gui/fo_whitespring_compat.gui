@@ -1,0 +1,176 @@
+﻿# The Whitespring Congressional Diplomatic Pouch — Shared Compat Templates & Tabs
+
+template countryinfo_block_margin { margin = { 12 0 } }
+
+template organization_entry_button {
+	background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+}
+
+template diplomacy_main_tabs {
+	fo_paper_tab_btn = {
+		layoutpolicy_horizontal = expanding
+		blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+		blockoverride "fo_paper_tab_text" { text = "DIPLOMACY_RELATIONS_TAB" }
+		widget = { visible = "[Not(IsLateralViewOpened('diplomacy'))]" size = { 100% 100% } name = "tab_relations" }
+		tooltipwidget = { using = TabRelationsTooltip }
+		down = "[IsLateralViewOpened('diplomacy')]"
+		datacontext = "[GetAutomatedSystemItem('diplomacy')]"
+		using = automated_tab
+		blockoverride "on_action_left" { on_action = "[OpenLateralView('diplomacy')]" }
+		action_tooltip = { title = "OPEN_TAB" on_action = "[OpenLateralView('diplomacy')]" }
+	}
+
+	fo_paper_tab_btn = {
+		layoutpolicy_horizontal = expanding
+		blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+		blockoverride "fo_paper_tab_text" { text = "DIPLOMACY_ACTIONS_TAB" }
+		widget = { visible = "[Not(IsLateralViewOpened('diplomacy_macrobuilder'))]" size = { 100% 100% } name = "tab_actions" }
+		tooltipwidget = { using = TabDiplomaticActionsTooltip }
+		down = "[IsLateralViewOpened('diplomacy_macrobuilder')]"
+		action_tooltip = { title = "OPEN_TAB" on_action = "[OpenLateralView('diplomacy_macrobuilder')]" }
+	}
+}
+
+template relation_type_item_action {
+	tooltipwidget = { BasicFunctionalTooltip = {} }
+
+	action_tooltip = {
+		visible = "[And(RelationTypeItem.OnClickVisible, Not(RelationTypeItem.IsRelationType('receiving_corrupt_officials')))]"
+		click_type = left click_mode = single
+		title = "[RelationTypeItem.OnClickTitle]"
+		enabled = "[RelationTypeItem.OnClickEnabled]"
+		description = "[RelationTypeItem.OnClickTooltip]"
+		on_action = "[RelationTypeItem.OnClick]"
+	}
+
+	action_tooltip = {
+		visible = "[And(RelationTypeItem.OnClickAndConfirmVisible, Not(RelationTypeItem.IsRelationType('receiving_corrupt_officials')))]"
+		click_type = left click_mode = confirm
+		title = "[RelationTypeItem.OnClickAndConfirmTitle]"
+		enabled = "[RelationTypeItem.OnClickAndConfirmEnabled]"
+		description = "[RelationTypeItem.OnClickAndConfirmTooltip]"
+		on_action = "[RelationTypeItem.OnClickAndConfirm]"
+	}
+
+	action_tooltip = {
+		visible = "[And(RelationTypeItem.OnClickRemoveVisible, Not(RelationTypeItem.IsRelationType('receiving_corrupt_officials')))]"
+		click_type = right click_mode = single
+		title = "[RelationTypeItem.OnClickRemoveTitle]"
+		enabled = "[RelationTypeItem.OnClickRemoveEnabled]"
+		description = "[RelationTypeItem.OnClickRemoveTooltip]"
+		on_action = "[RelationTypeItem.OnClickRemove]"
+	}
+}
+
+template relation_list_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[RelationTypeItem.AccessIcon]" } }
+		blockoverride "title_text" { text = "SUBJECT_TYPE_TOOLTIP_TEXT_TITLE" }
+		blockoverride "concept_link" {
+			text = "[RelationTypeItem.GetName|e]"
+			tooltipwidget = {
+				SimpleContextualTooltipType = {
+					lowpriotextcontext = "[RelationTypeItem.GetToolTip]"
+					blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[RelationTypeItem.AccessIcon]" } }
+				}
+			}
+		}
+		blockoverride "tooltip_content" {
+			TooltipListBase = {
+				TooltipListScrollArea = {
+					blockoverride "scrollarea_content" {
+						fixedgridbox = {
+							addcolumn = 420 addrow = 30 setitemsizefromcell = yes
+							datamodel = "[RelationTypeItem.GetRelations]"
+							item = {
+								widget = {
+									background = { visible = "[IsOdd_int32(PdxGuiWidget.GetIndexInDataModel)]" using = tooltip_table_field_texture }
+									hbox = {
+										using = layoutpolicy_expanding margin = { 10 0 } spacing = 10
+										country_flag_small = { datacontext = "[RelationDescItem.GetCountry]" }
+										text_single = {
+											visible = "[RelationTypeItem.IsRelationType('vassalizing')]"
+											align = nobaseline text = "[RelationDescItem.GetCountry.GetLongNameWithNoTooltip]"
+											tooltipwidget = { using = SubjectType2_Tooltip }
+										}
+										text_single = {
+											visible = "[Not(RelationTypeItem.IsRelationType('vassalizing'))]"
+											align = nobaseline text = "[RelationDescItem.GetCountry.GetLongNameWithNoTooltip]"
+											tooltipwidget = {
+												ContextualTooltipType = {
+													blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[RelationTypeItem.AccessIcon]" } }
+													blockoverride "title_text" { datacontext = "[RelationDescItem.GetCountry]" text = "[RelationTypeItem.GetName]" }
+													blockoverride "concept_link" { text = "[diplomacy|E]" }
+													blockoverride "tooltip_content" { TooltipTextBlock = { blockoverride "text" { text = "[RelationDescItem.GetToolTip]" } } }
+												}
+											}
+										}
+										expand = {}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+template foreign_wars_list_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[GetConceptTexture('war')]" } }
+		blockoverride "title_text" { text = "WARS_FROM_COUNTRY_TITLE" }
+		blockoverride "concept_link" { text = "[war|e]" }
+		blockoverride "tooltip_content" {
+			TooltipListBase = {
+				TooltipListScrollArea = {
+					blockoverride "scrollarea_content" {
+						fixedgridbox = {
+							addcolumn = 420 addrow = 30 setitemsizefromcell = yes
+							datamodel = "[ForeignCountryView.GetWars]"
+							item = {
+								widget = {
+									background = { visible = "[IsOdd_int32(PdxGuiWidget.GetIndexInDataModel)]" using = tooltip_table_field_texture }
+									datacontext = "[WarsOverviewWar.GetWar]"
+									tooltipwidget = { using = War_tooltip }
+									hbox = {
+										using = layoutpolicy_expanding margin = { 10 0 } spacing = 10
+										country_flag_very_small = {
+											size = { 26 18 }
+											datacontext = "[WarsOverviewWar.GetMainEnemy]"
+											blockoverride "click" { onclick = "[WarsOverviewWar.OnClick]" }
+											tooltip_enabled = no contextmenu_enabled = no
+										}
+										text_single = { align = nobaseline text = "[WarsOverviewWar.GetWar.GetNameWithNoTooltip]" }
+										expand = {}
+										text_single = { align = right|nobaseline fontsize = 11 raw_text = "[WarsOverviewWar.GetWarScore|+=0]%" }
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+template regency_progress_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/character_roles/regent.dds" } }
+		blockoverride "title_text" { text = "CURRENT_REGENCY" }
+		blockoverride "concept_link" { text = [regency|E] }
+		blockoverride "tooltip_content" { TooltipTextBlock = { blockoverride "text" { text = "CURRENT_REGENCY_TOOLTIP_CONTENT_TEXT" } } }
+	}
+}
+
+template organization_piechart_template {
+	piechart = {
+		block "organization_piechart_size" { size = { 30 30 } }
+		using = piechart_angles
+		pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" block "organization_piechart_value" {} color = { 0.169 0.243 0.329 1 } }
+		pieslice = { texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds" block "organization_piechart_max_value" {} color = { 0.827 0.800 0.725 1 } }
+		icon = { size = { 65% 65% } parentanchor = center block "organization_piechart_icon" {} }
+	}
+}

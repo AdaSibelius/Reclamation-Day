@@ -1,0 +1,47 @@
+﻿# Explicit override of vanilla culture_lateral_view.gui (1,691L) -> Vault-Tec Census Culture.
+
+society_view = {
+	name = "culture_lateral_view"
+	widgetid = "culture_lateral_view"
+
+	blockoverride "lateral_view_content" {
+		vbox = {
+			using = layoutpolicy_expanding spacing = 6
+			culture_name_and_language = {}
+			culture_overview = {}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				fo_paper_tab_btn = {
+					layoutpolicy_horizontal = expanding
+					blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
+					blockoverride "fo_paper_tab_text" { text = "BREAKDOWN_SUBTAB" }
+					widget = { visible = "[Not(CountryCultureLateralView.Vars.NotExistOrHasValue('subtab', 'breakdown'))]" size = { 100% 100% } name = "breakdown_subtab" }
+					blockoverride "on_action_left" { on_action = "[CountryCultureLateralView.Vars.Set('subtab', 'breakdown')]" }
+					action_tooltip = { title = "OPEN_TAB" on_action = "[CountryCultureLateralView.Vars.Set('subtab', 'breakdown')]" }
+					down = "[CountryCultureLateralView.Vars.NotExistOrHasValue('subtab', 'breakdown')]"
+				}
+				fo_paper_tab_btn = {
+					layoutpolicy_horizontal = expanding
+					blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
+					blockoverride "fo_paper_tab_text" { text = "WORKS_OF_ART_SUBTAB" }
+					widget = { visible = "[Not(CountryCultureLateralView.Vars.HasValue('subtab', 'works_of_art'))]" size = { 100% 100% } name = "works_of_art_subtab" }
+					action_tooltip = { title = "OPEN_TAB" on_action = "[CountryCultureLateralView.Vars.Set('subtab', 'works_of_art')]" }
+					down = "[CountryCultureLateralView.Vars.HasValue('subtab', 'works_of_art')]"
+				}
+				fo_paper_tab_btn = {
+					layoutpolicy_horizontal = expanding
+					blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
+					blockoverride "fo_paper_tab_text" { text = "COURT_OF_ARTS_SUBTAB" }
+					widget = { visible = "[Not(CountryCultureLateralView.Vars.HasValue('subtab', 'court_of_arts'))]" size = { 100% 100% } name = "court_of_arts_subtab" }
+					action_tooltip = { title = "OPEN_TAB" on_action = "[CountryCultureLateralView.Vars.Set('subtab', 'court_of_arts')]" }
+					down = "[CountryCultureLateralView.Vars.HasValue('subtab', 'court_of_arts')]"
+				}
+			}
+
+			society_view_breakdown_subtab = { visible = "[CountryCultureLateralView.Vars.NotExistOrHasValue('subtab', 'breakdown')]" }
+			society_view_works_of_art_subtab = { visible = "[CountryCultureLateralView.Vars.HasValue('subtab', 'works_of_art')]" }
+			society_view_artists_subtab = { visible = "[CountryCultureLateralView.Vars.HasValue('subtab', 'court_of_arts')]" }
+		}
+	}
+}

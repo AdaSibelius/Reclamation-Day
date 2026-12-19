@@ -1,0 +1,91 @@
+﻿# The Whitespring Congressional Diplomatic Pouch — Foreign Diplomatic Relations List
+
+types FoWhitespringForeignRelTypes {
+	type diplomatic_relations_content = fo_paper_filtered_list {
+		datacontext = "[ForeignCountryView.GetDiplomaticRelationsSortSearch]"
+		blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(ForeignCountryView.GetDiplomaticRelations)]" }
+		blockoverride "scroll_list_is_empty_text" { text = "DIPLOMACY_LIST_EMPTY" }
+		blockoverride "scroll_list_layout" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 5 margin_right = 12
+
+				# Foreign country's IOs
+				widget = {
+					layoutpolicy_horizontal = expanding size = { -1 36 }
+					visible = "[Not(IsDataModelEmpty(ForeignCountryView.GetInternationalOrganizations))]"
+					background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+					hbox = {
+						margin = { 8 2 } spacing = 4
+						icon = { size = { 18 18 } texture = "gfx/interface/icons/alerts_icons/international_organization.dds" }
+						expand = {}
+						hbox = {
+							spacing = 3
+							block "ios_datamodel" { datamodel = "[DataModelFirst(ForeignCountryView.GetInternationalOrganizations, GetRelationsUILimit)]" }
+							item = {
+								button = {
+									size = { 24 24 } datacontext = "[InternationalOrganization]"
+									action_tooltip = { click_type = left title = "OPEN_INTERNATIONAL_ORGANIZATION" on_action = "[OpenInternationalOrganizationView(InternationalOrganization.Self)]" }
+									tooltipwidget = { using = InternationalOrganization_tooltip }
+									icon = { parentanchor = center size = { 20 20 } texture = "[InternationalOrganization.GetIcon]" }
+								}
+							}
+						}
+						text_single = {
+							autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted"
+							block "extra_ios_visible" { visible = "[GreaterThan_int32(GetDataModelSize(ForeignCountryView.GetInternationalOrganizations), GetRelationsUILimit)]" }
+							block "extra_ios_text" { raw_text = "+[GetRelationOverUILimit(GetDataModelSize(ForeignCountryView.GetInternationalOrganizations))]" }
+						}
+					}
+				}
+
+				# Foreign country's target coalitions
+				widget = {
+					layoutpolicy_horizontal = expanding size = { -1 36 }
+					visible = "[Not(IsDataModelEmpty(ForeignCountryView.GetCountry.GetDiplomacy.GetInternationalOrganizationsWeAreTheTargetOf))]"
+					background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+					icon = { ignore_layout = yes parentanchor = left size = { 4 100% } texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_bar_crimson.dds" }
+					hbox = {
+						margin = { 8 2 } spacing = 4
+						icon = { size = { 18 18 } texture = "gfx/interface/icons/international_organizations/coalition.dds" }
+						expand = {}
+						hbox = {
+							spacing = 3
+							block "ios_datamodel_coalitions" { datamodel = "[DataModelFirst(ForeignCountryView.GetCountry.GetDiplomacy.GetInternationalOrganizationsWeAreTheTargetOf, GetRelationsUILimit)]" }
+							item = {
+								button = {
+									size = { 24 24 } datacontext = "[InternationalOrganization]"
+									action_tooltip = { click_type = left title = "OPEN_INTERNATIONAL_ORGANIZATION" on_action = "[OpenInternationalOrganizationView(InternationalOrganization.Self)]" }
+									tooltipwidget = { using = InternationalOrganization_tooltip }
+									icon = { parentanchor = center size = { 20 20 } texture = "[InternationalOrganization.GetIcon]" }
+								}
+							}
+						}
+					}
+				}
+
+				# Foreign country's active wars
+				relation_type_item_war = {
+					visible = "[Not(IsDataModelEmpty(ForeignCountryView.GetWars))]"
+					blockoverride "relation_type_item_war_visible" { visible = "[Not(IsDataModelEmpty(ForeignCountryView.GetWars))]" }
+					blockoverride "wars_datamodel" { datamodel = "[DataModelFirst(ForeignCountryView.GetWars, GetRelationsUILimit)]" }
+					blockoverride "extra_wars_visible" { visible = "[GreaterThan_int32(GetDataModelSize(ForeignCountryView.GetWars), GetRelationsUILimit)]" }
+					blockoverride "extra_wars_text" { raw_text = "+[GetRelationOverUILimit(GetDataModelSize(ForeignCountryView.GetWars))]" }
+				}
+
+				# All diplomatic relations
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					datamodel = "[ForeignCountryView.GetDiplomaticRelations]"
+					item = {
+						relation_type_item = {
+							block "relations_datamodel" { datamodel = "[DataModelFirst(RelationTypeItem.GetRelations, GetRelationsUILimit)]" }
+							block "extra_relations_visible" { visible = "[GreaterThan_int32(GetDataModelSize(RelationTypeItem.GetRelations), GetRelationsUILimit)]" }
+							block "extra_relations_text" { raw_text = "+[GetRelationOverUILimit(GetDataModelSize(RelationTypeItem.GetRelations))]" }
+						}
+					}
+				}
+				expand = {}
+			}
+		}
+	}
+}

@@ -1,0 +1,232 @@
+﻿# Explicit override of diplomacy_cards (diplomacy_lateralview.gui:1718) & hegemons/org templates
+# Flat Whitespring Federal Ivory cards preserving every external block contract.
+
+template hegemons_card {
+	widget = {
+		visible = "[Not(IsFutureAgeFromName('age_3_discovery'))]"
+		size = { 130 56 }
+		datacontext = "[ActiveHegemonItem.GetHegemon]"
+		tooltipwidget = { using = active_hegemon_tooltip }
+		background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			margin = { 6 4 } spacing = 6
+			country_flag_small = { datacontext = "[ActiveHegemonItem.GetHegemon.GetCurrent]" }
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[ActiveHegemonItem.GetHegemon.GetNameWithNoTooltip]" }
+		}
+	}
+}
+
+template organization_entry {
+	background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+	vbox = {
+		using = layoutpolicy_expanding margin = { 8 5 } spacing = 3
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			button = {
+				layoutpolicy_horizontal = expanding size = { -1 26 }
+				action_tooltip = { click_type = left title = "OPEN_INTERNATIONAL_ORGANIZATION" on_action = "[OpenInternationalOrganizationView(OrgItem.GetOrg.Self)]" }
+				datacontext = "[OrgItem.GetOrg]" tooltipwidget = { using = InternationalOrganization_tooltip }
+				hbox = {
+					spacing = 6
+					icon = { size = { 22 22 } texture = "[OrgItem.GetOrg.GetIcon]" texture_density = 2 }
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } elide = right align = left|nobaseline fontsize = 13 default_format = "#fo_ink_navy" text = "[OrgItem.GetName]" }
+				}
+			}
+			button_pin = {
+				size = { 20 20 } visible = "[IsPlayerValid]" datacontext = "[OrgItem.GetOrg]"
+				action_tooltip = { title = "[SelectLocalization(IsIOFaved(InternationalOrganization.Self), 'UNPIN_OUTLINER', 'PIN_OUTLINER')]" on_action = "[ToggleIOFav(InternationalOrganization.Self)]" }
+				tooltipwidget = { BasicFunctionalTooltip = {} } down = "[IsIOFaved(InternationalOrganization.Self)]"
+			}
+			text_single = { autoresize = yes align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono" text = "[OrgItem.GetMembersText]" }
+		}
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			overlappingitembox = {
+				size = { 430 22 }
+				datamodel = "[DataModelFirst(OrgItem.GetMembers, OrgItem.GetOrgUILimit)]"
+				item = { country_flag_small = {} }
+			}
+			expand = {}
+			text_single = {
+				autoresize = yes fontsize = 10 default_format = "#fo_ink_muted"
+				visible = "[GreaterThan_int32(GetDataModelSize(OrgItem.GetMembers), OrgItem.GetOrgUILimit)]"
+				raw_text = "+[OrgItem.GetOverflowCountriesForUI]"
+			}
+		}
+	}
+}
+
+types diplomacy_cards {
+	type ongoing_relation_item = hbox {
+		spacing = 4 margin = { 6 2 }
+		background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+		text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_navy_mono" text = "[OngoingRelationCountryList.GetCountryCount]" }
+		icon = { texture = "[OngoingRelationCountryList.GetTexture]" size = { 22 22 } }
+		tooltipwidget = {
+			ContextualTooltipType = {
+				blockoverride "title_icon_texture" { texture = "[OngoingRelationCountryList.GetTexture]" }
+				blockoverride "title_text" { text = "[OngoingRelationCountryList.GetDiplomaticStatusName]" }
+				blockoverride "concept_link" { text = "[OngoingRelationCountryList.GetConcept]" }
+				blockoverride "tooltip_content" {
+					TooltipScrolledRowList = {
+						blockoverride "block_scrollarea" { maximumsize = { -1 210 } }
+						blockoverride "block_title" { visible = no }
+						blockoverride "rowlist_datamodel_is_empty" { visible = no }
+						blockoverride "rowlist_datamodel_has_items" { visible = "[GreaterThan_int32(OngoingRelationCountryList.GetCountryCount, '(int32)0')]" }
+						blockoverride "rowlist_datamodel" { datamodel = "[OngoingRelationCountryList.GetCountries]" }
+						blockoverride "empty_list_text" { text = "" }
+						blockoverride "rowlist_content" { ongoing_relation_for_country = {} }
+						blockoverride "row_size" { maximumsize = { -1 40 } minimumsize = { -1 40 } }
+					}
+				}
+			}
+		}
+	}
+
+	type ongoing_relation_for_country = hbox {
+		using = layoutpolicy_expanding margin = { 8 0 } spacing = 6
+		tooltipwidget = { using = ongoing_relation_tooltip }
+		country_flag_small_plus = {}
+		text_single = { autoresize = yes fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Country.GetName]" }
+		expand = {}
+		text_single = {
+			visible = "[GreaterThan_float(OngoingRelationCountryList.GetProgressForCountry(Country.Self), '(float)0.0')]"
+			autoresize = yes fontsize = 11 default_format = "#fo_ink_navy_mono"
+			text = "[OngoingRelationCountryList.GetProgressForCountry(Country.Self)|2]"
+		}
+		button = {
+			size = { 24 24 }
+			texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 }
+			icon = { parentanchor = center size = { 16 16 } visible = "[Not(OngoingRelationCountryList.IsLockedForCountry(Country.Self))]" texture = "gfx/interface/icons/map_subdivisons/unlocked.dds" tintcolor = { 0.169 0.243 0.329 1.0 } }
+			icon = { parentanchor = center size = { 16 16 } visible = "[OngoingRelationCountryList.IsLockedForCountry(Country.Self)]" texture = "gfx/interface/icons/map_subdivisons/locked.dds" tintcolor = { 0.549 0.149 0.149 1.0 } }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+			action_tooltip = { click_type = left title = "LOCK_ONGOING_RELATION" visible = "[Not(OngoingRelationCountryList.IsLockedForCountry(Country.Self))]" on_action = "[OngoingRelationCountryList.ToggleLockedStatusForCountry(Country.Self)]" description = "LOCK_ONGOING_RELATION_DESC" }
+			action_tooltip = { click_type = left title = "UNLOCK_ONGOING_RELATION" visible = "[OngoingRelationCountryList.IsLockedForCountry(Country.Self)]" on_action = "[OngoingRelationCountryList.ToggleLockedStatusForCountry(Country.Self)]" description = "UNLOCK_ONGOING_RELATION_DESC" }
+		}
+	}
+
+	type relation_type_item = widget {
+		layoutpolicy_horizontal = expanding size = { -1 38 }
+		background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			margin = { 8 2 } spacing = 6
+			button = {
+				size = { 26 26 } using = relation_type_item_action
+				icon = { parentanchor = center size = { 20 20 } texture = "[RelationTypeItem.AccessIcon]" }
+			}
+			text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[RelationTypeItem.GetName]" }
+			expand = {}
+			hbox = {
+				spacing = 3
+				block "relations_datamodel" { datamodel = "[DataModelFirst(RelationTypeItem.GetRelations, '(int32)8')]" }
+				item = { country_flag_small = { datacontext = "[RelationDescItem.GetCountry]" } }
+			}
+			text_single = {
+				autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted"
+				block "extra_relations_visible" { visible = "[GreaterThan_int32(GetDataModelSize(RelationTypeItem.GetRelations), '(int32)8')]" }
+				block "extra_relations_text" { raw_text = "+[Subtract_int32(GetDataModelSize(RelationTypeItem.GetRelations), '(int32)8')]" }
+				tooltipwidget = { using = relation_list_tooltip }
+			}
+		}
+	}
+
+	type relation_type_item_war = widget {
+		layoutpolicy_horizontal = expanding size = { -1 44 }
+		block "relation_type_item_war_visible" { visible = "[Not(IsDataModelEmpty(DiplomacyLateralView.GetWars))]" }
+		background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		icon = { ignore_layout = yes parentanchor = left size = { 4 100% } texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_bar_crimson.dds" }
+		hbox = {
+			margin = { 10 2 } spacing = 6
+			icon = { size = { 22 22 } texture = "gfx/interface/icons/diplomatic_status/war.dds" }
+			text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_crimson" text = "WAR_HEADER" }
+			expand = {}
+			hbox = {
+				spacing = 4
+				block "wars_datamodel" { datamodel = "[DataModelFirst(DiplomacyLateralView.GetWars, '(int32)5')]" }
+				item = {
+					button = {
+						size = { 54 28 } action_tooltip = { click_type = left title = "OPEN_WAR" on_action = "[WarsOverviewWar.OnClick]" }
+						datacontext = "[WarsOverviewWar.GetWar]" tooltipwidget = { using = War_tooltip }
+						background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+						hbox = {
+							margin = { 3 0 } spacing = 2
+							country_flag_very_small = { datacontext = "[WarsOverviewWar.GetMainEnemy]" size = { 20 14 } }
+							text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_crimson_mono" raw_text = "[WarsOverviewWar.GetWarScore|+=0]" }
+						}
+					}
+				}
+			}
+			text_single = {
+				autoresize = yes fontsize = 10 default_format = "#fo_ink_crimson_mono"
+				block "extra_wars_visible" { visible = "[GreaterThan_int32(GetDataModelSize(DiplomacyLateralView.GetWars), '(int32)5')]" }
+				block "extra_wars_text" { raw_text = "+[Subtract_int32(GetDataModelSize(DiplomacyLateralView.GetWars), '(int32)5')]" }
+			}
+		}
+	}
+
+	type relation_type_item_subject = relation_type_item {}
+	type relation_type_item_truce_or_annul_treaties = relation_type_item {}
+
+	type relation_type_item_annexation = relation_type_item {
+		block "piechart_size" {}
+	}
+	type relation_type_item_annexation_target = relation_type_item {
+		block "small_relations_datamodel" { datamodel = "[DataModelFirst(RelationTypeItem.GetRelations, '(int32)8')]" }
+		block "piechart_size" {}
+	}
+	type relation_type_item_casus_belli = relation_type_item {
+		block "small_relations_datamodel" { datamodel = "[DataModelFirst(RelationTypeItem.GetRelations, '(int32)8')]" }
+		block "extra_small_relations_visible" { visible = no }
+		block "extra_small_relations_text" { raw_text = "" }
+	}
+	type relation_type_item_casus_belli_target = relation_type_item {}
+
+	type membership_ios_item = widget {
+		layoutpolicy_horizontal = expanding size = { -1 38 }
+		visible = "[Not(IsDataModelEmpty(Player.GetDiplomacy.GetInternationalOrganizations))]"
+		background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			margin = { 8 2 } spacing = 6
+			icon = { size = { 20 20 } texture = "gfx/interface/icons/alerts_icons/international_organization.dds" }
+			text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_navy_mono" text = "game_concept_international_organizations" }
+			expand = {}
+			hbox = {
+				spacing = 4
+				datamodel = "[DataModelFirst(Player.GetDiplomacy.GetInternationalOrganizations, GetRelationsUILimit)]"
+				item = {
+					button = {
+						size = { 26 26 } datacontext = "[InternationalOrganization]"
+						action_tooltip = { click_type = left title = "OPEN_INTERNATIONAL_ORGANIZATION" on_action = "[OpenInternationalOrganizationView(InternationalOrganization.Self)]" }
+						tooltipwidget = { using = InternationalOrganization_tooltip }
+						icon = { parentanchor = center size = { 22 22 } texture = "[InternationalOrganization.GetIcon]" }
+					}
+				}
+			}
+		}
+	}
+
+	type coalition_ios_item = widget {
+		layoutpolicy_horizontal = expanding size = { -1 38 }
+		visible = "[Not(IsDataModelEmpty(Player.GetDiplomacy.GetInternationalOrganizationsWeAreTheTargetOf))]"
+		background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		icon = { ignore_layout = yes parentanchor = left size = { 4 100% } texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_bar_crimson.dds" }
+		hbox = {
+			margin = { 10 2 } spacing = 6
+			icon = { size = { 20 20 } texture = "gfx/interface/icons/international_organizations/coalition.dds" }
+			text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_crimson" text = "game_concept_coalition" }
+			expand = {}
+			hbox = {
+				spacing = 4
+				block "ios_datamodel" { datamodel = "[DataModelFirst(Player.GetDiplomacy.GetInternationalOrganizationsWeAreTheTargetOf, GetRelationsUILimit)]" }
+				item = {
+					button = {
+						size = { 26 26 } datacontext = "[InternationalOrganization]"
+						action_tooltip = { click_type = left title = "OPEN_INTERNATIONAL_ORGANIZATION" on_action = "[OpenInternationalOrganizationView(InternationalOrganization.Self)]" }
+						tooltipwidget = { using = InternationalOrganization_tooltip }
+						icon = { parentanchor = center size = { 22 22 } texture = "[InternationalOrganization.GetIcon]" }
+					}
+				}
+			}
+		}
+	}
+}

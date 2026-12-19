@@ -1,0 +1,30 @@
+﻿# Explicit override of vanilla diseases_lateralview.gui (991L) -> Vault-Tec Epidemiology Hazard Registry.
+
+fo_paper_lateralview = {
+	name = "diseases_lateralview"
+	widgetid = "diseases_lateralview"
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/census/fo_census_canvas.dds" }
+
+	blockoverride "fo_paper_topbuttons_extra" {
+		button_automation_shortcut = {
+			parentanchor = left|top position = { 46 12 } size = { 24 24 }
+			action_tooltip = { title = "OPEN_AUTOMATION_PANEL_FILTER" on_action = "[OpenLateralViewWithFilter('automation', 'automation_filter_expansion')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+	}
+
+	blockoverride "fo_paper_masthead" {
+		fo_census_masthead = {
+			blockoverride "fo_census_kicker" { text = "fo_census_disease_kicker" }
+			blockoverride "fo_census_title" { text = "DISEASES_TITLE" }
+		}
+	}
+
+	blockoverride "fo_paper_tabs" {
+		fo_census_geopolitics_tabs = {}
+	}
+
+	blockoverride "fo_paper_body_scrollarea" {
+		fo_census_diseases_body = {}
+	}
+}

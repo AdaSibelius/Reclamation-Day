@@ -1,0 +1,143 @@
+﻿# Vault-Tec Demographic Bureau Census Punch Card — Culture Overview & Subtabs
+
+types CultureOverview {
+	type culture_name_and_language = widget {
+		layoutpolicy_horizontal = expanding size = { -1 46 }
+		background = { texture = "gfx/interface/fo_ui/census/fo_census_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			margin = { 10 4 } spacing = 8
+			icon = { size = { 28 28 } texture = "gfx/interface/icons/culture/primary_culture.dds" }
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 1
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_cobalt_mono" text = "fo_census_culture_hdr" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 13 default_format = "#fo_ink_charcoal_bold" text = "[CountryCultureLateralView.GetCulture.GetNameWithNoTooltip]" }
+			}
+			text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_cobalt_mono" raw_text = "[CountryCultureLateralView.GetCountry.GetTotalCultureCapacityUsed|2]/[CountryCultureLateralView.GetCountry.GetCulturalCapacity|2]" }
+		}
+	}
+
+	type culture_overview = widget {
+		layoutpolicy_horizontal = expanding size = { -1 68 }
+		background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			margin = { 10 6 } spacing = 10
+			piechart = {
+				size = { 54 54 } using = piechart_angles
+				datamodel = "[CountryCultureLateralView.GetPopsPiechartWidget.GetCultures]"
+				item = {
+					pieslice_no_highlight = {
+						texture = "gfx/interface/pie_charts/pie_chart_alpha_80.dds"
+						value = "[PopCultureItem.GetPercentage]"
+						color = "[PopCultureItem.GetColor]"
+					}
+				}
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_muted" text = "game_concept_cultural_capacity" }
+				fo_paper_bar = {
+					layoutpolicy_horizontal = expanding size = { -1 12 }
+					blockoverride "fo_paper_bar_fill" { progresstexture = "gfx/interface/fo_ui/census/fo_census_bar_cobalt.dds" }
+					blockoverride "fo_paper_bar_max" { max = "[Max_float('(float)1.0', FixedPointToFloat(CountryCultureLateralView.GetCountry.GetCulturalCapacity))]" }
+					blockoverride "fo_paper_bar_value" { value = "[FixedPointToFloat(CountryCultureLateralView.GetCountry.GetTotalCultureCapacityUsed)]" }
+				}
+			}
+		}
+	}
+
+	type society_view_breakdown_subtab = vbox {
+		using = layoutpolicy_expanding spacing = 4
+		fo_paper_filtered_list = {
+			name = "culture_list"
+			datacontext = "[CountryCultureLateralView.GetCultureSortSearch]"
+			blockoverride "sort_buttons_filtered_list" {
+				fo_paper_sort_btn = { name = "name" using = layoutpolicy_expanding }
+				fo_paper_sort_btn = { name = "size" size = { 70 -1 } }
+				fo_paper_sort_btn = { name = "our" size = { 46 -1 } }
+				fo_paper_sort_btn = { name = "their" size = { 46 -1 } }
+				fo_paper_sort_btn = { name = "status" size = { 76 -1 } }
+			}
+			blockoverride "scroll_list_content" {
+				addcolumn = 100% addrow = 46 setitemsizefromcell = yes
+				datamodel = "[CountryCultureLateralView.GetImportantCultures]"
+				item = {
+					widget = {
+						margin_right = 12
+						datacontext = "[ImportantCultureItem.GetCulture]"
+						background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+						hbox = {
+							margin = { 8 2 } spacing = 6
+							vbox = {
+								layoutpolicy_horizontal = expanding spacing = 1
+								text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[ImportantCultureItem.GetCulture.GetNameWithNoTooltip]" }
+								text_single = {
+									autoresize = yes fontsize = 10 default_format = "#fo_ink_muted"
+									raw_text = "[Select_CString(ImportantCultureItem.IsPrimary, Localize('game_concept_primary_culture'), Select_CString(ImportantCultureItem.IsAccepted, Localize('game_concept_accepted_culture'), Select_CString(ImportantCultureItem.IsTolerated, Localize('game_concept_tolerated_culture'), Localize('game_concept_non_accepted_culture'))))]"
+								}
+							}
+							text_single = {
+								autoresize = no size = { 66 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_cobalt_mono"
+								text = "[ImportantCultureItem.GetPercentSize|<2%Y]"
+							}
+							text_single = { autoresize = no size = { 38 20 } align = center|nobaseline fontsize = 11 text = "[ImportantCultureItem.GetOurOpinionIcon]" tooltipwidget = { SimpleContextualStringPairTooltipType = { lowpriotextcontext = "[ImportantCultureItem.GetOurOpinionTooltip]" } } }
+							text_single = { autoresize = no size = { 38 20 } align = center|nobaseline fontsize = 11 text = "[ImportantCultureItem.GetTheirOpinionIcon]" tooltipwidget = { SimpleContextualStringPairTooltipType = { lowpriotextcontext = "[ImportantCultureItem.GetTheirOpinionTooltip]" } } }
+							button = {
+								visible = "[Not(ImportantCultureItem.IsPrimary)]"
+								size = { 66 26 }
+								texture = "gfx/interface/fo_ui/census/fo_census_action_btn.dds"
+								texture_density = 1 spriteType = Corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+								scripted_action_tooltip = {
+									click_type = left actor = "[Player.Self]"
+									left_click_and_hold_action = { action_name = "change_primary_culture" parameter = { parameter_name = "target" parameter_value = "[ImportantCultureItem.GetCulture.Self]" } }
+								}
+								tooltipwidget = { BasicFunctionalTooltip = {} }
+								text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9 default_format = "#fo_ink_charcoal_bold" raw_text = "SET" }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type society_view_works_of_art_subtab = vbox {
+		using = layoutpolicy_expanding spacing = 4
+		fo_paper_filtered_list = {
+			datacontext = "[CountryCultureLateralView.GetWorkOfArtSortSearch]"
+			blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(CountryCultureLateralView.GetWorkOfArtItems)]" }
+			blockoverride "scroll_list_content" {
+				addcolumn = 100% addrow = 44 setitemsizefromcell = yes
+				datamodel = "[CountryCultureLateralView.GetWorkOfArtItems]"
+				item = {
+					widget = {
+						margin_right = 12
+						background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+						hbox = {
+							margin = { 8 2 } spacing = 6
+							text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[CountryCultureLateralViewWorkOfArtItem.GetWorkOfArt.GetNameWithNoTooltip]" }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type society_view_artists_subtab = vbox {
+		using = layoutpolicy_expanding spacing = 4
+		fo_paper_filtered_list = {
+			datacontext = "[CountryCultureLateralView.GetArtistSortSearch]"
+			blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(CountryCultureLateralView.GetArtistItems)]" }
+			blockoverride "scroll_list_content" {
+				addcolumn = 100% addrow = 66 setitemsizefromcell = yes
+				datamodel = "[CountryCultureLateralView.GetArtistItems]"
+				item = {
+					widget = {
+						datacontext = "[CountryCultureLateralViewArtistItem.GetArtist]"
+						margin_right = 12
+						fo_medtek_person_row = {}
+					}
+				}
+			}
+		}
+	}
+}

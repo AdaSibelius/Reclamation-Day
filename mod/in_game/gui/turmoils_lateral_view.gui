@@ -1,0 +1,10 @@
+﻿# Explicit override of vanilla turmoils_lateral_view.gui (1,108L) -> Vault-Tec Census Turmoils & Hazards.
+
+society_view = {
+	name = "turmoils_lateral_view"
+	widgetid = "turmoils_lateral_view"
+
+	blockoverride "lateral_view_content" {
+		fo_census_hazards_body = {}
+	}
+}

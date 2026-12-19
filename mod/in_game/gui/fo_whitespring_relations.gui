@@ -1,0 +1,206 @@
+﻿# The Whitespring Congressional Diplomatic Pouch — Diplomacy Relations, Known Countries & Known IOs
+
+types FoWhitespringRelationsTypes {
+	type fo_whitespring_relations_body = vbox {
+		using = layoutpolicy_expanding
+		spacing = 6
+
+		AutomatedSection = {
+			datacontext = "[GetAutomatedSystemItem('diplomacy')]"
+			blockoverride "glow_anim_automation_visible" { visible = "[AutomatedSystemsItem.IsEnabled]" }
+		}
+
+		# 3 Subtabs: Current Relations / Known Countries / Known Organizations
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "DIPLOMACY_CURRENT_RELATIONS_TAB" }
+				widget = { visible = "[Not(DiplomacyLateralView.Vars.NotExistOrHasValue('relations_tab', 'current_relations'))]" size = { 100% 100% } name = "current_relations_tab" }
+				tooltipwidget = { using = SubTabCurrentRelationsTooltip }
+				action_tooltip = { title = "OPEN_TAB" on_action = "[DiplomacyLateralView.Vars.Set('relations_tab', 'current_relations')]" }
+				down = "[DiplomacyLateralView.Vars.NotExistOrHasValue('relations_tab', 'current_relations')]"
+			}
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "DIPLOMACY_KNOWN_COUNTRIES_TAB" }
+				widget = { visible = "[Not(DiplomacyLateralView.Vars.HasValue('relations_tab', 'known_countries'))]" size = { 100% 100% } name = "known_countries_subtab" }
+				tooltipwidget = { using = SubTabKnownCountriesTooltip }
+				action_tooltip = { title = "OPEN_TAB" on_action = "[DiplomacyLateralView.Vars.Set('relations_tab', 'known_countries')]" }
+				down = "[DiplomacyLateralView.Vars.HasValue('relations_tab', 'known_countries')]"
+			}
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "ORGANIZATIONS_KNOWN_TAB" }
+				widget = { visible = "[Not(DiplomacyLateralView.Vars.HasValue('relations_tab', 'known_organizations'))]" size = { 100% 100% } name = "known_organizations_subtab" }
+				tooltipwidget = { using = SubTabKnownOrganizationsTooltip }
+				onclick = "[DiplomacyLateralView.Vars.Set('relations_tab', 'known_organizations')]"
+				down = "[DiplomacyLateralView.Vars.HasValue('relations_tab', 'known_organizations')]"
+			}
+		}
+
+		# SUBTAB 1: CURRENT RELATIONS
+		vbox = {
+			name = "current_relations_list"
+			widgetid = "current_relations_subtab"
+			using = layoutpolicy_expanding spacing = 6
+			visible = "[DiplomacyLateralView.Vars.NotExistOrHasValue('relations_tab', 'current_relations')]"
+
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 6
+				fo_paper_action_btn = {
+					blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds" }
+					enabled = "[GreaterThan_int32(Player.GetDiplomacy.GetNumberOfSubjectsOrBelow, '(int32)0')]"
+					action_tooltip = {
+						enabled = "[GreaterThan_int32(Player.GetDiplomacy.GetNumberOfSubjectsOrBelow, '(int32)0')]"
+						click_type = left title = "SUBJECTS_TOOLTIP_BUTTON_TT" on_action = "[ShowManageSubjects]"
+					}
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+					blockoverride "fo_paper_action_text" { text = "MANAGE_SUBJECTS_HEADER" }
+					blockoverride "fo_paper_action_right_visible" { visible = yes }
+					blockoverride "fo_paper_action_right_text" { text = "[GetDataModelSize(Player.GetDiplomacy.GetSubjects)]" }
+				}
+				fo_paper_action_btn = {
+					blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds" }
+					enabled = "[GreaterThan_int32(Player.GetPossibleTotalSubjectsAmount, '(int32)0')]"
+					action_tooltip = {
+						enabled = "[GreaterThan_int32(Player.GetPossibleTotalSubjectsAmount, '(int32)0')]"
+						click_type = left title = "CREATE_SUBJECTS_HEADER" on_action = "[OpenLateralView('create_subjects')]"
+					}
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+					blockoverride "fo_paper_action_text" { text = "CREATE_SUBJECTS_HEADER" }
+					blockoverride "fo_paper_action_right_visible" { visible = yes }
+					blockoverride "fo_paper_action_right_text" { text = "[Max_int32(Player.GetPossibleTotalSubjectsAmount, '(int32)0')]" }
+				}
+			}
+
+			fo_paper_filtered_list = {
+				widgetid = "current_relations_content"
+				datacontext = "[DiplomacyLateralView.GetDiplomaticRelationsSortSearch]"
+				blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(DiplomacyLateralView.GetDiplomaticRelations)]" }
+				blockoverride "scroll_list_is_empty_text" { text = "DIPLOMACY_LIST_EMPTY" }
+				blockoverride "scroll_list_layout" {
+					vbox = {
+						layoutpolicy_horizontal = expanding spacing = 6 margin_right = 12
+						ongoing_diplomatic_actions_card = {
+							visible = "[DiplomacyLateralView.HasOngoingRelations]"
+							blockoverride "ongoing_diplomatic_actions_card_visibility" { visible = "[DiplomacyLateralView.HasOngoingRelations]" }
+							blockoverride "ongoing_diplomatic_actions_card_empty" { visible = no }
+							blockoverride "ongoing_diplomatic_actions_card_datamodel" { datamodel = "[DiplomacyLateralView.GetOngoingRelationCountries]" }
+						}
+						vbox = {
+							layoutpolicy_horizontal = expanding spacing = 4
+							visible = "[Not(IsDataModelEmpty(Player.GetDiplomacy.GetInternationalOrganizations))]"
+							membership_ios_item = {}
+							coalition_ios_item = {}
+						}
+						vbox = {
+							layoutpolicy_horizontal = expanding spacing = 5
+							datamodel = "[DiplomacyLateralView.GetDiplomaticRelations]"
+							item = {
+								vbox = {
+									layoutpolicy_horizontal = expanding
+									datacontext = "[GetPlayer]"
+									relation_type_item_subject = { visible = "[RelationTypeItem.IsRelationType('vassalizing')]" }
+									relation_type_item_war = { visible = "[Or(RelationTypeItem.IsRelationType('war'), RelationTypeItem.IsRelationType('civil_war'))]" }
+									relation_type_item_casus_belli = { visible = "[RelationTypeItem.IsRelationType('casus_belli')]" }
+									relation_type_item_casus_belli_target = { visible = "[RelationTypeItem.IsRelationType('casus_belli_target')]" }
+									relation_type_item_truce_or_annul_treaties = { visible = "[Or(RelationTypeItem.IsRelationType('truce'), RelationTypeItem.IsRelationType('annul_treaties'))]" }
+									relation_type_item_annexation = { visible = "[RelationTypeItem.IsRelationType('annex')]" }
+									relation_type_item_annexation_target = { visible = "[RelationTypeItem.IsRelationType('annex_target')]" }
+									relation_type_item = {
+										visible = "[Not(Or(Or5(RelationTypeItem.IsRelationType('annex_target'), RelationTypeItem.IsRelationType('annex'), RelationTypeItem.IsRelationType('war'), RelationTypeItem.IsRelationType('civil_war'), RelationTypeItem.IsRelationType('vassalizing')), Or4(RelationTypeItem.IsRelationType('truce'), RelationTypeItem.IsRelationType('casus_belli'), RelationTypeItem.IsRelationType('casus_belli_target'), RelationTypeItem.IsRelationType('annul_treaties'))))]"
+									}
+								}
+							}
+						}
+						expand = {}
+					}
+				}
+			}
+		}
+
+		# SUBTAB 2: KNOWN COUNTRIES
+		vbox = {
+			using = layoutpolicy_expanding spacing = 6
+			widgetid = "known_countries_subtab"
+			visible = "[DiplomacyLateralView.Vars.HasValue('relations_tab', 'known_countries')]"
+
+			fo_paper_filtered_list = {
+				datacontext = "[DiplomacyLateralView.GetCountriesSortSearch]"
+				blockoverride "extra_searchbar_content" {
+					button = {
+						size = { 30 30 }
+						texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds"
+						texture_density = 1 spriteType = Corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+						down = "[DiplomacyLateralView.IsGreatPowerFilterEnabled]"
+						action_tooltip = { click_type = left click_mode = single title = "search_filter_country_is_great_power_desc" on_action = "[DiplomacyLateralView.ToggleGreatPowerFilter]" }
+						tooltipwidget = { BasicFunctionalTooltip = {} }
+						icon = { parentanchor = center size = { 18 18 } texture = "[GetConceptTexture('great_power_rank')]" tintcolor = { 0.110 0.106 0.098 1.0 } }
+					}
+				}
+				blockoverride "sort_buttons_filtered_list" {
+					fo_paper_sort_btn = { name = "name" using = layoutpolicy_expanding }
+					fo_paper_sort_btn = { name = "rank" size = { 54 -1 } }
+					fo_paper_sort_btn = { name = "opinion" size = { 76 -1 } }
+					fo_paper_sort_btn = { name = "trust" size = { 76 -1 } }
+					fo_paper_sort_btn = { name = "favors" size = { 70 -1 } }
+					fo_paper_sort_btn = { name = "spy_network" size = { 70 -1 } }
+				}
+				blockoverride "scroll_list_layout" {
+					fixedgridbox = {
+						addcolumn = 100% addrow = 70 maxhorizontalslots = 1
+						datamodel = "[DiplomacyLateralView.GetCountries]"
+						item = {
+							widget = {
+								size = { 100% 65 }
+								hbox = {
+									margin_right = 12
+									background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+									datacontext = "[CountryDiplomaticItem.GetCountry]"
+									country_card = {}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		# SUBTAB 3: KNOWN ORGANIZATIONS
+		vbox = {
+			widgetid = "known_orgaizations_subtab"
+			using = layoutpolicy_expanding spacing = 6
+			visible = "[DiplomacyLateralView.Vars.HasValue('relations_tab', 'known_organizations')]"
+
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				membership_ios_item = {}
+				coalition_ios_item = {}
+			}
+
+			fo_paper_filtered_list = {
+				datacontext = "[DiplomacyLateralView.GetOrgsSortSearch]"
+				blockoverride "sort_buttons_filtered_list" {
+					fo_paper_sort_btn = { name = "name" using = layoutpolicy_expanding }
+					fo_paper_sort_btn = { name = "members" size = { 104 -1 } }
+				}
+				blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(DiplomacyLateralView.GetOrgsItems)]" }
+				blockoverride "scroll_list_content" {
+					addcolumn = 100% addrow = 76
+					datamodel = "[DiplomacyLateralView.GetOrgsItems]"
+					item = {
+						widget = {
+							size = { 100% 70 }
+							widget = { parentanchor = center size = { 98% 66 } using = organization_entry }
+						}
+					}
+				}
+			}
+		}
+	}
+}

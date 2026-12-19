@@ -1,0 +1,75 @@
+﻿# Explicit override of vanilla foreign_country_lateralview.gui (4,721L) -> Whitespring Foreign Dossier.
+
+fo_paper_lateralview = {
+	name = "foreign_country_lateralview"
+	widgetid = "foreign_country_lateralview"
+
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_canvas.dds" }
+
+	blockoverride "fo_paper_topbuttons_extra" {
+		button = {
+			parentanchor = left|top position = { 46 12 } size = { 24 24 }
+			datacontext = "[ForeignCountryView.GetCountry]"
+			texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds"
+			texture_density = 1 spriteType = Corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+			action_tooltip = { title = "RULING_HISTORY" on_action = "[ShowRulingHistoryForCountry(Country.Self)]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+			icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/buttons/flats/historical_events.dds" tintcolor = { 0.110 0.106 0.098 1.0 } }
+		}
+		button = {
+			parentanchor = right|top position = { -46 12 } size = { 24 24 }
+			texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds"
+			texture_density = 1 spriteType = Corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+			action_tooltip = { title = "GO_TO_CAPITAL_TEXT" on_action = "[PanToLocation(ForeignCountryView.GetCountry.GetCapital)]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+			icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/buttons/flats/goto.dds" tintcolor = { 0.110 0.106 0.098 1.0 } }
+		}
+	}
+
+	blockoverride "fo_paper_masthead" {
+		fo_whitespring_masthead = {
+			blockoverride "fo_ws_kicker" { text = "fo_whitespring_foreign_kicker" }
+			blockoverride "fo_ws_title" { text = "[ForeignCountryView.GetCountry.GetNameWithNoTooltip]" }
+		}
+	}
+
+	blockoverride "fo_paper_subheader" {
+		fo_whitespring_foreign_telemetry = {}
+	}
+
+	blockoverride "fo_paper_body_scrollarea" {
+		fo_whitespring_foreign_body = {}
+	}
+}
+
+select_menu_left = {
+	datacontext = "[GetQuickVisibleCountries(Player.Self)]"
+	blockoverride "menu_setup" { name = "foreign_country_select_country" }
+	blockoverride "close_on_action" { on_action = "[ForeignCountrySelectCountry.OnClose]" }
+	blockoverride "select_header_text" { text = "SELECT_COUNTRY" }
+	blockoverride "select_content" {
+		select_menu_header = {
+			blockoverride "select_menu_header_extra" {
+				text_single = { align = nobaseline fontsize = 11 default_format = "#fo_ink_muted" text = "VISIBLE_COUNTRIES_TT" }
+			}
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			datamodel = "[QuickVisibleCountries.GetVisibleCountries]"
+			item = {
+				widget = {
+					size = { 485 60 }
+					background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+					country_card = {
+						blockoverride "country_card_main_action" {
+							action_tooltip = {
+								visible = "[Country.IsValid]" click_type = left click_mode = single title = "COUNTRY_CLICK_TOOLTIP_LEFT_CLICK"
+								on_action = "[ShowForeignCountry(Country.Self)]" on_action = "[PanToCountry(Country.Self)]"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
