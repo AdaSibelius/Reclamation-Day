@@ -78,9 +78,9 @@ types FoWhitespringForeignRelTypes {
 					datamodel = "[ForeignCountryView.GetDiplomaticRelations]"
 					item = {
 						relation_type_item = {
-							block "relations_datamodel" { datamodel = "[DataModelFirst(RelationTypeItem.GetRelations, GetRelationsUILimit)]" }
-							block "extra_relations_visible" { visible = "[GreaterThan_int32(GetDataModelSize(RelationTypeItem.GetRelations), GetRelationsUILimit)]" }
-							block "extra_relations_text" { raw_text = "+[GetRelationOverUILimit(GetDataModelSize(RelationTypeItem.GetRelations))]" }
+							blockoverride "relations_datamodel" { datamodel = "[DataModelFirst(RelationTypeItem.GetRelations, GetRelationsUILimit)]" }
+							blockoverride "extra_relations_visible" { visible = "[GreaterThan_int32(GetDataModelSize(RelationTypeItem.GetRelations), GetRelationsUILimit)]" }
+							blockoverride "extra_relations_text" { raw_text = "+[GetRelationOverUILimit(GetDataModelSize(RelationTypeItem.GetRelations))]" }
 						}
 					}
 				}

@@ -84,7 +84,12 @@ types OrganizationPanel {
 												blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds" }
 												blockoverride "fo_paper_action_text" { text = "[GenericAction.GetNameWithNoTooltip]" }
 												visible = "[PdxGuiWidget.IsUberButtonVisible]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
-												scripted_action_tooltip = { click_type = left title = "[GenericAction.GetNameWithNoTooltip]" actor = "[Player.Self]" left_click_and_hold_action = { action_name = "[GenericAction.GetKey]" parameter = { parameter_name = "recipient" parameter_value = "[InternationalOrganization.Self]" } } }
+												scripted_action_tooltip = {
+	click_type = left click_mode = single
+	action_name = "[GenericAction.GetKey]"
+	actor = "[InternationalOrganizationsView.GetPlayer]"
+	parameter = { parameter_name = "recipient" parameter_value = "[InternationalOrganizationsView.GetInternationalOrganization]" }
+}
 												blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
 											}
 										}
@@ -158,7 +163,12 @@ types OrganizationPanel {
 								blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_action_btn.dds" }
 								blockoverride "fo_paper_action_text" { text = "[GenericAction.GetNameWithNoTooltip]" }
 								visible = "[PdxGuiWidget.IsUberButtonVisible]" enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
-								scripted_action_tooltip = { click_type = left title = "[GenericAction.GetNameWithNoTooltip]" actor = "[Player.Self]" left_click_and_hold_action = { action_name = "[GenericAction.GetKey]" parameter = { parameter_name = "recipient" parameter_value = "[InternationalOrganization.Self]" } } }
+								scripted_action_tooltip = {
+	click_type = left click_mode = single
+	action_name = "[GenericAction.GetKey]"
+	actor = "[InternationalOrganizationsView.GetPlayer]"
+	parameter = { parameter_name = "recipient" parameter_value = "[InternationalOrganizationsView.GetInternationalOrganization]" }
+}
 								blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
 							}
 						}

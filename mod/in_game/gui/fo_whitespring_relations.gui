@@ -145,11 +145,11 @@ types FoWhitespringRelationsTypes {
 				}
 				blockoverride "sort_buttons_filtered_list" {
 					fo_paper_sort_btn = { name = "name" using = layoutpolicy_expanding }
-					fo_paper_sort_btn = { name = "rank" size = { 54 -1 } }
-					fo_paper_sort_btn = { name = "opinion" size = { 76 -1 } }
-					fo_paper_sort_btn = { name = "trust" size = { 76 -1 } }
-					fo_paper_sort_btn = { name = "favors" size = { 70 -1 } }
-					fo_paper_sort_btn = { name = "spy_network" size = { 70 -1 } }
+					fo_paper_sort_btn = { name = "rank" size = { 48 -1 } }
+					fo_paper_sort_btn = { name = "opinion" size = { 58 -1 } }
+					fo_paper_sort_btn = { name = "trust" size = { 50 -1 } }
+					fo_paper_sort_btn = { name = "favors" size = { 46 -1 } }
+					fo_paper_sort_btn = { name = "spy_network" size = { 46 -1 } }
 				}
 				blockoverride "scroll_list_layout" {
 					fixedgridbox = {

@@ -75,26 +75,6 @@ types FoWhitespringHeaderTypes {
 				blockoverride "fo_ws_stat_val" { text = "[DiplomacyLateralView.GetDiplomaticRange]" }
 			}
 		}
-
-		# Active Hegemons strip (compact, zero dark-wood ECS background)
-		hbox = {
-			layoutpolicy_horizontal = expanding
-			visible = "[DataModelHasItems(DiplomacyLateralView.GetActiveHegemons)]"
-			spacing = 4
-			text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_muted" text = "fo_whitespring_hegemons_hdr" }
-			datamodel = "[DiplomacyLateralView.GetActiveHegemons]"
-			item = {
-				hbox = {
-					spacing = 3 margin = { 4 1 }
-					background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
-					datacontext = "[ActiveHegemonItem.GetHegemon]"
-					tooltipwidget = { using = active_hegemon_tooltip }
-					country_flag_very_small = { datacontext = "[ActiveHegemonItem.GetHegemon.GetCurrent]" size = { 20 14 } }
-					text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_charcoal_bold" text = "[ActiveHegemonItem.GetHegemon.GetNameWithNoTooltip]" }
-				}
-			}
-			expand = {}
-		}
 	}
 
 	type fo_whitespring_foreign_telemetry = vbox {
@@ -190,12 +170,12 @@ types FoWhitespringHeaderTypes {
 			fo_whitespring_stat_cell = {
 				tooltipwidget = {
 					SimpleContextualStringPairTooltipType = {
-						blockoverride "concept_link" { text = "[opinion|e]" }
-						lowpriotextcontext = "[GetPlayer.GetDiplomacy.GetOpinionDescription(Country.GetDiplomacy.GetCountry)]"
+						blockoverride "concept_link" { text = "[trust|e]" }
+						lowpriotextcontext = "[Country.GetDiplomacy.GetTrustDescription(GetPlayer)]"
 					}
 				}
-				blockoverride "fo_ws_stat_label" { text = "OUR_OPINION" }
-				blockoverride "fo_ws_stat_val" { raw_text = "[GetPlayer.GetDiplomacy.GetOpinionOf(Country.GetDiplomacy.GetCountry)|+=]" }
+				blockoverride "fo_ws_stat_label" { text = "fo_whitespring_telemetry_trust" }
+				blockoverride "fo_ws_stat_val" { raw_text = "[Country.GetDiplomacy.GetTrustTowardsString(GetPlayer)]" }
 			}
 			icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 			fo_whitespring_stat_cell = {

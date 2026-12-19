@@ -1,5 +1,5 @@
 ﻿# Explicit override of DiplomaticActions (diplomacy_macrobuilder_lateralview.gui:317)
-# Flat Whitespring Federal Ivory action buttons with inline ACCEPT / REJECT indicators.
+# Flat Whitespring Federal Ivory action buttons, non-cyclic vbox layout, and full-width country_card.
 
 types DiplomaticActions {
 	type ui_diplomatic_action_button = button {
@@ -17,6 +17,7 @@ types DiplomaticActions {
 		block "diplo_action_side_size" {}
 		block "extra_icon" {}
 		hbox = {
+			size = { 100% 100% }
 			margin = { 8 0 } spacing = 6
 			text_single = {
 				visible = "[And(DiplomaticActionItem.ShowExtraInfo, DiplomaticActionItem.HasPrice)]"
@@ -34,38 +35,33 @@ types DiplomaticActions {
 				align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold"
 				text = "[DiplomaticActionItem.GetTitle]"
 			}
-			# Inline acceptance pill (ACCEPT / REJECT) replacing opaque greyed-out buttons
-			widget = {
-				visible = "[DiplomaticActionItem.RequiresAcceptance]"
-				size = { 54 18 }
+			text_single = {
+				block "TotalMacrobuilderActionsVisible" { visible = "[Not(DiplomaticActionItem.ShowExtraInfo)]" }
+				autoresize = yes align = right|nobaseline fontsize = 10 default_format = "#fo_ink_navy_mono"
+				text = "[DiplomaticActionItem.GetTotalMacrobuilderActions]"
+			}
+			# Vanilla-safe acceptance indicator: ONLY evaluated when TargetsAreComplete is true
+			icon = {
+				size = { 18 18 }
+				frame_grid = { 3 1 }
+				visible = "[And(DiplomaticActionItem.TargetsAreComplete, DiplomaticActionItem.RequiresAcceptance)]"
+				texture = "gfx/interface/icons/diplomatic_status/ai_accept_decline_icon.dds"
+				frame = "[DiplomaticActionItem.GetAcceptanceFrame]"
 				tooltip = "[DiplomaticActionItem.GetAcceptanceTooltip]"
-				background = { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 2 2 } }
-				text_single = {
-					visible = "[EqualTo_int32(DiplomaticActionItem.GetAcceptanceFrame, '(int32)1')]"
-					size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9
-					default_format = "#fo_ink_westtek_mono" text = "fo_whitespring_accept"
-				}
-				text_single = {
-					visible = "[Not(EqualTo_int32(DiplomaticActionItem.GetAcceptanceFrame, '(int32)1'))]"
-					size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9
-					default_format = "#fo_ink_crimson_mono" text = "fo_whitespring_reject"
-				}
 			}
 		}
 	}
 
 	type ui_diplomatic_action_button_red = ui_diplomatic_action_button {}
 
-	type diplomatic_actions = fixedgridbox {
-		addcolumn = 100% addrow = 32 datamodel_reuse_widgets = yes resizetofit = yes
+	# Pure vbox (never fixedgridbox addcolumn=100% + resizetofit=yes inside dynamicgridbox)
+	type diplomatic_actions = vbox {
+		layoutpolicy_horizontal = expanding spacing = 3
 		visible = "[DataModelHasItems(DiplomaticActionCategory.GetActions)]"
 		datamodel = "[DiplomaticActionCategory.GetActions]"
 		item = {
-			widget = {
-				size = { 100% 30 }
-				ui_diplomatic_action_button = {
-					block "TotalMacrobuilderActionsVisible" {}
-				}
+			ui_diplomatic_action_button = {
+				block "TotalMacrobuilderActionsVisible" {}
 			}
 		}
 	}
@@ -111,23 +107,31 @@ types DiplomaticActions {
 			tooltipwidget = { using = CountryTooltip }
 
 			hbox = {
+				size = { 100% 100% }
 				margin = { 8 2 } spacing = 6
 				vbox = {
-					layoutpolicy_horizontal = expanding spacing = 1
+					layoutpolicy_horizontal = expanding spacing = 2
 					hbox = {
-						spacing = 4
-						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Country.GetNameWithNoTooltip]" }
+						layoutpolicy_horizontal = expanding spacing = 4
+						text_single = {
+							layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } elide = right
+							align = left|nobaseline fontsize = 12 default_format = "#fo_ink_charcoal_bold"
+							text = "[Country.GetNameWithNoTooltip]"
+						}
 						block "country_card_title_extra" {}
 						block "name_sort_highlight" {}
 					}
 					hbox = {
-						spacing = 8
+						layoutpolicy_horizontal = expanding spacing = 8
 						block "country_card_topcontent_extra" {}
-						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_navy_mono" raw_text = "[Country.GetDiplomacy.GetOpinionOf(GetPlayer)|+=]" }
-						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_muted" raw_text = "[Country.GetRank.GetNameWithNoTooltip]" }
+						text_single = { autoresize = yes align = left|nobaseline fontsize = 10 default_format = "#fo_ink_muted" text = "[Country.GetRank.GetNameWithNoTooltip]" }
 						expand = {}
 					}
 				}
+				text_single = { autoresize = no size = { 54 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_navy_mono" raw_text = "[GetTheirOpinionPlayer(Country.Self)|+=0]" }
+				text_single = { autoresize = no size = { 46 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "[Country.GetDiplomacy.GetTrustTowardsString(GetPlayer)]" }
+				text_single = { autoresize = no size = { 42 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" text = "[Country.GetDiplomaticCurrency('favors')]" }
+				text_single = { autoresize = no size = { 42 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono_muted" raw_text = "[Country.GetDiplomaticCurrency('spy_network')]" }
 				block "great_power_sort_highlight" {}
 				block "opinion_sort_highlight" {}
 				block "trust_sort_highlight" {}
@@ -165,17 +169,17 @@ types DiplomaticActions {
 		blockoverride "scroll_list_is_empty_text" { text = "DIPLOMACY_MACROBUILDER_LIST_EMPTY" }
 		blockoverride "scroll_list_layout" {
 			vbox = {
-				layoutpolicy_horizontal = expanding spacing = 6 margin_right = 12
+				layoutpolicy_horizontal = expanding spacing = 5 margin_right = 12
 				block "extra_diplo_macro_margin" {}
-				dynamicgridbox = {
-					layoutpolicy_horizontal = expanding datamodel_reuse_widgets = yes resizetofit = yes
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 5
 					block "diplomatic_actions_content_empty_datamodel" { datamodel = "[DiplomacyMacrobuilderLateralView.GetCategoryItems]" }
 					item = {
 						vbox = {
-							layoutpolicy_horizontal = expanding spacing = 3 margin_bottom = 4
+							layoutpolicy_horizontal = expanding spacing = 3
 							button = {
 								layoutpolicy_horizontal = expanding
-								block "diplomatic_actions_content_items_size" { size = { -1 32 } }
+								block "diplomatic_actions_content_items_size" { size = { -1 30 } }
 								texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_hdr.dds"
 								texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 4 }
 								action_tooltip = { click_type = left click_mode = single title = "DIPLOMACY_MACROBUILDER_LATERAL_VIEW_TOGGLE_TOOLTIP" enabled = "[DiplomaticActionCategory.HasActions]" on_action = "[DiplomaticActionCategory.OnClick]" }
@@ -183,8 +187,9 @@ types DiplomaticActions {
 								enabled = "[Or(DiplomaticActionCategory.HasActions, FilteredSortedList.ToggleAllEnabled)]"
 								tooltipwidget = { BasicFunctionalTooltip = {} }
 								hbox = {
+									size = { 100% 100% }
 									margin = { 10 0 } spacing = 6
-									text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } align = left|nobaseline fontsize = 12 default_format = "#fo_ink_inverted" text = "[DiplomaticActionCategory.GetName]" }
+									text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 22 } elide = right align = left|nobaseline fontsize = 12 default_format = "#fo_ink_inverted" text = "[DiplomaticActionCategory.GetName]" }
 									text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_mono_inverted" text = "[GetDataModelSize(DiplomaticActionCategory.GetActions)]" }
 								}
 							}

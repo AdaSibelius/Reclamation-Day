@@ -93,7 +93,13 @@ types FoWhitespringForeignTypes {
 									layoutpolicy_horizontal = expanding
 									datacontext = "[GetPlayer]"
 									relation_type_item_subject = { visible = "[RelationTypeItem.IsRelationType('vassalizing')]" }
-									relation_type_item_war = { visible = "[Or(RelationTypeItem.IsRelationType('war'), RelationTypeItem.IsRelationType('civil_war'))]" }
+									relation_type_item_war = {
+										visible = "[Or(RelationTypeItem.IsRelationType('war'), RelationTypeItem.IsRelationType('civil_war'))]"
+										blockoverride "relation_type_item_war_visible" { visible = "[Not(IsDataModelEmpty(ForeignCountryView.GetWars))]" }
+										blockoverride "wars_datamodel" { datamodel = "[DataModelFirst(ForeignCountryView.GetWars, '(int32)5')]" }
+										blockoverride "extra_wars_visible" { visible = "[GreaterThan_int32(GetDataModelSize(ForeignCountryView.GetWars), '(int32)5')]" }
+										blockoverride "extra_wars_text" { raw_text = "+[Subtract_int32(GetDataModelSize(ForeignCountryView.GetWars), '(int32)5')]" }
+									}
 									relation_type_item_casus_belli = { visible = "[RelationTypeItem.IsRelationType('casus_belli')]" }
 									relation_type_item_casus_belli_target = { visible = "[RelationTypeItem.IsRelationType('casus_belli_target')]" }
 									relation_type_item_truce_or_annul_treaties = { visible = "[Or(RelationTypeItem.IsRelationType('truce'), RelationTypeItem.IsRelationType('annul_treaties'))]" }
@@ -145,15 +151,17 @@ types FoWhitespringForeignTypes {
 			hbox = {
 				using = layoutpolicy_expanding spacing = 6
 				diplomatic_relations_content = {
+					layoutstretchfactor_horizontal = 1
 					visible = "[Or(IsObserving, Not(ForeignCountryView.Vars.HasValue('diplomacy', 'actions')))]"
 				}
 				diplomatic_actions_content = {
+					layoutstretchfactor_horizontal = 1
 					visible = "[And(Not(IsObserving), Not(ForeignCountryView.Vars.HasValue('diplomacy', 'relations')))]"
 					blockoverride "filtered_sorted_list_sorts_visible" { visible = no }
 					blockoverride "diplomatic_actions_content_datacontext" { datacontext = "[ForeignCountryView.GetDiploCategoriesSortSearch]" }
 					blockoverride "diplomatic_actions_content_empty_visible" { visible = "[IsDataModelEmpty(ForeignCountryView.GetCategoryItems)]" }
 					blockoverride "diplomatic_actions_content_empty_datamodel" { datamodel = "[ForeignCountryView.GetCategoryItems]" }
-					blockoverride "diplomatic_actions_content_items_size" { size = { 248 36 } }
+					blockoverride "diplomatic_actions_content_items_size" { size = { -1 30 } }
 					blockoverride "diplo_action_side_size" { size = { 34 20 } }
 					blockoverride "extra_diplo_macro_margin" {}
 				}

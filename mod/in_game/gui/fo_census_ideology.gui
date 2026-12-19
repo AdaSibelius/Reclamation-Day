@@ -91,16 +91,6 @@ types FoCensusIdeologyTypes {
 				datacontext = "[GetAutomatedSystemItem('religiousdoctrines')]"
 				blockoverride "glow_anim_automation_visible" { visible = "[AutomatedSystemsItem.IsEnabled]" }
 			}
-			fo_paper_card = {
-				blockoverride "fo_paper_card_content" {
-					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_cobalt_mono" text = "fo_census_doctrine_hdr" }
-					text_multi = {
-						autoresize = yes layoutpolicy_horizontal = expanding max_width = 500 fontsize = 11
-						default_format = "#fo_ink_charcoal"
-						text = "[CountryReligionLateralView.GetReligion.GetDesc]"
-					}
-				}
-			}
 			religious_doctrine = {}
 		}
 

@@ -32,14 +32,7 @@ function emit(name: string, w: number, h: number, rgba: Uint8Array): void {
 function makeSealRule(): Uint8Array {
   const buf = makeBuf(64, 8, C.ivory);
   rect(buf, 64, 8, 0, 1, 64, 2, C.navy);
-  rect(buf, 64, 8, 0, 4, 64, 1, C.ink);
-  // Centered 3-dot federal emblem pip
-  px(buf, 64, 8, 28, 6, C.navy);
-  px(buf, 64, 8, 29, 6, C.navy);
-  px(buf, 64, 8, 31, 6, C.crimson);
-  px(buf, 64, 8, 32, 6, C.crimson);
-  px(buf, 64, 8, 34, 6, C.navy);
-  px(buf, 64, 8, 35, 6, C.navy);
+  rect(buf, 64, 8, 0, 5, 64, 1, C.ink);
   return buf;
 }
 

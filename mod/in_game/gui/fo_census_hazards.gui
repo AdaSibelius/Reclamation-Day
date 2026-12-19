@@ -94,8 +94,10 @@ types FoCensusHazardTypes {
 										texture = "gfx/interface/fo_ui/census/fo_census_action_btn.dds"
 										texture_density = 1 spriteType = Corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
 										scripted_action_tooltip = {
-											click_type = left actor = "[Player.Self]"
-											left_click_and_hold_action = { action_name = "provoke_rebels" parameter = { parameter_name = "target" parameter_value = "[PeopleRebelItem.GetRebel.Self]" } }
+											click_type = left click_mode = confirm
+											action_name = "provoke_rebels"
+											actor = "[CountryTurmoilsLateralView.GetPlayer]"
+											parameter = { parameter_name = "target" parameter_value = "[PeopleRebelItem.GetRebel]" }
 										}
 										tooltipwidget = { BasicFunctionalTooltip = {} }
 										text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 8 default_format = "#fo_ink_crimson_mono" raw_text = "PROVOKE" }
