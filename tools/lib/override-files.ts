@@ -74,6 +74,9 @@ export const DOCUMENTED_OVERRIDE_FILES = new Set([
   'mod/in_game/gui/diseases_lateralview.gui',
   'mod/main_menu/gfx/FX/terrain.fxh',
   'mod/main_menu/gfx/FX/mapname.shader',
+  'mod/main_menu/gfx/FX/terra_incognita.shader',
+  'mod/loading_screen/fonts/MapNamesFonts/CormorantGaramond-SemiBold.ttf',
+  'mod/loading_screen/fonts/MapNamesFonts/NotoSerif_SemiCondensed-Regular.ttf',
   'mod/in_game/gfx/map/flatmap/flatmap_detail.dds',
   'mod/in_game/gfx/map/surround_map/surround_tile.dds',
 ]);

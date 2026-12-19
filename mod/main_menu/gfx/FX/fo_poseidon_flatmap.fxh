@@ -1,4 +1,4 @@
-# Reclamation Day — Poseidon Energy Service / Utility Flatmap Procedural Layers
+# Reclamation Day — Poseidon Energy Service / Utility Flatmap Procedural Layers (V1.1)
 # Included by mod/main_menu/gfx/FX/terrain.fxh; reuses EU5's live 65K virtual heightmap
 # and 16K coastline SDF with zero additional VRAM textures or sampler slot collisions.
 
@@ -38,24 +38,25 @@ PixelShader =
 				return;
 			}
 			float H01 = FoSampleSmoothHeight01( WorldSpacePosXZ );
-			float AboveFloor = max( 0.0f, H01 - 0.152f );
-			float Band = sqrt( AboveFloor ) * 26.0f;
+			float AboveFloor = max( 0.0f, H01 - 0.150f );
+			float Band = sqrt( AboveFloor ) * 34.0f;
 			float DBand = abs( ddx( Band ) ) + abs( ddy( Band ) );
 
-			// Minor intermediate contour (1px hairline, auto-faded on ultra-steep slopes to prevent ink-blobbing)
-			float DistMinor = abs( frac( Band - 0.5f ) - 0.5f ) / max( DBand, 0.0005f );
-			float MinorLine = ( 1.0f - smoothstep( 0.45f, 1.35f, DistMinor ) ) * smoothstep( 0.72f, 0.16f, DBand );
+			// Minor intermediate contour (anti-aliased hairline, steep-slope damped to prevent blobbing)
+			float DistMinor = abs( frac( Band - 0.5f ) - 0.5f ) / max( DBand, 0.0004f );
+			float MinorLine = ( 1.0f - smoothstep( 0.55f, 1.45f, DistMinor ) ) * smoothstep( 0.80f, 0.15f, DBand );
 
 			// Major index contour every 4th elevation band
 			float MajorBand = Band * 0.25f;
 			float DMajor = DBand * 0.25f;
-			float DistMajor = abs( frac( MajorBand - 0.5f ) - 0.5f ) / max( DMajor, 0.0005f );
-			float MajorLine = ( 1.0f - smoothstep( 0.50f, 1.45f, DistMajor ) ) * smoothstep( 0.88f, 0.22f, DMajor );
+			float DistMajor = abs( frac( MajorBand - 0.5f ) - 0.5f ) / max( DMajor, 0.0004f );
+			float MajorLine = ( 1.0f - smoothstep( 0.65f, 1.65f, DistMajor ) ) * smoothstep( 0.92f, 0.18f, DMajor );
 
-			float CoastFade = smoothstep( 0.153f, 0.161f, H01 );
-			float InkAlpha = saturate( max( MinorLine * 0.18f, MajorLine * 0.34f ) ) * CoastFade * LandMask;
-			float3 ContourInk = float3( 0.148f, 0.132f, 0.104f ); // linear warm drafting sepia-charcoal (~#6B6559)
-			LandColor = lerp( LandColor, LandColor * 0.62f + ContourInk * 0.38f, InkAlpha );
+			float CoastFade = smoothstep( 0.151f, 0.158f, H01 );
+			float3 MinorInk = float3( 0.115f, 0.102f, 0.082f ); // linear warm drafting sepia (~#5F594F)
+			float3 MajorInk = float3( 0.068f, 0.059f, 0.047f ); // linear deep sepia-charcoal (~#4A453D)
+			LandColor = lerp( LandColor, MinorInk, MinorLine * 0.36f * CoastFade * LandMask );
+			LandColor = lerp( LandColor, MajorInk, MajorLine * 0.62f * CoastFade * LandMask );
 		}
 
 		// Concentric mid-century coastal bathymetry ripple lines driven by EU5's 16K coastline SDF
@@ -66,7 +67,6 @@ PixelShader =
 				return;
 			}
 			float DDist = max( abs( ddx( CoastDist ) ) + abs( ddy( CoastDist ) ), 0.00025f );
-			// Subtle concentric coastal shelf tint + 3 crisp engraved ripple lines fading seaward
 			float RippleFreq = 58.0f;
 			float Phase = CoastDist * RippleFreq;
 			float DPhase = DDist * RippleFreq;
@@ -84,7 +84,7 @@ PixelShader =
 			float ShoreDistPx = abs( CoastDist ) / DDist;
 			float ShoreLine = 1.0f - smoothstep( 0.55f, 1.45f, ShoreDistPx );
 			float3 ShoreInk = float3( 0.045f, 0.052f, 0.058f ); // crisp dark drafting-ink coastline
-			FinalColor = lerp( FinalColor, ShoreInk, ShoreLine * 0.48f );
+			FinalColor = lerp( FinalColor, ShoreInk, ShoreLine * 0.52f );
 		}
 
 		// Matte architectural color-wash calibration so political fills sit cleanly on #C8C2B2 paper
@@ -95,30 +95,32 @@ PixelShader =
 			return Desat * 0.58f;
 		}
 
-		// Low-contrast Poseidon Energy utility coordinate grid + crosshair ticks (#857E71, 5-8% delta)
-		void FoApplyPoseidonUtilityGrid( inout float3 FinalColor, in float2 WorldSpacePosXZ, in float LandMask )
+		// Helper computing an anti-aliased coordinate grid tier (returns x = line, y = '+' crosshair)
+		float2 FoCalcGridTier( in float2 WorldSpacePosXZ, in float Spacing, in float TickArm, in float MaxD )
 		{
-			// Auto-step grid spacing cleanly with camera altitude so lines never shimmer or moire
-			float Spacing = CameraPosition.y > 750.0f ? 256.0f : 128.0f;
 			float2 GridCoord = WorldSpacePosXZ / Spacing;
 			float2 DGrid = max( abs( ddx( GridCoord ) ) + abs( ddy( GridCoord ) ), float2( 0.0002f, 0.0002f ) );
 			float2 DistToLine = abs( frac( GridCoord - 0.5f ) - 0.5f );
 			float2 DistPx = DistToLine / DGrid;
 
-			float LineX = ( 1.0f - smoothstep( 0.45f, 1.25f, DistPx.x ) ) * smoothstep( 0.45f, 0.12f, DGrid.x );
-			float LineY = ( 1.0f - smoothstep( 0.45f, 1.25f, DistPx.y ) ) * smoothstep( 0.45f, 0.12f, DGrid.y );
-			float GridLine = max( LineX, LineY );
+			float LineX = ( 1.0f - smoothstep( 0.55f, 1.45f, DistPx.x ) ) * smoothstep( MaxD, MaxD * 0.20f, DGrid.x );
+			float LineY = ( 1.0f - smoothstep( 0.55f, 1.45f, DistPx.y ) ) * smoothstep( MaxD, MaxD * 0.20f, DGrid.y );
+			float CrossX = LineX * ( 1.0f - smoothstep( TickArm * 0.65f, TickArm, DistToLine.y ) );
+			float CrossY = LineY * ( 1.0f - smoothstep( TickArm * 0.65f, TickArm, DistToLine.x ) );
+			return float2( max( LineX, LineY ), max( CrossX, CrossY ) );
+		}
 
-			// Tiny '+' survey crosshair ticks at grid intersections
-			float TickArm = 0.065f;
-			float CrossX = LineX * ( 1.0f - smoothstep( TickArm * 0.7f, TickArm, DistToLine.y ) );
-			float CrossY = LineY * ( 1.0f - smoothstep( TickArm * 0.7f, TickArm, DistToLine.x ) );
-			float Crosshair = max( CrossX, CrossY );
+		// Two-tier Poseidon Energy utility coordinate grid + '+' crosshair ticks (#857E71, zero moire)
+		void FoApplyPoseidonUtilityGrid( inout float3 FinalColor, in float2 WorldSpacePosXZ, in float LandMask )
+		{
+			float2 Fine = FoCalcGridTier( WorldSpacePosXZ, 64.0f, 0.085f, 0.28f );
+			float2 Main = FoCalcGridTier( WorldSpacePosXZ, 256.0f, 0.055f, 0.45f );
 
-			float3 GridInk = float3( 0.235f, 0.208f, 0.165f ); // linear #857E71 survey ink
-			float3 SeaGridInk = float3( 0.065f, 0.125f, 0.185f ); // muted slate-blue grid over ocean
+			float3 GridInk = float3( 0.175f, 0.156f, 0.128f ); // linear #756F65-#857E71 drafting gray-taupe
+			float3 SeaGridInk = float3( 0.085f, 0.165f, 0.245f ); // muted slate-blue grid over Prussian ocean
 			float3 Ink = lerp( SeaGridInk, GridInk, LandMask );
-			float Strength = max( GridLine * 0.065f, Crosshair * 0.14f );
+
+			float Strength = max( max( Fine.x * 0.15f, Fine.y * 0.30f ), max( Main.x * 0.22f, Main.y * 0.45f ) );
 			FinalColor = lerp( FinalColor, Ink, Strength );
 		}
 	]]

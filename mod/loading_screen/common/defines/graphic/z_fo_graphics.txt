@@ -1,0 +1,34 @@
+﻿# Reclamation Day — Poseidon Energy Flatmap & Map Typography Defines (UTF-8 with BOM)
+# Placed under graphic/z_fo_graphics.txt so it is guaranteed to load after vanilla graphic/00_graphics.txt.
+
+NGraphics = {
+	# Default to flat paper drafting map across all zoom levels for UI unification & CrossOver FPS
+	FLAT_MAP_ZOOM_STEP = 0
+	FLAT_MAP_ZOOM_STEP_FORCE = 0
+
+	# Clean technical coastline & zero-grunge matte drafting-paper grain
+	FLAT_MAP_SDF_NOISE_STRENGTH = 0.0004
+	FLAT_MAP_DETAIL_TILES = 28
+	FLAT_MAP_DETAIL_COAST_TILES = 240
+	FLAT_MAP_DETAIL_REMAP = { 0.0 1.0 0.88 0.98 }
+
+	# V1.1: Lifted slightly lighter & cooler toward #C8C2B2–#C9C5B9 (still below #D6D0C2–#DFDACB UI panels)
+	# Compensates for ~0.968 flatmap_detail.dds R-channel multiply & EU5 neutral LUT warmth
+	FLAT_MAP_COLOR_LAND_HSV = { 0.125 0.08 0.815 }
+
+	# Muted Prussian / slate-blue water (~#23415C) with crisp coastal shelf tint (both Blue & Brown modes)
+	FLAT_MAP_COLOR_WATER_BLUE_HSV = { 0.579 0.62 0.37 }
+	FLAT_MAP_COLOR_COAST_BLUE_HSV = { 0.575 0.48 0.48 }
+	FLAT_MAP_COLOR_DETAIL_BLUE_HSV = { 0.585 0.68 0.25 }
+	FLAT_MAP_COLOR_WATER_BROWN_HSV = { 0.579 0.62 0.37 }
+	FLAT_MAP_COLOR_COAST_BROWN_HSV = { 0.575 0.48 0.48 }
+	FLAT_MAP_COLOR_DETAIL_BROWN_HSV = { 0.585 0.68 0.25 }
+
+	# Suppress noisy vanilla medieval terrain tint modulation over procedural contours
+	FLAT_MAP_MATERIAL_COLOR_STRENGTH = 0.0
+}
+
+NMapName = {
+	NAME_FONT_NAME = { "FoMapFont" "FoMapFontNumbers" "MapFontConsole" }
+	MAX_OPACITY = 0.94
+}
