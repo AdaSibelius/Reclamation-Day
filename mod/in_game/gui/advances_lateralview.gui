@@ -1,0 +1,37 @@
+﻿# Explicit override of vanilla advances_lateralview.gui -> West Tek R&D Lab Notebook.
+# External compat templates live in fo_westtek_compat.gui.
+
+fo_paper_lateralview = {
+	name = "advances_lateralview"
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/westtek/fo_westtek_canvas.dds" }
+	blockoverride "fo_paper_masthead" { fo_westtek_masthead = {} }
+	blockoverride "fo_paper_header_well" { fo_westtek_active_strip = {} }
+	blockoverride "fo_paper_tabs" { fo_westtek_sidebar_tabs = {} }
+	blockoverride "fo_paper_body_scrollarea" {
+		vbox = {
+			using = layoutpolicy_expanding
+			fo_westtek_research_list = {}
+			scrollarea = {
+				visible = "[AdvancesLateralView.Vars.HasValue('subtab', 'ages')]"
+				using = layoutpolicy_expanding scrollbarpolicy_horizontal = always_off autoresizeviewport = yes
+				viewportwidget = { widget = { scissor = yes } }
+				scrollbar_vertical = { using = fo_paper_scrollbar_vertical }
+				scrollwidget = { vbox = { layoutpolicy_horizontal = expanding margin = { 0 4 } margin_right = 14 fo_westtek_ages_list = {} expand = {} } }
+			}
+			fo_westtek_unique_list = {}
+		}
+	}
+	blockoverride "fo_paper_topbuttons_extra" {
+		button_automation_shortcut = {
+			parentanchor = left|top position = { 46 12 } size = { 24 24 }
+			action_tooltip = { title = "OPEN_AUTOMATION_PANEL_FILTER" on_action = "[OpenLateralViewWithFilter('automation', 'automation_filter_advances')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+	}
+	blockoverride "fo_paper_overlays" {
+		AutomatedSection = {
+			datacontext = "[GetAutomatedSystemItem('research')]"
+			blockoverride "glow_anim_automation_visible" { visible = "[AutomatedSystemsItem.IsEnabled]" }
+		}
+	}
+}

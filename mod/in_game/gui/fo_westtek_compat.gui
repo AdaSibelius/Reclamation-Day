@@ -1,0 +1,55 @@
+﻿# Preserves externally referenced templates from advances_lateralview & technology_lateralview.
+
+template advance_button_info {
+	button = {
+		size = { 100% 100% }
+		enabled = "[Or(AdvanceItem.CanAddToResearchQueue,AdvanceItem.CanRemoveFromResearchQueue)]"
+		action_tooltip = {
+			click_type = left click_mode = single title = "ADD_TO_RESEARCH_QUEUE"
+			enabled = "[AdvanceItem.CanAddToResearchQueue]"
+			on_action = "[AdvanceItem.AddToResearchQueue]"
+		}
+		action_tooltip = {
+			click_type = left click_mode = single click_modifier = shift title = "PRIORITIZE_IN_RESEARCH_QUEUE"
+			enabled = "[AdvanceItem.CanPrioritizeInResearchQueue]"
+			on_action = "[AdvanceItem.PrioritizeInResearchQueue]"
+		}
+		action_tooltip = {
+			click_type = right click_mode = single title = "REMOVE_FROM_RESEARCH_QUEUE"
+			enabled = "[AdvanceItem.CanRemoveFromResearchQueue]"
+			on_action = "[AdvanceItem.RemoveFromResearchQueue]"
+		}
+	}
+}
+
+template background_advance {
+	icon = {
+		visible = "[Not(AdvanceDefinition.HasUnlocks)]"
+		size = { 100% 100% }
+		texture = "gfx/interface/advance/backgrounds/green.dds"
+	}
+	icon = {
+		visible = "[Or(Or(Or(AdvanceDefinition.HasBuildingUnlocks, AdvanceDefinition.HasSubunitUnlocks), Or(Or(AdvanceDefinition.HasLawUnlocks, AdvanceDefinition.HasPolicyUnlocks), AdvanceDefinition.HasGovernmentReformUnlocks)), Or(Or(AdvanceDefinition.HasAbilityUnlocks, AdvanceDefinition.HasHeirSelectionUnlocks), AdvanceDefinition.HasChivalricOrderUnlocks))]"
+		size = { 100% 100% }
+		texture = "gfx/interface/advance/backgrounds/blue.dds"
+	}
+	icon = {
+		visible = "[Or(Or(Or(Or(AdvanceDefinition.HasDiplomaticUnlocks, AdvanceDefinition.HasCasusBelliUnlocks), Or(AdvanceDefinition.HasInteractionUnlocks, AdvanceDefinition.HasSubjectTypeUnlocks)), Or(AdvanceDefinition.HasCountryInteractionUnlocks, AdvanceDefinition.HasRelationTypeUnlocks)),AdvanceDefinition.HasCabinetActionUnlocks)]"
+		size = { 100% 100% }
+		texture = "gfx/interface/advance/backgrounds/red.dds"
+	}
+}
+
+types FoWestTekCompatTypes {
+	type advance_frame_with_icon = widget {
+		widget = {
+			size = { 77% 77% }
+			datacontext = "[Advance.GetDefinition]"
+			datacontext = "[GetPlayer]"
+			parentanchor = center
+			using = advance_icon
+			blockoverride "advance_enabled_visible" { visible = "[Advance.IsResearchedByPlayer]" }
+			blockoverride "advance_disabled_visible" { visible = "[Not(Advance.IsResearchedByPlayer)]" }
+		}
+	}
+}

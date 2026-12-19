@@ -1,0 +1,72 @@
+﻿# West Tek R&D — Shared Pinned Active Research + Queue Strip (used in BOTH sidebar & fullscreen tree).
+
+types FoWestTekQueueTypes {
+	type fo_westtek_masthead = vbox {
+		layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
+		text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_westtek_mono" block "westtek_kicker" { text = "fo_westtek_kicker_queue" } }
+		text_single = { layoutpolicy_horizontal = expanding margin = { 48 0 } autoresize = yes align = center|nobaseline fontsize = 20 elide = right default_format = "#fo_ink_display" block "westtek_title" { text = "fo_westtek_title_queue" } }
+		icon = { layoutpolicy_horizontal = expanding size = { -1 2 } texture = "gfx/interface/fo_ui/westtek/fo_westtek_bar_teal.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 2 0 } }
+	}
+
+	type fo_westtek_active_strip = widget {
+		layoutpolicy_horizontal = expanding size = { -1 62 }
+		background = { texture = "gfx/interface/fo_ui/westtek/fo_westtek_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		hbox = {
+			size = { 100% 100% } margin = { 8 6 } spacing = 8
+
+			widget = {
+				size = { 44 44 }
+				icon = { visible = "[Not(Player.GetCurrentResearch.IsActive)]" size = { 100% 100% } texture = "gfx/interface/advance/_no_research.dds" }
+				icon = {
+					visible = "[Player.GetCurrentResearch.IsActive]" size = { 100% 100% }
+					texture = "[GetAdvanceIcon(Player.GetCurrentResearch.GetAdvance.GetDefinition)]"
+					tooltipwidget = { using = current_research_tooltip }
+				}
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 3
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 6
+					text_single = { autoresize = yes fontsize = 9 default_format = "#fo_ink_westtek_mono" text = "fo_westtek_lbl_active" }
+					text_single = {
+						visible = "[Player.GetCurrentResearch.IsActive]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold"
+						text = "[Player.GetCurrentResearch.GetAdvance.GetDefinition.GetNameWithNoTooltip]"
+					}
+					text_single = {
+						visible = "[Not(Player.GetCurrentResearch.IsActive)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_muted"
+						text = "fo_westtek_lbl_idle"
+					}
+					text_single = {
+						visible = "[Player.GetCurrentResearch.IsActive]" autoresize = yes fontsize = 10 default_format = "#fo_ink_westtek_mono"
+						text = "[Player.GetCurrentResearch.GetETA]"
+					}
+				}
+
+				fo_paper_bar = {
+					layoutpolicy_horizontal = expanding size = { -1 8 } max = 1
+					value = "[Select_float(Player.GetCurrentResearch.IsActive, Player.GetCurrentResearch.GetProgress, '(float)0')]"
+					blockoverride "fo_paper_bar_fill" { progresstexture = "gfx/interface/fo_ui/westtek/fo_westtek_bar_teal.dds" }
+				}
+
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 10
+					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "SPD [Player.GetDoubleModifierValueNoFormat('research_speed','research_speed_modifier')]" tooltipwidget = { using = research_speed_tooltip_technology_view } }
+					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "LIT [Player.GetAverageLiteracy|2]" tooltipwidget = { using = AverageLiteracy_tooltip } }
+					expand = {}
+				}
+			}
+
+			block "westtek_view_toggle" {
+				button = {
+					size = { 76 32 } texture = "gfx/interface/fo_ui/westtek/fo_westtek_tab_btn.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 4 4 } frame_grid = { 4 1 }
+					using = button_common_properties_template
+					action_tooltip = { title = "OPEN_ADVANCES_TREE" on_action = "[ToggleLateralGroup('technology_group')]" }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_westtek_mono" text = "fo_westtek_btn_full_tree" }
+				}
+			}
+		}
+	}
+}

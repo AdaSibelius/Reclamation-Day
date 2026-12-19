@@ -1,0 +1,128 @@
+﻿# West Tek R&D — Sidebar Advances Queue, Ages, and Unique Country Advances views.
+
+types FoWestTekAgesTypes {
+	type fo_westtek_advance_row = widget {
+		layoutpolicy_horizontal = expanding size = { -1 46 }
+		datacontext = "[AdvanceItem.GetAdvance]"
+		datacontext = "[Advance.GetDefinition]"
+		background = { visible = "[AdvanceItem.IsResearched]" texture = "gfx/interface/fo_ui/westtek/fo_westtek_node_done.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		background = { visible = "[AdvanceItem.IsCurrentResearch]" texture = "gfx/interface/fo_ui/westtek/fo_westtek_node_active.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		background = { visible = "[And(Not(AdvanceItem.IsResearched), Not(AdvanceItem.IsCurrentResearch))]" texture = "gfx/interface/fo_ui/westtek/fo_westtek_node_avail.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		button = {
+			size = { 100% 100% }
+			enabled = "[Or3(AdvanceItem.CanAddToResearchQueue, AdvanceItem.CanRemoveFromResearchQueue, AdvanceItem.IsResearched)]"
+			action_tooltip = { click_type = left click_mode = single title = "ADD_TO_RESEARCH_QUEUE" enabled = "[AdvanceItem.CanAddToResearchQueue]" on_action = "[AdvanceItem.AddToResearchQueue]" }
+			action_tooltip = { click_type = left click_mode = single click_modifier = shift title = "PRIORITIZE_IN_RESEARCH_QUEUE" enabled = "[AdvanceItem.CanPrioritizeInResearchQueue]" on_action = "[AdvanceItem.PrioritizeInResearchQueue]" }
+			action_tooltip = { click_type = right click_mode = single title = "REMOVE_FROM_RESEARCH_QUEUE" enabled = "[AdvanceItem.CanRemoveFromResearchQueue]" on_action = "[AdvanceItem.RemoveFromResearchQueue]" }
+			tooltipwidget = { using = Advance_tooltip_for_tech_tree }
+
+			hbox = {
+				size = { 100% 100% } margin = { 8 4 } spacing = 8
+				icon = { size = { 30 30 } texture = "[GetAdvanceIcon(Advance.GetDefinition)]" }
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 1
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[AdvanceItem.GetName]" }
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } align = left|nobaseline elide = right fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[Advance.GetAge.GetNameWithNoTooltip]" }
+				}
+				text_single = { visible = "[AdvanceItem.IsResearched]" autoresize = yes fontsize = 9 default_format = "#fo_ink_westtek_mono" text = "fo_westtek_lbl_done" }
+				text_single = { visible = "[AdvanceItem.IsCurrentResearch]" autoresize = yes fontsize = 9 default_format = "#fo_ink_westtek_mono" text = "fo_westtek_lbl_active" }
+				text_single = { visible = "[And(AdvanceItem.IsInResearchQueue, Not(AdvanceItem.IsCurrentResearch))]" autoresize = yes fontsize = 10 default_format = "#fo_ink_westtek_mono" raw_text = "#[AdvanceItem.GetResearchQueueSlot]" }
+				text_single = { visible = "[And3(Not(AdvanceItem.IsResearched), Not(AdvanceItem.IsInResearchQueue), Not(AdvanceItem.CanAddToResearchQueue))]" autoresize = yes fontsize = 9 default_format = "#fo_ink_crimson_mono" text = "fo_westtek_lbl_locked" }
+			}
+		}
+	}
+
+	type fo_westtek_sidebar_tabs = hbox {
+		layoutpolicy_horizontal = expanding spacing = 3
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding size = { -1 28 }
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/westtek/fo_westtek_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "ADVANCES_TITLE" }
+			down = "[AdvancesLateralView.Vars.NotExistOrHasValue('subtab', 'research')]"
+			tooltipwidget = { using = SubTabResearchTooltip }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[AdvancesLateralView.Vars.Set('subtab', 'research')]" }
+		}
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding size = { -1 28 }
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/westtek/fo_westtek_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "AGES_TEXT" }
+			down = "[AdvancesLateralView.Vars.HasValue('subtab', 'ages')]"
+			tooltipwidget = { using = SubTabAgesTooltip }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[AdvancesLateralView.Vars.Set('subtab', 'ages')]" }
+		}
+		fo_paper_tab_btn = {
+			visible = "[AdvancesLateralView.HasUniqueAdvances]"
+			layoutpolicy_horizontal = expanding size = { -1 28 }
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/westtek/fo_westtek_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "COUNTRY_ADVANCES_TAB" }
+			down = "[AdvancesLateralView.Vars.HasValue('subtab', 'unique')]"
+			tooltipwidget = { using = SubTabCountryAdvancesTooltip }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[AdvancesLateralView.Vars.Set('subtab', 'unique')]" }
+		}
+	}
+
+	type fo_westtek_research_list = fo_paper_filtered_list {
+		visible = "[AdvancesLateralView.Vars.NotExistOrHasValue('subtab', 'research')]"
+		datacontext = "[AdvancesLateralView.GetAdvancesSortSearch]"
+		using = layoutpolicy_expanding
+		blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(AdvancesLateralView.GetAllAdvances)]" }
+		blockoverride "scroll_list_is_empty_text" { text = "ADVANCES_SCROLL_LIST_EMPTY" }
+		blockoverride "scroll_list_layout" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+				datamodel = "[AdvancesLateralView.GetAllAdvances]"
+				item = {
+					fo_westtek_advance_row = { datacontext = "[AdvanceNode.GetItem]" }
+				}
+			}
+		}
+	}
+
+	type fo_westtek_ages_list = vbox {
+		visible = "[AdvancesLateralView.Vars.HasValue('subtab', 'ages')]"
+		layoutpolicy_horizontal = expanding spacing = 6
+		datamodel = "[AdvancesLateralView.GetAges]"
+		item = {
+			widget = {
+				layoutpolicy_horizontal = expanding size = { -1 72 }
+				background = { texture = "gfx/interface/fo_ui/westtek/fo_westtek_node_avail.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+				button = {
+					size = { 100% 100% }
+					tooltipwidget = { using = Age_tooltip }
+					action_tooltip = { title = "OPEN_ADVANCES_TREE" on_action = "[OpenSelectedAgeTechnology(Age.Self)]" }
+					hbox = {
+						size = { 100% 100% } margin = { 10 6 } spacing = 10
+						icon = { size = { 34 34 } texture = "[GetAgeIcon(Age.Self)]" }
+						vbox = {
+							layoutpolicy_horizontal = expanding spacing = 2
+							text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 14 default_format = "#fo_ink_display" text = "[Age.GetNameWithNoTooltip]" }
+							hbox = {
+								layoutpolicy_horizontal = expanding spacing = 6
+								datamodel = "[AdvancesLateralView.GetAgeInstitutionItems(Age.Self)]"
+								item = {
+									text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_westtek_mono" text = "[InstitutionItem.GetInstitution.GetNameWithNoTooltip]" tooltipwidget = { datacontext = "[InstitutionItem.GetInstitution]" using = Institution_tooltip } }
+								}
+								expand = {}
+							}
+						}
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[GetAgeEndingDate(Age.Self)]" }
+					}
+				}
+			}
+		}
+	}
+
+	type fo_westtek_unique_list = fo_paper_filtered_list {
+		visible = "[AdvancesLateralView.Vars.HasValue('subtab', 'unique')]"
+		datacontext = "[AdvancesLateralView.GetUniqueAdvancesSortSearch]"
+		using = layoutpolicy_expanding
+		blockoverride "scroll_list_layout" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+				datamodel = "[AdvancesLateralView.GetUniqueAdvances]"
+				item = { fo_westtek_advance_row = {} }
+			}
+		}
+	}
+}

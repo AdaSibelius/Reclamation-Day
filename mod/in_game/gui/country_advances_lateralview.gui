@@ -1,0 +1,46 @@
+﻿# Explicit override of vanilla country_advances_lateralview.gui -> West Tek R&D Faction Dossier.
+
+fo_paper_lateralview = {
+	name = "country_advances_lateralview"
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/westtek/fo_westtek_canvas.dds" }
+	blockoverride "fo_paper_masthead" {
+		fo_westtek_masthead = {
+			blockoverride "westtek_kicker" { text = "fo_westtek_kicker_country" }
+			blockoverride "westtek_title" { text = "COUNTRY_SPECIFIC_ADVANCES_TITLE" }
+		}
+	}
+	blockoverride "fo_paper_header_well" {
+		widget = {
+			layoutpolicy_horizontal = expanding size = { -1 34 }
+			background = { texture = "gfx/interface/fo_ui/westtek/fo_westtek_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_westtek_mono" text = "[CountryAdvancesLateralView.GetHeroProgressText]" tooltipwidget = { SimpleContextualTooltipType = { lowpriotextcontext = "[CountryAdvancesLateralView.GetProgressTooltip]" } } }
+		}
+	}
+	blockoverride "fo_paper_body_content" {
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			datamodel = "[CountryAdvancesLateralView.GetAdvances]"
+			item = {
+				button = {
+					layoutpolicy_horizontal = expanding size = { -1 52 }
+					datacontext = "[CountryAdvanceItem.GetAdvance]"
+					datacontext = "[Advance.GetDefinition]"
+					texture = "gfx/interface/fo_ui/westtek/fo_westtek_node_avail.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 }
+					action_tooltip = { title = "OPEN_ADVANCES_TREE" on_action = "[OpenTechnologyViewAndPanToAdvance(CountryAdvanceItem.GetAdvance)]" }
+					tooltipwidget = { using = Advance_tooltip_for_tech_tree }
+					hbox = {
+						size = { 100% 100% } margin = { 8 4 } spacing = 8
+						icon = { size = { 32 32 } texture = "[GetAdvanceIcon(Advance.GetDefinition)]" }
+						vbox = {
+							layoutpolicy_horizontal = expanding spacing = 1
+							text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[CountryAdvanceItem.GetName]" }
+							text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } align = left|nobaseline elide = right fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[CountryAdvanceItem.GetAge.GetNameWithNoTooltip]" }
+						}
+						text_single = { visible = "[CountryAdvanceItem.IsResearched]" autoresize = yes fontsize = 9 default_format = "#fo_ink_westtek_mono" text = "COUNTRY_ADVANCE_RESEARCHED_BADGE" }
+						text_single = { visible = "[And(Not(CountryAdvanceItem.IsResearched), GreaterThan_int32(CountryAdvanceItem.GetPrerequisiteTotal, '(int32)0'))]" autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[CountryAdvanceItem.GetPrerequisiteProgress]/[CountryAdvanceItem.GetPrerequisiteTotal]" }
+					}
+				}
+			}
+		}
+	}
+}

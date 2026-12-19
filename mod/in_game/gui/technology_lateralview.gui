@@ -1,0 +1,67 @@
+﻿# Explicit override of vanilla technology_lateralview.gui -> West Tek R&D Toned Drafting Mat.
+
+fo_paper_lateralview_full = {
+	name = "technology_lateralview"
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/westtek/fo_westtek_canvas.dds" }
+	blockoverride "fo_paper_masthead" {
+		fo_westtek_masthead = {
+			blockoverride "westtek_kicker" { text = "fo_westtek_kicker_tree" }
+			blockoverride "westtek_title" { text = "THE_TECHNOLOGY_LATERALVIEW_TITLE" }
+		}
+	}
+	blockoverride "fo_paper_header_well" {
+		fo_westtek_active_strip = {
+			blockoverride "westtek_view_toggle" {
+				button = {
+					size = { 84 32 } texture = "gfx/interface/fo_ui/westtek/fo_westtek_tab_btn.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 4 4 } frame_grid = { 4 1 }
+					using = button_common_properties_template
+					action_tooltip = { title = "fo_westtek_btn_queue_view" on_action = "[ToggleLateralGroup('advances_group')]" }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_westtek_mono" text = "fo_westtek_btn_queue_view" }
+				}
+			}
+		}
+	}
+	blockoverride "fo_paper_tabs" {
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			fo_westtek_tree_age_tabs = {}
+			fo_westtek_tree_telemetry = {}
+			fo_westtek_tree_search = {}
+		}
+	}
+	blockoverride "fo_paper_body_scrollarea" {
+		widget = {
+			using = layoutpolicy_expanding
+			background = { texture = "gfx/interface/fo_ui/westtek/fo_westtek_mat.dds" texture_density = 1 spriteType = tiled }
+
+			zoomarea = {
+				name = "graph_zoomarea" # Required C++ name
+				size = { 100% 100% }
+				scissor = yes
+				zoom = 1 zoom_step = 0.2 zoom_min = 0.1 zoom_max = 1.5
+				pan_position = { 0 0 } clamp_pan_position = yes
+				draggable_by = left
+				state = { name = "_zoom_changed" duration = 0.2 }
+
+				zoomwidget = {
+					widget = {
+						flowcontainer = {
+							alwaystransparent = no direction = vertical resizeparent = yes
+							container = {
+								datacontext = "[TechnologyLateralView.GetSelectedAgeTechTree]"
+								dynamicgridbox = {
+									name = "technology_tree"
+									setitemsizefromcell = yes
+									datamodel = "[TechTreeOneAge.GetTechTreeItems]"
+									datamodel_reuse_widgets = yes
+									item = { advances_tree_item = {} }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
