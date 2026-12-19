@@ -1,0 +1,87 @@
+﻿# U.S. Army / Fort Defiance Field Clipboard — Fullscreen War Ledger.
+
+types FoArmyWarLedgerTypes {
+	type fo_army_war_score_bar = vbox {
+		layoutpolicy_horizontal = expanding spacing = 5
+		datacontext = "[WarLateralView.GetWar]"
+
+		widget = {
+			layoutpolicy_horizontal = expanding size = { -1 62 }
+			background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			hbox = {
+				size = { 100% 100% } margin = { 12 6 } spacing = 12
+				country_flag_small = { datacontext = "[WarLateralView.GetAttackerLeader]" size = { 54 36 } }
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 3
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 8
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_army_mono" text = "fo_army_lbl_attackers" }
+						expand = {}
+						text_single = { autoresize = yes fontsize = 13 default_format = "#fo_ink_display" raw_text = "[WarLateralView.GetWarScore|+=1%]" tooltipwidget = { using = WarScore_tooltip } }
+						expand = {}
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_crimson_mono" text = "fo_army_lbl_defenders" }
+					}
+					fo_army_bar_olive = { layoutpolicy_horizontal = expanding size = { -1 12 } min = 0 max = 200 value = "[Add_float('(float)100.0', FixedPointToFloat(WarLateralView.GetWarScore))]" tooltipwidget = { using = WarScore_tooltip } }
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 14 } align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[WarLateralView.GetWar.GetWarGoal.GetName]" }
+				}
+				country_flag_small = { datacontext = "[WarLateralView.GetDefenderLeader]" size = { 54 36 } }
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			fo_paper_action_btn = {
+				size = { -1 30 } enabled = "[WarLateralView.GetEnforceAttackerPeace.IsEnabled]"
+				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetEnforceAttackerPeace.GetTitle]" }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "ENFORCE_PEACE" enabled = "[WarLateralView.GetEnforceAttackerPeace.IsEnabled]" on_action = "[WarLateralView.GetEnforceAttackerPeace.OnClick]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = enforce_peace_tooltip } }
+			}
+			fo_paper_action_btn = {
+				size = { -1 30 } enabled = "[WarLateralView.GetEnforceDefenderPeace.IsEnabled]"
+				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetEnforceDefenderPeace.GetTitle]" }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "ENFORCE_PEACE" enabled = "[WarLateralView.GetEnforceDefenderPeace.IsEnabled]" on_action = "[WarLateralView.GetEnforceDefenderPeace.OnClick]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = enforce_peace_tooltip } }
+			}
+		}
+	}
+
+	type fo_army_war_belligerents = hbox {
+		using = layoutpolicy_expanding spacing = 10
+
+		vbox = {
+			using = layoutpolicy_expanding spacing = 4
+			fo_army_section_hdr = { blockoverride "hdr_text" { text = "fo_army_lbl_attackers" } }
+			fo_paper_filtered_list = {
+				datacontext = "[WarLateralView.GetAttackerParticipantsFlattenedSortSearch]"
+				using = layoutpolicy_expanding
+				blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(WarLateralView.GetAttackerParticipantsFlattened)]" }
+				blockoverride "scroll_list_is_empty_text" { text = "WAR_SCROLL_LIST_EMPTY" }
+				blockoverride "scroll_list_layout" {
+					vbox = {
+						layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+						datamodel = "[WarLateralView.GetAttackerParticipantsFlattened]"
+						item = { war_participant_item = {} }
+					}
+				}
+			}
+		}
+
+		vbox = {
+			using = layoutpolicy_expanding spacing = 4
+			fo_army_section_hdr = { blockoverride "hdr_text" { text = "fo_army_lbl_defenders" } }
+			fo_paper_filtered_list = {
+				datacontext = "[WarLateralView.GetDefenderParticipantsFlattenedSortSearch]"
+				using = layoutpolicy_expanding
+				blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(WarLateralView.GetDefenderParticipantsFlattened)]" }
+				blockoverride "scroll_list_is_empty_text" { text = "WAR_SCROLL_LIST_EMPTY" }
+				blockoverride "scroll_list_layout" {
+					vbox = {
+						layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+						datamodel = "[WarLateralView.GetDefenderParticipantsFlattened]"
+						item = { war_participant_item = {} }
+					}
+				}
+			}
+		}
+	}
+}

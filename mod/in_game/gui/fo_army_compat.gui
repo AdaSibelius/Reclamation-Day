@@ -1,0 +1,101 @@
+﻿# Preserves externally referenced templates from unit_overview, single_unit_window & war_lateralview.
+
+template unit_formation_texture { texture = "gfx/interface/icons/unit_view/formation_flat.dds" }
+template army_strength_texture { texture = "gfx/interface/icons/unit_category/total_strength.dds" }
+template navy_strength_texture { texture = "gfx/interface/icons/text_icons/navy.dds" }
+
+template military_main_tabs {
+	button_main_tab_alt = {
+		layoutpolicy_horizontal = expanding tooltipwidget = { using = SubTabCurrentArmiesTooltip }
+		down = "[And(IsLateralViewOpened('unit_overview'), UnitOverview.Vars.NotExistOrHasValue('subtab', 'army'))]"
+		datacontext = "[GetAutomatedSystemItem('armybuilder')]" using = automated_tab
+		blockoverride "on_action_left" { on_action = "[UnitOverview.Vars.Set('subtab', 'army')]" }
+		blockoverride "text" { text = "ARMY_OVERVIEW" }
+	}
+	button_main_tab_alt = {
+		layoutpolicy_horizontal = expanding tooltipwidget = { using = SubTabCurrentNaviesTooltip }
+		down = "[And(IsLateralViewOpened('unit_overview'), UnitOverview.Vars.HasValue('subtab', 'navy'))]"
+		datacontext = "[GetAutomatedSystemItem('navybuilder')]" using = automated_tab
+		blockoverride "on_action_left" { on_action = "[UnitOverview.Vars.Set('subtab', 'navy')]" }
+		blockoverride "text" { text = "NAVY_OVERVIEW" }
+	}
+}
+
+template unit_card_actions {
+	action_tooltip = { click_type = left click_mode = single title = "SELECT_UNIT_TT" on_action = "[SelectUnit(Unit.Self)]" on_action_with_params = "[PanToLocation(Unit.GetLocation)]" }
+	action_tooltip = { click_type = right click_mode = single cursor = "unit_menu" title = "UNIT_CLICK_TOOLTIP_RIGHT_CLICK" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+	contextmenu_widget = { UnitContextMenu = {} }
+}
+
+template reinforcement_rate_tootlip {
+	ContextualTooltipType = {
+		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "gfx/interface/icons/unit_actions/reinforcement_rate.dds" } }
+		blockoverride "title_text" { text = "REINFORCE_UI_TITLE" }
+		blockoverride "concept_link" { text = "[reinforcement|e]" }
+		blockoverride "tooltip_content" {
+			TooltipScrolledStringPairList = { blockoverride "block_scrollarea" { maximumsize = { -1 220 } } textcontext = "[Unit.GetReinforcementRateTooltip]" }
+			TooltipScrolledStringPairList = { blockoverride "block_title" { text = "CURRENTLY_REINFORCE_PER_MONTH" } visible = "[Unit.ShowReinforceDetails]" blockoverride "block_scrollarea" { maximumsize = { -1 420 } } textcontext = "[Unit.GetUnitReinforceDetails]" }
+		}
+	}
+}
+
+template subunit_illustration {
+	masked_threecolor_icon = {
+		visible = "[Not(SubUnitType.GetCategory.IsArmy)]" texture = "[GetSubunitIllustration(SubUnit.Self)]" size = { 100% 100% } texture_density = 2 spriteborder = { 0 0 } frame_grid = { 3 1 } frame = 2
+		mask = "[GetSubunitIllustrationMask(SubUnit.Self)]"
+		primary_color = "[GetCountryUnitPrimaryColor(SubUnit.GetOwner, SubUnitType.Self)]"
+		secondary_color = "[GetCountryUnitSecondaryColor(SubUnit.GetOwner, SubUnitType.Self)]"
+		tertiary_color = "[GetCountryUnitTertiaryColor(SubUnit.GetOwner, SubUnitType.Self)]"
+	}
+	masked_threecolor_icon = {
+		visible = "[And(SubUnitType.GetCategory.IsArmy, Not(SubUnitType.HasStat('artillery_barrage')))]" texture = "[GetSubunitIllustration(SubUnit.Self)]" size = { 100% 100% } texture_density = 2 spriteborder = { 0 0 } frame_grid = { 3 1 } frame = 1
+		mask = "[GetSubunitIllustrationMask(SubUnit.Self)]"
+		primary_color = "[GetCountryUnitPrimaryColor(SubUnit.GetOwner, SubUnitType.Self)]"
+		secondary_color = "[GetCountryUnitSecondaryColor(SubUnit.GetOwner, SubUnitType.Self)]"
+		tertiary_color = "[GetCountryUnitTertiaryColor(SubUnit.GetOwner, SubUnitType.Self)]"
+	}
+	masked_threecolor_icon = {
+		visible = "[And(SubUnitType.GetCategory.IsArmy, SubUnitType.HasStat('artillery_barrage'))]" texture = "[GetSubunitIllustration(SubUnit.Self)]" size = { 100% 100% } texture_density = 2 spriteborder = { 0 0 } frame_grid = { 3 1 } frame = 2
+		mask = "[GetSubunitIllustrationMask(SubUnit.Self)]"
+		primary_color = "[GetCountryUnitPrimaryColor(SubUnit.GetOwner, SubUnitType.Self)]"
+		secondary_color = "[GetCountryUnitSecondaryColor(SubUnit.GetOwner, SubUnitType.Self)]"
+		tertiary_color = "[GetCountryUnitTertiaryColor(SubUnit.GetOwner, SubUnitType.Self)]"
+	}
+}
+
+template white_peace_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_text" { text = "WHITE_PEACE" }
+		blockoverride "concept_link" { text = [white_peace|E] }
+		blockoverride "tooltip_content" { TooltipTextBlock = { blockoverride "text" { text = "[WarLateralView.WhitePeaceDesc]" } } }
+	}
+}
+
+template enforce_peace_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_text" { text = "ENFORCE_PEACE" }
+		blockoverride "concept_link" { text = [peace|E] }
+		blockoverride "tooltip_content" { TooltipTextBlock = { blockoverride "text" { text = "[WarLateralView.EnforcePeaceDesc]" } } }
+	}
+}
+
+template sue_for_peace_action_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_text" { text = "PEACETITLE" }
+		blockoverride "concept_link" { text = [peace|E] }
+		blockoverride "tooltip_content" {
+			TooltipTextBlock = { visible = "[And(WarLateralView.TogglePeaceViewEnabled, Not(StringIsEmpty(WarLateralView.TogglePeaceViewTooltip)))]" blockoverride "text" { text = "[WarLateralView.TogglePeaceViewTooltip]" } }
+		}
+	}
+}
+
+template war_scripted_diplomatic_action_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_text" { text = "[Select_CString(PdxGuiWidget.HasTooltipMetaTitle, PdxGuiWidget.GetTooltipMetaTitle, UIAction.GetTitle)]" }
+		blockoverride "tooltip_content" {
+			TooltipTextBlock = { visible = "[Not(StringIsEmpty(UIAction.GetDescription))]" blockoverride "text" { text = "[UIAction.GetDescription]" } }
+			TooltipConditionList = { blockoverride "block_title" { text = "game_concept_effects" } datacontext = "[StringToConditionListOnlyPassedAndNeutral(UIAction.GetEffects)]" visible = "[ConditionList.HasItems]" }
+			TooltipConditionList = { blockoverride "block_title" { text = "BREAKDOWN_REASONS_GENERIC_TITLE" } datacontext = "[StringToConditionListOnlyPassedAndNeutral(UIAction.GetConditions)]" visible = "[ConditionList.HasItems]" }
+		}
+	}
+}

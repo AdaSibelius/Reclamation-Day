@@ -1,0 +1,83 @@
+﻿# U.S. Army / Fort Defiance Field Clipboard — Pinned Header, Telemetry & Subtabs.
+
+types FoArmyHeaderTypes {
+	type fo_army_masthead = vbox {
+		layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
+		text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_army_mono" block "army_kicker" { text = "fo_army_kicker_overview" } }
+		text_single = { layoutpolicy_horizontal = expanding margin = { 48 0 } autoresize = yes align = center|nobaseline fontsize = 20 elide = right default_format = "#fo_ink_display" block "army_title" { text = "MILITARY_TAB" } }
+		icon = { layoutpolicy_horizontal = expanding size = { -1 6 } texture = "gfx/interface/fo_ui/army/fo_army_clip_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 2 } }
+	}
+
+	type fo_army_kpi_cell = vbox {
+		layoutpolicy_horizontal = expanding spacing = 1
+		text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 12 } align = center|nobaseline elide = right fontsize = 9 default_format = "#fo_ink_mono_muted" block "kpi_label" { raw_text = "" } }
+		text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 17 } align = center|nobaseline elide = right fontsize = 11 block "kpi_fmt" { default_format = "#fo_ink_mono" } block "kpi_val" { raw_text = "" } }
+	}
+
+	type fo_army_overview_header = vbox {
+		layoutpolicy_horizontal = expanding spacing = 4
+		widget = {
+			layoutpolicy_horizontal = expanding size = { -1 42 }
+			background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			hbox = {
+				size = { 100% 100% } margin = { 8 4 } spacing = 6
+				fo_army_kpi_cell = {
+					tooltipwidget = { using = ArmyTraditionTooltip }
+					blockoverride "kpi_label" { text = "game_concept_army_tradition" }
+					blockoverride "kpi_val" { raw_text = "[UnitOverview.GetArmyTradition|1%]" }
+				}
+				fo_army_kpi_cell = {
+					tooltipwidget = { using = Average_ArmyExperienceTooltip }
+					blockoverride "kpi_label" { text = "game_concept_army_experience" }
+					blockoverride "kpi_val" { raw_text = "[Player.GetAverageArmyExperience|%]" }
+				}
+				fo_army_kpi_cell = {
+					tooltipwidget = { using = TT_ArmyMorale }
+					blockoverride "kpi_label" { text = "game_concept_army_morale" }
+					blockoverride "kpi_val" { raw_text = "[Player.GetDefaultLandMorale|2+=]" }
+				}
+				fo_army_kpi_cell = {
+					tooltipwidget = { using = DisciplineTooltip }
+					blockoverride "kpi_label" { text = "game_concept_discipline" }
+					blockoverride "kpi_val" { text = "[Player.GetModifierValueNoFormat('discipline')]" }
+				}
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			fo_paper_action_btn = {
+				size = { -1 28 }
+				blockoverride "fo_paper_action_text" { text = "fo_army_lbl_recruit" }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "RECRUIT_LOCATION_TITLE" on_action = "[OpenLateralView('recruit_location')]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+			fo_paper_action_btn = {
+				size = { -1 28 }
+				blockoverride "fo_paper_action_text" { text = "ARMY_BUILDER_TAB" }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "OPEN_ARMY_BUILDER" on_action = "[OpenLateralView('army_builder')]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+		}
+	}
+
+	type fo_army_subtabs = hbox {
+		layoutpolicy_horizontal = expanding spacing = 3
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding size = { -1 28 }
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/army/fo_army_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "ARMY_OVERVIEW" }
+			down = "[UnitOverview.Vars.NotExistOrHasValue('subtab', 'army')]"
+			tooltipwidget = { using = SubTabCurrentArmiesTooltip }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[UnitOverview.Vars.Set('subtab', 'army')]" }
+		}
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding size = { -1 28 }
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/army/fo_army_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "NAVY_OVERVIEW" }
+			down = "[UnitOverview.Vars.HasValue('subtab', 'navy')]"
+			tooltipwidget = { using = SubTabCurrentNaviesTooltip }
+			action_tooltip = { title = "OPEN_TAB" on_action = "[UnitOverview.Vars.Set('subtab', 'navy')]" }
+		}
+	}
+}

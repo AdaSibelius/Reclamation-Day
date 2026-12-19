@@ -1,0 +1,97 @@
+﻿# Overrides externally referenced SingleUnitWindowTypes for U.S. Army / Fort Defiance Clipboard.
+
+types FoArmyUnitTypes {
+	type fo_army_section_hdr = widget {
+		layoutpolicy_horizontal = expanding size = { -1 24 }
+		background = { texture = "gfx/interface/fo_ui/army/fo_army_clip_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			size = { 100% 100% } margin = { 8 0 } spacing = 6
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 10 default_format = "#fo_ink_mono_inverted" block "hdr_text" { raw_text = "" } }
+			block "hdr_right" {}
+		}
+	}
+
+	type fo_army_bar_olive = fo_paper_bar {
+		blockoverride "fo_paper_bar_fill" { progresstexture = "gfx/interface/fo_ui/army/fo_army_bar_olive.dds" }
+	}
+
+	type fo_army_bar_red = fo_paper_bar {
+		blockoverride "fo_paper_bar_fill" { progresstexture = "gfx/interface/fo_ui/army/fo_army_bar_red.dds" }
+	}
+
+	type UnitFlankInfo = widget {
+		block "flank_size" { size = { 112 50 } }
+		background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+		tooltipwidget = { using = SubUnitArray_tooltip }
+		vbox = {
+			size = { 100% 100% } margin = { 6 4 } spacing = 2
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline fontsize = 11 default_format = "#fo_ink_mono" raw_text = "[SubUnitArray.GetStrength] ([SubUnitArray.GetSize])" }
+			}
+			fo_army_bar_olive = { layoutpolicy_horizontal = expanding size = { -1 6 } max = 100 value = "[SubUnitArray.GetMoralePercent]" }
+			fo_army_bar_red = { layoutpolicy_horizontal = expanding size = { -1 4 } max = 100 value = "[SubUnitArray.GetUsedFrontagePercentage]" }
+		}
+	}
+
+	type CombatProgress = widget {
+		size = { 60 12 }
+		hbox = {
+			size = { 100% 100% } spacing = 1
+			fo_army_bar_olive = { layoutpolicy_horizontal = expanding size = { -1 8 } max = 100 value = "[Combat.GetAttacker.GetMoralePercent]" }
+			fo_army_bar_red = { layoutpolicy_horizontal = expanding size = { -1 8 } max = 100 value = "[Combat.GetDefender.GetMoralePercent]" }
+		}
+	}
+
+	type SiegeProgress = widget {
+		size = { 64 14 }
+		background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 2 2 } }
+		text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_crimson_mono" text = "[Siege.GetOccupationDaysLeft]" }
+	}
+
+	type occupation_block = widget {
+		layoutpolicy_horizontal = expanding size = { -1 54 }
+		background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		tooltipwidget = { using = Occupation_tooltip }
+		hbox = {
+			size = { 100% 100% } margin = { 8 4 } spacing = 8
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 2
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Siege.GetName]" }
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_crimson_mono" text = "[Siege.GetOccupationDaysLeft]" }
+			}
+			hbox = {
+				spacing = 3 datamodel = "[DataModelFirst(Siege.GetUnits,'(int32)4')]"
+				item = { text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono" text = "[Unit.GetVisualStrength]" } }
+			}
+		}
+	}
+
+	type siege_block = widget {
+		layoutpolicy_horizontal = expanding size = { -1 58 }
+		background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			size = { 100% 100% } margin = { 8 4 } spacing = 8
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 2
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_crimson_mono" text = "[Siege.GetName]" }
+				text_single = { visible = "[Siege.GetCommander.IsValid]" autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[Siege.GetCommander.GetShortName]" }
+			}
+			button = {
+				size = { 74 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+				action_tooltip = { title = "ASSUME_CONTROL_SIEGE" on_action = "[AssumeControlSiege(Siege.Self)]" }
+				tooltipwidget = { SimpleContextualTooltipType = { lowpriotextcontext = "[GetAssumeControlSiegeTooltip(Siege.Self)]" } }
+				text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9 default_format = "#fo_ink_army_mono" raw_text = "COMMAND" }
+			}
+		}
+	}
+
+	type unit_category_secondary_icon = icon {
+		block "unit_category_secondary_icon_size" { size = { 18 18 } }
+		block "unit_category_secondary_icon_position" { position = { 0 0 } }
+		block "unit_category_secondary_icon_parentanchor" { parentanchor = center }
+		texture = "[GetSubUnitCategoryIcon(SubUnitType.GetCategory)]"
+		tagtooltip_enabled = yes
+		tooltip = "[SubUnitType.GetCategory.GetName]"
+	}
+}

@@ -1,0 +1,31 @@
+﻿# Explicit override of vanilla unit_overview.gui -> U.S. Army / Fort Defiance Field Clipboard.
+# External compat types live in fo_army_compat.gui & z_fo_army_overview_types.gui.
+
+fo_paper_lateralview = {
+	name = "unit_overview"
+	widgetid = "unit_overview"
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/army/fo_army_canvas.dds" }
+	blockoverride "fo_paper_masthead" { fo_army_masthead = {} }
+	blockoverride "fo_paper_header_well" { fo_army_overview_header = {} }
+	blockoverride "fo_paper_tabs" { fo_army_subtabs = {} }
+	blockoverride "fo_paper_body_scrollarea" {
+		vbox = {
+			using = layoutpolicy_expanding
+			fo_army_units_list = {}
+			fo_navy_units_list = {}
+		}
+	}
+	blockoverride "fo_paper_topbuttons_extra" {
+		button_automation_shortcut = {
+			parentanchor = left|top position = { 46 12 } size = { 24 24 }
+			action_tooltip = { title = "OPEN_AUTOMATION_PANEL_FILTER" on_action = "[OpenLateralViewWithFilter('automation', 'automation_filter_military')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+	}
+	blockoverride "fo_paper_overlays" {
+		AutomatedSection = {
+			datacontext = "[GetAutomatedSystemItem('armybuilder')]"
+			blockoverride "glow_anim_automation_visible" { visible = "[AutomatedSystemsItem.IsEnabled]" }
+		}
+	}
+}

@@ -1,0 +1,120 @@
+﻿# U.S. Army / Fort Defiance Field Clipboard — Army Builder, Recruit Location & Unit Templates.
+
+types FoArmyBuilderTypes {
+	type fo_army_builder_panel = vbox {
+		using = layoutpolicy_expanding spacing = 5
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 3
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding size = { -1 28 }
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/army/fo_army_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "fo_army_lbl_regulars" }
+				down = "[ArmyBuilderLateralView.Vars.NotExistOrHasValue('subtab', 'regulars')]"
+				action_tooltip = { title = "OPEN_TAB" on_action = "[ArmyBuilderLateralView.Vars.Set('subtab', 'regulars')]" }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding size = { -1 28 }
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/army/fo_army_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "fo_army_lbl_templates" }
+				down = "[ArmyBuilderLateralView.Vars.HasValue('subtab', 'templates')]"
+				action_tooltip = { title = "OPEN_TAB" on_action = "[ArmyBuilderLateralView.Vars.Set('subtab', 'templates')]" }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+			fo_paper_tab_btn = {
+				layoutpolicy_horizontal = expanding size = { -1 28 }
+				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/army/fo_army_tab_btn.dds" }
+				blockoverride "fo_paper_tab_text" { text = "fo_army_lbl_mercs" }
+				down = "[ArmyBuilderLateralView.Vars.HasValue('subtab', 'mercenaries')]"
+				action_tooltip = { title = "OPEN_TAB" on_action = "[ArmyBuilderLateralView.Vars.Set('subtab', 'mercenaries')]" }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+		}
+
+		fo_paper_action_btn = {
+			size = { -1 28 }
+			blockoverride "fo_paper_action_text" { text = "CREATE_UNIT_TEMPLATE" }
+			blockoverride "fo_paper_action_setup" { action_tooltip = { title = "CREATE_UNIT_TEMPLATE" on_action = "[ShowCreateUnitTemplateLateralView(Not(ArmyBuilderLateralView.IsNavy))]" } }
+			blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+		}
+
+		fo_paper_filtered_list = {
+			visible = "[ArmyBuilderLateralView.Vars.NotExistOrHasValue('subtab', 'regulars')]"
+			datacontext = "[ArmyBuilderLateralView.GetArmyTypesSortSearch]"
+			using = layoutpolicy_expanding
+			blockoverride "scroll_list_layout" {
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+					datamodel = "[ArmyBuilderLateralView.GetArmyTypes]"
+					item = {
+						button = {
+							layoutpolicy_horizontal = expanding size = { -1 42 }
+							datacontext = "[UnitTypeItem.GetUnitType]"
+							texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 }
+							action_tooltip = { title = "RECRUIT" on_action = "[ShowUnitType(UnitTypeItem.GetUnitType)]" }
+							tooltipwidget = { using = SubUnitType_tooltip }
+							hbox = {
+								size = { 100% 100% } margin = { 8 0 } spacing = 6
+								text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[UnitTypeItem.GetName]" }
+								text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[SubUnitType.GetAge.GetNameWithNoTooltip]" }
+							}
+						}
+					}
+				}
+			}
+		}
+
+		vbox = {
+			visible = "[ArmyBuilderLateralView.Vars.HasValue('subtab', 'templates')]"
+			layoutpolicy_horizontal = expanding spacing = 3
+			datamodel = "[ArmyBuilderLateralView.GetUnitTemplates]"
+			item = { UnitTemplateCard = {} }
+		}
+	}
+
+	type fo_army_recruit_panel = vbox {
+		using = layoutpolicy_expanding spacing = 5
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			fo_paper_action_btn = {
+				size = { -1 30 }
+				blockoverride "fo_paper_action_text" { text = "fo_army_lbl_raise_levies" }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "RAISE_ALL_LEVIES" on_action = "[RecruitInLocationLateralView.RaiseAllArmyLevies]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+			fo_paper_action_btn = {
+				size = { -1 30 } enabled = "[RecruitInLocationLateralView.CanDisbandAllLevies]"
+				blockoverride "fo_paper_action_text" { text = "fo_army_lbl_disband_levies" }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "DISBAND_ALL_LEVIES" enabled = "[RecruitInLocationLateralView.CanDisbandAllLevies]" on_action = "[RecruitInLocationLateralView.DisbandAllLevies]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+		}
+		widget = {
+			layoutpolicy_horizontal = expanding size = { -1 32 }
+			background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_army_mono" raw_text = "[RecruitInLocationLateralView.GetLeviesStrength] / [Player.GetTotalStrength]" }
+		}
+		fo_paper_filtered_list = {
+			datacontext = "[RecruitInLocationLateralView.GetRecruitSortSearch]"
+			using = layoutpolicy_expanding
+			blockoverride "scroll_list_layout" {
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+					datamodel = "[RecruitInLocationLateralView.GetItems]"
+					item = {
+						widget = {
+							layoutpolicy_horizontal = expanding size = { -1 36 }
+							datacontext = "[LocationToRecruitItem.GetLocation]"
+							background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+							hbox = {
+								size = { 100% 100% } margin = { 8 0 } spacing = 6
+								text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Location.GetNameWithNoTooltip]" tooltipwidget = { using = location_simple_tooltip } }
+								text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[Location.GetProvince.GetNameWithNoTooltip]" }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,48 @@
+﻿# Explicit override of vanilla unit_template_lateralview.gui -> U.S. Army Table of Organization.
+
+fo_paper_lateralview = {
+	name = "unit_template_lateralview"
+	widgetid = "unit_template_lateralview"
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/army/fo_army_canvas.dds" }
+	blockoverride "fo_paper_masthead" {
+		fo_army_masthead = {
+			blockoverride "army_kicker" { text = "fo_army_kicker_template" }
+			blockoverride "army_title" { text = "CREATE_ARMY_TEMPLATE" }
+		}
+	}
+	blockoverride "fo_paper_header_well" {
+		widget = {
+			layoutpolicy_horizontal = expanding size = { -1 34 }
+			background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			editbox = { name = "unit_template_name_editbox" size = { 100% 100% } margin = { 8 0 } fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[UnitTemplateLateralView.GetTemplateName]" }
+		}
+	}
+	blockoverride "fo_paper_body_content" {
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 3
+			datamodel = "[UnitTemplateLateralView.GetPossibleSubUnitDefinitions]"
+			item = {
+				button = {
+					layoutpolicy_horizontal = expanding size = { -1 34 }
+					datacontext = "[TemplateSubUnitDefinition.GetSubUnitDefinition]"
+					texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 }
+					action_tooltip = { title = "SHOW_UNIT_TYPE" on_action = "[ShowUnitType(TemplateSubUnitDefinition.GetSubUnitDefinition)]" }
+					tooltipwidget = { using = SubUnitType_tooltip }
+					hbox = {
+						size = { 100% 100% } margin = { 8 0 } spacing = 6
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal_bold" text = "[TemplateSubUnitDefinition.GetSubUnitName]" }
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[TemplateSubUnitDefinition.GetTotalMaintenanceCost]" }
+					}
+				}
+			}
+		}
+	}
+	blockoverride "fo_paper_footer" {
+		fo_paper_action_btn = {
+			size = { -1 32 } enabled = "[UnitTemplateLateralView.CanCreateTemplate]"
+			blockoverride "fo_paper_action_text" { text = "CREATE_UNIT_TEMPLATE" }
+			blockoverride "fo_paper_action_setup" { action_tooltip = { title = "CREATE_UNIT_TEMPLATE" enabled = "[UnitTemplateLateralView.CanCreateTemplate]" on_action = "[UnitTemplateLateralView.CreateTemplate]" } }
+			blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+		}
+	}
+}

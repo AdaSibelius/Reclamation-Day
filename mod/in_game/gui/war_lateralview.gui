@@ -1,0 +1,14 @@
+﻿# Explicit override of vanilla war_lateralview.gui -> U.S. Army Theater Command War Ledger.
+
+fo_paper_lateralview_full = {
+	name = "war_lateralview"
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/army/fo_army_canvas.dds" }
+	blockoverride "fo_paper_masthead" {
+		fo_army_masthead = {
+			blockoverride "army_kicker" { text = "fo_army_kicker_war" }
+			blockoverride "army_title" { text = "[WarLateralView.GetWar.GetNameWithNoTooltip]" }
+		}
+	}
+	blockoverride "fo_paper_header_well" { fo_army_war_score_bar = {} }
+	blockoverride "fo_paper_body_scrollarea" { fo_army_war_belligerents = {} }
+}

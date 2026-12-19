@@ -1,0 +1,115 @@
+﻿# U.S. Army / Fort Defiance Field Clipboard — Active Army / Fleet Inspector Card.
+
+types FoArmyUnitCardTypes {
+	type fo_army_unit_header = vbox {
+		name = "single_unit_main_content"
+		layoutpolicy_horizontal = expanding spacing = 5
+		datacontext = "[SingleUnitWindow.AccessSelectedUnit]"
+		datacontext = "[SingleUnitWindow.AccessSelectedUnit.GetLocation]"
+
+		widget = {
+			layoutpolicy_horizontal = expanding size = { -1 82 }
+			background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			hbox = {
+				size = { 100% 100% } margin = { 8 6 } spacing = 8
+
+				# Stage 2 green RobCo CRT Commander portrait aperture (leaves shared/portraits.gui untouched)
+				widget = {
+					size = { 62 72 }
+					datacontext = "[Unit.GetCommander]"
+					character_frame_medium = {
+						visible = "[Character.IsValid]" parentanchor = center
+						blockoverride "character_frame_size" { size = { 58 68 } }
+					}
+					button = {
+						visible = "[Not(Character.IsValid)]" size = { 58 68 } parentanchor = center
+						enabled = "[Unit.CanReplaceLeader]"
+						texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+						action_tooltip = { title = "ASSIGN_COMMANDER" enabled = "[Unit.CanReplaceLeader]" on_action = "[SetupSelectCommanderLeft(Unit.Self)]" }
+						tooltipwidget = { BasicFunctionalTooltip = {} }
+						text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9 default_format = "#fo_ink_army_mono" raw_text = "+CDR" }
+					}
+				}
+
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 3
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 4
+						text_single = {
+							visible = "[Not(SingleUnitWindow.Vars.Exists('edit_name'))]"
+							layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 14 default_format = "#fo_ink_charcoal_bold"
+							text = "[Unit.GetNameWithNoTooltip]" tooltipwidget = { using = Unit_tooltip }
+						}
+						editbox = {
+							name = "unit_name" visible = "[And(SingleUnitWindow.CanRenameUnit, SingleUnitWindow.Vars.Exists('edit_name'))]"
+							layoutpolicy_horizontal = expanding size = { -1 20 } fontsize = 12 default_format = "#fo_ink_charcoal"
+							focus_on_visible = yes
+						}
+						button = {
+							size = { 46 20 } texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+							action_tooltip = { title = "SELECT_UNIT_HEADER" on_action = "[SingleUnitWindow.ToggleSingleUnitSelectUnit(PdxGuiWidget.FindParent('single_unit_main_content').Self)]" }
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+							text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9 default_format = "#fo_ink_army_mono" raw_text = "LIST" }
+						}
+					}
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 10
+						text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_mono" text = "[Unit.GetVisualStrength]" }
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[Location.GetNameWithNoTooltip]" }
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_army_mono" raw_text = "[Unit.GetMoralePercent|0%]" tooltipwidget = { using = UnitMorale_tooltip } }
+						expand = {}
+					}
+					fo_army_bar_olive = { layoutpolicy_horizontal = expanding size = { -1 7 } max = 100 value = "[Unit.GetMoralePercent]" }
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 8
+						text_single = { visible = "[Unit.IsExiled]" autoresize = yes fontsize = 9 default_format = "#fo_ink_crimson_mono" raw_text = "EXILED" }
+						text_single = { visible = "[Unit.IsRetreating]" autoresize = yes fontsize = 9 default_format = "#fo_ink_crimson_mono" raw_text = "RETREATING" }
+						text_single = { visible = "[Unit.IsInTransport]" autoresize = yes fontsize = 9 default_format = "#fo_ink_mono_muted" raw_text = "EMBARKED" }
+						expand = {}
+					}
+				}
+			}
+		}
+
+		# Flank Deployment Summary
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			UnitFlankInfo = { layoutpolicy_horizontal = expanding datacontext = "[Unit.GetUnitBox('left')]" }
+			UnitFlankInfo = { layoutpolicy_horizontal = expanding datacontext = "[Unit.GetUnitBox('center')]" }
+			UnitFlankInfo = { layoutpolicy_horizontal = expanding datacontext = "[Unit.GetUnitBox('right')]" }
+			UnitFlankInfo = { layoutpolicy_horizontal = expanding datacontext = "[Unit.GetUnitBox('reserves')]" }
+		}
+
+		# Active Unit Command Action Grid
+		fo_army_section_hdr = { blockoverride "hdr_text" { text = "fo_army_lbl_actions" } }
+		flowcontainer = {
+			layoutpolicy_horizontal = expanding wrap_length = 510 spacing = 4
+			datamodel = "[SingleUnitWindow.GetAllActionItems]"
+			item = { unit_action_item = {} }
+		}
+	}
+
+	type fo_army_subunits_list = vbox {
+		layoutpolicy_horizontal = expanding spacing = 4
+		fo_army_section_hdr = { blockoverride "hdr_text" { text = "fo_army_lbl_regiments" } }
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 2
+			datamodel = "[SingleUnitWindow.GetSubUnits]"
+			item = {
+				widget = {
+					layoutpolicy_horizontal = expanding size = { -1 30 }
+					datacontext = "[SubUnit.GetDefinition]"
+					background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+					tooltipwidget = { using = SubUnit_tooltip }
+					hbox = {
+						size = { 100% 100% } margin = { 8 0 } spacing = 6
+						unit_category_secondary_icon = { size = { 16 16 } }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal" text = "[SubUnit.GetName]" }
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono" text = "[SubUnit.GetStrength]" }
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_army_mono" raw_text = "[SubUnit.GetMoralePercent|0%]" tooltipwidget = { using = subunit_morale_tooltip } }
+					}
+				}
+			}
+		}
+	}
+}

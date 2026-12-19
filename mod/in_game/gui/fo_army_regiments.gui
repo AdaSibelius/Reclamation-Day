@@ -1,0 +1,45 @@
+﻿# U.S. Army / Fort Defiance Field Clipboard — Standing Armies & Navies Lists.
+
+types FoArmyRegimentTypes {
+	type fo_army_units_list = fo_paper_filtered_list {
+		visible = "[UnitOverview.Vars.NotExistOrHasValue('subtab', 'army')]"
+		datacontext = "[UnitOverview.GetArmyUnitsSortSearch.WithFilterTags('army|unit')]"
+		using = layoutpolicy_expanding
+		blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(UnitOverview.GetArmyUnits)]" }
+		blockoverride "scroll_list_layout" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
+				datamodel = "[UnitOverview.GetArmyUnits]"
+				item = {
+					widget = {
+						layoutpolicy_horizontal = expanding size = { -1 60 }
+						datacontext = "[UnitItem.AccessUnit]"
+						datacontext = "[UnitItem.AccessUnit.GetLocation]"
+						unit_card = {}
+					}
+				}
+			}
+		}
+	}
+
+	type fo_navy_units_list = fo_paper_filtered_list {
+		visible = "[UnitOverview.Vars.HasValue('subtab', 'navy')]"
+		datacontext = "[UnitOverview.GetNavyUnitsSortSearch.WithFilterTags('navy|unit')]"
+		using = layoutpolicy_expanding
+		blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(UnitOverview.GetNavyUnits)]" }
+		blockoverride "scroll_list_layout" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
+				datamodel = "[UnitOverview.GetNavyUnits]"
+				item = {
+					widget = {
+						layoutpolicy_horizontal = expanding size = { -1 60 }
+						datacontext = "[UnitItem.AccessUnit]"
+						datacontext = "[UnitItem.AccessUnit.GetLocation]"
+						unit_card = {}
+					}
+				}
+			}
+		}
+	}
+}

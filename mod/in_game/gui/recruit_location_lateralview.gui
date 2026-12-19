@@ -1,0 +1,20 @@
+﻿# Explicit override of vanilla recruit_location_lateralview.gui -> U.S. Army Muster & Levy Dispatch.
+
+fo_paper_lateralview = {
+	name = "recruit_location_lateralview"
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/army/fo_army_canvas.dds" }
+	blockoverride "fo_paper_masthead" {
+		fo_army_masthead = {
+			blockoverride "army_kicker" { text = "fo_army_kicker_recruit" }
+			blockoverride "army_title" { text = "RECRUIT_LOCATION_TITLE" }
+		}
+	}
+	blockoverride "fo_paper_body_scrollarea" { fo_army_recruit_panel = {} }
+	blockoverride "fo_paper_topbuttons_extra" {
+		button_automation_shortcut = {
+			parentanchor = left|top position = { 46 12 } size = { 24 24 }
+			action_tooltip = { title = "OPEN_AUTOMATION_PANEL_FILTER" on_action = "[OpenLateralViewWithFilter('automation', 'automation_filter_military')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+	}
+}

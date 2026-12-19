@@ -1,0 +1,50 @@
+﻿# Explicit override of vanilla single_unit_window.gui -> U.S. Army Active Formation Order.
+# External compat types live in fo_army_compat.gui & z_fo_army_unit_types.gui.
+
+fo_paper_lateralview = {
+	name = "single_unit_window"
+	widgetid = "single_unit_window"
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/army/fo_army_canvas.dds" }
+	blockoverride "fo_paper_masthead" {
+		fo_army_masthead = {
+			blockoverride "army_kicker" { text = "fo_army_kicker_unit" }
+			blockoverride "army_title" { text = "[SingleUnitWindow.GetSelectedUnit.GetNameWithNoTooltip]" }
+		}
+	}
+	blockoverride "fo_paper_header_well" { fo_army_unit_header = {} }
+	blockoverride "fo_paper_body_content" { fo_army_subunits_list = {} }
+	blockoverride "fo_paper_topbuttons_extra" {
+		button_minimize = {
+			parentanchor = left|top position = { 46 12 } size = { 24 24 }
+			enabled = "[SingleUnitWindow.CanRenameUnit]"
+			blockoverride "button_texture" { texture = "gfx/interface/buttons/flats/rename_new.dds" texture_density = 2 }
+			action_tooltip = { title = "RENAME_UNIT" on_action = "[SingleUnitWindow.Vars.Toggle('edit_name')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+	}
+}
+
+select_menu_left = {
+	blockoverride "menu_setup" { name = "single_unit_select_unit" }
+	blockoverride "close_on_action" { on_action = "[SingleUnitSelectUnit.OnClose]" }
+	blockoverride "select_header_text" { text = "SELECT_UNIT_HEADER" }
+	blockoverride "select_content" {
+		select_menu_header = {
+			blockoverride "select_menu_header_extra" {
+				text_single = { align = nobaseline fontsize = 12 default_format = "#fo_ink_charcoal" text = "OWNED_UNITS_TT" }
+			}
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			datamodel = "[AccessPlayerUnits]"
+			item = {
+				widget = {
+					size = { 485 66 }
+					visible = "[Or(And(SingleUnitSelectUnit.Parent.GetSelectedUnit.IsArmy, Unit.IsArmy), And(SingleUnitSelectUnit.Parent.GetSelectedUnit.IsNavy, Unit.IsNavy))]"
+					datacontext = "[Unit.GetLocation]"
+					unit_card = {}
+				}
+			}
+		}
+	}
+}
