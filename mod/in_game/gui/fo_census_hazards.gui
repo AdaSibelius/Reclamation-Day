@@ -36,21 +36,21 @@ types FoCensusHazardTypes {
 			fo_paper_tab_btn = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
-				blockoverride "fo_paper_tab_text" { text = "REBELS_SUBTAB" }
+				blockoverride "fo_paper_tab_text" { text = "PEOPLE_LATERAL_VIEW_REBELS" }
 				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryTurmoilsLateralView.Vars.Set('subtab', 'rebels')]" }
 				down = "[CountryTurmoilsLateralView.Vars.NotExistOrHasValue('subtab', 'rebels')]"
 			}
 			fo_paper_tab_btn = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
-				blockoverride "fo_paper_tab_text" { text = "MOVEMENTS_SUBTAB" }
+				blockoverride "fo_paper_tab_text" { text = "PEOPLE_LATERAL_VIEW_MOVEMENTS" }
 				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryTurmoilsLateralView.Vars.Set('subtab', 'movements')]" }
 				down = "[CountryTurmoilsLateralView.Vars.HasValue('subtab', 'movements')]"
 			}
 			fo_paper_tab_btn = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
-				blockoverride "fo_paper_tab_text" { text = "OUTBREAKS_SUBTAB" }
+				blockoverride "fo_paper_tab_text" { text = "DISEASES_TAB" }
 				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryTurmoilsLateralView.Vars.Set('subtab', 'outbreaks')]" }
 				down = "[CountryTurmoilsLateralView.Vars.HasValue('subtab', 'outbreaks')]"
 			}

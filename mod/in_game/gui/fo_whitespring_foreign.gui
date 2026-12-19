@@ -179,7 +179,7 @@ types FoWhitespringForeignTypes {
 
 						fo_whitespring_stat_cell = {
 							tooltipwidget = { using = towns_or_cities_tooltip }
-							blockoverride "fo_ws_stat_label" { text = "LOCATIONS_TEXT" }
+							blockoverride "fo_ws_stat_label" { text = "game_concept_locations" }
 							blockoverride "fo_ws_stat_val" { text = "[Country.GetOwnedLocationCount|L]" }
 						}
 						icon = { size = { 1 26 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }

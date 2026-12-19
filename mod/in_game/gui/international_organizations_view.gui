@@ -59,7 +59,7 @@ template IO_Law_context_tooltip {
 		blockoverride "concept_link" { text = [law|E] }
 		blockoverride "tooltip_content" {
 			TooltipStringPairList = {
-				blockoverride "block_title" { text = "LAW_TOOLTIP_CURRENT_POLICY" }
+				blockoverride "block_title" { text = "game_concept_policy" }
 				textcontext = "[SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('recipient').GetInternationalOrganization.GetPolicyForLaw(Law.Self).GetEffectTextWithContext(SelectInteractionTargetView.GetCurrentParams.GetTargetObjectFromFlag('recipient').GetInternationalOrganization)]"
 			}
 			TooltipScrolledRowList = {

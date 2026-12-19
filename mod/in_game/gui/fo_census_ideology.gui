@@ -55,7 +55,7 @@ types FoCensusIdeologyTypes {
 			fo_paper_tab_btn = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
-				blockoverride "fo_paper_tab_text" { text = "DOCTRINE_SUBTAB" }
+				blockoverride "fo_paper_tab_text" { text = "[CountryReligionLateralView.GetReligion.GetNameWithNoTooltip]" }
 				down = "[CountryReligionLateralView.Vars.NotExistOrHasValue('subtab', 'doctrine')]"
 				blockoverride "on_action_left" { on_action = "[CountryReligionLateralView.Vars.Set('subtab', 'doctrine')]" }
 				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryReligionLateralView.Vars.Set('subtab', 'doctrine')]" }
@@ -63,21 +63,21 @@ types FoCensusIdeologyTypes {
 			fo_paper_tab_btn = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
-				blockoverride "fo_paper_tab_text" { text = "BREAKDOWN_SUBTAB" }
+				blockoverride "fo_paper_tab_text" { text = "RELIGION_BREAKDOWN" }
 				down = "[CountryReligionLateralView.Vars.HasValue('subtab', 'breakdown')]"
 				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryReligionLateralView.Vars.Set('subtab', 'breakdown')]" }
 			}
 			fo_paper_tab_btn = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
-				blockoverride "fo_paper_tab_text" { text = "HOLY_SITES_SUBTAB" }
+				blockoverride "fo_paper_tab_text" { text = "TAB_TOOLTIP_SOCIETY_HOLY_SITES_TITLE" }
 				down = "[CountryReligionLateralView.Vars.HasValue('subtab', 'holy_sites')]"
 				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryReligionLateralView.Vars.Set('subtab', 'holy_sites')]" }
 			}
 			fo_paper_tab_btn = {
 				layoutpolicy_horizontal = expanding visible = "[GetPlayer.GetReligion.HasReligiousOrders]"
 				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
-				blockoverride "fo_paper_tab_text" { text = "RELIGIOUS_ORDERS_SUBTAB" }
+				blockoverride "fo_paper_tab_text" { text = "TAB_SOCIETY_RELIGIOUS_ORDERS_LABEL" }
 				down = "[CountryReligionLateralView.Vars.HasValue('subtab', 'religious_orders')]"
 				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryReligionLateralView.Vars.Set('subtab', 'religious_orders')]" }
 			}

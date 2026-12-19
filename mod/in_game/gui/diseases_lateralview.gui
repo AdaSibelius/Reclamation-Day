@@ -16,7 +16,7 @@ fo_paper_lateralview = {
 	blockoverride "fo_paper_masthead" {
 		fo_census_masthead = {
 			blockoverride "fo_census_kicker" { text = "fo_census_disease_kicker" }
-			blockoverride "fo_census_title" { text = "DISEASES_TITLE" }
+			blockoverride "fo_census_title" { text = "DISEASES_TAB" }
 		}
 	}
 

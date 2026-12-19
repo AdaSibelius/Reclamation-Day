@@ -67,7 +67,7 @@ types FoCensusPopsTypes {
 			fo_paper_tab_btn = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
-				blockoverride "fo_paper_tab_text" { text = "POPS_SUBTAB" }
+				blockoverride "fo_paper_tab_text" { text = "PEOPLE_LATERAL_VIEW_POPS" }
 				widget = { visible = "[Not(CountryPeopleLateralView.Vars.NotExistOrHasValue('subtab', 'pops'))]" size = { 100% 100% } name = "pops_subtab" }
 				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryPeopleLateralView.Vars.Set('subtab', 'pops')]" }
 				down = "[CountryPeopleLateralView.Vars.NotExistOrHasValue('subtab', 'pops')]"
@@ -75,7 +75,7 @@ types FoCensusPopsTypes {
 			fo_paper_tab_btn = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
-				blockoverride "fo_paper_tab_text" { text = "CHARACTERS_SUBTAB" }
+				blockoverride "fo_paper_tab_text" { text = "PEOPLE_LATERAL_VIEW_CHARACTERS" }
 				widget = { visible = "[Not(CountryPeopleLateralView.Vars.HasValue('subtab', 'characters'))]" size = { 100% 100% } name = "characters_subtab" }
 				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryPeopleLateralView.Vars.Set('subtab', 'characters')]" }
 				down = "[CountryPeopleLateralView.Vars.HasValue('subtab', 'characters')]"
@@ -83,7 +83,7 @@ types FoCensusPopsTypes {
 			fo_paper_tab_btn = {
 				layoutpolicy_horizontal = expanding
 				blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
-				blockoverride "fo_paper_tab_text" { text = "DYNASTIES_SUBTAB" }
+				blockoverride "fo_paper_tab_text" { text = "PEOPLE_LATERAL_VIEW_DYNASTIES" }
 				action_tooltip = { title = "OPEN_TAB" on_action = "[CountryPeopleLateralView.Vars.Set('subtab', 'dynasties')]" }
 				down = "[CountryPeopleLateralView.Vars.HasValue('subtab', 'dynasties')]"
 			}

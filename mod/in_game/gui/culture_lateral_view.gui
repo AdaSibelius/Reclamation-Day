@@ -15,7 +15,7 @@ society_view = {
 				fo_paper_tab_btn = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
-					blockoverride "fo_paper_tab_text" { text = "BREAKDOWN_SUBTAB" }
+					blockoverride "fo_paper_tab_text" { text = "CULTURE_LATERAL_VIEW_BREAKDOWN" }
 					widget = { visible = "[Not(CountryCultureLateralView.Vars.NotExistOrHasValue('subtab', 'breakdown'))]" size = { 100% 100% } name = "breakdown_subtab" }
 					blockoverride "on_action_left" { on_action = "[CountryCultureLateralView.Vars.Set('subtab', 'breakdown')]" }
 					action_tooltip = { title = "OPEN_TAB" on_action = "[CountryCultureLateralView.Vars.Set('subtab', 'breakdown')]" }
@@ -24,7 +24,7 @@ society_view = {
 				fo_paper_tab_btn = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
-					blockoverride "fo_paper_tab_text" { text = "WORKS_OF_ART_SUBTAB" }
+					blockoverride "fo_paper_tab_text" { text = "CULTURE_LATERAL_VIEW_WORKS_OF_ART" }
 					widget = { visible = "[Not(CountryCultureLateralView.Vars.HasValue('subtab', 'works_of_art'))]" size = { 100% 100% } name = "works_of_art_subtab" }
 					action_tooltip = { title = "OPEN_TAB" on_action = "[CountryCultureLateralView.Vars.Set('subtab', 'works_of_art')]" }
 					down = "[CountryCultureLateralView.Vars.HasValue('subtab', 'works_of_art')]"
@@ -32,7 +32,7 @@ society_view = {
 				fo_paper_tab_btn = {
 					layoutpolicy_horizontal = expanding
 					blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/census/fo_census_tab_btn.dds" }
-					blockoverride "fo_paper_tab_text" { text = "COURT_OF_ARTS_SUBTAB" }
+					blockoverride "fo_paper_tab_text" { text = "CULTURE_LATERAL_VIEW_COURT_OF_ARTS" }
 					widget = { visible = "[Not(CountryCultureLateralView.Vars.HasValue('subtab', 'court_of_arts'))]" size = { 100% 100% } name = "court_of_arts_subtab" }
 					action_tooltip = { title = "OPEN_TAB" on_action = "[CountryCultureLateralView.Vars.Set('subtab', 'court_of_arts')]" }
 					down = "[CountryCultureLateralView.Vars.HasValue('subtab', 'court_of_arts')]"

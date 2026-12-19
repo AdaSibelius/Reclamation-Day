@@ -43,7 +43,7 @@ types FoWhitespringIoShellTypes {
 			layoutpolicy_horizontal = expanding
 			block "organization_treasury_tab_visible" { visible = "[InternationalOrganizationsView.GetInternationalOrganization.HasTreasury]" }
 			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/whitespring/fo_whitespring_tab_btn.dds" }
-			blockoverride "fo_paper_tab_text" { text = "TREASURY" }
+			blockoverride "fo_paper_tab_text" { text = "SUBTAB_IO_TREASURY" }
 			block "organization_treasury_tab_action_tooltip" { action_tooltip = { title = "OPEN_TAB" on_action = "[InternationalOrganizationsView.Vars.Set('organizations', 'treasury')]" } }
 			down = "[InternationalOrganizationsView.Vars.HasValue('organizations', 'treasury')]"
 		}

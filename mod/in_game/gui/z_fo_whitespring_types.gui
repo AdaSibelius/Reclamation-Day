@@ -138,7 +138,7 @@ types diplomacy_cards {
 		hbox = {
 			margin = { 10 2 } spacing = 6
 			icon = { size = { 22 22 } texture = "gfx/interface/icons/diplomatic_status/war.dds" }
-			text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_crimson" text = "WAR_HEADER" }
+			text_single = { autoresize = yes fontsize = 11 default_format = "#fo_ink_crimson" text = "game_concept_wars" }
 			expand = {}
 			hbox = {
 				spacing = 4
