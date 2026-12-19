@@ -148,9 +148,11 @@
 		widget = {
 			layoutpolicy_horizontal = expanding size = { -1 28 }
 			block "filtered_sorted_list_sorts_visible" { visible = "[Or(DataModelHasItems(FilteredSortedList.GetSortKeys), FilteredSortedList.ToggleAllEnabled)]" }
-			background = { texture = "gfx/interface/fo_ui/paper/fo_paper_table_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			block "fo_paper_sort_hdr_bg" {
+				background = { texture = "gfx/interface/fo_ui/paper/fo_paper_table_hdr.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			}
 			hbox = {
-				using = layoutpolicy_expanding margin = { 4 2 } spacing = 4
+				using = layoutpolicy_expanding margin = { 3 2 } spacing = 3
 				block "sort_buttons_filtered_list" {
 					datamodel = "[FilteredSortedList.GetSortKeys]"
 					item = { sort_by_key_button = { using = layoutpolicy_expanding blockoverride "sort_by_key_button_datacontext" {} } }
@@ -176,6 +178,46 @@
 					block "scroll_list_is_empty" { visible = no }
 					block "scroll_list_is_empty_text" { text = "SCROLL_LIST_EMPTY" }
 				}
+			}
+		}
+	}
+
+	type fo_paper_sort_btn = button {
+		layoutpolicy_vertical = expanding
+		block "fo_sort_datacontext" { datacontext = "[FilteredSortedList.GetSortKeyButton(PdxGuiWidget.Self)]" }
+		block "fo_sort_bg" {
+			background = { texture = "gfx/interface/fo_ui/paper/fo_paper_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+		}
+		down = "[SortKey.IsSortedBy]"
+		action_tooltip = { click_type = left click_mode = single title = "[SortKey.GetTooltip]" on_action = "[SortKey.Sort]" }
+		action_tooltip = { click_type = right click_mode = single title = "TOGGLE_ALL_LIST" visible = "[FilteredSortedList.ToggleAllEnabled]" on_action = "[FilteredSortedList.ToggleAll]" }
+		onmousehierarchyenter = "[SortKey.OnMouseHierarchyEnter]"
+		onmousehierarchyleave = "[SortKey.OnMouseHierarchyLeave]"
+		tooltipwidget = {
+			BasicFunctionalTooltip = {
+				blockoverride "tooltip_content" { TooltipDebugTextBlock = { blockoverride "text" { debug_text = "[SortKey.GetSortKey]" } } }
+			}
+		}
+		icon = {
+			visible = "[SortKey.IsSortedBy]"
+			parentanchor = bottom size = { 100% 3 }
+			block "fo_sort_active_bar" { texture = "gfx/interface/fo_ui/paper/fo_paper_rule_ink.dds" }
+		}
+		hbox = {
+			parentanchor = center spacing = 3 margin = { 4 0 }
+			icon = {
+				size = { 16 16 }
+				texture = "[SortKey.GetIcon]" texture_density = 2
+				tintcolor = { 0.110 0.106 0.098 1.0 }
+				alpha = "[Select_float(SortKey.IsSortedBy, '(float)1.0', '(float)0.68')]"
+			}
+			text_single = {
+				visible = "[And(SortKey.IsSortedBy, Not(SortKey.IsSortedInDescending))]"
+				autoresize = yes fontsize = 9 default_format = "#fo_ink_mono" raw_text = "^"
+			}
+			text_single = {
+				visible = "[And(SortKey.IsSortedBy, SortKey.IsSortedInDescending)]"
+				autoresize = yes fontsize = 9 default_format = "#fo_ink_mono" raw_text = "v"
 			}
 		}
 	}

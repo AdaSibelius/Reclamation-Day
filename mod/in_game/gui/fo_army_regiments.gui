@@ -6,6 +6,18 @@ types FoArmyRegimentTypes {
 		datacontext = "[UnitOverview.GetArmyUnitsSortSearch.WithFilterTags('army|unit')]"
 		using = layoutpolicy_expanding
 		blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(UnitOverview.GetArmyUnits)]" }
+		blockoverride "fo_paper_sort_hdr_bg" { background = { texture = "gfx/interface/fo_ui/army/fo_army_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } }
+		blockoverride "sort_buttons_filtered_list" {
+			datamodel = "[FilteredSortedList.GetSortKeys]"
+			item = {
+				fo_paper_sort_btn = {
+					using = layoutpolicy_expanding
+					blockoverride "fo_sort_datacontext" {}
+					blockoverride "fo_sort_bg" { background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } } }
+					blockoverride "fo_sort_active_bar" { texture = "gfx/interface/fo_ui/army/fo_army_bar_olive.dds" }
+				}
+			}
+		}
 		blockoverride "scroll_list_layout" {
 			vbox = {
 				layoutpolicy_horizontal = expanding
@@ -31,6 +43,18 @@ types FoArmyRegimentTypes {
 		datacontext = "[UnitOverview.GetNavyUnitsSortSearch.WithFilterTags('navy|unit')]"
 		using = layoutpolicy_expanding
 		blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(UnitOverview.GetNavyUnits)]" }
+		blockoverride "fo_paper_sort_hdr_bg" { background = { texture = "gfx/interface/fo_ui/army/fo_army_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } }
+		blockoverride "sort_buttons_filtered_list" {
+			datamodel = "[FilteredSortedList.GetSortKeys]"
+			item = {
+				fo_paper_sort_btn = {
+					using = layoutpolicy_expanding
+					blockoverride "fo_sort_datacontext" {}
+					blockoverride "fo_sort_bg" { background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } } }
+					blockoverride "fo_sort_active_bar" { texture = "gfx/interface/fo_ui/army/fo_army_bar_olive.dds" }
+				}
+			}
+		}
 		blockoverride "scroll_list_layout" {
 			vbox = {
 				layoutpolicy_horizontal = expanding

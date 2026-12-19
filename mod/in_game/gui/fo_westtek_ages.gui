@@ -112,8 +112,8 @@ types FoWestTekAgesTypes {
 						}
 						widget = {
 							size = { 172 24 }
-							background = { texture = "gfx/interface/fo_ui/westtek/fo_westtek_pill_dark.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
-							text_single = { size = { 100% 100% } margin = { 6 0 } autoresize = no align = center|nobaseline elide = right fontsize = 10 default_format = "#fo_ink_mono_inverted" text = "[GetAgeEndingDate(Age.Self)]" }
+							background = { texture = "gfx/interface/fo_ui/paper/fo_paper_well.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
+							text_single = { size = { 100% 100% } margin = { 6 0 } autoresize = no align = center|nobaseline elide = right fontsize = 10 default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } text = "[GetAgeEndingDate(Age.Self)]" }
 						}
 					}
 				}

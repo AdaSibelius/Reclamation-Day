@@ -17,7 +17,9 @@
 			size = { 100% 100% } margin = { 12 0 } spacing = 8
 			block "fo_paper_action_left" {}
 			text_single = {
-				layoutpolicy_horizontal = expanding autoresize = no size = { -1 30 } align = left|nobaseline elide = right fontsize = 13
+				layoutpolicy_horizontal = expanding autoresize = no size = { -1 30 } elide = right
+				block "fo_paper_action_fontsize" { fontsize = 13 }
+				block "fo_paper_action_align" { align = left|nobaseline }
 				block "fo_paper_action_format" { default_format = "#fo_ink_charcoal_bold" }
 				block "fo_paper_action_text" { raw_text = "" }
 				state = { name = hover duration = 0.03 alpha = 0 }
@@ -37,7 +39,9 @@
 			size = { 100% 100% } margin = { 12 0 } spacing = 8
 			block "fo_paper_action_left_hover" {}
 			text_single = {
-				layoutpolicy_horizontal = expanding autoresize = no size = { -1 30 } align = left|nobaseline elide = right fontsize = 13
+				layoutpolicy_horizontal = expanding autoresize = no size = { -1 30 } elide = right
+				block "fo_paper_action_fontsize" { fontsize = 13 }
+				block "fo_paper_action_align" { align = left|nobaseline }
 				block "fo_paper_action_hover_format" { default_format = "#fo_ink_inverted" }
 				block "fo_paper_action_text" { raw_text = "" }
 				alpha = 0

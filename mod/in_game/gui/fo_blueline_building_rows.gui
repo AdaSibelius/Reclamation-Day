@@ -85,7 +85,7 @@ types FoBluelineBuildingRows {
 						datacontext = "[BuildingCandidate.GetBuilding]"
 						datacontext = "[BuildingCandidate.GetBuilding.GetType]"
 						icon = { size = { 22 22 } texture = "[GetBuildingIcon(Building.GetType)]" tooltipwidget = { using = Building_tooltip } }
-						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal" text = "[Building.GetName]" }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal" text = "[Building.GetType.GetNameWithNoTooltip]" }
 						fo_blueline_owner_badges = {}
 						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "LV [Building.GetLevel|0]" }
 						button = {
@@ -129,11 +129,12 @@ types FoBluelineBuildingRows {
 		blockoverride "custom_search_filter" { fo_blueline_poptype_bar = {} }
 		blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(ProductionView.GetBuildingItems)]" }
 		blockoverride "scroll_list_is_empty_text" { text = "BUILDINGS_SCROLL_LIST_EMPTY" }
+		blockoverride "fo_paper_sort_hdr_bg" { background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } }
 		blockoverride "sort_buttons_filtered_list" {
-			sort_by_key_button = { name = "name" layoutpolicy_vertical = expanding layoutpolicy_horizontal = expanding }
-			sort_by_key_button = { name = "profit" layoutpolicy_vertical = expanding size = { 70 -1 } }
-			sort_by_key_button = { name = "income" layoutpolicy_vertical = expanding size = { 70 -1 } }
-			sort_by_key_button = { name = "level" layoutpolicy_vertical = expanding size = { 60 -1 } }
+			fo_paper_sort_btn = { name = "name" layoutpolicy_horizontal = expanding blockoverride "fo_sort_bg" { background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } } } blockoverride "fo_sort_active_bar" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_bar_fill_blue.dds" } }
+			fo_paper_sort_btn = { name = "profit" size = { 70 -1 } blockoverride "fo_sort_bg" { background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } } } blockoverride "fo_sort_active_bar" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_bar_fill_blue.dds" } }
+			fo_paper_sort_btn = { name = "income" size = { 70 -1 } blockoverride "fo_sort_bg" { background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } } } blockoverride "fo_sort_active_bar" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_bar_fill_blue.dds" } }
+			fo_paper_sort_btn = { name = "level" size = { 60 -1 } blockoverride "fo_sort_bg" { background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } } } blockoverride "fo_sort_active_bar" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_bar_fill_blue.dds" } }
 		}
 		blockoverride "scroll_list_layout" {
 			vbox = {
@@ -160,6 +161,11 @@ types FoBluelineBuildingRows {
 				}
 			}
 		}
+		blockoverride "fo_paper_sort_hdr_bg" { background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } }
+		blockoverride "sort_buttons_filtered_list" {
+			datamodel = "[FilteredSortedList.GetSortKeys]"
+			item = { fo_paper_sort_btn = { using = layoutpolicy_expanding blockoverride "fo_sort_datacontext" {} blockoverride "fo_sort_bg" { background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } } } blockoverride "fo_sort_active_bar" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_bar_fill_blue.dds" } } }
+		}
 		blockoverride "scroll_list_layout" {
 			vbox = {
 				layoutpolicy_horizontal = expanding
@@ -184,6 +190,11 @@ types FoBluelineBuildingRows {
 					action_tooltip = { click_type = right title = "SELECT_DEFAULT_MARKET" on_action = "[SelectDefaultFocusMarket]" }
 				}
 			}
+		}
+		blockoverride "fo_paper_sort_hdr_bg" { background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } }
+		blockoverride "sort_buttons_filtered_list" {
+			datamodel = "[FilteredSortedList.GetSortKeys]"
+			item = { fo_paper_sort_btn = { using = layoutpolicy_expanding blockoverride "fo_sort_datacontext" {} blockoverride "fo_sort_bg" { background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } } } blockoverride "fo_sort_active_bar" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_bar_fill_blue.dds" } } }
 		}
 		blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(ProductionView.GetForeignBuildingLocations)]" }
 		blockoverride "scroll_list_is_empty_text" { text = "LOCATIONS_SCROLL_LIST_EMPTY" }
@@ -211,6 +222,11 @@ types FoBluelineBuildingRows {
 					action_tooltip = { click_type = right title = "SELECT_DEFAULT_MARKET" on_action = "[SelectDefaultFocusMarket]" }
 				}
 			}
+		}
+		blockoverride "fo_paper_sort_hdr_bg" { background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_canvas.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } } }
+		blockoverride "sort_buttons_filtered_list" {
+			datamodel = "[FilteredSortedList.GetSortKeys]"
+			item = { fo_paper_sort_btn = { using = layoutpolicy_expanding blockoverride "fo_sort_datacontext" {} blockoverride "fo_sort_bg" { background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } } } blockoverride "fo_sort_active_bar" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_bar_fill_blue.dds" } } }
 		}
 		blockoverride "scroll_list_layout" {
 			vbox = {

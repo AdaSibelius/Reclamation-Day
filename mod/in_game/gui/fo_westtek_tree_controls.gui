@@ -46,13 +46,9 @@ types FoWestTekTreeControls {
 			background = { texture = "gfx/interface/fo_ui/westtek/fo_westtek_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
 			tooltipwidget = { using = research_speed_tooltip_technology_view }
 			vbox = {
-				size = { 100% 100% } margin = { 8 2 } spacing = 1
+				size = { 100% 100% } margin = { 8 3 } spacing = 1
 				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 12 } align = center|nobaseline fontsize = 9 default_format = "#fo_ink_westtek_mono" text = "RESEARCH_PROGRESS" }
-				widget = {
-					parentanchor = hcenter size = { 76 18 }
-					background = { texture = "gfx/interface/fo_ui/westtek/fo_westtek_pill_dark.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
-					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_inverted" text = "[Player.GetDoubleModifierValueNoFormat('research_speed','research_speed_modifier')]" }
-				}
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline fontsize = 11 default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } text = "[Player.GetDoubleModifierValueNoFormat('research_speed','research_speed_modifier')]" }
 			}
 		}
 	}

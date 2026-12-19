@@ -23,10 +23,12 @@ types AdvancesTreeView {
 					position = "[AdvanceLineItem.GetPosition]"
 					line = {
 						using = Line_Tree
+						width = 3
 						points = "[AdvanceLineItem.GetPointsInContainer]"
 						color = "[AdvanceLineItem.GetColor]"
-						mask = "[AdvanceLineItem.GetMask]"
-						mask_uv_scale = { 0.01 1.0 }
+						alpha = 0.85
+						mask = "gfx/interface/colors/white.dds"
+						mask_uv_scale = { 1.0 1.0 }
 						line_type = "bspline"
 					}
 				}

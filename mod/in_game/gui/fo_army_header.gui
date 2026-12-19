@@ -12,9 +12,9 @@ types FoArmyHeaderTypes {
 	}
 
 	type fo_army_kpi_cell = vbox {
-		layoutpolicy_horizontal = expanding spacing = 1
+		layoutpolicy_horizontal = expanding spacing = 2
 		text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 12 } align = center|nobaseline elide = right fontsize = 9 default_format = "#fo_ink_mono_muted" block "kpi_label" { raw_text = "" } }
-		text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 17 } align = center|nobaseline elide = right fontsize = 11 block "kpi_fmt" { default_format = "#fo_ink_mono" } block "kpi_val" { raw_text = "" } }
+		text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = center|nobaseline elide = right fontsize = 11 block "kpi_fmt" { default_format = "#fo_ink_mono" } block "kpi_val" { raw_text = "" } }
 	}
 
 	type fo_army_overview_header = vbox {
@@ -23,36 +23,31 @@ types FoArmyHeaderTypes {
 			layoutpolicy_horizontal = expanding size = { -1 42 }
 			background = { texture = "gfx/interface/fo_ui/army/fo_army_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
 			hbox = {
-				size = { 100% 100% } margin = { 8 4 } spacing = 6
+				size = { 100% 100% } margin = { 6 4 } spacing = 4
 				fo_army_kpi_cell = {
 					tooltipwidget = { using = ArmyTraditionTooltip }
 					blockoverride "kpi_label" { text = "game_concept_army_tradition" }
 					blockoverride "kpi_val" { raw_text = "[UnitOverview.GetArmyTradition|1%]" }
 				}
+				icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 				fo_army_kpi_cell = {
 					tooltipwidget = { using = Average_ArmyExperienceTooltip }
 					blockoverride "kpi_label" { text = "game_concept_army_experience" }
 					blockoverride "kpi_val" { raw_text = "[Player.GetAverageArmyExperience|%]" }
 				}
+				icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 				fo_army_kpi_cell = {
 					tooltipwidget = { using = TT_ArmyMorale }
 					blockoverride "kpi_label" { text = "game_concept_army_morale" }
-					blockoverride "kpi_val" { visible = no }
-					widget = {
-						parentanchor = hcenter size = { 66 18 }
-						background = { texture = "gfx/interface/fo_ui/army/fo_army_pill_dark.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
-						text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_inverted" raw_text = "[Player.GetDefaultLandMorale|2+=]" }
-					}
+					blockoverride "kpi_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } }
+					blockoverride "kpi_val" { raw_text = "[Player.GetDefaultLandMorale|2]" }
 				}
+				icon = { size = { 1 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_rule_v.dds" }
 				fo_army_kpi_cell = {
 					tooltipwidget = { using = DisciplineTooltip }
 					blockoverride "kpi_label" { text = "game_concept_discipline" }
-					blockoverride "kpi_val" { visible = no }
-					widget = {
-						parentanchor = hcenter size = { 66 18 }
-						background = { texture = "gfx/interface/fo_ui/army/fo_army_pill_dark.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 } }
-						text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono_inverted" text = "[Player.GetModifierValueNoFormat('discipline')]" }
-					}
+					blockoverride "kpi_fmt" { default_format = "#fo_slocum_mono_white" fonttintcolor = { 0.110 0.106 0.098 1.0 } }
+					blockoverride "kpi_val" { text = "[Player.GetModifierValueNoFormat('discipline')]" }
 				}
 			}
 		}
@@ -60,25 +55,33 @@ types FoArmyHeaderTypes {
 		hbox = {
 			layoutpolicy_horizontal = expanding spacing = 4
 			fo_paper_action_btn = {
-				size = { -1 26 }
+				size = { -1 28 }
+				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
+				blockoverride "fo_paper_action_align" { align = center|nobaseline }
 				blockoverride "fo_paper_action_text" { text = "fo_army_lbl_raise_levies" }
 				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "fo_army_lbl_raise_levies" on_action = "[UnitOverview.RaiseAllLevies('(bool)yes')]" } }
 				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = UnitOverviewLeviesTooltip } }
 			}
 			fo_paper_action_btn = {
-				size = { -1 26 }
+				size = { -1 28 }
+				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
+				blockoverride "fo_paper_action_align" { align = center|nobaseline }
 				blockoverride "fo_paper_action_text" { text = "fo_army_lbl_disband_levies" }
 				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "fo_army_lbl_disband_levies" on_action = "[UnitOverview.DisbandAllLevies('(bool)yes')]" } }
 				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
 			}
 			fo_paper_action_btn = {
-				size = { -1 26 }
+				size = { -1 28 }
+				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
+				blockoverride "fo_paper_action_align" { align = center|nobaseline }
 				blockoverride "fo_paper_action_text" { text = "fo_army_lbl_builder" }
 				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "fo_army_lbl_builder" on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = recruiting | unit_type = army')]" } }
 				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
 			}
 			fo_paper_action_btn = {
-				size = { -1 26 }
+				size = { -1 28 }
+				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
+				blockoverride "fo_paper_action_align" { align = center|nobaseline }
 				blockoverride "fo_paper_action_text" { text = "fo_army_lbl_hire_mercs" }
 				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "fo_army_lbl_hire_mercs" on_action = "[OpenLateralViewWithParams('army_builder', 'subtab = hiring | unit_type = army')]" } }
 				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
