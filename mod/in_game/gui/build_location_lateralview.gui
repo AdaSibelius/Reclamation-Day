@@ -1,0 +1,59 @@
+﻿# Explicit override of vanilla build_location_lateralview.gui -> Hornwright / Garrahan Diazo Blueline.
+
+fo_paper_lateralview = {
+	name = "build_location_lateralview"
+	blockoverride "snd_panel_identifier" { soundeffect = "UI_panelAux_buildLocation_show" }
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_canvas.dds" }
+	blockoverride "fo_paper_masthead" {
+		fo_blueline_masthead = {
+			blockoverride "blueline_kicker" { text = "fo_blueline_kicker_build_loc" }
+			blockoverride "blueline_title" { text = "BUILD_LOCATION_TITLE" }
+		}
+	}
+	blockoverride "fo_paper_body_scrollarea" { build_location_lateralview_panel_content = {} }
+	blockoverride "fo_paper_topbuttons_extra" {
+		button_automation_shortcut = {
+			parentanchor = left|top position = { 46 12 } size = { 24 24 }
+			action_tooltip = { title = "OPEN_AUTOMATION_PANEL_FILTER" on_action = "[OpenLateralViewWithFilter('automation', 'automation_filter_production')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+	}
+}
+
+select_menu_left = {
+	datacontext = "[GetQuickVisibleMarkets(Player.Self)]"
+	blockoverride "menu_setup" { name = "build_location_select_market" }
+	blockoverride "close_on_action" { on_action = "[BuildLocationSelectMarket.OnClose]" }
+	blockoverride "select_header_text" { text = "SELECT_MARKET_HEADER" }
+	blockoverride "select_content" {
+		select_menu_header = {
+			blockoverride "select_menu_header_extra" {
+				button_checkbox_visibility = {
+					size = { 28 28 }
+					action_tooltip = { title = "TOGGLE_INRANGE_MARKETS" on_action = "[BuildLocationSelectMarket.Parent.Vars.Toggle('inrange_markets')]" }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					down = "[BuildLocationSelectMarket.Parent.Vars.Exists('inrange_markets')]"
+				}
+				text_single = { align = nobaseline fontsize = 12 default_format = "#fo_ink_charcoal" text = "INRANGE_MARKETS" }
+			}
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			datamodel = "[QuickVisibleMarkets.GetVisibleMarkets]"
+			item = {
+				widget = {
+					size = { 485 68 }
+					visible = "[Or3(GreaterThan_CFixedPoint(Market.GetCountryPopulation(Player.Self),'(CFixedPoint)0'), GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0'), And(BuildLocationSelectMarket.Parent.Vars.Exists('inrange_markets'), IsMarketInRange(Market.Self)))]"
+					market_card = {
+						blockoverride "market_card_title_action" {
+							action_tooltip = { click_type = left click_mode = single title = "TOGGLE_MARKET_SELECTION" on_action = "[BuildLocationSelectMarket.Parent.FilterByMarket(Market.Self)]" }
+							action_tooltip = { click_type = right click_mode = single cursor = "market_menu" title = "CLICK_ACTION_MARKET_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+							onmousehierarchyenter = "[PdxGuiWidget.SetHighlightMarket(Market.Self)]"
+							ondoubleclick = "[PanToLocation(Market.GetCenterLocation)]"
+						}
+					}
+				}
+			}
+		}
+	}
+}

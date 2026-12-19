@@ -1,0 +1,76 @@
+﻿# Explicit override of vanilla production_lateralview.gui -> Hornwright / Garrahan Diazo Blueline.
+# External vanilla compat templates live in fo_blueline_compat.gui, z_fo_blueline_types.gui, and z_fo_blueline_market_card.gui.
+
+fo_paper_lateralview = {
+	name = "production_lateralview"
+	widgetid = "production_lateralview"
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_canvas.dds" }
+	blockoverride "fo_paper_masthead" { fo_blueline_masthead = {} }
+	blockoverride "fo_paper_tabs" {
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 3
+			fo_blueline_main_tabs = {}
+			fo_blueline_display_subtabs = {}
+		}
+	}
+	blockoverride "fo_paper_body_scrollarea" {
+		vbox = {
+			using = layoutpolicy_expanding
+			fo_blueline_lists_view = {}
+			fo_blueline_cards_view = {}
+			fo_blueline_foreign_view = {}
+			fo_blueline_estate_view = {}
+		}
+	}
+	blockoverride "fo_paper_topbuttons_extra" {
+		button_automation_shortcut = {
+			parentanchor = left|top position = { 46 12 } size = { 24 24 }
+			action_tooltip = { title = "OPEN_AUTOMATION_PANEL_FILTER" on_action = "[OpenLateralViewWithFilter('automation', 'automation_filter_production')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+	}
+	blockoverride "fo_paper_overlays" {
+		AutomatedSection = {
+			datacontext = "[GetAutomatedSystemItem4('buildings', 'productionmethods', 'closebuildings', 'subsidizebuildings')]"
+			blockoverride "glow_anim_automation_visible" { visible = "[AutomatedMultiSystemItem.IsEnabled]" }
+		}
+	}
+}
+
+select_menu_left = {
+	datacontext = "[GetQuickVisibleMarkets(Player.Self)]"
+	blockoverride "menu_setup" { name = "production_select_market" }
+	blockoverride "close_on_action" { on_action = "[ProductionSelectMarket.OnClose]" }
+	blockoverride "select_header_text" { text = "SELECT_MARKET_HEADER" }
+	blockoverride "select_content" {
+		select_menu_header = {
+			blockoverride "select_menu_header_extra" {
+				button_checkbox_visibility = {
+					size = { 28 28 }
+					action_tooltip = { title = "TOGGLE_INRANGE_MARKETS" on_action = "[ProductionSelectMarket.Parent.Vars.Toggle('inrange_markets')]" }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					down = "[ProductionSelectMarket.Parent.Vars.Exists('inrange_markets')]"
+				}
+				text_single = { align = nobaseline fontsize = 12 default_format = "#fo_ink_charcoal" text = "INRANGE_MARKETS" }
+			}
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			datamodel = "[QuickVisibleMarkets.GetVisibleMarkets]"
+			item = {
+				widget = {
+					size = { 485 68 }
+					visible = "[Or3(GreaterThan_CFixedPoint(Market.GetCountryPopulation(Player.Self),'(CFixedPoint)0'), GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0'), And(ProductionSelectMarket.Parent.Vars.Exists('inrange_markets'), IsMarketInRange(Market.Self)))]"
+					market_card = {
+						blockoverride "market_card_title_action" {
+							action_tooltip = { click_type = left click_mode = single title = "TOGGLE_MARKET_SELECTION" on_action = "[ProductionSelectMarket.Parent.FilterByMarket(Market.Self)]" }
+							action_tooltip = { click_type = right click_mode = single cursor = "market_menu" title = "CLICK_ACTION_MARKET_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+							onmousehierarchyenter = "[PdxGuiWidget.SetHighlightMarket(Market.Self)]"
+							ondoubleclick = "[PanToLocation(Market.GetCenterLocation)]"
+						}
+					}
+				}
+			}
+		}
+	}
+}

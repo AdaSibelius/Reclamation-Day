@@ -192,4 +192,44 @@ types fo_paper_shell_types {
 
 		block "fo_paper_topbuttons_slot" { fo_paper_topbuttons = {} }
 	}
+
+	type fo_paper_lateralview_full = window {
+		size = { 100% 100% }
+		allow_outside = yes
+		movable = no
+		alwaystransparent = yes
+
+		vbox = {
+			using = lateralview_full_margins
+
+			widget = {
+				using = layoutpolicy_expanding
+				alwaystransparent = no
+				allow_outside = yes
+
+				block "fo_paper_bg_block" {
+					background = {
+						block "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/paper/fo_paper_bg.dds" }
+						texture_density = 1 spriteType = corneredtiled
+						block "fo_paper_bg_border" { spriteBorder = { 6 6 } }
+					}
+				}
+
+				vbox = {
+					using = layoutpolicy_expanding
+					block "fo_paper_outer_margin" { margin = { 16 10 } }
+					spacing = 6
+
+					block "fo_paper_masthead" {}
+					block "fo_paper_header_well" {}
+					block "fo_paper_tabs" {}
+					block "fo_paper_body_scrollarea" {}
+					block "fo_paper_footer" {}
+				}
+
+				block "fo_paper_overlays" {}
+				block "fo_paper_topbuttons_slot" { fo_paper_topbuttons = {} }
+			}
+		}
+	}
 }

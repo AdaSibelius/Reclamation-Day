@@ -1,0 +1,123 @@
+﻿# Hornwright / Garrahan Diazo Blueline — Build-in-Location Candidate Panel.
+
+types FoBluelineBuildLoc {
+	type fo_blueline_build_loc_entry = widget {
+		layoutpolicy_horizontal = expanding size = { -1 52 }
+		datacontext = "[LocationToBuildItem.GetLocation]"
+		datacontext = "[LocationToBuildItem.GetBuilding]"
+		datacontext = "[LocationToBuildItem.GetBuildingType]"
+		background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		hbox = {
+			size = { 100% 100% } margin = { 8 4 } spacing = 6
+			button = {
+				size = { 28 28 } enabled = "[ObjectsEqual(LocationToBuildItem.GetBuilding.GetOwner, Player.Self)]"
+				texture = "[GetBuildingIcon(BuildInLocationLateralView.GetBuildingType)]"
+				tooltipwidget = { using = BuildingType_tooltip }
+				action_tooltip = { click_type = left title = "OPEN_BUILDING" enabled = "[LocationToBuildItem.HasBuilding]" on_action = "[OpenBuildingView(LocationToBuildItem.GetBuilding)]" }
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 1
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Location.GetNameWithNoTooltip]" }
+					icon = { size = { 13 13 } visible = "[LessThan_CFixedPoint(Building.GetInputGoodsAccess,'(CFixedPoint)1.0')]" texture = "gfx/interface/icons/flat_icons/warning.dds" tooltipwidget = { using = Building_tooltip } }
+					text_single = { visible = "[DataModelHasItems(Location.GetCivilConstructions)]" autoresize = yes fontsize = 10 default_format = "#fo_ink_blueline_mono" raw_text = "(+[GetDataModelSize(Location.GetCivilConstructions)])" }
+				}
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 8
+					datacontext = "[LocationToBuildItem.GetBuildingType.GetPopType]"
+					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[Location.GetExpectedUnEmployed(PopType.Self)]" tooltipwidget = { using = locationview_employed_tt } }
+					text_single = { visible = "[Not(LocationToBuildItem.GetBuildingType.GetPopType.IsPeasant)]" autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[GetUnEmployedPeasantsFromLocation(Location.Self)]" tooltipwidget = { using = available_peasants_tooltip } }
+					expand = {}
+				}
+			}
+			hbox = {
+				spacing = 2
+				button = {
+					size = { 24 26 } enabled = "[And(LocationToBuildItem.HasBuilding, CanDestroyBuilding(Building.Self))]"
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					action_tooltip = { title = "DESTROY_BUILDING" enabled = "[CanDestroyBuilding(Building.Self)]" on_action = "[DestroyBuilding(Building.Self)]" }
+					tooltipwidget = { using = destroy_building_in_location_tt }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_crimson_mono" raw_text = "-" }
+				}
+				button = {
+					size = { 24 26 }
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					action_tooltip = { click_type = left title = "BUILD_BUILDING" on_action = "[BuildOrExpandBuildingDefault(BuildingType.Self, Location.Self)]" }
+					action_tooltip = { click_type = left click_modifier = ctrl title = "BUILD_BUILDING" on_action = "[BuildOrExpandBuildingCtrl(BuildingType.Self, Location.Self)]" }
+					action_tooltip = { click_type = left click_modifier = shift title = "BUILD_BUILDING" on_action = "[BuildOrExpandBuildingShift(BuildingType.Self, Location.Self)]" }
+					tooltipwidget = { using = construct_building_in_location_tt }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_blueline_mono" raw_text = "+" }
+				}
+			}
+		}
+	}
+
+	type build_location_lateralview_panel_content = fo_paper_filtered_list {
+		name = "build_location_filtered_list"
+		datacontext = "[BuildInLocationLateralView.GetItemsSortSearch.WithFilterTags('building')]"
+		using = layoutpolicy_expanding
+
+		blockoverride "subheader_upper_divider" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				widget = {
+					layoutpolicy_horizontal = expanding size = { -1 38 }
+					background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+					hbox = {
+						size = { 100% 100% } margin = { 8 0 } spacing = 6
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_blueline_mono" text = "fo_blueline_lbl_market" }
+						text_single = { visible = "[BuildInLocationLateralView.IsMarketFilterEnabled]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[BuildInLocationLateralView.GetSelectedMarket.GetNameWithNoTooltip]" }
+						text_single = { visible = "[Not(BuildInLocationLateralView.IsMarketFilterEnabled)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_muted" text = "NOT_FILTERED_BY_MARKET" }
+						button = {
+							size = { 56 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+							action_tooltip = { click_type = left title = "SELECT_MARKET_HEADER" on_action = "[BuildInLocationLateralView.ToggleBuildLocationSelectMarket(PdxGuiWidget.FindParent('build_location_filtered_list').Self)]" }
+							action_tooltip = { click_type = right title = "SELECT_DEFAULT_MARKET" on_action = "[SelectDefaultFocusMarket]" }
+							text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_blueline_mono" raw_text = "FILTER" }
+						}
+						button = {
+							size = { 24 24 } visible = "[BuildInLocationLateralView.IsMarketFilterEnabled]"
+							texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+							action_tooltip = { title = "REMOVE_FILTER" on_action = "[BuildInLocationLateralView.RemoveMarketFilter]" }
+							text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_crimson_mono" raw_text = "x" }
+						}
+					}
+				}
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					fo_paper_action_btn = {
+						visible = "[BuildInLocationLateralView.HasLastBuildLocationItem]"
+						datacontext = "[BuildInLocationLateralView.GetBuildRankingItems]"
+						size = { -1 28 }
+						enabled = "[CanCancelConstruction(ConstructScoreRanking.GetLastConstruction)]"
+						blockoverride "fo_paper_action_text" { text = "DEQUEUE_LAST_BUILDING_TITLE" }
+						blockoverride "fo_paper_action_setup" {
+							action_tooltip = { click_type = left title = "DEQUEUE_LAST_BUILDING_ACTION" on_action = "[CancelConstruction(ConstructScoreRanking.GetLastConstruction)]" }
+							action_tooltip = { click_type = right title = "DEQUEUE_LAST_BUILDING_ACTION" on_action = "[BuildInLocationLateralView.CancelAllLastBuildLocations]" }
+						}
+						blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = deuque_last_constructions_tt } }
+					}
+					fo_paper_action_btn = {
+						visible = "[BuildInLocationLateralView.HasBestBuildLocationItem]"
+						datacontext = "[BuildInLocationLateralView.GetBestBuildLocationItem]"
+						size = { -1 28 }
+						blockoverride "fo_paper_action_text" { text = "fo_blueline_lbl_best" }
+						blockoverride "fo_paper_action_setup" { action_tooltip = { click_type = left title = "BUILD_BUILDING" on_action = "[BuildOrExpandBuildingDefault(BuildInLocationLateralView.GetBuildingType, LocationToBuildItem.GetLocation)]" } }
+						blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = construct_building_ranking_tt } }
+					}
+				}
+			}
+		}
+
+		blockoverride "scroll_list_layout" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+				datamodel = "[BuildInLocationLateralView.GetItems]"
+				item = { fo_blueline_build_loc_entry = {} }
+			}
+		}
+	}
+}

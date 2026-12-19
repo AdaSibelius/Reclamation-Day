@@ -1,0 +1,127 @@
+﻿# Overrides market_card and market_card_right_buttons for Blueline & external consumers.
+
+types FoBluelineMarketCard {
+	type market_card = hbox {
+		using = layoutpolicy_expanding
+		block "market_card_margins" { margin = { 4 2 } }
+		spacing = 6
+		background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		widget = {
+			size = { 54 54 }
+			datacontext = "[Market.GetOwner]"
+			button = {
+				size = { 46 32 } parentanchor = center
+				datacontext = "[GetCountryCoatOfArms(Country.Self)]"
+				texture = "[CoatOfArmsWrapper.GetTexture('(int32)144','(int32)96')]"
+				frame = "[CoatOfArmsWrapper.GetFrame('(int32)144','(int32)96')]"
+				framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)144','(int32)96','(float)0.5')]"
+				texture_density = 2
+				action_tooltip = { title = "OPEN_COUNTRY_PANEL" on_action = "[ShowForeignCountry(Country.Self)]" }
+				tooltipwidget = { using = CountryTooltip }
+			}
+			block "owner_sort_highlight" {}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 2
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				button = {
+					layoutpolicy_horizontal = expanding size = { -1 22 }
+					texture = "gfx/interface/fo_ui/paper/fo_paper_row_btn.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 4 4 } frame_grid = { 4 1 }
+					name = "market_card_content"
+					tooltipwidget = { using = Market_tooltip }
+					contextmenu_widget = { MarketContextMenu = {} }
+					block "market_card_title_action" {
+						action_tooltip = { click_type = left click_mode = single title = "OPEN_MARKET" on_action = "[ShowMarket(Market.Self)]" }
+						action_tooltip = { click_type = right click_mode = single cursor = "market_menu" title = "CLICK_ACTION_MARKET_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+						onmousehierarchyenter = "[PdxGuiWidget.SetHighlightMarket(Market.Self)]"
+						ondoubleclick = "[PanToLocation(Market.GetCenterLocation)]"
+					}
+					text_single = { size = { 100% 100% } margin = { 6 0 } autoresize = no align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Market.GetNameWithNoTooltip]" block "name_sort_highlight" {} }
+				}
+				button_pin = {
+					size = { 18 18 } down = "[IsMarketFaved(Market.Self)]" tooltipwidget = { BasicFunctionalTooltip = {} }
+					action_tooltip = { title = "[SelectLocalization(IsMarketFaved(Market.Self), 'UNPIN_OUTLINER', 'PIN_OUTLINER')]" on_action = "[ToggleMarketFav(Market.Self)]" }
+				}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding spacing = 6
+				datacontext = "[GetMarketCountryNeeds(Player.Self, Market.Self)]"
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "VAL [Market.GetTotalValueTraded|1]" block "value_sort_highlight" {} tooltipwidget = { using = Market_tooltip } }
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono" raw_text = "([Market.GetMerchantRanking(Player.Self)|0])" block "merchant_power_sort_highlight" {} }
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_blueline_mono" text = "[Market.GetMonthlyFoodBalance|0+=]" block "food_balance_sort_highlight" {} tooltipwidget = { using = Market_food_change_tooltip } }
+				block "food_stockpile_sort_highlight" {}
+				expand = {}
+				button = {
+					name = "buildings_market_card_button" size = { 22 20 } tooltipwidget = { using = Market_tooltip }
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					action_tooltip = { title = "OPEN_PRODUCTION" on_action = "[SetUIFocusMarket(Market.Self)]" on_action = "[OpenLateralView('production')]" }
+					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/icons/flat_icons/building_panel/build.dds" }
+				}
+				button = {
+					name = "goods_market_card_button" size = { 22 20 } tooltipwidget = { using = Market_tooltip }
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					action_tooltip = { title = "EXPAND_RAW_GOODS_TEXT" on_action = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, '', '(bool)yes')]" }
+					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/icons/flat_icons/tabicons/goods_flat_icon.dds" }
+				}
+				button = {
+					name = "food_needs_button" size = { 22 20 } using = food_needs_button_action
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/icons/flat_icons/food.dds" }
+				}
+				button = {
+					name = "trade_capacity_button" size = { 22 20 } using = trade_capacity_button_action
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					icon = { parentanchor = center size = { 14 14 } texture = "gfx/interface/icons/flat_icons/trade_capacity.dds" }
+				}
+				button = {
+					name = "trade_automation_button" size = { 22 20 } tooltipwidget = { BasicFunctionalTooltip = {} }
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					action_tooltip = { title = "TOGGLE_MARKET_AUTOMATION" on_action = "[ToggleMarketAutomation(Market.Self)]" }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9 default_format = "#fo_ink_mono" raw_text = "A" }
+				}
+			}
+		}
+	}
+
+	type market_card_right_buttons = hbox {
+		layoutpolicy_vertical = expanding spacing = 2 margin = { 2 2 }
+		block "market_scroll_buttons" {
+			vbox = {
+				spacing = 2
+				button = {
+					size = { 20 20 } texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					action_tooltip = { title = "PREV_MARKET" on_action = "[SelectPrevFocusMarket]" }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono" raw_text = "<" }
+				}
+				button = {
+					size = { 20 20 } texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					action_tooltip = { title = "NEXT_MARKET" on_action = "[SelectNextFocusMarket]" }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono" raw_text = ">" }
+				}
+			}
+		}
+		block "market_filter_buttons" {
+			vbox = {
+				spacing = 2
+				button = {
+					size = { 20 20 } texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					action_tooltip = { title = "SELECT_MARKET_HEADER" on_action = "[ProductionView.ToggleProductionSelectMarket(PdxGuiWidget.FindParent('production_filtered_list').Self)]" }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9 default_format = "#fo_ink_blueline_mono" raw_text = "M" }
+				}
+				button = {
+					size = { 20 20 } texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					action_tooltip = { title = "REMOVE_FILTER" on_action = "[ProductionView.RemoveMarketFilter]" }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 9 default_format = "#fo_ink_crimson_mono" raw_text = "x" }
+				}
+			}
+		}
+	}
+}

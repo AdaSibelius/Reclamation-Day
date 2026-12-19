@@ -1,0 +1,48 @@
+﻿# Explicit override of vanilla road_builder_lateralview.gui -> Hornwright Transit Diazo Blueline.
+
+fo_paper_lateralview = {
+	name = "road_builder_lateralview"
+	widget = {
+		visible = "[TutorialIsRunning]"
+		widget = { widgetid = "road_builder_player_capital" visible = "[ObjectsEqual(Player.GetCapital.Self, RoadBuilder.GetLocation.Self)]" }
+	}
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_canvas.dds" }
+	blockoverride "fo_paper_masthead" {
+		fo_blueline_masthead = {
+			blockoverride "blueline_kicker" { text = "fo_blueline_kicker_roads" }
+			blockoverride "blueline_title" { text = "ROAD_BUILDER_TAB" }
+		}
+	}
+	blockoverride "fo_paper_body_scrollarea" { fo_blueline_road_panel = {} }
+}
+
+select_menu_left = {
+	blockoverride "menu_setup" { name = "road_builder_select_origin" }
+	blockoverride "close_on_action" { on_action = "[RoadBuilderSelectOrigin.OnClose]" }
+	blockoverride "select_header_text" { text = "ROAD_BUILDER_PROXIMITY_SOURCES_HEADER" }
+	blockoverride "select_content" {
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 3
+			datamodel = "[RoadBuilderSelectOrigin.Parent.GetProximitySourceOrigins]"
+			item = {
+				button = {
+					size = { 320 34 }
+					texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 }
+					action_tooltip = { click_type = left click_mode = single title = "[Location.GetName]" on_action = "[RoadBuilderSelectOrigin.Parent.SelectOriginLocation(Location.Self)]" }
+					action_tooltip = { click_type = right click_mode = single cursor = "location_menu" title = "CLICK_ACTION_LOCATION_CONTEXT_MENU" on_action = "[PdxGuiWidget.ToggleContextMenu]" }
+					onmousehierarchyenter = "[PdxGuiWidget.SetHighlightLocation(Location.Self)]"
+					tooltipwidget = { using = location_tooltip_alt }
+					contextmenu_widget = { LocationContextMenu = {} }
+					hbox = {
+						size = { 100% 100% } margin = { 8 0 } spacing = 6
+						icon = { size = { 18 18 } texture = "[Location.GetRankIcon]" }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Location.GetNameWithNoTooltip]" }
+						icon = { visible = "[Location.IsCapital]" size = { 16 16 } texture = "gfx/interface/icons/location_icons/capital.dds" }
+						icon = { visible = "[And(Not(Location.IsCapital), Location.IsProximitySource)]" size = { 16 16 } texture = "gfx/interface/icons/roads/proximity.dds" }
+						icon = { visible = "[Location.IsMarketCenter]" size = { 16 16 } texture = "gfx/interface/icons/location_icons/market.dds" }
+					}
+				}
+			}
+		}
+	}
+}

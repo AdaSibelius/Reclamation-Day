@@ -1,0 +1,192 @@
+﻿# Hornwright / Garrahan Diazo Blueline — RGO Expansion & Road Builder panels.
+
+types FoBluelineRgoRoads {
+	type fo_blueline_rgo_entry = widget {
+		layoutpolicy_horizontal = expanding size = { -1 48 }
+		datacontext = "[RawGoodLocationItem.GetLocation]"
+		datacontext = "[Location.GetRawMaterial]"
+		datacontext = "[Location.GetMarket]"
+		background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		hbox = {
+			size = { 100% 100% } margin = { 8 4 } spacing = 6
+			button = {
+				size = { 30 30 } texture = "[GetGoodsIcon(Location.GetRawMaterial)]" tooltipwidget = { using = location_rgo_button_tooltip }
+				action_tooltip = { click_type = left title = "SHOW_GOODS" on_action = "[ShowGoods(Location.GetRawMaterial)]" }
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 1
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Location.GetNameWithNoTooltip]" }
+					text_single = { visible = "[Not(IsDataModelEmpty(Location.GetCivilConstructions))]" autoresize = yes fontsize = 10 default_format = "#fo_ink_blueline_mono" raw_text = "(+[GetDataModelSize(Location.GetCivilConstructions)])" }
+				}
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 8
+					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[Location.GetMaxRGOWorkers|0]/[Location.GetMaximumMaxRGOWorkersValueForUI|0]" }
+					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[Location.GetEffectiveUnEmployed(GetPopTypeByName('laborers'))]" tooltipwidget = { using = available_peasants_tooltip } }
+					expand = {}
+				}
+			}
+			hbox = {
+				spacing = 2
+				button = {
+					size = { 24 26 } enabled = "[RawGoodLocationItem.CanReduceRGO]"
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					action_tooltip = { title = "LOCATION_VIEW_REDUCE_RGO_TITLE" enabled = "[RawGoodLocationItem.CanReduceRGO]" on_action = "[RawGoodLocationItem.ReduceRGO]" }
+					tooltipwidget = { using = location_rgo_button_tooltip }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_crimson_mono" raw_text = "-" }
+				}
+				button = {
+					size = { 24 26 } enabled = "[Location.CanUpgradeRGO]"
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					action_tooltip = { click_type = left title = "LOCATION_VIEW_EXPAND_RGO_TITLE" enabled = "[Location.CanUpgradeRGO]" on_action = "[Location.UpgradeRGO]" }
+					tooltipwidget = { using = location_rgo_button_tooltip }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_blueline_mono" raw_text = "+" }
+				}
+			}
+		}
+	}
+
+	type fo_blueline_rgo_panel = fo_paper_filtered_list {
+		name = "raw_good_location_filtered_list"
+		datacontext = "[ExpandRawGoodsLateralView.GetRawGoodLocationsSortSearch.WithFilterTags('raw_goods')]"
+		using = layoutpolicy_expanding
+
+		blockoverride "subheader_upper_divider" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 4
+				widget = {
+					layoutpolicy_horizontal = expanding size = { -1 38 }
+					background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+					hbox = {
+						size = { 100% 100% } margin = { 8 0 } spacing = 6
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_blueline_mono" text = "fo_blueline_lbl_market" }
+						text_single = { visible = "[ExpandRawGoodsLateralView.IsMarketFilterEnabled]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[ExpandRawGoodsLateralView.GetSelectedMarket.GetNameWithNoTooltip]" }
+						text_single = { visible = "[Not(ExpandRawGoodsLateralView.IsMarketFilterEnabled)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_muted" text = "NOT_FILTERED_BY_MARKET" }
+						button = {
+							size = { 56 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+							action_tooltip = { click_type = left title = "SELECT_MARKET_HEADER" on_action = "[ExpandRawGoodsLateralView.ToggleExpandRawGoodsSelectMarket(PdxGuiWidget.FindParent('raw_good_location_filtered_list').Self)]" }
+							action_tooltip = { click_type = right title = "SELECT_DEFAULT_MARKET" on_action = "[SelectDefaultFocusMarket]" }
+							text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_blueline_mono" raw_text = "FILTER" }
+						}
+						button = {
+							size = { 24 24 } visible = "[ExpandRawGoodsLateralView.IsMarketFilterEnabled]"
+							texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+							action_tooltip = { title = "REMOVE_FILTER" on_action = "[ExpandRawGoodsLateralView.RemoveMarketFilter]" }
+							text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_crimson_mono" raw_text = "x" }
+						}
+					}
+				}
+				fo_paper_action_btn = {
+					visible = "[ExpandRawGoodsLateralView.HasLastExpandingLocationItem]"
+					datacontext = "[ExpandRawGoodsLateralView.GetLastExpandingLocationItem]"
+					size = { -1 28 }
+					enabled = "[RawGoodLocationItem.CanReduceRGO]"
+					blockoverride "fo_paper_action_text" { text = "UNQUEUE_RGO_IN_LASTEST_TITLE" }
+					blockoverride "fo_paper_action_setup" {
+						action_tooltip = { click_type = left title = "UNQUEUE_RGO_IN_LAST_LOCATION_ACTION_BUTTON" on_action = "[RawGoodLocationItem.ReduceRGO]" }
+						action_tooltip = { click_type = right title = "UNQUEUE_RGO_IN_LAST_LOCATION_ACTION_BUTTON" on_action = "[ExpandRawGoodsLateralView.CancelAllLastExpandingLocations]" }
+					}
+					blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = deuque_last_constructions_tt } }
+				}
+			}
+		}
+
+		blockoverride "scroll_list_layout" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+				datamodel = "[ExpandRawGoodsLateralView.GetRawGoodLocationItems]"
+				item = { fo_blueline_rgo_entry = {} }
+			}
+		}
+	}
+
+	type fo_blueline_road_panel = vbox {
+		name = "road_builder_content"
+		using = layoutpolicy_expanding spacing = 5
+
+		fo_blueline_section_hdr = { blockoverride "hdr_text" { text = "fo_blueline_lbl_road_type" } }
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 3
+			datamodel = "[RoadBuilder.GetRoadTypes]"
+			item = {
+				fo_paper_tab_btn = {
+					layoutpolicy_horizontal = expanding size = { -1 28 }
+					datacontext = "[RoadTypeItem.GetRoadType]"
+					blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_tab_btn.dds" }
+					blockoverride "fo_paper_tab_text" { text = "[RoadTypeItem.GetRoadType.GetNameWithNoTooltip]" }
+					down = "[RoadTypeItem.GetIsSelected]"
+					enabled = "[RoadTypeItem.IsEnabled]"
+					tooltipwidget = { using = RoadType_tooltip }
+					action_tooltip = { click_type = left title = "SELECT" enabled = "[RoadTypeItem.IsEnabled]" on_action = "[RoadBuilder.SelectRoadType(RoadTypeItem.GetRoadType)]" }
+				}
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 3
+			fo_paper_tab_btn = { layoutpolicy_horizontal = expanding size = { -1 24 } down = "[Not(RoadBuilder.GetAvoidRivers)]" blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_tab_btn.dds" } blockoverride "fo_paper_tab_text" { text = "ROAD_BUILDER_AVOID_RIVERS" } action_tooltip = { title = "ROAD_BUILDER_AVOID_RIVERS" on_action = "[RoadBuilder.ToggleAvoidRivers]" } tooltipwidget = { BasicFunctionalTooltip = {} } }
+			fo_paper_tab_btn = { layoutpolicy_horizontal = expanding size = { -1 24 } down = "[Not(RoadBuilder.GetAvoidSea)]" blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_tab_btn.dds" } blockoverride "fo_paper_tab_text" { text = "ROAD_BUILDER_AVOID_SEA" } action_tooltip = { title = "ROAD_BUILDER_AVOID_SEA" on_action = "[RoadBuilder.ToggleAvoidSea]" } tooltipwidget = { BasicFunctionalTooltip = {} } }
+			fo_paper_tab_btn = { layoutpolicy_horizontal = expanding size = { -1 24 } down = "[RoadBuilder.GetSaveMoney]" blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_tab_btn.dds" } blockoverride "fo_paper_tab_text" { text = "ROAD_BUILDER_SAVE_MONEY" } action_tooltip = { title = "ROAD_BUILDER_SAVE_MONEY" on_action = "[RoadBuilder.ToggleSaveMoney]" } tooltipwidget = { BasicFunctionalTooltip = {} } }
+			fo_paper_tab_btn = { layoutpolicy_horizontal = expanding size = { -1 24 } down = "[RoadBuilder.GetExcludeSubjects]" blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_tab_btn.dds" } blockoverride "fo_paper_tab_text" { raw_text = "NO SUBJ" } action_tooltip = { title = "EXCLUDE_SUBJECTS" on_action = "[RoadBuilder.ToggleExcludeSubjects]" } tooltipwidget = { BasicFunctionalTooltip = {} } }
+		}
+
+		widget = {
+			layoutpolicy_horizontal = expanding size = { -1 40 }
+			background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			hbox = {
+				size = { 100% 100% } margin = { 8 0 } spacing = 6
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_blueline_mono" text = "fo_blueline_lbl_origin" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[RoadBuilder.GetLocation.GetNameWithNoTooltip]" tooltipwidget = { datacontext = "[RoadBuilder.GetLocation]" using = location_simple_tooltip } }
+				button = {
+					size = { 56 24 } down = "[RoadBuilder.IsRoadBuilderSelectOriginOpened(PdxGuiWidget.Self)]"
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					action_tooltip = { title = "ROAD_BUILDER_PROXIMITY_SOURCES_HEADER" on_action = "[RoadBuilder.ToggleRoadBuilderSelectOrigin(PdxGuiWidget.Self)]" }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_blueline_mono" raw_text = "PICK" }
+				}
+				button = {
+					size = { 66 24 } enabled = "[RoadBuilder.CanUpgradeCandidates]"
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					action_tooltip = { click_type = left title = "ROAD_BUILDER_UPGRADE_ROADS" enabled = "[RoadBuilder.CanUpgradeCandidates]" on_action = "[RoadBuilder.UpgradeRoadCandidatesToSelectedType('(int32)0')]" }
+					tooltipwidget = { SimpleContextualTooltipType = { blockoverride "title_text" { text = "ROAD_BUILDER_UPGRADE_TOOLTIP_TITLE" } lowpriotextcontext = "[RoadBuilder.GetUpgradeTooltip]" } }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_blueline_mono" raw_text = "UPGRADE" }
+				}
+			}
+		}
+
+		fo_paper_filtered_list = {
+			visible = "[Not(RoadBuilder.GetIsHoverPainting)]"
+			datacontext = "[RoadBuilder.GetRoadDestinationsSearch.WithFilterTags('road_destination')]"
+			using = layoutpolicy_expanding
+			blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(RoadBuilder.GetRoadDestinationsItems)]" }
+			blockoverride "scroll_list_is_empty_text" { text = "ROADBUILDER_LIST_EMPTY" }
+			blockoverride "scroll_list_layout" {
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+					datamodel = "[RoadBuilder.GetRoadDestinationsItems]"
+					item = {
+						button = {
+							layoutpolicy_horizontal = expanding size = { -1 34 }
+							datacontext = "[RoadDestinationItem.GetLocation]"
+							texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 }
+							onmousehierarchyenter = "[RoadDestinationItem.OnMouseHierarchyEnter]"
+							action_tooltip = { click_type = left title = "BUILD_ROAD" enabled = "[RoadDestinationItem.CanBuildRoad]" on_action = "[RoadDestinationItem.BuildRoad]" }
+							tooltipwidget = { using = road_destination_entry_tooltip }
+							hbox = {
+								size = { 100% 100% } margin = { 8 0 } spacing = 6
+								text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[Location.GetNameWithNoTooltip]" }
+								text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[Location.GetProximityToOwnerCapitalCapped|+1%]" }
+								text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" text = "[RoadDestinationItem.GetDistance]" }
+								text_single = { autoresize = no size = { 54 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_blueline_mono" raw_text = "[RoadDestinationItem.GetCost|2]" }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

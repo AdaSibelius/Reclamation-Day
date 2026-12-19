@@ -1,0 +1,210 @@
+﻿# Hornwright / Garrahan Diazo Blueline — Production building rows (lists, cards, estate, foreign).
+
+types FoBluelineBuildingRows {
+	type fo_blueline_bldg_row_core = widget {
+		layoutpolicy_horizontal = expanding size = { -1 46 }
+		datacontext = "[BuildingItem.GetBuildingType]"
+		background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+
+		hbox = {
+			size = { 100% 100% } margin = { 6 4 } spacing = 6
+			button = {
+				size = { 34 34 } texture = "[GetBuildingIcon(BuildingItem.GetBuildingType)]"
+				tooltipwidget = { using = BuildingType_tooltip }
+				action_tooltip = { click_type = left title = "SELECT_LOCATION_TO_BUILD" on_action = "[SelectLocationToBuildDefault(BuildingItem.GetBuildingType)]" on_action = "[PlayAudioEffect('UI_action_building_build')]" }
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 1
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[BuildingItem.GetBuildingType.GetNameWithNoTooltip]" }
+					fo_blueline_owner_badges = {}
+				}
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 6
+					text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[BuildingItem.GetMinIncome|+=2] - [BuildingItem.GetMaxIncome|+=2]" tooltipwidget = { using = BuildingType_income_tooltip } }
+					icon = { size = { 13 13 } visible = "[BuildingItem.HasBuildingsLackingInput]" texture = "gfx/interface/icons/flat_icons/warning.dds" tooltipwidget = { SimpleContextualTooltipType = { blockoverride "title_text" { text = "fo_blueline_lbl_missing" } textcontext = "[BuildingItem.GetBuildingsInputGoodsInformation]" } } }
+					text_single = { visible = "[BuildingItem.HasBuildingsLackingInput]" autoresize = yes fontsize = 9 default_format = "#fo_ink_crimson_mono" text = "fo_blueline_lbl_missing" }
+					expand = {}
+				}
+			}
+			text_single = {
+				autoresize = no size = { 58 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_mono"
+				visible = "[Not(GreaterThan_int32(BuildingItem.GetTotalLevelsUnderConstruction, '(int32)0'))]"
+				text = "[BuildingItem.GetTotalLevel|0]" tooltipwidget = { using = BuildingType_tooltip }
+			}
+			text_single = {
+				autoresize = no size = { 58 20 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_blueline_mono"
+				visible = "[GreaterThan_int32(BuildingItem.GetTotalLevelsUnderConstruction, '(int32)0')]"
+				raw_text = "[BuildingItem.GetTotalLevel|0]([BuildingItem.GetTotalLevelsUnderConstruction|0+=])"
+			}
+			hbox = {
+				spacing = 2
+				button = {
+					size = { 22 26 } tooltipwidget = { using = Building_All_Subsidized_Tooltip }
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					action_tooltip = { title = "SUBSIDIZE_ALL_BUILDINGS" on_action = "[ToggleSubsidizeBuildings(BuildingItem.GetBuildingsFunc)]" }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono" raw_text = "$" }
+				}
+				button = {
+					size = { 22 26 } tooltipwidget = { using = Building_All_Open_Tooltip }
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					action_tooltip = { title = "TOGGLE_ALL_BUILDINGS" on_action = "[ToggleBuildings(BuildingItem.GetBuildingsFunc)]" }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_mono" raw_text = "O" }
+				}
+				button = {
+					size = { 24 26 } enabled = "[BuildingItem.CanBuildAnyBuilding]"
+					texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+					action_tooltip = { click_type = left title = "SELECT_LOCATION_TO_BUILD" on_action = "[SelectLocationToBuildDefault(BuildingItem.GetBuildingType)]" }
+					tooltipwidget = { BasicFunctionalTooltip = {} }
+					text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_blueline_mono" raw_text = "+" }
+				}
+			}
+		}
+	}
+
+	type fo_blueline_foreign_loc_block = vbox {
+		layoutpolicy_horizontal = expanding spacing = 3
+		datacontext = "[ForeignBuildingLocationItem.GetLocation]"
+		fo_paper_card_expandable = {
+			blockoverride "fo_paper_card_onclick" {
+				action_tooltip = { click_type = left title = "TOGGLE" on_action = "[ForeignBuildingLocationItem.Toggle]" }
+				action_tooltip = { click_type = right title = "TOGGLE_ALL" on_action = "[ForeignBuildingLocationItem.ToggleAll]" }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+			blockoverride "fo_paper_card_title" { text = "[Location.GetNameWithNoTooltip]" }
+			blockoverride "fo_paper_card_metric" { text = "[GetDataModelSize(ForeignBuildingLocationItem.GetBuildings)]" }
+			blockoverride "fo_paper_card_open_visible" { visible = "[ForeignBuildingLocationItem.IsExpanded]" }
+			blockoverride "fo_paper_card_closed_visible" { visible = "[Not(ForeignBuildingLocationItem.IsExpanded)]" }
+			blockoverride "fo_paper_card_body_visible" { visible = "[ForeignBuildingLocationItem.IsExpanded]" }
+			blockoverride "fo_paper_card_body" {
+				datamodel = "[ForeignBuildingLocationItem.GetBuildings]"
+				item = {
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 6
+						datacontext = "[Building.GetType]"
+						icon = { size = { 22 22 } texture = "[GetBuildingIcon(Building.GetType)]" tooltipwidget = { using = Building_tooltip } }
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_charcoal" text = "[Building.GetName]" }
+						fo_blueline_owner_badges = {}
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "LV [Building.GetLevel|0]" }
+						button = {
+							size = { 22 22 } texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+							action_tooltip = { title = "DESTROY_BUILDING" on_action = "[ForeignBuildingLocationItem.DestroyBuilding(Building.Self)]" }
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+							text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_crimson_mono" raw_text = "-" }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type fo_blueline_category_block = vbox {
+		layoutpolicy_horizontal = expanding spacing = 3
+		fo_paper_card_expandable = {
+			blockoverride "fo_paper_card_onclick" {
+				enabled = "[GreaterThan_int32(CategoryBuildingTypesItem.GetBuildingTypesAmount, '(int32)0')]"
+				action_tooltip = { click_type = left title = "TOGGLE" on_action = "[CategoryBuildingTypesItem.Toggle]" }
+				action_tooltip = { click_type = right title = "TOGGLE_ALL" on_action = "[CategoryBuildingTypesItem.ToggleAll]" }
+				tooltipwidget = { datacontext = "[CategoryBuildingTypesItem.GetCategory]" using = BuildingCategory_tooltip }
+			}
+			blockoverride "fo_paper_card_title" { text = "[CategoryBuildingTypesItem.GetCategory.GetNameWithNoTooltip]" }
+			blockoverride "fo_paper_card_metric" { raw_text = "[CategoryBuildingTypesItem.GetTotalNetProfit|+=2]  ([CategoryBuildingTypesItem.GetBuildingTypesAmount])" }
+			blockoverride "fo_paper_card_open_visible" { visible = "[CategoryBuildingTypesItem.IsExpanded]" }
+			blockoverride "fo_paper_card_closed_visible" { visible = "[Not(CategoryBuildingTypesItem.IsExpanded)]" }
+			blockoverride "fo_paper_card_body_visible" { visible = "[CategoryBuildingTypesItem.IsExpanded]" }
+			blockoverride "fo_paper_card_body" {
+				datamodel = "[CategoryBuildingTypesItem.GetBuildingItems]"
+				item = { fo_blueline_bldg_row_core = {} }
+			}
+		}
+	}
+
+	type fo_blueline_lists_view = fo_paper_filtered_list {
+		visible = "[ProductionView.Vars.NotExistOrHasValue('display', 'lists')]"
+		name = "production_filtered_list"
+		datacontext = "[ProductionView.GetBuildingsSortSearch.WithFilterTags('building')]"
+		blockoverride "subheader_upper_divider" { fo_blueline_market_strip = {} }
+		blockoverride "custom_search_filter" { fo_blueline_poptype_bar = {} }
+		blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(ProductionView.GetBuildingItems)]" }
+		blockoverride "scroll_list_is_empty_text" { text = "BUILDINGS_SCROLL_LIST_EMPTY" }
+		blockoverride "sort_buttons_filtered_list" {
+			sort_by_key_button = { name = "name" layoutpolicy_vertical = expanding layoutpolicy_horizontal = expanding }
+			sort_by_key_button = { name = "profit" layoutpolicy_vertical = expanding size = { 70 -1 } }
+			sort_by_key_button = { name = "income" layoutpolicy_vertical = expanding size = { 70 -1 } }
+			sort_by_key_button = { name = "level" layoutpolicy_vertical = expanding size = { 60 -1 } }
+		}
+		blockoverride "scroll_list_layout" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
+				datamodel = "[ProductionView.GetBuildingItems]"
+				item = { fo_blueline_bldg_row_core = {} }
+			}
+		}
+	}
+
+	type fo_blueline_cards_view = fo_paper_filtered_list {
+		visible = "[ProductionView.Vars.HasValue('display', 'cards')]"
+		name = "building_categories_filtered_list"
+		datacontext = "[ProductionView.GetBuildingsSortSearch.WithFilterTags('building')]"
+		blockoverride "subheader_upper_divider" {
+			fo_blueline_market_strip = {
+				blockoverride "market_select_action" {
+					action_tooltip = { click_type = left title = "SELECT_MARKET_HEADER" on_action = "[ProductionView.ToggleProductionSelectMarket(PdxGuiWidget.FindParent('building_categories_filtered_list').Self)]" }
+					action_tooltip = { click_type = right title = "SELECT_DEFAULT_MARKET" on_action = "[SelectDefaultFocusMarket]" }
+				}
+			}
+		}
+		blockoverride "scroll_list_layout" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
+				datamodel = "[ProductionView.GetBuildingTypeCategories]"
+				item = { fo_blueline_category_block = {} }
+			}
+		}
+	}
+
+	type fo_blueline_foreign_view = fo_paper_filtered_list {
+		visible = "[ProductionView.Vars.HasValue('display', 'foreign')]"
+		name = "foreign_filtered_list"
+		datacontext = "[ProductionView.GetForeignBuildingsSortSearch]"
+		blockoverride "subheader_upper_divider" {
+			fo_blueline_market_strip = {
+				blockoverride "market_select_action" {
+					action_tooltip = { click_type = left title = "SELECT_MARKET_HEADER" on_action = "[ProductionView.ToggleProductionSelectMarket(PdxGuiWidget.FindParent('foreign_filtered_list').Self)]" }
+					action_tooltip = { click_type = right title = "SELECT_DEFAULT_MARKET" on_action = "[SelectDefaultFocusMarket]" }
+				}
+			}
+		}
+		blockoverride "scroll_list_is_empty" { visible = "[IsDataModelEmpty(ProductionView.GetForeignBuildingLocations)]" }
+		blockoverride "scroll_list_is_empty_text" { text = "LOCATIONS_SCROLL_LIST_EMPTY" }
+		blockoverride "scroll_list_layout" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
+				datamodel = "[ProductionView.GetForeignBuildingLocations]"
+				item = { fo_blueline_foreign_loc_block = {} }
+			}
+		}
+	}
+
+	type fo_blueline_estate_view = fo_paper_filtered_list {
+		visible = "[ProductionView.Vars.HasValue('display', 'estate')]"
+		name = "estate_filtered_list"
+		datacontext = "[ProductionView.GetEstateBuildingsSortSearch]"
+		blockoverride "subheader_upper_divider" {
+			fo_blueline_market_strip = {
+				blockoverride "market_select_action" {
+					action_tooltip = { click_type = left title = "SELECT_MARKET_HEADER" on_action = "[ProductionView.ToggleProductionSelectMarket(PdxGuiWidget.FindParent('estate_filtered_list').Self)]" }
+					action_tooltip = { click_type = right title = "SELECT_DEFAULT_MARKET" on_action = "[SelectDefaultFocusMarket]" }
+				}
+			}
+		}
+		blockoverride "scroll_list_layout" {
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 4 margin = { 0 2 }
+				datamodel = "[ProductionView.GetEstateBuildingLocations]"
+				item = { fo_blueline_foreign_loc_block = {} }
+			}
+		}
+	}
+}

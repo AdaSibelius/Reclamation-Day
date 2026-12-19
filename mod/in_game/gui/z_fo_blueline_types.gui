@@ -1,0 +1,207 @@
+﻿# Overrides of externally referenced Buildings types for Hornwright / Garrahan Diazo Blueline.
+
+types FoBluelineTypes {
+	type fo_blueline_section_hdr = widget {
+		layoutpolicy_horizontal = expanding
+		size = { -1 24 }
+		background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_titleblock.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			size = { 100% 100% } margin = { 8 0 } spacing = 6
+			text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 10 default_format = "#fo_ink_mono_inverted" block "hdr_text" { raw_text = "" } }
+			block "hdr_right" {}
+		}
+	}
+
+	type fo_blueline_owner_badges = hbox {
+		spacing = 3
+		text_single = { visible = "[And(Not(BuildingType.IsForeign), Not(BuildingType.OnlyEstatesCanBuild))]" autoresize = yes align = left|nobaseline fontsize = 9 default_format = "#fo_ink_blueline_mono" text = "fo_blueline_badge_state" }
+		text_single = { visible = "[And(Not(BuildingType.IsForeign), BuildingType.OnlyEstatesCanBuild)]" autoresize = yes align = left|nobaseline fontsize = 9 default_format = "#fo_ink_mono_muted" text = "fo_blueline_badge_estate" }
+		text_single = { visible = "[BuildingType.IsForeign]" autoresize = yes align = left|nobaseline fontsize = 9 default_format = "#fo_ink_crimson_mono" text = "fo_blueline_badge_co" }
+	}
+
+	type fo_blueline_bar_blue = fo_paper_bar {
+		blockoverride "fo_paper_bar_fill" { progresstexture = "gfx/interface/fo_ui/blueline/fo_blueline_bar_fill_blue.dds" }
+	}
+
+	type fo_blueline_bar_red = fo_paper_bar {
+		blockoverride "fo_paper_bar_fill" { progresstexture = "gfx/interface/fo_ui/blueline/fo_blueline_bar_fill_red.dds" }
+	}
+
+	type production_method_good_frame = icon {
+		size = { 100% 100% } parentanchor = center widgetanchor = center
+		texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds"
+		texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 }
+		modify_texture = { using = color_raw_paper_texture block "unused_color" { visible = no } }
+		modify_texture = { using = color_red_texture blend_mode = overlay alpha = 0.45 block "shortage_color" { visible = no } }
+		modify_texture = { using = color_bone_texture blend_mode = overlay alpha = 0.35 block "active_color" { visible = no } }
+	}
+
+	type estates_filter_button = widget {
+		layoutpolicy_horizontal = expanding size = { -1 30 }
+		background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		block "estates_filter_button_searchbar_datacontext" {}
+
+		button = {
+			allow_outside = yes size = { 100% 100% }
+			texture = "gfx/interface/fo_ui/paper/fo_paper_row_btn.dds" texture_density = 1 spriteType = corneredstretched spriteborder = { 4 4 } frame_grid = { 4 1 }
+			using = button_common_properties_template
+			block "estates_filter_button_action" {
+				action_tooltip = { click_type = left click_mode = single on_action = "[SearchBar.ToggleFilterByKeyForceExclusive(PopType.GetKey)]" title = "TOGGLE_BUILDINGS_POP_TYPE" }
+			}
+			block "estates_filter_button_tooltip" { tooltipwidget = { using = locationview_employed_tt } }
+
+			icon = {
+				name = "filter_is_on" size = { 100% 100% }
+				texture = "gfx/interface/fo_ui/blueline/fo_blueline_titleblock.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } alpha = 0.25
+				visible = "[SearchBar.IsFilterEnabledByKey(PopType.GetKey)]"
+			}
+			hbox = {
+				margin = { 4 0 } spacing = 4
+				block "estates_filter_button_pin" {}
+				icon = {
+					size = { 18 18 }
+					block "estates_filter_button_texture" { texture = "[GetGraphicalCultureTextureForPopType(PopType.Self)]" }
+				}
+				block "estates_filter_button_inner_content" {
+					vbox = {
+						layoutpolicy_horizontal = expanding spacing = 2 margin_right = 3
+						text_single = { visible = "[Not(EqualTo_CFixedPoint(Location.GetTotalPopTypeSizeValue(PopType.Self), '(CFixedPoint)0'))]" layoutpolicy_horizontal = expanding size = { -1 11 } autoresize = no fontsize = 10 default_format = "#fo_ink_mono" text = "[Location.GetExpectedUnEmployed(PopType.Self)]" }
+						text_single = { visible = "[EqualTo_CFixedPoint(Location.GetTotalPopTypeSizeValue(PopType.Self), '(CFixedPoint)0')]" layoutpolicy_horizontal = expanding size = { -1 11 } autoresize = no fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[Location.GetTotalPopTypeSize(PopType.Self)|s]" }
+						fo_blueline_bar_blue = {
+							visible = "[And(Not(EqualTo_CFixedPoint(Location.GetTotalPopTypeSizeValue(PopType.Self), '(CFixedPoint)0')), GreaterThan_CFixedPoint(Location.GetExpectedUnEmployedValue(PopType.Self), '(CFixedPoint)0'))]"
+							layoutpolicy_horizontal = expanding size = { -1 5 } max = 1 value = "[FixedPointToFloat(Location.GetUnEmployedPercentageWithConstruction(PopType.Self))]"
+						}
+						fo_blueline_bar_red = {
+							visible = "[And(Not(EqualTo_CFixedPoint(Location.GetTotalPopTypeSizeValue(PopType.Self), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(Location.GetExpectedUnEmployedValue(PopType.Self), '(CFixedPoint)0')))]"
+							layoutpolicy_horizontal = expanding size = { -1 5 } max = 1 value = "[FixedPointToFloat(Location.GetUnEmployedPercentageWithConstruction(PopType.Self))]"
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type flag_estate_building_card = hbox {
+		layoutpolicy_horizontal = expanding spacing = 3
+		block "flag_estate_building_card_extra" {}
+		country_flag_small = {
+			block "flag_estate_building_card_flag_visible" { visible = "[BuildingType.IsForeign]" }
+			datacontext = "[Building.GetOwner]"
+			block "flag_estate_building_card_flag_size" { size = { 30 20 } }
+		}
+		widget = {
+			layoutpolicy_horizontal = expanding
+			block "flag_estate_building_card_estate_widget_size" { size = { -1 20 } }
+			datacontext = "[BuildingType.GetEligibleEstate]"
+			datacontext = "[Building.GetType]"
+			visible = "[And(Not(BuildingType.IsForeign), BuildingType.OnlyEstatesCanBuild)]"
+			icon = { block "flag_estate_building_card_estate_icon_size" { size = { 20 20 } } parentanchor = center texture = "[GetEstateIcon(BuildingType.GetEligibleEstate)]" }
+			tooltipwidget = { using = Estate_building_Tooltip }
+		}
+	}
+
+	type location_filtered_header_with_candidate = hbox {
+		layoutpolicy_horizontal = expanding
+		block "location_filtered_header_with_candidate_visible" { visible = "[Not(IsDataModelEmpty(BuildingItem.GetBuildingCandidates))]" }
+		hbox = {
+			using = layoutpolicy_expanding datamodel = "[BuildingItem.GetBuildingCandidates]"
+			item = {
+				widget = {
+					layoutpolicy_horizontal = expanding size = { -1 56 }
+					datacontext = "[BuildingCandidate.GetBuilding]"
+					datacontext = "[Building.GetType]"
+					datacontext = "[Building.GetLocation]"
+					background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+					hbox = {
+						size = { 100% 100% } margin = { 6 4 } spacing = 6
+						button = {
+							size = { 36 36 } texture = "[GetBuildingIcon(Building.GetType)]" tooltipwidget = { using = Building_tooltip }
+							action_tooltip = { click_type = left title = "OPEN_BUILDING" on_action = "[BuildingCandidate.ShowBuilding]" }
+							action_tooltip = { click_type = right title = "SELECT_LOCATION_TO_BUILD" on_action = "[SelectLocationToBuildDefault(BuildingItem.GetBuildingType)]" }
+						}
+						vbox = {
+							layoutpolicy_horizontal = expanding spacing = 2
+							hbox = {
+								layoutpolicy_horizontal = expanding spacing = 4
+								text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[BuildingCandidate.GetBuilding.GetName]" }
+								fo_blueline_owner_badges = {}
+							}
+							hbox = {
+								layoutpolicy_horizontal = expanding spacing = 6
+								text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[Building.GetEmploymentSize]/[Building.GetMaxWorkersRequired]" }
+								icon = { size = { 14 14 } visible = "[LessThan_CFixedPoint(Building.GetInputGoodsAccess,'(CFixedPoint)1.0')]" texture = "gfx/interface/icons/flat_icons/warning.dds" tooltipwidget = { using = Building_tooltip } }
+								text_single = { visible = "[LessThan_CFixedPoint(Building.GetInputGoodsAccess,'(CFixedPoint)1.0')]" autoresize = yes fontsize = 9 default_format = "#fo_ink_crimson_mono" text = "fo_blueline_lbl_missing" }
+								expand = {}
+							}
+						}
+						vbox = {
+							size = { 68 40 } spacing = 1
+							text_single = { visible = "[And(BuildingType.IsProducing, GreaterThan_CFixedPoint(Building.GetProfit, '(CFixedPoint)0'))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_blueline_mono" raw_text = "+[Building.GetProfitPerLevel|2]" tooltipwidget = { using = BuildingProfit_Tooltip } }
+							text_single = { visible = "[And(BuildingType.IsProducing, LessThanOrEqualTo_CFixedPoint(Building.GetProfit, '(CFixedPoint)0'))]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "[Building.GetIncomeToOwnerPerLevel|+=2]" tooltipwidget = { using = BuildingProfit_Tooltip } }
+							text_single = { visible = "[Not(BuildingType.IsProducing)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = right|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "-[Building.GetUpkeep|2]" tooltipwidget = { using = Building_upkeep_tooltip } }
+							text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 15 } align = right|nobaseline fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[BuildingCandidate.GetBuilding.GetLevel|0]/[BuildingCandidate.GetMaxLevel|0]" }
+						}
+						hbox = {
+							spacing = 2
+							button = {
+								size = { 22 28 } enabled = "[CanDestroyBuilding(Building.Self)]"
+								visible = "[Not(GreaterThan_int32(Building.GetLevelsUnderConstruction, '(int32)0'))]"
+								texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+								action_tooltip = { title = "DESTROY_BUILDING" enabled = "[CanDestroyBuilding(Building.Self)]" on_action = "[DestroyBuilding(Building.Self)]" on_action = "[PlayAudioEffect('UI_action_building_destroy')]" }
+								tooltipwidget = { using = destroy_building_in_location_tt }
+								text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_crimson_mono" raw_text = "-" }
+							}
+							button = {
+								size = { 22 28 } enabled = "[CanCancelBuildingConstruction(Building.Self)]"
+								visible = "[GreaterThan_int32(Building.GetLevelsUnderConstruction, '(int32)0')]"
+								texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+								action_tooltip = { title = "CANCEL_CONSTRUCTION" enabled = "[CanCancelBuildingConstruction(Building.Self)]" on_action = "[CancelBuildingConstruction(Building.Self)]" }
+								tooltipwidget = { BasicFunctionalTooltip = {} }
+								text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "x" }
+							}
+							button = {
+								size = { 22 28 } enabled = "[CanExpandBuilding(Building.Self)]"
+								texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+								action_tooltip = { click_type = left title = "EXPAND_BUILDING" enabled = "[CanExpandBuilding(Building.Self)]" on_action = "[ExpandBuilding(Building.Self)]" }
+								action_tooltip = { click_type = left click_modifier = ctrl title = "EXPAND_BUILDING" enabled = "[CanExpandBuilding(Building.Self)]" on_action = "[ExpandBuildingCtrl(Building.Self)]" }
+								action_tooltip = { click_type = left click_modifier = shift title = "EXPAND_BUILDING" enabled = "[CanExpandBuilding(Building.Self)]" on_action = "[ExpandBuildingShift(Building.Self)]" }
+								tooltipwidget = { using = construct_building_in_location_tt }
+								text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 12 default_format = "#fo_ink_blueline_mono" raw_text = "+" }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type location_filtered_header_no_candidate = hbox {
+		layoutpolicy_horizontal = expanding size = { -1 52 }
+		block "location_filtered_header_no_candidate_visible" { visible = "[IsDataModelEmpty(BuildingItem.GetBuildingCandidates)]" }
+		block "location_context" { datacontext = "[ProductionView.GetSelectedLocation]" }
+		datacontext = "[BuildingItem.GetBuildingType]"
+		background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			size = { 100% 100% } margin = { 6 4 } spacing = 6
+			icon = { size = { 32 32 } texture = "[GetBuildingIcon(BuildingItem.GetBuildingType)]" tooltipwidget = { using = BuildingType_tooltip } }
+			vbox = {
+				layoutpolicy_horizontal = expanding spacing = 1
+				hbox = {
+					layoutpolicy_horizontal = expanding spacing = 4
+					text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 16 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold" text = "[BuildingItem.GetBuildingType.GetNameWithNoTooltip]" }
+					fo_blueline_owner_badges = {}
+				}
+				text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "PROFIT [GetBuildingTypeProfitInLocation(BuildingItem.GetBuildingType, Location.Self)|+=2]" }
+			}
+			button = {
+				size = { 48 28 } datacontext = "[BuildingItem.GetNoCandidateUIAction]" enabled = "[UIAction.IsLeftClickAndConfirmEnabled]"
+				texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+				action_tooltip = { click_type = left title = "BUILD_BUILDING" on_action = "[BuildOrExpandBuildingDefault(BuildingItem.GetBuildingType, Location.Self)]" }
+				action_tooltip = { click_type = left click_modifier = ctrl title = "BUILD_BUILDING" on_action = "[BuildOrExpandBuildingCtrl(BuildingItem.GetBuildingType, Location.Self)]" }
+				action_tooltip = { click_type = left click_modifier = shift title = "BUILD_BUILDING" on_action = "[BuildOrExpandBuildingShift(BuildingItem.GetBuildingType, Location.Self)]" }
+				tooltipwidget = { using = BuildingType_tooltip }
+				text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_blueline_mono" raw_text = "+BUILD" }
+			}
+		}
+	}
+}

@@ -1,0 +1,170 @@
+﻿# Hornwright / Garrahan Diazo Blueline — Facility Inspector & Production Method Switcher.
+
+types FoBluelinePMSwitcher {
+	type fo_blueline_building_header = vbox {
+		layoutpolicy_horizontal = expanding spacing = 6
+		datacontext = "[BuildingView.GetBuilding]"
+		datacontext = "[BuildingView.GetBuilding.GetType]"
+		datacontext = "[BuildingView.GetBuilding.GetLocation]"
+		datacontext = "[BuildingView.GetBuilding.GetLocation.GetMarket]"
+
+		widget = {
+			layoutpolicy_horizontal = expanding size = { -1 62 }
+			background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+			hbox = {
+				size = { 100% 100% } margin = { 10 6 } spacing = 8
+				icon = { size = { 42 42 } texture = "[GetBuildingIcon(Building.GetType)]" tooltipwidget = { using = Building_tooltip } }
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 2
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 5
+						text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 18 } align = left|nobaseline elide = right fontsize = 14 default_format = "#fo_ink_charcoal_bold" text = "[Building.GetName]" }
+						fo_blueline_owner_badges = {}
+					}
+					hbox = {
+						layoutpolicy_horizontal = expanding spacing = 10
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono_muted" raw_text = "[Location.GetNameWithNoTooltip]" }
+						text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_mono" raw_text = "[Building.GetEmploymentSize]/[Building.GetMaxWorkersRequired]" tooltipwidget = { using = Building_tooltip } }
+						text_single = { visible = "[BuildingType.IsProducing]" autoresize = yes fontsize = 10 default_format = "#fo_ink_blueline_mono" raw_text = "[Building.GetProfitPerLevel|+=2]" tooltipwidget = { using = BuildingProfit_Tooltip } }
+						text_single = { visible = "[Not(BuildingType.IsProducing)]" autoresize = yes fontsize = 10 default_format = "#fo_ink_crimson_mono" raw_text = "-[Building.GetUpkeep|2]" tooltipwidget = { using = Building_upkeep_tooltip } }
+						expand = {}
+					}
+				}
+				hbox = {
+					spacing = 3
+					button = {
+						size = { 26 28 } enabled = "[CanDestroyBuilding(Building.Self)]"
+						visible = "[Not(GreaterThan_int32(Building.GetLevelsUnderConstruction, '(int32)0'))]"
+						texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+						action_tooltip = { title = "DESTROY_BUILDING" enabled = "[CanDestroyBuilding(Building.Self)]" on_action = "[DestroyBuilding(Building.Self)]" on_action = "[PlayAudioEffect('UI_action_building_destroy')]" }
+						tooltipwidget = { using = destroy_building_in_location_tt }
+						text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 13 default_format = "#fo_ink_crimson_mono" raw_text = "-" }
+					}
+					button = {
+						size = { 26 28 } enabled = "[CanCancelBuildingConstruction(Building.Self)]"
+						visible = "[GreaterThan_int32(Building.GetLevelsUnderConstruction, '(int32)0')]"
+						texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+						action_tooltip = { title = "CANCEL_CONSTRUCTION" enabled = "[CanCancelBuildingConstruction(Building.Self)]" on_action = "[CancelBuildingConstruction(Building.Self)]" }
+						tooltipwidget = { BasicFunctionalTooltip = {} }
+						text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 11 default_format = "#fo_ink_crimson_mono" raw_text = "x" }
+					}
+					text_single = {
+						autoresize = no size = { 54 28 } align = center|nobaseline fontsize = 11 default_format = "#fo_ink_mono"
+						raw_text = "[Building.GetLevel|0]/[Building.GetMaxLevel|0]" tooltipwidget = { using = BuildingMaxLevel_Tooltip }
+					}
+					button = {
+						size = { 26 28 } enabled = "[CanExpandBuilding(Building.Self)]"
+						texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+						action_tooltip = { click_type = left title = "EXPAND_BUILDING" enabled = "[CanExpandBuilding(Building.Self)]" on_action = "[ExpandBuilding(Building.Self)]" }
+						action_tooltip = { click_type = left click_modifier = ctrl title = "EXPAND_BUILDING" enabled = "[CanExpandBuilding(Building.Self)]" on_action = "[ExpandBuildingCtrl(Building.Self)]" }
+						action_tooltip = { click_type = left click_modifier = shift title = "EXPAND_BUILDING" enabled = "[CanExpandBuilding(Building.Self)]" on_action = "[ExpandBuildingShift(Building.Self)]" }
+						tooltipwidget = { using = construct_building_in_location_tt }
+						text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 13 default_format = "#fo_ink_blueline_mono" raw_text = "+" }
+					}
+				}
+			}
+		}
+
+		hbox = {
+			layoutpolicy_horizontal = expanding spacing = 4
+			fo_paper_action_btn = {
+				visible = "[And(Not(BuildingView.IsMultiselection), BuildingType.IsProducing)]"
+				enabled = "[CanSubsidizeBuilding(Building.Self)]"
+				size = { -1 28 }
+				blockoverride "fo_paper_action_text" { text = "[SelectLocalization(Building.IsSubsidized, 'UNSUBSIDIZE_BUILDING', 'SUBSIDIZE_BUILDING')]" }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "SUBSIDIZE_BUILDING" enabled = "[CanSubsidizeBuilding(Building.Self)]" on_action = "[SubsidizeBuilding(Building.Self)]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = Location_Building_Subsidized_Tooltip } }
+			}
+			fo_paper_action_btn = {
+				visible = "[Not(BuildingView.IsMultiselection)]"
+				enabled = "[CanToggleBuilding(Building.Self)]"
+				size = { -1 28 }
+				blockoverride "fo_paper_action_text" { text = "[SelectLocalization(Building.IsOpen, 'CLOSE_BUILDING', 'OPEN_BUILDING')]" }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "TOGGLE_BUILDING" enabled = "[CanToggleBuilding(Building.Self)]" on_action = "[ToggleBuilding(Building.Self)]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = Location_Building_Open_Tooltip } }
+			}
+			fo_paper_action_btn = {
+				visible = "[BuildingType.IsMultipleLevels]"
+				size = { -1 28 }
+				blockoverride "fo_paper_action_text" { raw_text = "AUTO" }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "AUTO_EXPAND_BUILDING" on_action = "[ToggleAutoExpandBuilding(Building.Self)]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { using = AutoExpand_Building_Tooltip } }
+			}
+			fo_paper_action_btn = {
+				size = { -1 28 }
+				blockoverride "fo_paper_action_text" { text = "[SelectLocalization(Building.IsProductionMethodsLocked, 'PM_IS_LOCKED', 'PM_IS_UNLOCKED')]" }
+				blockoverride "fo_paper_action_setup" { action_tooltip = { title = "LOCK_PRODUCTION_METHODS" on_action = "[LockProductionMethods(Building.Self)]" } }
+				blockoverride "fo_paper_action_tooltip" { tooltipwidget = { BasicFunctionalTooltip = {} } }
+			}
+		}
+	}
+
+	type fo_blueline_pm_panel = vbox {
+		layoutpolicy_horizontal = expanding spacing = 6
+		datacontext = "[BuildingView.GetBuilding]"
+		datacontext = "[BuildingView.GetBuilding.GetType]"
+		datacontext = "[BuildingView.GetBuilding.GetLocation]"
+		datacontext = "[BuildingView.GetBuilding.GetLocation.GetMarket]"
+
+		fo_blueline_section_hdr = { blockoverride "hdr_text" { text = "fo_blueline_lbl_pm_methods" } }
+
+		vbox = {
+			layoutpolicy_horizontal = expanding spacing = 6
+			datamodel = "[BuildingType.GetPossibleProductionMethods]"
+			item = {
+				vbox = {
+					layoutpolicy_horizontal = expanding spacing = 3
+					text_single = { layoutpolicy_horizontal = expanding autoresize = yes fontsize = 11 default_format = "#fo_ink_blueline_mono" text = "[PossibleProductionMethods.GetName]" }
+
+					vbox = {
+						layoutpolicy_horizontal = expanding spacing = 3
+						datamodel = "[PossibleProductionMethods.GetMethods]"
+						item = {
+							widget = {
+								layoutpolicy_horizontal = expanding size = { -1 42 }
+								background = {
+									visible = "[BuildingHasProductionMethodActive(Building.Self, ProductionMethod.Self, GetPossibleProductionMethodIndex(BuildingType.Self, PossibleProductionMethods.Self))]"
+									texture = "gfx/interface/fo_ui/blueline/fo_blueline_titleblock.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } alpha = 0.20
+								}
+								background = {
+									texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 }
+								}
+								button = {
+									size = { 100% 100% }
+									enabled = "[CanChangeToProductionMethod(Building.Self, ProductionMethod.Self, GetPossibleProductionMethodIndex(BuildingType.Self, PossibleProductionMethods.Self))]"
+									action_tooltip = { click_type = left title = "CHANGE_PRODUCTION_METHOD" on_action = "[ChangeBuildingProductionMethod(Building.Self, ProductionMethod.Self, GetPossibleProductionMethodIndex(BuildingType.Self, PossibleProductionMethods.Self))]" }
+									tooltipwidget = { using = ProductionMethod_tooltip }
+
+									hbox = {
+										size = { 100% 100% } margin = { 8 4 } spacing = 6
+										text_single = {
+											visible = "[BuildingHasProductionMethodActive(Building.Self, ProductionMethod.Self, GetPossibleProductionMethodIndex(BuildingType.Self, PossibleProductionMethods.Self))]"
+											autoresize = yes fontsize = 10 default_format = "#fo_ink_blueline_mono" raw_text = "ON"
+										}
+										text_single = {
+											layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold"
+											text = "[ProductionMethod.GetNameWithNoTooltip]"
+										}
+										icon = {
+											size = { 16 16 } visible = "[Not(ProductionMethod.IsAvailable(Building.Self))]"
+											texture = "gfx/interface/icons/flat_icons/warning.dds"
+											tooltipwidget = { SimpleContextualTooltipType = { blockoverride "title_text" { text = "fo_blueline_lbl_missing" } lowpriotextcontext = "[ProductionMethod.GetAvailableInfo(Building.Self)]" } }
+										}
+										text_single = {
+											visible = "[Not(ProductionMethod.IsAvailable(Building.Self))]" autoresize = yes fontsize = 9 default_format = "#fo_ink_crimson_mono" text = "fo_blueline_lbl_missing"
+										}
+										text_single = {
+											visible = "[BuildingType.IsProducing]" autoresize = yes fontsize = 11 default_format = "#fo_ink_mono"
+											raw_text = "[ProductionMethod.GetProfit(Building.Self)|+=2]"
+											tooltipwidget = { ContextualTooltipType = { blockoverride "title_text" { text = "PRODUCTION_METHOD_PROFIT" } blockoverride "tooltip_content" { TooltipStringPairList = { textcontext = "[ProductionMethod.GetProfitInfo(Building.Self)]" } } } }
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,131 @@
+﻿# Hornwright / Garrahan Diazo Blueline — Production main tabs, subtabs & market filter header.
+
+types FoBluelineProdTabs {
+	type fo_blueline_masthead = vbox {
+		layoutpolicy_horizontal = expanding layoutpolicy_vertical = preferred spacing = 3
+		text_single = { layoutpolicy_horizontal = expanding autoresize = yes align = center|nobaseline fontsize = 9 default_format = "#fo_ink_blueline_mono" block "blueline_kicker" { text = "fo_blueline_kicker_prod" } }
+		text_single = { layoutpolicy_horizontal = expanding margin = { 48 0 } autoresize = yes align = center|nobaseline fontsize = 20 elide = right default_format = "#fo_ink_display" block "blueline_title" { text = "fo_blueline_title_prod" } }
+		icon = { layoutpolicy_horizontal = expanding size = { -1 6 } texture = "gfx/interface/fo_ui/blueline/fo_blueline_titleblock.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 2 } }
+	}
+
+	type fo_blueline_main_tabs = hbox {
+		layoutpolicy_horizontal = expanding layoutpolicy_vertical = fixed spacing = 3
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "PRODUCTION_TEXT" }
+			down = "[IsLateralViewOpened('production')]"
+			tooltipwidget = { using = TabBuildingsTooltip }
+			action_tooltip = { click_type = left title = "OPEN_TAB" on_action = "[OpenLateralView('production')]" }
+		}
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "EXPAND_RAW_GOODS_TEXT" }
+			down = "[IsLateralViewOpened('goods_production')]"
+			tooltipwidget = { using = TabGoodsTooltip }
+			action_tooltip = { click_type = left title = "OPEN_TAB" on_action = "[OpenLateralView('goods_production')]" }
+		}
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "FOOD_PRODUCTION_TEXT" }
+			down = "[IsLateralViewOpened('food_production')]"
+			tooltipwidget = { using = TabFoodTooltip }
+			action_tooltip = { click_type = left title = "OPEN_TAB" on_action = "[OpenLateralView('food_production')]" }
+		}
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "URBANIZATION_TAB" }
+			down = "[IsLateralViewOpened('town_rights')]"
+			tooltipwidget = { using = TabTownRightsTooltip }
+			action_tooltip = { click_type = left title = "OPEN_TAB" on_action = "[OpenLateralView('town_rights')]" }
+		}
+	}
+
+	type fo_blueline_display_subtabs = hbox {
+		layoutpolicy_horizontal = expanding spacing = 3
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding size = { -1 26 }
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "fo_blueline_lbl_list" }
+			down = "[ProductionView.Vars.NotExistOrHasValue('display', 'lists')]"
+			action_tooltip = { title = "DISPLAY_LISTS" on_action = "[ProductionView.Vars.Set('display', 'lists')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding size = { -1 26 }
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "fo_blueline_lbl_cards" }
+			down = "[ProductionView.Vars.HasValue('display', 'cards')]"
+			action_tooltip = { title = "DISPLAY_CARDS" on_action = "[ProductionView.Vars.Set('display', 'cards')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding size = { -1 26 }
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "fo_blueline_lbl_estates" }
+			down = "[ProductionView.Vars.HasValue('display', 'estate')]"
+			action_tooltip = { title = "DISPLAY_ESTATE" on_action = "[ProductionView.Vars.Set('display', 'estate')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+		fo_paper_tab_btn = {
+			layoutpolicy_horizontal = expanding size = { -1 26 }
+			blockoverride "fo_paper_tab_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_tab_btn.dds" }
+			blockoverride "fo_paper_tab_text" { text = "fo_blueline_lbl_foreign" }
+			down = "[ProductionView.Vars.HasValue('display', 'foreign')]"
+			action_tooltip = { title = "DISPLAY_FOREIGN" on_action = "[ProductionView.Vars.Set('display', 'foreign')]" }
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+		}
+	}
+
+	type fo_blueline_market_strip = widget {
+		layoutpolicy_horizontal = expanding size = { -1 42 }
+		background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+		hbox = {
+			size = { 100% 100% } margin = { 8 0 } spacing = 6
+			text_single = { autoresize = yes fontsize = 10 default_format = "#fo_ink_blueline_mono" text = "fo_blueline_lbl_market" }
+			text_single = {
+				visible = "[ProductionView.IsMarketFilterEnabled]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 12 default_format = "#fo_ink_charcoal_bold"
+				text = "[ProductionView.GetSelectedMarket.GetNameWithNoTooltip]"
+			}
+			text_single = {
+				visible = "[Not(ProductionView.IsMarketFilterEnabled)]" layoutpolicy_horizontal = expanding autoresize = no size = { -1 20 } align = left|nobaseline elide = right fontsize = 11 default_format = "#fo_ink_muted"
+				text = "NOT_FILTERED_BY_MARKET"
+			}
+			button = {
+				size = { 56 24 } texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+				block "market_select_action" {
+					action_tooltip = { click_type = left title = "SELECT_MARKET_HEADER" on_action = "[ProductionView.ToggleProductionSelectMarket(PdxGuiWidget.FindParent('production_filtered_list').Self)]" }
+					action_tooltip = { click_type = right title = "SELECT_DEFAULT_MARKET" on_action = "[SelectDefaultFocusMarket]" }
+				}
+				text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_blueline_mono" raw_text = "FILTER" }
+			}
+			button = {
+				size = { 24 24 } visible = "[ProductionView.IsMarketFilterEnabled]"
+				texture = "gfx/interface/fo_ui/paper/fo_paper_action_btn.dds" texture_density = 1 spriteType = corneredtiled spriteborder = { 4 4 } framesize = { 128 34 }
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+				action_tooltip = { title = "REMOVE_FILTER" on_action = "[ProductionView.RemoveMarketFilter]" }
+				text_single = { size = { 100% 100% } autoresize = no align = center|nobaseline fontsize = 10 default_format = "#fo_ink_crimson_mono" raw_text = "x" }
+			}
+		}
+	}
+
+	type fo_blueline_poptype_bar = hbox {
+		layoutpolicy_horizontal = expanding spacing = 3 margin = { 0 2 }
+		datamodel = "[GetPopTypes]"
+		item = {
+			button = {
+				layoutpolicy_horizontal = expanding size = { -1 26 }
+				texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 3 3 }
+				tooltipwidget = { using = pop_filter_button_tt }
+				action_tooltip = { click_type = left title = "TOGGLE_BUILDINGS_POP_TYPE" on_action = "[SearchBar.ToggleFilterByKeyForceExclusive(PopType.GetKey)]" }
+				action_tooltip = { click_type = right title = "PIN_FILTER" on_action = "[SearchBar.ToggleFilterPinByKey(PopType.GetKey)]" }
+				icon = { size = { 100% 100% } visible = "[SearchBar.IsFilterEnabledByKey(PopType.GetKey)]" texture = "gfx/interface/fo_ui/blueline/fo_blueline_titleblock.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 2 2 } alpha = 0.22 }
+				icon = { parentanchor = center size = { 18 18 } texture = "[GetGraphicalCultureTextureForPopType(PopType.Self)]" }
+			}
+		}
+	}
+}

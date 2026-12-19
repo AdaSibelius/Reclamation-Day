@@ -1,0 +1,14 @@
+﻿# Explicit override of vanilla building_view.gui -> Hornwright / Garrahan Diazo Blueline.
+
+fo_paper_lateralview = {
+	name = "building_view"
+	blockoverride "fo_paper_bg_texture" { texture = "gfx/interface/fo_ui/blueline/fo_blueline_canvas.dds" }
+	blockoverride "fo_paper_masthead" {
+		fo_blueline_masthead = {
+			blockoverride "blueline_kicker" { text = "fo_blueline_kicker_building" }
+			blockoverride "blueline_title" { text = "[BuildingView.GetTitle]" }
+		}
+	}
+	blockoverride "fo_paper_header_well" { fo_blueline_building_header = {} }
+	blockoverride "fo_paper_body_content" { fo_blueline_pm_panel = {} }
+}

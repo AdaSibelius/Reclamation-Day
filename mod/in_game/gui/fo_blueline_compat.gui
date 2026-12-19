@@ -1,0 +1,225 @@
+﻿# Preserves externally referenced templates from production_lateralview, build_location_lateralview, and road_builder_lateralview.
+
+template production_main_tabs {
+	button_main_tab_alt = {
+		using = layoutpolicy_expanding
+		tooltipwidget = { using = TabBuildingsTooltip }
+		widget = { visible = "[Not(IsLateralViewOpened('production'))]" size = { 100% 100% } name = "tab_buildings" }
+		down = "[IsLateralViewOpened('production')]"
+		datacontext = "[GetAutomatedSystemItem4('buildings', 'productionmethods', 'closebuildings', 'subsidizebuildings')]"
+		using = multi_automated_tab
+		blockoverride "on_action_left" { on_action = "[OpenLateralView('production')]" }
+		blockoverride "on_action_right_title" { title = "TOGGLE_PRODUCTION_AUTOMATION" }
+		blockoverride "text" { text = "PRODUCTION_TEXT" }
+	}
+	button_main_tab_alt = {
+		using = layoutpolicy_expanding
+		tooltipwidget = { using = TabGoodsTooltip }
+		down = "[IsLateralViewOpened('goods_production')]"
+		datacontext = "[GetAutomatedSystemItem('rgo')]"
+		using = automated_tab
+		blockoverride "on_action_left" { on_action = "[OpenLateralView('goods_production')]" }
+		blockoverride "text" { text = "EXPAND_RAW_GOODS_TEXT" }
+	}
+	button_main_tab_alt = {
+		using = layoutpolicy_expanding
+		blockoverride "tab_text" { text = "FOOD_PRODUCTION_TEXT" }
+		action_tooltip = { title = "OPEN_TAB" on_action = "[OpenLateralView('food_production')]" }
+		down = "[IsLateralViewOpened('food_production')]"
+		tooltipwidget = { using = TabFoodTooltip }
+	}
+	button_main_tab_alt = {
+		using = layoutpolicy_expanding
+		blockoverride "tab_text" { text = "URBANIZATION_TAB" }
+		action_tooltip = { title = "OPEN_TAB" on_action = "[OpenLateralView('town_rights')]" }
+		down = "[IsLateralViewOpened('town_rights')]"
+		tooltipwidget = { using = TabTownRightsTooltip }
+	}
+}
+
+template estates_filter_button_pin_overlay {
+	visible = "[And(SearchBar.HasPin, SearchBar.IsFilterPinnedByKey(PopType.GetKey))]"
+	icon = { using = button_pin_texture size = { 100% 100% } frame = 2 }
+}
+
+template pop_filter_button_tt {
+	ContextualTooltipType = {
+		blockoverride "title_text" { text = "TOOLTIP_TOGGLE_BUILDINGS_POP_TYPE_TITLE" }
+		blockoverride "title_icon" {
+			icon = {
+				using = tooltip_title_icon_size
+				texture = "[GetGraphicalCultureTextureForPopType(PopType.Self)]"
+				size = { 30 30 }
+				tooltipwidget = { using = PopType_tooltip }
+			}
+		}
+		blockoverride "concept_link" { text = "[employment|e]" }
+	}
+}
+
+template trade_capacity_button_action {
+	datacontext = "[Player]"
+	onclick = "[SetUIFocusMarket(Market.Self)]"
+	datacontext = "[Market.GetMerchant(Player.Self)]"
+	tooltipwidget = { using = market_hub_trade_tooltip }
+	action_tooltip = { click_type = left click_mode = single title = "SHOW_MARKET_TRADES" on_action = "[OpenLateralViewWithParams('trade', 'subtab = trades')]" }
+	action_tooltip = {
+		click_type = right click_mode = single title = "EXPAND_MERCHANT_CAPACITY"
+		on_action = "[ShowProductionViewWithMarketAndFilter(Market.Self, 'merchant_capacity_from_building', '(bool)yes')]"
+		on_action = "[ShowProductionViewWithMarketAndFilter(Market.Self, 'local_merchant_capacity', '(bool)no')]"
+	}
+	action_tooltip = {
+		click_modifier = shift click_type = left title = "ALERT_HINT" click_modifier_description = "OPEN_HINT_TEXT"
+		using = snd_UI_alert_openAndCycle
+		on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_trade')]"
+	}
+}
+
+template trade_capacity_button_text {
+	margin = { 2 0 } margin_left = 15
+	hbox = {
+		layoutpolicy_horizontal = expanding layoutstretchfactor_horizontal = 1
+		text_single = {
+			visible = "[GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0')]"
+			size = { -1 20 } layoutpolicy_horizontal = expanding autoresize = no fontsize = 14 align = center
+			raw_text = "[Market.GetMerchantTotalCapacity(Player.Self)|~]@trade_capacity!"
+			block "merchant_capacity_sort_highlight_01" {}
+		}
+		text_single = {
+			visible = "[And(IsMarketInRange(Market.Self), Not(GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0')))]"
+			size = { -1 20 } layoutpolicy_horizontal = expanding autoresize = no fontsize = 14 align = center
+			text = "MARKET_HUB_TC_BUTTON_NO_TC" default_format = "#color_gray"
+			block "merchant_capacity_sort_highlight_03" {}
+		}
+		text_single = {
+			visible = "[Not(IsMarketInRange(Market.Self))]"
+			size = { -1 20 } layoutpolicy_horizontal = expanding autoresize = no fontsize = 14 align = center|nobaseline
+			text = "MARKET_HUB_TC_BUTTON_RANGE" default_format = "#color_gray"
+		}
+	}
+	icon = {
+		visible = "[GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0')]"
+		size = { 16 16 } texture = "gfx/interface/buttons/flats/button_simple.dds"
+		modify_texture = { using = color_bone_texture blend_mode = normal }
+	}
+	hbox = {
+		layoutstretchfactor_horizontal = 1 layoutpolicy_horizontal = expanding
+		visible = "[GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0')]"
+		datacontext = "[Market.GetMerchant(Player.Self)]"
+		text_single = {
+			size = { -1 20 } layoutpolicy_horizontal = expanding autoresize = no fontsize = 14 align = center|nobaseline
+			raw_text = "[Merchant.GetProjectedTradeIncome|~+=]@income!"
+			block "trade_income_sort_highlight" {}
+		}
+	}
+}
+
+template gov_needs_button_action {
+	enabled = "[Or(GreaterThan_CFixedPoint(Market.GetCountryPopulation(Player.Self),'(CFixedPoint)0'), GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0'))]"
+	onclick = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, 'gov_needs', '(bool)yes')]"
+	onclick = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, 'building_needs', '(bool)no')]"
+	tooltipwidget = { using = market_hub_gov_needs_tooltip }
+	action_tooltip = {
+		visible = "[Or(GreaterThan_CFixedPoint(Market.GetCountryPopulation(Player.Self),'(CFixedPoint)0'), GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0'))]"
+		click_type = left click_mode = single title = "MARKET_HUB_GOTO_GOV_NEEDS"
+		on_action = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, 'gov_needs', '(bool)yes')]"
+		on_action = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, 'building_needs', '(bool)no')]"
+	}
+	action_tooltip = {
+		click_modifier = shift click_type = left title = "ALERT_HINT" click_modifier_description = "OPEN_HINT_TEXT" using = snd_UI_alert_openAndCycle
+		visible = "[And(MarketCountryNeeds.HasBuildingsMissingGoods, Not(MarketCountryNeeds.HasGovernmentMissingGoods))]"
+		on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_has_buildings_missing_input')]"
+		on_action = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, 'gov_needs', '(bool)yes')]"
+		on_action = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, 'building_needs', '(bool)no')]"
+		on_action = "[PdxGuiTriggerAllAnimations('reset_carousel')]"
+	}
+	action_tooltip = {
+		visible = "[MarketCountryNeeds.HasGovernmentMissingGoods]"
+		click_modifier = shift click_type = left title = "ALERT_HINT" using = snd_UI_alert_openAndCycle
+		on_action = "[AlertPopNeeds.Next]"
+		on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_has_constructions_missing_input')]"
+		on_action = "[PdxGuiTriggerAllAnimations('reset_carousel')]"
+	}
+}
+
+template building_needs_button_action {
+	enabled = "[Or(GreaterThan_CFixedPoint(Market.GetCountryPopulation(Player.Self),'(CFixedPoint)0'), GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0'))]"
+	onclick = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, 'building_needs', '(bool)yes')]"
+	tooltipwidget = { using = market_hub_building_needs_tooltip }
+	action_tooltip = {
+		visible = "[Or(GreaterThan_CFixedPoint(Market.GetCountryPopulation(Player.Self),'(CFixedPoint)0'), GreaterThan_CFixedPoint(Market.GetTotalMerchantCapacity(Player.Self),'(CFixedPoint)0'))]"
+		click_type = left click_mode = single title = "MARKET_HUB_GOTO_BUILDING_NEEDS"
+		on_action = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, 'building_needs', '(bool)yes')]"
+	}
+	action_tooltip = {
+		click_modifier = shift click_type = left title = "ALERT_HINT" click_modifier_description = "OPEN_HINT_TEXT" using = snd_UI_alert_openAndCycle
+		visible = "[MarketCountryNeeds.HasBuildingsMissingGoods]"
+		on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_has_buildings_missing_input')]"
+		on_action = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, 'building_needs', '(bool)yes')]"
+		on_action = "[PdxGuiTriggerAllAnimations('reset_carousel')]"
+	}
+}
+
+template pop_needs_button_action {
+	enabled = "[GreaterThan_CFixedPoint(Market.GetCountryPopulation(Player.Self),'(CFixedPoint)0')]"
+	onclick = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, 'pop_needs', '(bool)yes')]"
+	tooltipwidget = { using = market_hub_pop_needs_tooltip }
+	action_tooltip = {
+		visible = "[GreaterThan_CFixedPoint(Market.GetCountryPopulation(Player.Self),'(CFixedPoint)0')]"
+		click_type = left click_mode = single title = "MARKET_HUB_GOTO_POP_NEEDS"
+		on_action = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, 'pop_needs', '(bool)yes')]"
+	}
+	action_tooltip = {
+		click_modifier = shift click_type = left title = "ALERT_HINT" click_modifier_description = "OPEN_HINT_TEXT" using = snd_UI_alert_openAndCycle
+		visible = "[And(MarketCountryNeeds.HasPopsMissingGoods, Not(MarketCountryNeeds.HasRebelPopsMissingGoods))]"
+		on_action = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, 'pop_needs', '(bool)yes')]"
+		on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_pops_with_needs_yellow')]"
+		on_action = "[PdxGuiTriggerAllAnimations('reset_carousel')]"
+	}
+	action_tooltip = {
+		click_modifier = shift click_type = left title = "ALERT_HINT" using = snd_UI_alert_openAndCycle
+		visible = "[MarketCountryNeeds.HasRebelPopsMissingGoods]"
+		on_action = "[ShowGoodsProductionViewWithMarketAndFilter(Market.Self, 'pop_needs', '(bool)yes')]"
+		on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_pops_with_needs_red')]"
+		on_action = "[PdxGuiTriggerAllAnimations('reset_carousel')]"
+	}
+}
+
+template food_needs_button_action {
+	onclick = "[ShowFoodProductionViewWithMarket(Market.Self, '(bool)yes')]"
+	tooltipwidget = { using = market_food_balance_tooltip }
+	action_tooltip = {
+		visible = "[GreaterThan_CFixedPoint(Market.GetCountryPopulation(Player.Self),'(CFixedPoint)0')]"
+		click_type = left click_mode = single title = "MARKET_HUB_GOTO_FOOD"
+		on_action = "[ShowFoodProductionViewWithMarket(Market.Self, '(bool)yes')]"
+	}
+	action_tooltip = {
+		click_modifier = shift click_type = left title = "ALERT_HINT" click_modifier_description = "OPEN_HINT_TEXT" using = snd_UI_alert_openAndCycle
+		on_action = "[OpenLateralViewWithParams('hints', 'selected_hint = hint_food')]"
+		on_action = "[PdxGuiTriggerAllAnimations('reset_carousel')]"
+	}
+}
+
+template bg_output_good {
+	background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+}
+
+template bg_input_good {
+	background = { texture = "gfx/interface/fo_ui/blueline/fo_blueline_inset.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 4 4 } }
+}
+
+template road_destination_entry_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_text" { text = "ROAD_BUILDER_DESTINATION_TITLE_TT" }
+		blockoverride "concept_link" { text = [road|e] }
+		blockoverride "title_icon" { icon = { using = tooltip_title_icon_size texture = "[GetRoadTypeIcon(RoadBuilder.GetSelectedRoadType)]" } }
+		blockoverride "tooltip_content" {
+			TooltipContentSection = {
+				visible = "[And(RoadDestinationItem.IsValid, Not(RoadBuilder.GetIsHoverPainting))]"
+				TooltipScrolledStringPairList = { blockoverride "block_scrollarea" { maximumsize = { -1 300 } } textcontext = "[RoadDestinationItem.GetSegmentsNeedingRoadInfo]" }
+				TooltipScrolledStringPairList = { blockoverride "block_scrollarea" { maximumsize = { -1 300 } } textcontext = "[RoadDestinationItem.GetProximityBreakdownInfo]" }
+				TooltipStringPairList = { textcontext = "[StringToConditionListOnlyPassedAndNeutralIfNot(RoadDestinationItem.CanBuildRoad, RoadBuilder.GetTooltipForLocation(RoadDestinationItem.GetLocation)).GetOutput]" }
+			}
+		}
+	}
+}
