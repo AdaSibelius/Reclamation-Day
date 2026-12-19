@@ -5,6 +5,7 @@ types FoMedtekSelectCharacterOverride {
 	type character_info = clickable_header_card {
 		size = { -1 72 }
 		datacontext = "[InteractionTarget.GetCharacter]"
+		blockoverride "card_bg" {}
 		background = { texture = "gfx/interface/fo_ui/gov/fo_medtek_card.dds" texture_density = 1 spriteType = corneredtiled spriteBorder = { 6 6 } }
 
 		blockoverride "header_bg" {

@@ -47,6 +47,7 @@ types FoArmyWarLedgerTypes {
 			}
 			fo_paper_action_btn = {
 				size = { -1 30 } enabled = "[WarLateralView.TogglePeaceViewEnabled]"
+				blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/army/fo_army_action_btn.dds" }
 				blockoverride "fo_paper_action_align" { align = center|nobaseline }
 				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
 				blockoverride "fo_paper_action_left" { icon = { size = { 16 16 } texture = "gfx/interface/icons/flat_icons/war_view/offer_peace_button.dds" tintcolor = { 0.110 0.106 0.098 1.0 } state = { name = hover duration = 0.03 alpha = 0 } state = { name = unhover duration = 0.03 alpha = 1 } } }
@@ -66,6 +67,7 @@ types FoArmyWarLedgerTypes {
 				size = { -1 30 } visible = "[WarLateralView.IsDefenderUnconditionalSurrenderVisible]"
 				enabled = "[WarLateralView.GetDefenderUnconditionalSurrender.IsEnabled]"
 				datacontext = "[WarLateralView.GetDefenderUnconditionalSurrender]"
+				blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/army/fo_army_action_btn.dds" }
 				blockoverride "fo_paper_action_align" { align = center|nobaseline }
 				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
 				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetDefenderUnconditionalSurrender.GetTitle]" }
@@ -85,6 +87,7 @@ types FoArmyWarLedgerTypes {
 				size = { -1 30 } visible = "[WarLateralView.IsAttackerUnconditionalSurrenderVisible]"
 				enabled = "[WarLateralView.GetAttackerUnconditionalSurrender.IsEnabled]"
 				datacontext = "[WarLateralView.GetAttackerUnconditionalSurrender]"
+				blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/army/fo_army_action_btn.dds" }
 				blockoverride "fo_paper_action_align" { align = center|nobaseline }
 				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
 				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetAttackerUnconditionalSurrender.GetTitle]" }
@@ -107,6 +110,7 @@ types FoArmyWarLedgerTypes {
 			visible = "[And(Not(WarLateralView.IsPlayerInWar), Or3(Player.IsGreatPower, Player.GetDiplomacy.IsRival(WarLateralView.GetEnemyLeader), Player.GetDiplomacy.IsRival(WarLateralView.GetFriendlyLeader)))]"
 			fo_paper_action_btn = {
 				size = { -1 30 } visible = "[Player.IsGreatPower]" enabled = "[WarLateralView.GetEnforceAttackerPeace.IsEnabled]"
+				blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/army/fo_army_action_btn.dds" }
 				blockoverride "fo_paper_action_align" { align = center|nobaseline }
 				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
 				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetEnforceAttackerPeace.GetTitle]" }
@@ -115,6 +119,7 @@ types FoArmyWarLedgerTypes {
 			}
 			fo_paper_action_btn = {
 				size = { -1 30 } visible = "[Player.IsGreatPower]" enabled = "[WarLateralView.GetEnforceDefenderPeace.IsEnabled]"
+				blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/army/fo_army_action_btn.dds" }
 				blockoverride "fo_paper_action_align" { align = center|nobaseline }
 				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
 				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetEnforceDefenderPeace.GetTitle]" }
@@ -123,6 +128,7 @@ types FoArmyWarLedgerTypes {
 			}
 			fo_paper_action_btn = {
 				size = { -1 30 } visible = "[Player.GetDiplomacy.IsRival(WarLateralView.GetEnemyLeader)]" enabled = "[WarLateralView.GetInterveneInAttackerWar.IsEnabled]"
+				blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/army/fo_army_action_btn.dds" }
 				blockoverride "fo_paper_action_align" { align = center|nobaseline }
 				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
 				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetInterveneInAttackerWar.GetTitle]" }
@@ -131,6 +137,7 @@ types FoArmyWarLedgerTypes {
 			}
 			fo_paper_action_btn = {
 				size = { -1 30 } visible = "[Player.GetDiplomacy.IsRival(WarLateralView.GetFriendlyLeader)]" enabled = "[WarLateralView.GetInterveneInDefenderWar.IsEnabled]"
+				blockoverride "fo_paper_action_texture" { texture = "gfx/interface/fo_ui/army/fo_army_action_btn.dds" }
 				blockoverride "fo_paper_action_align" { align = center|nobaseline }
 				blockoverride "fo_paper_action_fontsize" { fontsize = 11 }
 				blockoverride "fo_paper_action_text" { text = "[WarLateralView.GetInterveneInDefenderWar.GetTitle]" }

@@ -63,6 +63,18 @@ function main(): void {
   emit('fo_army_bar_red.dds', 64, 12, makeBar(C.crimson));
 
   emit(
+    'fo_army_action_btn.dds',
+    512,
+    34,
+    make4FrameStrip(128, 34, [
+      { fill: C.hover, border: C.ink, insetBorder: { inset: 3, color: C.olive } },
+      { fill: C.olive, border: C.ink, insetBorder: { inset: 3, color: C.hover } },
+      { fill: [58, 66, 48, 255] as Rgba, border: C.ink },
+      { fill: C.inset, border: C.olive, insetBorder: { inset: 3, color: C.manila } },
+    ]),
+  );
+
+  emit(
     'fo_army_tab_btn.dds',
     512,
     32,
