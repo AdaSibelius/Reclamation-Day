@@ -16,7 +16,7 @@
   3. Re-test Slocum's Joe Guest Check Outliner 92-entry overhaul (`outliner.gui` + `outliner_entries.gui` + `fo_slocum_*.gui`) in CrossOver EU5 `1.4.10`: confirm `WARS (N)` / `WAR (N)` header above war rows, zero portraits/flags/icons across Markets (`Charleston (1st)`), Cabinet (`Empty Cabinet Slot`), Wars, Armies, Constructions, Sieges, and Pinned items, uniform regular `13px` `#1C1B19` sans-serif typography, widened `102px` value column (`-107.92 + 1.00` unclipped), flat charcoal/red progress bars, and clean `gui.log`.
   4. Vault 96 chain live-test PARTIAL (2026-12-13): `event fo_vault.3` fires and `.4` gene-bank desc renders; no `error.log` hits for `fo_event_location`/`has_variable`/`remove_variable`. Still untested: Bay 86 path (`.4` → `.5`), `fo_event_location` telemetry display, and the `weotowe` placeholder trigger tile (see `fo_vault_on_actions.txt`); placeholder loc text pending Tier 3 prose.
   5. Stage 2 Global 2D Vault-Tec Portraits **LIVE-VERIFIED** (2026-12-16, EU5 `1.4.10`): sibling-overlay architecture in `z_fo_character_frames.gui` boots cleanly with zero `gui.log`/`error.log` errors and renders animated 2D portraits on the HUD ruler + static layered portraits across Cabinet lists, Consort/Character tooltips, and event feed notifications. Follow-ups when skinning lateral views: wire the standalone full-body hero portrait in `character_lateralview.gui:1487` and `foreign_country_lateralview.gui` header via the same sibling-overlay pattern, and optionally restyle/hide vanilla `character_ribbon_1..3`.
-  6. Test **Poseidon Energy Service / Utility Flat Paper World-Map Skin V1.1** (`agy/poseidon-flatmap`: `fo_defines.txt`, `graphic/z_fo_graphics.txt`, `loading_screen/fonts/fo_map_fonts.font`, `MapNamesFonts/*.ttf`, `fo_poseidon_flatmap.fxh`, `terrain.fxh`, `mapname.shader`, `terra_incognita.shader`, `flatmap_detail.dds`, `surround_tile.dds`) in CrossOver EU5 `1.4.10`: confirm condensed technical map labels (no `CormorantGaramond` serif), crisp boosted 1px heightmap contours & two-tier `64`/`256` utility coordinate grid + `+` crosshairs, lighter/cooler `#C8C2B2`–`#C9C5B9` drafting paper still below `#D6D0C2`–`#DFDACB` panels, clean hatched slate Terra Incognita (no galleon/sea serpent), and clean `error.log`.
+  6. **Poseidon Energy Service / Utility Flat Paper World-Map Skin V1.1 — LIVE-VERIFIED & MERGED** (2026-12-26, EU5 `1.4.10`): condensed technical map labels (`MapNamesFonts/` TTF override + `fo_map_fonts.font` + `graphic/z_fo_graphics.txt`), boosted 1px heightmap contours & two-tier `64`/`256` utility coordinate grid + `+` crosshairs (`fo_poseidon_flatmap.fxh`), cooler `#C8C2B2`–`#C9C5B9` drafting paper below `#D6D0C2`–`#DFDACB` panels, clean hatched slate Terra Incognita (`terra_incognita.shader`), and zero shader/font hits in `error.log`.
   7. Confirm **Tier 3 Approval** before promoting Tier 4 (Continental North America Societies of Pops expansion, Enclave/Master Situations, or broader RobCo UI skinning).
 - **Verified Environment Paths**:
   - **EU5 Install (CrossOver)**: `/Users/emmett/Library/Application Support/CrossOver/Bottles/Steam (EU5)/drive_c/Program Files (x86)/Steam/steamapps/common/Europa Universalis V/game`
@@ -34,7 +34,7 @@
 
 ## 4. Deterministic Workspace Snapshot
 <!-- SYNC_SNAPSHOT_START -->
-- **Last Sync**: 2026-12-19T23:46:51.201Z (branch: `agy/poseidon-flatmap`)
+- **Last Sync**: 2026-12-26T14:47:05.932Z (branch: `agy/poseidon-flatmap`)
 - **Mod Script Files (`.txt`)**: 74
 - **Localization Files (`.yml`)**: 27
 - **Cached Lore Entries (`docs/lore/*.md`)**: 16
