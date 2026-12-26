@@ -32,7 +32,7 @@ Follow these field-proven rules whenever modifying `mod/**/*.gui` or debugging E
      ```
 5. **Additive `z_fo_*.gui` Overrides & Registration**:
    - Prefer minimal `z_fo_*.gui` files overriding only targeted types/templates rather than copying large vanilla `.gui` files (e.g., never copy all of `shared/cards.gui`).
-   - Register every new override in `tools/check-boundaries.ts` (`DOCUMENTED_OVERRIDE_FILES`), `ARCHITECTURE.md` §2, and `docs/registry-map.md` §5.
+   - Register every new override in `tools/lib/override-files.ts` (`DOCUMENTED_OVERRIDE_FILES`), `ARCHITECTURE.md`, and `docs/registry-map.md`.
    - Keep every `.gui` file `<= 250` lines (hard fail at `300`) and avoid `[WORD]` in `raw_text` or `.yml` values.
 
 ## 2. Live Hang & Crash Forensics (CrossOver EU5 `1.4.10`)
@@ -55,5 +55,5 @@ Always inspect logs directly for the user (`BypassSandbox: true` for shell reads
 ## 3. Verification Checklist
 
 1. Confirm single UTF-8 BOM (`efbbbf`) and line count `<= 250` on every touched `.gui` file.
-2. Run `npm run verify` and confirm **0 errors, 0 warnings** across `typecheck`, `check:syntax`, `check:boundaries`, and `check:refs`.
-3. After live CrossOver EU5 confirmation, check `logs/gui.log` and `logs/error.log` for zero mod UI regressions, run `npm run sync:state -- --write`, update `STATE.md` / `ARCHITECTURE.md` / `docs/registry-map.md`, merge fast-forward into `main`, push, and prune the branch.
+2. Run `python3 scripts/verify.py --fast` and confirm `gate: pass` (**0 errors, 0 warnings**).
+3. After live CrossOver EU5 confirmation, check `logs/gui.log` and `logs/error.log` for zero mod UI regressions, update `docs/STATE.md` / `ARCHITECTURE.md` / `docs/registry-map.md`, commit, and land via `python3 scripts/land.py`.

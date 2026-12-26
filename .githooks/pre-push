@@ -1,0 +1,21 @@
+#!/bin/sh
+# Applies the full gate to main for every tool (Claude Code, Antigravity, terminal).
+# Enabled by: git config core.hooksPath .githooks
+unset $(git rev-parse --local-env-vars)
+zero=0000000000000000000000000000000000000000
+reject() { echo "pre-push: $1" >&2; exit 1; }
+
+while read -r _ local_sha remote_ref remote_sha; do
+  case "$remote_ref" in refs/heads/main|refs/heads/master) ;; *) continue ;; esac
+  [ "$local_sha" = "$zero" ] && reject "deleting $remote_ref is not allowed"
+  if [ "$remote_sha" != "$zero" ]; then
+    git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null ||
+      reject "main has commits you lack; run git fetch, merge origin/main, retry"
+  fi
+  [ "$local_sha" = "$(git rev-parse HEAD)" ] || reject "push main from the checkout that was verified (HEAD differs)"
+  [ -z "$(git status --porcelain)" ] || reject "commit or stash first; the gate must test exactly what is pushed"
+  python3 scripts/verify.py --if-changed >&2 </dev/null
+  code=$?
+  [ "$code" -eq 0 ] || [ "$code" -eq 3 ] || reject "gate failed; main is unchanged"
+done
+exit 0
