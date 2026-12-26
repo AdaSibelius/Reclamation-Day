@@ -1,40 +1,79 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CLAUDE_CODE_FORK_SUBAGENT": "0",
+    "BASH_DEFAULT_TIMEOUT_MS": "600000"
+  },
   "permissions": {
     "allow": [
-      "Bash(npm run verify)",
-      "Bash(npm run typecheck)",
-      "Bash(npm run check:*)",
-      "Bash(npm run sync:state*)",
-      "Bash(npm run sim:balance)",
-      "Bash(npm run build:map)",
-      "Bash(npm run map:preview)",
-      "Bash(npm run hermes:*)",
-      "Bash(npm run generate:content*)",
-      "Bash(npm run fetch:lore*)",
+      "Bash(python3 scripts/verify.py *)",
+      "Bash(python3 scripts/land.py *)",
+      "Bash(npm run *)",
+      "Bash(node tools/*)",
+      "Bash(python3 tools/*)",
       "Bash(curl http://localhost:11434/*)",
       "Bash(git status*)",
       "Bash(git diff*)",
       "Bash(git log*)",
-      "Bash(git add*)",
-      "Bash(git commit*)",
-      "Bash(git push origin*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git fetch *)",
+      "Bash(git merge *)",
+      "Bash(git push *)",
+      "Bash(git switch *)",
       "Bash(git branch*)",
-      "Bash(git merge --ff-only*)",
+      "Bash(git worktree add *)",
+      "Bash(git worktree list *)",
       "Bash(wc -l*)"
     ],
+    "ask": [
+      "Edit(/scripts/gate.json)",
+      "Edit(/scripts/verify.py)",
+      "Edit(/scripts/land.py)",
+      "Edit(/.githooks/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/agents/**)"
+    ],
     "deny": [
+      "Bash(sudo *)",
+      "Bash(diskutil *)",
       "Bash(git push --force*)",
       "Bash(git push -f*)",
-      "Bash(git reset --hard*)"
+      "Bash(git reset --hard*)",
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.production)",
+      "Read(**/*.pem)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/Library/Keychains/**)"
     ]
   },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_git.py"],
+            "timeout": 15,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop-verify.sh"
+            "command": "python3",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/stop_verify.py"],
+            "timeout": 180,
+            "statusMessage": "Running fast checks"
           }
         ]
       }

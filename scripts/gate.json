@@ -1,0 +1,48 @@
+{
+  "fast_budget_seconds": 30,
+  "stages": [
+    { "name": "types", "tier": "fast", "run": "npm run typecheck" },
+    { "name": "syntax", "tier": "fast", "run": "npm run check:syntax" },
+    { "name": "boundaries", "tier": "fast", "run": "npm run check:boundaries" },
+    { "name": "refs", "tier": "fast", "run": "npm run check:refs" },
+    { "name": "balance-sim", "tier": "full", "run": "npm run sim:balance" }
+  ],
+  "file_limits": {
+    "include": ["**/*.{ts,tsx,js,jsx,py}"],
+    "exclude": ["**/generated/**", "**/vendor/**", "**/*.d.ts", "node_modules/**"],
+    "warn": 250,
+    "max": 300,
+    "why": "agents misedit long files; extract one responsibility"
+  },
+  "boundaries": [
+    {
+      "id": "sim-is-pure",
+      "files": ["tools/sim/**", "tools/lib/sim-engine.ts"],
+      "forbid": "\\bMath\\.random\\(|\\bDate\\.now\\(",
+      "why": "balance simulations must replay deterministically from a fixed seed"
+    },
+    {
+      "id": "no-focused-tests",
+      "files": ["**/*.{test,spec}.{ts,tsx,js,jsx}"],
+      "forbid": "\\b(describe|it|test)\\.only\\(",
+      "why": "a focused test silently disables every other test"
+    },
+    {
+      "id": "no-type-suppression",
+      "files": ["**/*.{ts,tsx}"],
+      "forbid": "@ts-(ignore|nocheck)|\\bas unknown as\\b",
+      "why": "suppression hides the bug the type checker found; fix the type"
+    },
+    {
+      "id": "architecture-is-not-an-inventory",
+      "files": ["ARCHITECTURE.md"],
+      "forbid": "\\b\\d+\\s*(lines|LOC|files|modules|systems|exports)\\b",
+      "why": "counts go stale; describe the boundary instead"
+    }
+  ],
+  "doc_budgets": [
+    { "files": ["AGENTS.md", "CLAUDE.md"], "max": 200 },
+    { "files": ["ARCHITECTURE.md"], "max": 150 },
+    { "files": ["docs/STATE.md"], "max": 60 }
+  ]
+}
